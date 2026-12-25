@@ -1,0 +1,52 @@
+{
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "modules": {
+    "risk_attention": {
+      "roc_auc": 0.9766172506153303,
+      "accuracy_at_0_5": 0.9324845679012346,
+      "pos_rate": 0.2559156378600823,
+      "attention_coverage_test": {
+        "groups": 162,
+        "top4_recall": 0.0018897608764307653,
+        "random4_recall": 0.0010242668765338158,
+        "top8_recall": 0.003228326256030731,
+        "random8_recall": 0.0019447091661582156,
+        "top12_recall": 0.004594046837657963,
+        "random12_recall": 0.0028183068999300116
+      },
+      "train_seconds": 9.52,
+      "parameters": 4929
+    },
+    "coarse_model": {
+      "test_position_mae_grid_units": 0.01762264408171177,
+      "train_seconds": 2.51,
+      "parameters": 193924
+    },
+    "fine_model": {
+      "center_position_mae_grid_units": 0.016417071223258972,
+      "baseline_constant_velocity_position_mae_grid_units": 0.0180624108761549,
+      "break_f1_at_0_5": 0.0,
+      "break_auc": 0.9699354468202807,
+      "damage_mae": 0.011523992754518986,
+      "train_seconds": 9.99,
+      "parameters": 200420
+    },
+    "event_transformer": {
+      "teacher_forced_test_type_accuracy": 0.9583333134651184,
+      "teacher_forced_payload_mae": 0.04947222272555033,
+      "autoregressive_48_step_type_accuracy_horizons": [
+        1.0,
+        0.5078125,
+        0.08984375
+      ],
+      "persistence_baseline_accuracy_horizons": [
+        1.0,
+        0.5078125,
+        0.08984375
+      ],
+      "train_seconds": 2.78,
+      "parameters": 536200
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "model_threshold_from_validation": 0.049318637274549104,
+  "strain_baseline_threshold_from_validation": 0.060000000000000005,
+  "pooled_full_compute": {
+    "fine_model_f1": 0.23688592839300582,
+    "strain_baseline_f1": 0.276091190285256,
+    "fine_model_pr_auc": 0.22623521805599062,
+    "strain_baseline_pr_auc": 0.21364349575514294,
+    "fine_model_roc_auc": 0.9712418509276641,
+    "strain_baseline_roc_auc": 0.9832069031963044
+  },
+  "pooled_selective_curve": [
+    {
+      "k_blocks": 4,
+      "fine_compute_fraction": 0.1111111111111111,
+      "pooled_f1_risk": 0.03942652329749104,
+      "pooled_f1_random": 0.04228707564026206,
+      "mean_true_new_per_all36": 3163.0
+    },
+    {
+      "k_blocks": 8,
+      "fine_compute_fraction": 0.2222222222222222,
+      "pooled_f1_risk": 0.0757918552036199,
+      "pooled_f1_random": 0.08011283497884344,
+      "mean_true_new_per_all36": 3163.0
+    },
+    {
+      "k_blocks": 12,
+      "fine_compute_fraction": 0.3333333333333333,
+      "pooled_f1_risk": 0.10803547433485622,
+      "pooled_f1_random": 0.1067172264355363,
+      "mean_true_new_per_all36": 3163.0
+    },
+    {
+      "k_blocks": 18,
+      "fine_compute_fraction": 0.5,
+      "pooled_f1_risk": 0.14957478739369684,
+      "pooled_f1_random": 0.14389208093929554,
+      "mean_true_new_per_all36": 3163.0
+    },
+    {
+      "k_blocks": 36,
+      "fine_compute_fraction": 1.0,
+      "pooled_f1_risk": 0.23688592839300582,
+      "pooled_f1_random": 0.23688592839300582,
+      "mean_true_new_per_all36": 3163.0
+    }
+  ],
+  "total_elements_evaluated": 511162
+}

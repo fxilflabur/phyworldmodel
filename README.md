@@ -37,3 +37,5 @@ WM04 Wave 1.5 物理世界模型训练实验的代码快照。
 - `tools/physon_data/`：可运行的数据生成、Kimi 观察标注和试点训练代码。
 - `docs/Blender物理与渲染数据管线.md`：Blender Bullet 与 Cycles 无头物理产图及验证训练结果。
 - `docs/绳索布料液体物理数据试验.md`：刚体链绳索、Cloth 布料与 Mantaflow 液体/粘度对照试验。
+- `docs/Physon物元标准设计-四单元与程序化构图.md`：四几何体元、程序化构图与观察者尺度设计。
+- `docs/Physon-AMD-v0.1原型训练报告.md`：物理风险注意力、粗细分工、断裂模型与事件 Transformer 的真实训练及负结果分析。
