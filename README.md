@@ -35,3 +35,5 @@ WM04 Wave 1.5 物理世界模型训练实验的代码快照。
 - `docs/Physon总纲-以观察者为核心的物元世界模型.md`：结合连续时间、语义起源和追踪意图三篇论文的 Observer 总纲。
 - `docs/Unreal与Kimi数据生产及验证训练.md`：Unreal 环境核查、Kimi K3.2 Flash 数据生产和验证训练方案。
 - `tools/physon_data/`：可运行的数据生成、Kimi 观察标注和试点训练代码。
+- `docs/Blender物理与渲染数据管线.md`：Blender Bullet 与 Cycles 无头物理产图及验证训练结果。
+- `docs/绳索布料液体物理数据试验.md`：刚体链绳索、Cloth 布料与 Mantaflow 液体/粘度对照试验。
