@@ -39,3 +39,4 @@ WM04 Wave 1.5 物理世界模型训练实验的代码快照。
 - `docs/绳索布料液体物理数据试验.md`：刚体链绳索、Cloth 布料与 Mantaflow 液体/粘度对照试验。
 - `docs/Physon物元标准设计-四单元与程序化构图.md`：四几何体元、程序化构图与观察者尺度设计。
 - `docs/Physon-AMD-v0.1原型训练报告.md`：物理风险注意力、粗细分工、断裂模型与事件 Transformer 的真实训练及负结果分析。
+- `docs/Physon-AMD-v0.2原型训练报告.md`：Edge-QKV 残差精细模型、收益注意力与 scheduled sampling 的对比实验。
