@@ -28,3 +28,10 @@ WM04 Wave 1.5 物理世界模型训练实验的代码快照。
 ## 运行说明
 
 这是绑定原实验目录结构、哈希锁点和 GPU 租赁流程的研究快照，不是已做成独立 Python 包的安装版。直接复跑需要 MuJoCo、NumPy、PyTorch 以及原实验目录和语料环境，并设置 `W`、`S`、`BASE` 等原流程环境变量。不要通过修改源码绕过哈希检查；新实验应另建运行目录并重新冻结协议、设计、代码和训练配置。
+
+## Physon 后续研究
+
+- `docs/Physon图元世界模型-核心概念与世界本体.md`：Physon、PhysLink、PhysField 与世界本体。
+- `docs/Physon总纲-以观察者为核心的物元世界模型.md`：结合连续时间、语义起源和追踪意图三篇论文的 Observer 总纲。
+- `docs/Unreal与Kimi数据生产及验证训练.md`：Unreal 环境核查、Kimi K3.2 Flash 数据生产和验证训练方案。
+- `tools/physon_data/`：可运行的数据生成、Kimi 观察标注和试点训练代码。
