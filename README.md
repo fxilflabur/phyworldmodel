@@ -40,3 +40,5 @@ WM04 Wave 1.5 物理世界模型训练实验的代码快照。
 - `docs/Physon物元标准设计-四单元与程序化构图.md`：四几何体元、程序化构图与观察者尺度设计。
 - `docs/Physon-AMD-v0.1原型训练报告.md`：物理风险注意力、粗细分工、断裂模型与事件 Transformer 的真实训练及负结果分析。
 - `docs/Physon-AMD-v0.2原型训练报告.md`：Edge-QKV 残差精细模型、收益注意力与 scheduled sampling 的对比实验。
+- `docs/Physon-AMD进度报告-v0.2复核与改进路线.md`：v0.2 结论复核、实测的测试集材料场泄漏与 P0–P3 改进路线。
+- `tools/physon_amd/audit_leakage.py`：材料场泄漏只读审计脚本，复现复核报告 3.2 节的统计。
