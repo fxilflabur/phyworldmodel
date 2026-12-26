@@ -39,6 +39,20 @@ class Contract(unittest.TestCase):
             self.assertGreater(report["ledger_disagreements"],0)
             self.assertTrue(report["blocked_future"])
 
+    def test_score_only_velocity(self):
+        from unittest.mock import patch
+        import load4
+        # Exercise the same shard filter and concatenation code as the GPU loader.
+        def block(part,keep):
+            return {k:self.d[k] for k in keep}
+        with patch.object(load4,"source",side_effect=lambda g,i:i),patch.object(load4.C,"load_part",side_effect=block):
+            d=load4.data("dev",0,32)
+        self.assertEqual(len(d["v"]),2)
+        o,plan=inputs(d,76)
+        self.assertNotIn("v",o)
+        self.assertNotIn("v",plan)
+        self.assertEqual(o["x"].shape[1],20)
+
     def test_gradient_reaches_all_blocks(self):
         for law in ("H","C"):
             net=FullTransformer(law)

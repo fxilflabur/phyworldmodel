@@ -96,6 +96,6 @@ def study(code,seed,phase,executor=forecast,loader=restore):
 
 @torch.no_grad()
 def screen(code,seed,graph):
-    assert read(R/"interface-r1/checkFT_201.json")["result"]["status"]=="PASS"
+    assert read(R/"interface-r2/checkFT_201.json")["result"]["status"]=="PASS"
     phase=os.environ.get("FT_TRAIN_GROUP","screen")
     return study(code,seed,phase)
