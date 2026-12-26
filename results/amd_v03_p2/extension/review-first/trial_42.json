@@ -1,0 +1,53 @@
+{
+  "job": "trial_42",
+  "worker": "review-first-w0",
+  "slot": 0,
+  "elapsed": 13.215121761197224,
+  "peak_MiB": 3207.3037109375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "seed": 42,
+    "groups": {
+      "nominal": {
+        "active": 5794491,
+        "positive": 65060,
+        "f1_solver_steps": [
+          1,
+          3,
+          3,
+          3,
+          2,
+          1,
+          3,
+          3,
+          3,
+          2
+        ],
+        "origins": 2048,
+        "elapsed_s": 4.825980067020282
+      },
+      "stress": {
+        "active": 5709066,
+        "positive": 83172,
+        "f1_solver_steps": [
+          1,
+          3,
+          4,
+          3,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "origins": 2048,
+        "elapsed_s": 8.677649030927569
+      }
+    },
+    "stats_sha": "eb24a5e6e1c4f5e35472fcb18091b44f29b153e2429b5dbcb7f5d56538fde9b8",
+    "wall_s": 8.82939265598543
+  }
+}

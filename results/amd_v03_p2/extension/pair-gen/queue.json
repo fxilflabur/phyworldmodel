@@ -1,0 +1,75 @@
+{
+  "phase": "pair-gen",
+  "registered": "2026-12-26T01:40:32.216346+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "generate_42",
+      "arm": "generate",
+      "seed": 42,
+      "est": 12,
+      "status": "done",
+      "worker": "pair-gen-w0",
+      "slot": 0,
+      "started": "2026-12-26T01:40:59.955053+00:00",
+      "seconds": 8.997840197058395,
+      "peak_MiB": 340.9326171875,
+      "finished": "2026-12-26T01:41:08.953616+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "downstream.py": "90840ece645e57c749cef0a69dc1f99a67e62f3c4112068b3562a7ad8653b02e",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "pairs.py": "ae83b74a4ab3afc1324b0d4b283e570d54fe192ff771c61a8840327a91ee704c",
+    "PROTOCOL-v0.3-P2-review.md": "169a7d78e44e6ad2351f7efabfba2dc13892a3e2805a5f0d91c66183d05cfca2"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "pair-gen-w0": 0
+  },
+  "finished": "2026-12-26T01:41:12.905007+00:00",
+  "wall_s": 30.158724660985172,
+  "leases": [
+    {
+      "worker": "pair-gen-w0",
+      "kind": "lock",
+      "at": "2026-12-26T01:40:59.924981+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "pair-gen-w0",
+      "kind": "release",
+      "at": "2026-12-26T01:41:12.899981+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 12.975,
+      "peak_MiB": 983
+    }
+  ]
+}
