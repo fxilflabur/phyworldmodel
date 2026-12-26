@@ -126,6 +126,32 @@ def main(check_hashes=True):
         match(r["wall_s"],z["wall_s"])
     for f in ("f1","nll"):
         match(max(abs(float(r["d"+f])) for r in trows),result["max_stream_"+f+"_diff"])
+    # Independent account of the post-hoc all-fine comparison and the two-run resource audit.
+    with (R/"additional/tiny_vs_full.csv").open(encoding="utf8",newline="") as f:
+        extra=list(csv.DictReader(f))
+    assert len(extra)==8
+    for item in extra:
+        group=item["group"]
+        for metric in ("f1","nll"):
+            a=values[group,"tiny",item["budget"],"matched"]
+            b=values[group,"tiny","100","matched"]
+            match(item[metric+"_diff"],float(a[metric])-float(b[metric]))
+    account=read("additional/audit.json")
+    with (R/"additional/efficiency.csv").open(encoding="utf8",newline="") as f:
+        phases=list(csv.DictReader(f))
+    assert len(phases)==len(PHASES)+len(primary.PHASES)
+    gpu_s=0.
+    holds=0
+    for item in phases:
+        name=item["phase"]
+        run=(read if name in PHASES else primary.read)(name+"/queue.json")
+        ss=sum(v["seconds"] for v in run["leases"] if v["kind"]=="release")
+        match(ss,item["lease_seconds"])
+        assert int(item["completed"])==sum(v["status"]=="done" for v in run["jobs"])
+        gpu_s+=ss
+        holds+=int(item["leased_workers"])
+    match(gpu_s,account["gpu_seconds"])
+    assert holds==account["lease_count"]==65 and account["checked_files"]==70
     print(f"PASS paired material panel, 256 x 2, 700 seed rows, 45 timings, leases={leases}, GPU h={seconds/3600:.5f}")
 
 

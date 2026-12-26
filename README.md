@@ -1,5 +1,15 @@
 # phyworldmodel
 
+## Physon-AMD v0.3 · 2026-12-26
+
+**P1 已验收，P2-A 和 P2-B 均达到预设条件。** 主实验在 154 个留出场景上将 16 步位置误差降低了 47.80%。另用 256 对新场景检验低预算断裂预测。未精算区域改用 9,989 参数的逐键模型，在材料波动 ±25% 的新构型上，20% 精算组合 F1 为 0.8075，全精算 F1 为 0.8240，前者断裂推理约快 4.63 倍。实验使用二维仿真状态，P3 尚未启动。
+
+- [P2 验收报告与低预算复核](docs/Physon-AMD-v0.3-P2验收报告.md) · [交互对照图表](docs/P2-review.html)（下载后在浏览器打开） · [复验命令与 GPU 记录](docs/P2-reproduction.md)
+- [P1 验收与前瞻勘误](docs/Physon-AMD-v0.3-P1验收报告.md) · [P0 验收](docs/Physon-AMD-v0.3-P0验收报告.md) · [v0.3 统一方案](docs/Physon-AMD-v0.3统一执行方案.md)
+- [P2 代码](tools/physon_amd/v3_p2/) · [主实验数据表](results/amd_v03_p2/analysis/) · [配对材料实验](results/amd_v03_p2/extension/analysis/) · [校验清单](results/amd_v03_p2/SHA256SUMS)
+
+## 早期项目
+
 WM04 Wave 1.5 物理世界模型训练实验的代码快照。
 
 ## 来源与范围
