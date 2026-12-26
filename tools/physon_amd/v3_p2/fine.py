@@ -17,6 +17,10 @@ LR=.001
 class Fine(P1DualQKV):
     def __init__(self,ls,ld,condition):
         super().__init__(ls,ld,hidden=80,skip_w=128,oracle=False)
+        from capture_layer import CaptureLayer
+        with torch.random.fork_rng(devices=[]):
+            self.l1=CaptureLayer(self.l1)
+            self.l2=CaptureLayer(self.l2)
         self.condition=condition
         if condition:
             self.adapter=nn.Sequential(nn.Linear(96,80),nn.SiLU(),nn.Linear(80,80))

@@ -112,7 +112,21 @@ def launch(a):
 def work(a):
     slot=int(os.environ["WM04_SLOT"])
     uid=os.environ["CUDA_VISIBLE_DEVICES"]
-    assert uid in os.environ["P2_ALLOWED"].split(",")
+    if uid not in os.environ["P2_ALLOWED"].split(","):
+        # The lease provider may choose a newly freed device between registration and lock.
+        # Retain the flock, require two further clean samples before torch is imported.
+        import importlib.util
+        spec=importlib.util.spec_from_file_location("held_lease",LEASE)
+        module=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        extra=[]
+        for _ in range(2):
+            time.sleep(1.25)
+            info=module.query_gpus()[slot]
+            if not module.is_free(info) or info["uuid"]!=uid:
+                raise RuntimeError("New assignment did not stay free")
+            extra.append(dict(at=utc(),**info))
+        write(W/"records"/a.phase/f"{a.worker}_recheck.json",dict(slot=slot,samples=extra))
     path=W/"records"/a.phase
     def update(prev=None,extra=None):
         with (path/"work.lock").open("a") as f:

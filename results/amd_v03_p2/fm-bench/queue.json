@@ -1,0 +1,93 @@
+{
+  "phase": "fm-bench",
+  "registered": "2026-12-26T01:24:39.806547+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "jobs": [
+    {
+      "name": "fbench_42",
+      "arm": "fbench",
+      "seed": 42,
+      "est": 8,
+      "status": "done",
+      "worker": "fm-bench-w0",
+      "slot": 0,
+      "started": "2026-12-26T01:25:01.163909+00:00",
+      "seconds": 6.810188543982804,
+      "peak_MiB": 1990.4453125,
+      "finished": "2026-12-26T01:25:07.974841+00:00"
+    },
+    {
+      "name": "mbench_42",
+      "arm": "mbench",
+      "seed": 42,
+      "est": 3,
+      "status": "done",
+      "worker": "fm-bench-w0",
+      "slot": 0,
+      "started": "2026-12-26T01:25:08.071453+00:00",
+      "seconds": 0.30992226395756006,
+      "peak_MiB": 499.41162109375,
+      "finished": "2026-12-26T01:25:08.382120+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "capture_layer.py": "aa9d11d5055120efe92ce321b1e9d4819bd02b1f954b9831e4cb795eddea573b",
+    "coarse.py": "a46a0de16f6eeb2d943aa0fcb4c93cb60f5999c5aa6d41c5620959719442812d",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "5cbc514ae78075e8efacee9a2ec8ba1b4003219eca36fe2a0d9a6c229905ad7c",
+    "fine.py": "d5866d38563e7f3579d079f1339f9da3a26fdc7d3372789b405d14fed1dc7167",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "motion.py": "fe5f45ac8ce575b9e245e0a497638a26b8403a379d788181d5f337a414941e54",
+    "prepare.py": "92b7b1f1d691b686f1b5ef7785a06aa7deae38f38daa366b9e3bcea5b7d56da0",
+    "training.py": "75861d305ced44a1ab19d28060137bfa756aed62642047bb7b9f74175061e48f",
+    "PROTOCOL-v0.3-P2.md": "95ce074f7aee36f7e2a5640ea01517182556baf16b5ca13358f6d7ac66fd12d3"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "fm-bench-w0": 0
+  },
+  "finished": "2026-12-26T01:25:13.559518+00:00",
+  "wall_s": 21.937109356047586,
+  "leases": [
+    {
+      "worker": "fm-bench-w0",
+      "kind": "lock",
+      "at": "2026-12-26T01:25:01.132122+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 3,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "fm-bench-w0",
+      "kind": "release",
+      "at": "2026-12-26T01:25:13.554749+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 12.4226,
+      "peak_MiB": 4849
+    }
+  ]
+}
