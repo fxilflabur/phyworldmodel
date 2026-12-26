@@ -1,0 +1,74 @@
+{
+  "job": "cache_8",
+  "worker": "cache-w5",
+  "slot": 4,
+  "elapsed": 8.995463649043813,
+  "peak_MiB": 858.7939453125,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "group": "dev",
+    "offset": 0,
+    "files": [
+      {
+        "name": "cache_dev_0000.pt",
+        "sha": "c8c2e38e1ca7850d8649758defa228914e28c8a0f7bebdc6fe8239889e1efb3e",
+        "bytes": 175556091,
+        "contexts": 49,
+        "active": 1871995,
+        "events": 1237
+      },
+      {
+        "name": "cache_dev_0016.pt",
+        "sha": "834c4756cf706a7bb56e8180b471b671f92286d1454c614fcbdb3442c1b5d7d1",
+        "bytes": 175427643,
+        "contexts": 49,
+        "active": 1848903,
+        "events": 1524
+      },
+      {
+        "name": "cache_dev_0032.pt",
+        "sha": "49f37052488b4e380e13ff1b678c3cd270b6b334530e8843792e08dd18c0594d",
+        "bytes": 175561851,
+        "contexts": 49,
+        "active": 1876374,
+        "events": 1007
+      },
+      {
+        "name": "cache_dev_0048.pt",
+        "sha": "f8973566db6c6533af75fbcdab0cc79a43e4eb14b844b388e74dca3e243b9996",
+        "bytes": 175456123,
+        "contexts": 49,
+        "active": 1876053,
+        "events": 1057
+      }
+    ],
+    "seconds": 6.023243254981935,
+    "frames": 512,
+    "duration": [
+      {
+        "prepare_s": 0.17348893894813955,
+        "compute_s": 0.6583313320297748,
+        "copy_and_write_s": 1.0092413409147412
+      },
+      {
+        "prepare_s": 0.1409758918453008,
+        "compute_s": 0.22083103796467185,
+        "copy_and_write_s": 1.427504271036014
+      },
+      {
+        "prepare_s": 0.12112173298373818,
+        "compute_s": 0.26077442709356546,
+        "copy_and_write_s": 0.5059006430674344
+      },
+      {
+        "prepare_s": 0.1166929870378226,
+        "compute_s": 0.23824585299007595,
+        "copy_and_write_s": 1.1252143688034266
+      }
+    ],
+    "labels_per_s": 1286111.0986332286,
+    "peak_mib": 858.7939453125
+  }
+}

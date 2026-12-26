@@ -1,0 +1,75 @@
+{
+  "job": "audit_42",
+  "worker": "audit-w0",
+  "slot": 0,
+  "elapsed": 4.206942306132987,
+  "peak_MiB": 438.328125,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "inputs": {
+      "lock": "f11b14ff8b3d356898bccca7d958d2f832203dd5dbf4f3e23e1808f4d81bd507",
+      "models": {
+        "R_42.pt": "99a9f7347ff6cbe20537ef59473347ed41fb517541a7c97c5067eed399a1eb70",
+        "R_43.pt": "be726d3d5143b9e84f66bb7b420922397fe49e2d79d3ac0e0ea8a6c6a714c8d2",
+        "R_44.pt": "e6e782757ac5d15c3f2045ac9f7773a2966fce8d56559a9c0ae460d622270ad3",
+        "R_45.pt": "788d1191af3b192fbaab8361a996dafac3f0f3d46ebbd00a94620fb270112dc2",
+        "R_46.pt": "ace8f92ee5ecf37b48b19a69b9448b9e32d9e9022d434b093aac28515e15a1e9",
+        "D_42.pt": "d3d216f7193267ee3203ed9611c834f04e61beb83d329c0f42a04f0c63b3bbe3",
+        "D_43.pt": "9e21476af3d9f564c0968182caaeddad2a211eec2b92a9e8285dd5599b2b8d5d",
+        "D_44.pt": "b9e448228168bab1257e094c4bf66f2bf2f58c87954edb7fe9e18af03741369d",
+        "D_45.pt": "2ecafb3fba3d55f0d8c2dbd71d29025399bd25633778c3defca5116efa426e30",
+        "D_46.pt": "1f059e00c5fd5b23664eb86d1fdb0fdb87f029cc3280d981eef30bdd6aa848ec",
+        "T_42.pt": "5fc390bc0463a196fab3ac9823c95879e25c873678e54e856eb2ba61e26382e5",
+        "T_43.pt": "4748fa9c06484c3a82e9dd8549a090ba3459052e1e01c705d276515fc10c0c01",
+        "T_44.pt": "e522fcc692415b65cd4e94a6f19041316a441f3060ed041558ed3b636e7d1b46",
+        "T_45.pt": "c6fe1efc306bc610f93888ccdf94112a41c121581f7a7219f7ecde8333ddeefb",
+        "T_46.pt": "5abaa3b1f8471407fded963f654f8a11d4362fb597f612f539fdaeb47689fd6d"
+      },
+      "legacy_parity": true
+    },
+    "mechanics": {
+      "bridge_loads": [
+        0.1760023683309555,
+        0.09999990463256836,
+        0.0
+      ],
+      "cross_keys": 430,
+      "one_scatter": true,
+      "permutation": true,
+      "parallel": true,
+      "removed": true,
+      "contact_separate": true,
+      "inactive_force": 0.0,
+      "local_split": [
+        100,
+        101
+      ],
+      "zero_message_after_cut": true,
+      "ancestry": true
+    },
+    "reference": {
+      "steps": 9,
+      "scenes": 16,
+      "fp32": [
+        3.678470505974474e-08,
+        1.605759791800665e-08,
+        1.7489830694827901e-09
+      ],
+      "fp64": [
+        6.163801649297656e-17,
+        2.5074919767083726e-17,
+        3.816200364233564e-18
+      ],
+      "limits": [
+        3.814697265625e-06,
+        3.814697265625e-06,
+        3.814697265625e-06
+      ],
+      "max_force_diff": 2.1787351467406069e-07,
+      "max_velocity_diff": 1.5070451547805064e-07
+    },
+    "status": "PASS"
+  }
+}

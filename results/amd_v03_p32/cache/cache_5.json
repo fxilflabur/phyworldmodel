@@ -1,0 +1,74 @@
+{
+  "job": "cache_5",
+  "worker": "cache-w1",
+  "slot": 0,
+  "elapsed": 12.942805401049554,
+  "peak_MiB": 858.9013671875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "group": "fit",
+    "offset": 320,
+    "files": [
+      {
+        "name": "cache_fit_0320.pt",
+        "sha": "b573074a50539017e08b3a30fa0ff6732ef549c2c11f69afa9565384134c120f",
+        "bytes": 175488571,
+        "contexts": 49,
+        "active": 1868553,
+        "events": 1243
+      },
+      {
+        "name": "cache_fit_0336.pt",
+        "sha": "252218cc3a6b1f92bf0dd91b0ee0366cba491375b6a93f1ab633136e1428426b",
+        "bytes": 175439803,
+        "contexts": 49,
+        "active": 1856365,
+        "events": 1392
+      },
+      {
+        "name": "cache_fit_0352.pt",
+        "sha": "47be5f935addcf4069bac3d99736c606a6bab249ece4fc394e6474258dbd06d1",
+        "bytes": 175438587,
+        "contexts": 49,
+        "active": 1848110,
+        "events": 1486
+      },
+      {
+        "name": "cache_fit_0368.pt",
+        "sha": "eb28e538a2378f717d7d580a27bde924a7414bba2b64541c3aa122e64f1f436a",
+        "bytes": 175559483,
+        "contexts": 49,
+        "active": 1869137,
+        "events": 1262
+      }
+    ],
+    "seconds": 6.100223690038547,
+    "frames": 512,
+    "duration": [
+      {
+        "prepare_s": 0.11600832198746502,
+        "compute_s": 0.6557814769912511,
+        "copy_and_write_s": 1.0070734089240432
+      },
+      {
+        "prepare_s": 0.09032463212497532,
+        "compute_s": 0.18033844185993075,
+        "copy_and_write_s": 1.378976423991844
+      },
+      {
+        "prepare_s": 0.0920659878756851,
+        "compute_s": 0.17907048296183348,
+        "copy_and_write_s": 1.1039869140367955
+      },
+      {
+        "prepare_s": 0.08810074510984123,
+        "compute_s": 0.1788082958664745,
+        "copy_and_write_s": 1.0218668640591204
+      }
+    ],
+    "labels_per_s": 1269881.3016725704,
+    "peak_mib": 858.9013671875
+  }
+}

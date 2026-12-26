@@ -3,6 +3,9 @@ def execute(arm,seed,graph):
     if arm=="generate":
         from teacher32 import generate
         return generate(seed)
+    if arm=="cache":
+        from samples32 import prepare_job
+        return prepare_job(seed)
     if arm in ("audit","invariant"):
         from audit32 import run
         return run(arm,seed)

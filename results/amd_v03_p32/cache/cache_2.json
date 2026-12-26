@@ -1,0 +1,74 @@
+{
+  "job": "cache_2",
+  "worker": "cache-w2",
+  "slot": 1,
+  "elapsed": 12.689710448030382,
+  "peak_MiB": 858.85546875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "group": "fit",
+    "offset": 128,
+    "files": [
+      {
+        "name": "cache_fit_0128.pt",
+        "sha": "e748e3ba61577d1aed81e2474d264173056d808157d2fef6930242d178214675",
+        "bytes": 175542971,
+        "contexts": 49,
+        "active": 1859581,
+        "events": 1313
+      },
+      {
+        "name": "cache_fit_0144.pt",
+        "sha": "51c8447c4db8becabe0f017cee8c68a2d1e37628d53bff4b7a2e2daa2e6ad7ff",
+        "bytes": 175314811,
+        "contexts": 49,
+        "active": 1855879,
+        "events": 1416
+      },
+      {
+        "name": "cache_fit_0160.pt",
+        "sha": "ee945fc613f5705d0320266b0eb65fc333a354a984edb7edc998b503f9cde9d1",
+        "bytes": 175409147,
+        "contexts": 49,
+        "active": 1861558,
+        "events": 1331
+      },
+      {
+        "name": "cache_fit_0176.pt",
+        "sha": "2b717846e879849f518b804e9879dd8b74de13238270b770251ffe3dd510adb6",
+        "bytes": 175525243,
+        "contexts": 49,
+        "active": 1850340,
+        "events": 1412
+      }
+    ],
+    "seconds": 5.82340778503567,
+    "frames": 512,
+    "duration": [
+      {
+        "prepare_s": 0.11533893109299242,
+        "compute_s": 0.6594403609633446,
+        "copy_and_write_s": 1.0178846400231123
+      },
+      {
+        "prepare_s": 0.11516304989345372,
+        "compute_s": 0.17896000714972615,
+        "copy_and_write_s": 0.8371220040135086
+      },
+      {
+        "prepare_s": 0.0949658160097897,
+        "compute_s": 0.17758310912176967,
+        "copy_and_write_s": 1.1832508349325508
+      },
+      {
+        "prepare_s": 0.11378995212726295,
+        "compute_s": 0.17748948279768229,
+        "copy_and_write_s": 1.1449576201848686
+      }
+    ],
+    "labels_per_s": 1330245.1564367907,
+    "peak_mib": 858.85546875
+  }
+}

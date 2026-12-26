@@ -1,0 +1,74 @@
+{
+  "job": "cache_4",
+  "worker": "cache-w3",
+  "slot": 6,
+  "elapsed": 12.080931233940646,
+  "peak_MiB": 858.65625,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "group": "fit",
+    "offset": 256,
+    "files": [
+      {
+        "name": "cache_fit_0256.pt",
+        "sha": "afc56988a96be47c4b0ac5e9f16c067a2c57ee9f0b37abcd7958b9baa9aa1b74",
+        "bytes": 175443515,
+        "contexts": 49,
+        "active": 1859206,
+        "events": 1318
+      },
+      {
+        "name": "cache_fit_0272.pt",
+        "sha": "0eae1ae2996a216d440178911aceccabb70389b0d5c5c64436d42528f5f9bd83",
+        "bytes": 175613307,
+        "contexts": 49,
+        "active": 1855531,
+        "events": 1496
+      },
+      {
+        "name": "cache_fit_0288.pt",
+        "sha": "81abe21c0c90921d82ee619032171143ca43456ddfe1df8b0c2d71398ce9ac45",
+        "bytes": 175543675,
+        "contexts": 49,
+        "active": 1862937,
+        "events": 1509
+      },
+      {
+        "name": "cache_fit_0304.pt",
+        "sha": "15041db4ceff811e96aac9a4d699e654283f773d3bf59eb8e6ab8346d7a5a553",
+        "bytes": 175313723,
+        "contexts": 49,
+        "active": 1860108,
+        "events": 1372
+      }
+    ],
+    "seconds": 5.2080924089532346,
+    "frames": 512,
+    "duration": [
+      {
+        "prepare_s": 0.10598907200619578,
+        "compute_s": 0.6471901428885758,
+        "copy_and_write_s": 0.9912976569030434
+      },
+      {
+        "prepare_s": 0.14649569895118475,
+        "compute_s": 0.17098780605010688,
+        "copy_and_write_s": 0.8429411228280514
+      },
+      {
+        "prepare_s": 0.09414311009459198,
+        "compute_s": 0.17169791110791266,
+        "copy_and_write_s": 1.1638878798112273
+      },
+      {
+        "prepare_s": 0.14193534385412931,
+        "compute_s": 0.17077239998616278,
+        "copy_and_write_s": 0.5535331720020622
+      }
+    ],
+    "labels_per_s": 1487408.3237622443,
+    "peak_mib": 858.65625
+  }
+}
