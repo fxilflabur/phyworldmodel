@@ -1,0 +1,167 @@
+{
+  "role": "FT3",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116
+  ],
+  "mask_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "starts": [
+    2100000,
+    2110000,
+    2120000
+  ],
+  "configs": [
+    2026124001,
+    2026124002,
+    2026124003
+  ],
+  "sizes": [
+    512,
+    64,
+    128
+  ],
+  "heterogeneity": [
+    0.25,
+    0.25,
+    0.35
+  ],
+  "paths": [
+    "record19",
+    "A019",
+    "risk19",
+    "A032",
+    "hybrid32",
+    "ft_record19",
+    "ft19",
+    "ft_record32",
+    "ft32",
+    "base19",
+    "base32",
+    "one19",
+    "one32",
+    "base_one19",
+    "base_one32"
+  ],
+  "controls": [
+    "now19",
+    "now32",
+    "self19",
+    "self32",
+    "node_drop19",
+    "bond_drop19",
+    "region_drop19",
+    "neighbor_drop19",
+    "damage_frozen32"
+  ],
+  "primary": [
+    [
+      "ft19",
+      "risk19"
+    ],
+    [
+      "ft32",
+      "hybrid32"
+    ]
+  ],
+  "partitions": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      8,
+      9,
+      10
+    ]
+  ],
+  "old": "4a30e78b3ed6fbd6da1e6ca5de1f5f5d6eb662111456e072ec00ecef67727a93",
+  "ft1": "7f2049f52de49b7aa8184ca3dd5e638fac78e3fd1d004f6f468b978ab9cb9254",
+  "ft2": "a471e573786758f9f1499c539a4d43293acb9c7c2ff24297b3ed059c1b3b4ed8",
+  "programs": {
+    "src/summary_ft.py": "4aba894212f17fe1d1a6f9303ec7d0c82dce4e04abf689cc85ae85636179a74f",
+    "src/holdout4.py": "cc73bb19e039afb9751f5d029890216b2aa8eebb0e4d319bf23fc07449335d10",
+    "src/controls4.py": "51f7321974686fc011daf8471486b1be5109548e607445b4b3772257508683f1",
+    "src/paired4.py": "b483db34172562031dfcf14421e3709577be72ef71c4d5acef744875b23d7268",
+    "src/cross4.py": "45c3c4dcd38d4543cbc4792286d5a5e53b2f0c53b27851d846ea583e4ff24f6d",
+    "src/launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "src/matrix4.py": "d761774d99d282729097fb958c9b0e2a505888505b77cf21bc856e2186335bfc",
+    "src/downstream.py": "f5a731c6c84370d68401e32340f1609be27798cf38e35d9776c291a382954bbb",
+    "src/legacy4.py": "88cd6d40b65276e7bad0728dd7101a245fe6cadc433fa30161b346f77c17249c",
+    "protocol/FT3-protocol.md": "4b27d70ca5fc6c53ad716142d4002d2c24dac13de2c64800f07383f7f43d5572"
+  },
+  "weights": {
+    "now_101.pt": "f64f186b747a4fce447252c422034c7bee4ece56afced51207c3356903405914",
+    "now_102.pt": "ce2f4dd9b892e9dbd4c6f0942860c43d1fee85c49630803405f53f5ebf938a32",
+    "now_103.pt": "9248d97c12a7b13305d1ef770ee5d6eb546d06e67ab01056391f9e77812937c7",
+    "now_104.pt": "9a5e815fe328e17beba039148919455ad70589c1a39a38618b959335be339289",
+    "now_105.pt": "0fa2f9d368460867ba1fec7329c4aad7b5ce386e2a4636986ab9c6ae6b3da4d8",
+    "now_106.pt": "c50c2319fa247199f15b25b35723c76792a7220c39ae6d549c347238e75f7561",
+    "now_107.pt": "5a60859ba1ce54b237e83b3ddb1c1ef863cd8575d42e6b8680a84b4c1ace48cc",
+    "now_108.pt": "1f1c1aa9f9dc9eec078a73d5b60f96166b7aa8719c63b044dd042b122322e1b4",
+    "self_101.pt": "a0a065ec9df6c3e11ccb777dc5d6f375c611dc705175288737d4c7cdccdbbce2",
+    "self_102.pt": "419e01bc3443ae568f0f29eca946ce424e17615a2a4c9ff4c793510e98aac88e",
+    "self_103.pt": "3d84433a6e7e4bfbe5c1a84c799fb8c30487770c85b65d653c1e8e122d094edc",
+    "self_104.pt": "2000399b19ce2cf91a70702d4b03e2848e36ae983a3a2be14c21ed9302e20951",
+    "self_105.pt": "b23cfff8d85b626a341bd809b8f248cefebd8ed46e9974a27337ae06c3456112",
+    "self_106.pt": "afb48cb936787e4339044fe644b4d4d0f5bdd575015eb4687b676cdedba332cc",
+    "self_107.pt": "4a7a19e9fb7dbd666f66f5c09d0aebcd4106bdf41da061dd080cdd96ae6a3ee0",
+    "self_108.pt": "ee6e7f3d90c9794d803981b49b058c5654f0a6a65f75ffb79d3f685209acb6cb"
+  },
+  "policies": {
+    "valnow_101.json": "dc6d20d3926d2fe89fc313fa751f73c686a53325ebe775a079c308c3f42a37e4",
+    "valnow_102.json": "efa5745ea8a36e6fabc6cd7b72a2a30a36cb0905f536b2e4cd2c8c97a907182e",
+    "valnow_103.json": "74632291674272b39de95c900cc1aac7be79bbb126edbebb38238f6b7c1ed09e",
+    "valnow_104.json": "a2e27357e534d6587dd13a5c35ba2c8271681f632a4d1c1cc7147a300f654ac3",
+    "valnow_105.json": "22f7a1d618b98d207e6cb5b390c94717fbe31511e39ac815cccd2e773739d9d6",
+    "valnow_106.json": "e4c4a53a037e4b7f64e49ede4de7893bdb698e28a4cce7e50e8e45d1238d0817",
+    "valnow_107.json": "bfb07fa173885a0955a67317dae6855c1129581bed57ff44cf4b176f56826f79",
+    "valnow_108.json": "f3ed36ef45a529f3d041dc2216865a11844c416103e51aa9506d1c9b117dd955",
+    "valself_101.json": "e2ca79f618ac7c88ef07520b202a615c90c271967f701675ddbfb0adb9472373",
+    "valself_102.json": "2772edf48fb27f6a5b9c3b7a7f5fa5988b320321edfd07048ccc7233ff53f1e5",
+    "valself_103.json": "07c34ab8de639a0a39cdd2e25a36dc8894eb38a6e387b61635ac8305237e7f42",
+    "valself_104.json": "0929968136f8a11367463de2247d770881904522c98598db0bef6f13f2b14e88",
+    "valself_105.json": "3fd729d10eb8f48cc02970926aad9fe687b0e5dfc6c61481de84f0228c2deff0",
+    "valself_106.json": "240d13f3b37bf21f42f5733837f00b59cbb9f299b4549ff067d255b3e7487e71",
+    "valself_107.json": "071f97a1dbfba8c24c8659a9a11f7d3f558c6d7f896ebe2e2499c1866f4acb5c",
+    "valself_108.json": "c412e39c6d6b62ded6f8ba108ee12ce5b1d9550a178d67a8c06b0e92c56166f2"
+  },
+  "bootstrap": 50000,
+  "rng": 2026124040,
+  "speed": "98d6241b6b82aa21f73c630e8a2e34f2d1db27c2283a380b456632faef1e791c",
+  "at": "2026-12-26T07:03:52.793015+00:00"
+}
