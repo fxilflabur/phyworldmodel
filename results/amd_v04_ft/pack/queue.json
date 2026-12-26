@@ -1,0 +1,187 @@
+{
+  "phase": "pack",
+  "registered": "2026-12-26T06:25:46.798166+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "packFT_1",
+      "arm": "packFT",
+      "seed": 1,
+      "est": 6,
+      "status": "done",
+      "worker": "pack-w1",
+      "slot": 1,
+      "started": "2026-12-26T06:26:07.957132+00:00",
+      "seconds": 8.77448954503052,
+      "peak_MiB": 945.1318359375,
+      "finished": "2026-12-26T06:26:16.732401+00:00"
+    },
+    {
+      "name": "packFT_2",
+      "arm": "packFT",
+      "seed": 2,
+      "est": 6,
+      "status": "done",
+      "worker": "pack-w0",
+      "slot": 0,
+      "started": "2026-12-26T06:26:07.965514+00:00",
+      "seconds": 8.977471529971808,
+      "peak_MiB": 945.1318359375,
+      "finished": "2026-12-26T06:26:16.943724+00:00"
+    },
+    {
+      "name": "packFT_3",
+      "arm": "packFT",
+      "seed": 3,
+      "est": 6,
+      "status": "done",
+      "worker": "pack-w1",
+      "slot": 1,
+      "started": "2026-12-26T06:26:16.789199+00:00",
+      "seconds": 2.7988035900052637,
+      "peak_MiB": 944.68603515625,
+      "finished": "2026-12-26T06:26:19.588738+00:00"
+    },
+    {
+      "name": "packFT_4",
+      "arm": "packFT",
+      "seed": 4,
+      "est": 6,
+      "status": "done",
+      "worker": "pack-w0",
+      "slot": 0,
+      "started": "2026-12-26T06:26:17.010595+00:00",
+      "seconds": 2.706851206952706,
+      "peak_MiB": 944.68603515625,
+      "finished": "2026-12-26T06:26:19.718168+00:00"
+    },
+    {
+      "name": "packFT_5",
+      "arm": "packFT",
+      "seed": 5,
+      "est": 6,
+      "status": "done",
+      "worker": "pack-w1",
+      "slot": 1,
+      "started": "2026-12-26T06:26:19.640839+00:00",
+      "seconds": 2.7812174430582672,
+      "peak_MiB": 944.68603515625,
+      "finished": "2026-12-26T06:26:22.422772+00:00"
+    },
+    {
+      "name": "packFT_6",
+      "arm": "packFT",
+      "seed": 6,
+      "est": 6,
+      "status": "done",
+      "worker": "pack-w0",
+      "slot": 0,
+      "started": "2026-12-26T06:26:19.773462+00:00",
+      "seconds": 2.9168662019073963,
+      "peak_MiB": 944.68603515625,
+      "finished": "2026-12-26T06:26:22.691226+00:00"
+    },
+    {
+      "name": "packFT_7",
+      "arm": "packFT",
+      "seed": 7,
+      "est": 6,
+      "status": "done",
+      "worker": "pack-w1",
+      "slot": 1,
+      "started": "2026-12-26T06:26:22.473240+00:00",
+      "seconds": 2.5267070608679205,
+      "peak_MiB": 944.68603515625,
+      "finished": "2026-12-26T06:26:25.000644+00:00"
+    }
+  ],
+  "workers": 2,
+  "sources": {
+    "downstream.py": "b9838f7d2860bd1abb5feb3b7a23a7732e5142120d1678ac29d3f2ad2387cec1",
+    "features4.py": "2b49b8753f195de22f0c7ba7dc4dab17ca1165c63a82c0c3410de1bb42757c9f",
+    "inputs4.py": "715d71767f30815cfe67d5ddb9839c0d5c58d7acf0c890ceed486496bbc0a46c",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "physics4.py": "a850a958fd9a2371ff4a62e812b12e446ebef4bc28b55d660839f1d3976c871c",
+    "FT0-snapshot.md": "f64e682915ae1fb5948eeaac47b9eac0281a6b23b6b43be6b67c9cdf3e70c765",
+    "FT1-design.md": "0e91a715eadfa6c26886a52892d3e2710a6ab1975eaba7f20d57198ee9748d42"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "pack-w0": 0,
+    "pack-w1": 0
+  },
+  "finished": "2026-12-26T06:26:27.951347+00:00",
+  "wall_s": 26.995196082862094,
+  "leases": [
+    {
+      "worker": "pack-w0",
+      "kind": "lock",
+      "at": "2026-12-26T06:26:07.933807+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 3,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 3,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "pack-w0",
+      "kind": "release",
+      "at": "2026-12-26T06:26:23.278317+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 15.3445,
+      "peak_MiB": 1737
+    },
+    {
+      "worker": "pack-w1",
+      "kind": "lock",
+      "at": "2026-12-26T06:26:07.924840+00:00",
+      "gpu": 1,
+      "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+      "before": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "pack-w1",
+      "kind": "release",
+      "at": "2026-12-26T06:26:27.946432+00:00",
+      "gpu": 1,
+      "code": 0,
+      "seconds": 20.0216,
+      "peak_MiB": 1737
+    }
+  ]
+}

@@ -75,7 +75,7 @@ def packed(m,d,off):
 
 
 @torch.no_grad()
-def cache(job):
+def serial_cache(job):
     split,start=location(job)
     m=prepare_mesh(C.Mesh())
     files=[]
@@ -102,6 +102,59 @@ def cache(job):
                           compute_s=done-ready,copy_s=moved-done,write_s=written-moved,hash_s=C.now()-written))
         print("CACHE",f.name,files[-1]["labels"],round(files[-1]["compute_s"],3),flush=True)
         del data,result,cpu
+    seconds=C.now()-begin
+    return dict(split=split,start=start,files=files,work_units=512,targets=TARGET,features=LIVE,
+                rate=512/seconds,seconds=seconds,peak_mib=torch.cuda.max_memory_allocated()/2**20)
+
+
+def persist_pack(cpu,f,meta):
+    write_start=time.perf_counter()
+    C.store(f,cpu)
+    written=time.perf_counter()
+    sha=C.digest(f)
+    return dict(file=f.name,sha=sha,size=f.stat().st_size,labels=int(cpu["event"].sum()),
+                live=int(cpu["active"].sum()),batch=16,examples=128,**meta,
+                write_s=written-write_start,hash_s=time.perf_counter()-written)
+
+
+@torch.no_grad()
+def cache(job):
+    from concurrent.futures import ThreadPoolExecutor
+    split,start=location(job)
+    if job==0:
+        return serial_cache(job)
+    m=prepare_mesh(C.Mesh())
+    files=[]
+    pending=[]
+    buffers=[None,None]
+    begin=C.now()
+    with ThreadPoolExecutor(2) as pool:
+        for j,i in enumerate(range(start,start+64,16)):
+            path=source(split,i)
+            t0=C.now()
+            data=C.load_part(path,keep=FITTING)
+            ready=C.now()
+            a,b=torch.cuda.Event(enable_timing=True),torch.cuda.Event(enable_timing=True)
+            a.record()
+            result=packed(m,data,i//16)
+            b.record()
+            done=C.now()
+            if len(pending)==2:
+                files.append(pending.pop(0).result())
+            slot=j%2
+            free=C.now()
+            if buffers[slot] is None:
+                buffers[slot]={k:torch.empty_like(t,device="cpu",pin_memory=True) for k,t in result.items()}
+            cpu=buffers[slot]
+            for k,v in cpu.items():
+                v.copy_(result[k],non_blocking=True)
+            moved=C.now()
+            assert all(cpu[k].shape==v.shape for k,v in result.items())
+            meta=dict(load_s=ready-t0,gpu_ms=a.elapsed_time(b),compute_s=done-ready,
+                      wait_s=free-done,copy_s=moved-free)
+            pending.append(pool.submit(persist_pack,cpu,cache_path(split,i),meta))
+            del data,result
+        files.extend(w.result() for w in pending)
     seconds=C.now()-begin
     return dict(split=split,start=start,files=files,work_units=512,targets=TARGET,features=LIVE,
                 rate=512/seconds,seconds=seconds,peak_mib=torch.cuda.max_memory_allocated()/2**20)
