@@ -1,0 +1,65 @@
+{
+  "job": "verifyB_42",
+  "worker": "verify-w0",
+  "slot": 0,
+  "elapsed": 12.980414252961054,
+  "peak_MiB": 4159.87841796875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "status": "PASS",
+    "future_blocked": true,
+    "source": "dev",
+    "changes": {
+      "risk256": 29853,
+      "gain256": 0,
+      "reverse256": 32319
+    },
+    "work_units": 256,
+    "trace": {
+      "risk256": {
+        "seconds": 2.069953494006768,
+        "cuda_ms": 2069.79150390625,
+        "n": 64,
+        "peak_mib": 3245.49609375,
+        "residual": [
+          8.315977595430013e-08,
+          3.916411728255298e-08,
+          8.328083112019158e-09
+        ],
+        "violations": 0,
+        "routes": 0,
+        "reads": 2949120
+      },
+      "gain256": {
+        "seconds": 1.5868311310186982,
+        "cuda_ms": 1586.7713623046875,
+        "n": 64,
+        "peak_mib": 3535.6767578125,
+        "residual": [
+          8.315977595430013e-08,
+          3.916411728255298e-08,
+          8.979724519520005e-09
+        ],
+        "violations": 0,
+        "routes": 11,
+        "reads": 2949120
+      },
+      "reverse256": {
+        "seconds": 1.575461318017915,
+        "cuda_ms": 1575.400390625,
+        "n": 64,
+        "peak_mib": 3821.64111328125,
+        "residual": [
+          8.315977595430013e-08,
+          3.916411728255298e-08,
+          8.35372659935274e-09
+        ],
+        "violations": 0,
+        "routes": 11,
+        "reads": 2949120
+      }
+    }
+  }
+}

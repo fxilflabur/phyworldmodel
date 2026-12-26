@@ -1,0 +1,84 @@
+{
+  "parent": "821e757f2191e3445f4cffbe3c3d79bb5f4636f87e41f4849e1b897e356a675a",
+  "weights": {
+    "u_42.pt": "38990cb973c0903d561d7f9a1fff10e7c96a3e6e56b9d3e94577ddcb897fa92b",
+    "u_43.pt": "4c8265ee0f8a7ca4fef4a9905da99b17cbc11bc005a481434dbc6fdeb73ba2be",
+    "u_44.pt": "fd576845e3e2a99dee2edea0a77f6770d256d98ccc4213c7b5724d27d29abf93",
+    "u_45.pt": "ee3ce8b132bb9f6247960ce1fa1ea1de7e40aa46bfa6723b1bed1a4ba460d6b8",
+    "u_46.pt": "c30b428089f5d05b281af8a272b7397b43395627397648151c5e091233372bf9"
+  },
+  "policies": {
+    "caps_42.json": "e0ebcfa360e936b6683f6666f5fb3b0555b1bcb8112eb528672a448dd6252d07",
+    "caps_43.json": "9ee9d8766b61be2c228e9900e4d4b3ba3e8afff2ff4c0299f794ee1d5abedafb",
+    "caps_44.json": "cbac7a76abd1d86b14c70f995f44dd52fa638d53354c44803d9f40898fd8d1ec",
+    "caps_45.json": "b46853fdb13b14cb9149488fa6fafaf5eb07a2fe80cacb0d3b8118009dc82f8e",
+    "caps_46.json": "136aa70c53808f95070717105e35052f06b3cc6a09b6ce18b8779f071252adf4"
+  },
+  "programs": {
+    "src/aggregateb.py": "df72eca9837c96289a8a7f3b074f2803d36d943a43d75188f809f8fdf990aaae",
+    "src/sourcesb.py": "8945c51c6fad4bad63abfe15adbcd0804ea23f21c271eb77068b076b474815ad",
+    "src/trainb.py": "34e722aea2da1a26b6d6b320b2bcc43fa8cad598057ebaea45417100a9cbaf7a",
+    "src/panelb.py": "1de9c4596c368de5ba4efa6b561273648e9a5f7ab538e90d0e9f6327c9898d16",
+    "src/dynamicsb.py": "3e8f6d91531e12921a6a7a3977b82b5b8a46ac7b2d0383044f86a447dd798997",
+    "src/launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "src/confirmb.py": "12a8708e837b1eec20aa506e0dd4524a402ff4eddc2b27a6c735e5fce85dba5e",
+    "src/downstream.py": "8eacaec530d72f3c444965628afbf17ad563043986cd4cb68aa327a945be8530",
+    "protocol/PROTOCOL-v0.3-P33B.md": "507e9e7f4937816c19c514bab22ef2e57057c1e1f42ea09fd4163c7c74cce181",
+    "protocol/attention.json": "9ae206ad3cc3ee6d5cb0f81fb3dc9fa31afb7a435e5456cf8bc3caeea87f30a7"
+  },
+  "n": 512,
+  "low": 64,
+  "starts": [
+    1590000,
+    1591000
+  ],
+  "config": [
+    2026123201,
+    2026123202
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "bootstrap": 10000,
+  "rng": 2026123334,
+  "paths": [
+    "record",
+    "A0",
+    "risk64",
+    "risk256",
+    "risk756",
+    "risk3026",
+    "gain256",
+    "reverse256",
+    "strain256",
+    "random256",
+    "F0",
+    "Acal",
+    "Fcal"
+  ],
+  "budgets": {
+    "risk64": 64,
+    "risk256": 256,
+    "risk756": 756,
+    "risk3026": 3026,
+    "gain256": 256,
+    "reverse256": 256,
+    "strain256": 256,
+    "random256": 256
+  },
+  "primary": [
+    [
+      "risk256",
+      "A0"
+    ],
+    [
+      "gain256",
+      "risk256"
+    ]
+  ],
+  "at": "2026-12-26T04:46:02.802629+00:00"
+}
