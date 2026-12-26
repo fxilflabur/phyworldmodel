@@ -1,0 +1,77 @@
+{
+  "phase": "ref-base",
+  "registered": "2026-12-26T03:16:05.158181+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "generate_0",
+      "arm": "generate",
+      "seed": 0,
+      "est": 5,
+      "status": "done",
+      "worker": "ref-base-w0",
+      "slot": 0,
+      "started": "2026-12-26T03:16:30.805264+00:00",
+      "seconds": 11.148497629910707,
+      "peak_MiB": 719.65380859375,
+      "finished": "2026-12-26T03:16:41.954478+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "core32.py": "ece26df2f925f839dbf46e709c87f2b4f088667e8e0dbceb938f21818f27baa6",
+    "downstream.py": "73d30d2102cd85ac69c15b6fa31a474a21ce0d3f19bd454e56cda0fbcfb87ffb",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "teacher32.py": "27a7dc1720818e8a0bb1078945fa553d8227faf0e2b137e7e1a8c4aaf87a87b4",
+    "PROTOCOL-v0.3-P32.md": "f843be00d1b795a0f42d030b49a568c7c6725cf7e3f8f1de9c4cb9138d618184",
+    "attention.json": "9ae206ad3cc3ee6d5cb0f81fb3dc9fa31afb7a435e5456cf8bc3caeea87f30a7"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "ref-base-w0": 0
+  },
+  "finished": "2026-12-26T03:16:45.151737+00:00",
+  "wall_s": 28.426225637085736,
+  "leases": [
+    {
+      "worker": "ref-base-w0",
+      "kind": "lock",
+      "at": "2026-12-26T03:16:30.776490+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "ref-base-w0",
+      "kind": "release",
+      "at": "2026-12-26T03:16:45.147240+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 14.3708,
+      "peak_MiB": 1445
+    }
+  ]
+}
