@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physon · 物元与断裂同步回放</title>
+<style>
+:root{color-scheme:dark;--bg:#0a151e;--panel:#101f2a;--ink:#ebf6f7;--soft:#a1b6c1;--line:#2b424e;--a:#67e5c6;--b:#ff9972;--gold:#ffe4a7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:26px 36px 42px}
+nav,.row,.toolbar,.keys,.scrub{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{font:600 13px ui-monospace,Consolas,monospace;border-bottom:1px solid var(--line);padding-bottom:14px;letter-spacing:.1em}
+nav strong,.em{color:var(--a)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,4vw,40px);line-height:1.3;letter-spacing:-.04em}
+header{margin:23px 0 17px}
+header p,.minor{color:var(--soft);font-size:14px}
+header p{margin-top:7px}
+input,button,select{font:inherit}
+button,select{background:#132c39;color:var(--ink);border:1px solid #3c5967;border-radius:6px;padding:7px 13px;min-height:40px;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:var(--a)}
+select{margin-left:8px}
+label{font-size:14px;color:var(--soft)}
+button[aria-pressed="true"],#run{background:var(--a);border-color:var(--a);color:#05241e;font-weight:700}
+input{accent-color:var(--a);cursor:pointer}
+#run{min-width:78px}
+.toolbar{padding-block:13px;border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+article{border-radius:10px;border:1px solid var(--line);background:var(--panel);min-width:0}
+.head,.foot{padding:11px 17px}
+.head{border-bottom:1px solid var(--line)}
+.head h2{font-size:17px;font-weight:650}
+.letter{color:var(--a);font:600 14px ui-monospace,monospace;padding-right:8px}
+.head label{color:var(--soft)}
+.head .minor,.foot,.footer,.keys{font-size:13px}
+.sheet{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:crosshair}
+.foot{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;color:var(--soft)}
+.foot b{display:block;font-size:23px;letter-spacing:-.03em;color:var(--ink);font-weight:560}
+.foot div:first-child b{color:var(--b)}
+.keys{justify-content:flex-start;gap:10px 21px;color:var(--soft)}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.scrub{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.buttons{display:flex;gap:7px}
+#slider{flex:1;min-width:100px;max-width:100%;height:38px}
+.read{font:600 25px/1.4 ui-monospace,monospace}
+.read span{color:var(--soft);font-size:15px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px;background:var(--panel);border-radius:9px;padding:16px 18px}
+.detail strong{font-size:22px;letter-spacing:-.02em;color:var(--a)}
+#point{line-height:1.7}
+.footer{color:var(--soft);border-top:1px solid var(--line);padding-top:15px;margin-top:19px}
+@media(max-width:780px){main{padding:15px 17px}.grid{gap:9px}.head,.foot{padding:10px}.foot b{font-size:17px}.foot{font-size:12px}button,select{min-height:44px}}
+@media(max-width:650px){.grid,.detail{grid-template-columns:1fr}.keys{gap:6px 15px}.toolbar label{display:flex;align-items:center;justify-content:space-between;width:100%}.toolbar select{max-width:76%;min-width:170px;font-size:13px}.head h2{font-size:16px}.scrub{gap:6px}.read{font-size:21px}.buttons{gap:4px}.buttons button{padding-inline:10px}#slider{width:100%;flex:auto;order:3}.footer{font-size:12px}.head .minor{font-size:12px}nav{font-size:11px}.foot b{font-size:21px}main{padding-inline:11px}}
+</style>
+</head>
+<body>
+<main>
+<nav><strong>PHYSON / FT 0.4</strong><span>40 × 40　/　SEED 101</span></nav>
+<header><h1>断掉一条键，之后的运动会怎么变？</h1>
+<p>同一个合成薄片，1,600 个物元与 15,130 条候选键。左侧固定 FT2，右侧可切换推演方式。点击任一图可追踪同一个物元。</p></header>
+<div class="toolbar">
+<label>右侧对照<select id="comparison"><option value="record19">FT2 · 只记录事件</option><option value="ft1_demo19">FT1 · 单步监督</option><option value="demo32">FT2 · 观测到第 32 帧</option></select></label>
+<label>显示<select id="amplitude"><option value="1">原始运动</option><option value="4">局部偏移放大 4 倍</option><option value="8">局部偏移放大 8 倍</option></select></label>
+<label>着色<select id="color"><option value="loss">已移除的支撑</option><option value="event">预测的断裂事件</option></select></label>
+</div>
+<div class="grid">
+<article><div class="head row"><h2><span class="letter">A</span>FT2 · 实际断键</h2><span class="minor">第 19 帧起算</span></div>
+<canvas class="sheet" id="ca" aria-label="FT2 回写后的物元位置和失效连接"></canvas><div id="fa" class="foot"></div></article>
+<article><div class="head row"><h2><span class="letter">B</span><span id="bt"></span></h2><span class="minor" id="origin"></span></div>
+<canvas class="sheet" id="cb" aria-label="所选对照的物元位置和失效连接"></canvas><div id="fb" class="foot"></div></article>
+</div>
+<div class="keys"><span><i style="background:#7de5d0"></i>未失去支撑</span><span><i style="background:#ff8452"></i><span id="orange">失去的连接较多</span></span><span><i style="background:#fff1b8"></i>本帧相关事件</span><span><i style="background:#7a8a99"></i>初始缺口</span></div>
+<div class="scrub">
+<div class="buttons"><button id="run" type="button">播放</button><button id="prev" type="button" aria-label="上一帧">−1</button><button id="next" type="button" aria-label="下一帧">+1</button></div>
+<input id="slider" type="range" min="19" max="64" value="52" step="1" aria-label="物理帧">
+<div class="read" id="position"></div>
+<label>帧率<select id="fps"><option value="4">4</option><option value="8" selected>8</option><option value="16">16</option></select></label>
+</div>
+<div class="detail">
+<div><div class="minor">两路平均位置差 · 格距</div><strong id="gap"></strong><p class="minor" id="why"></p></div>
+<div id="point" aria-live="polite"></div>
+</div>
+<p class="footer">只记录时，后续预测事件进入账本，连接依旧传力。两路的“新增”均以各自起点为准，均不计入初始缺口。图中只画短距离网格线以便阅读，统计按全部无向键计算。局部放大仅用于显示，数值仍来自原推演。位置绘制精度约为 0.00012 格距。本例为独立合成演示，展示同一组模型和输入的分歧，不能代替正式验收。</p>
+</main>
+<script id="data" type="application/json">__OBSERVED_DEMO__</script>
+<script>
+const $=id=>document.getElementById(id),D=JSON.parse($("data").textContent);
+function decode(s){const b=atob(s),bytes=new Uint8Array(b.length);for(let i=0;i<b.length;i++)bytes[i]=b.charCodeAt(i);return new Int16Array(bytes.buffer)}
+const src=decode(D.src),dst=decode(D.dst),ref=decode(D.mesh);
+const names={demo19:"FT2 · 实际断键",record19:"FT2 · 只记录事件",ft1_demo19:"FT1 · 单步监督",demo32:"FT2 · 实际断键"};
+for(const v of Object.values(D.paths)){v.x=decode(v.disp);v.f=decode(v.first);delete v.disp;delete v.first}
+let state={frame:52,id:12*40+20,timer:0};
+const nice=(x,k=4)=>x.toFixed(k),fmt=n=>n.toLocaleString("zh-CN");
+const short=[],deg=new Int16Array(1600);
+for(let j=0;j<src.length;j++){
+ const a=src[j],b=dst[j];
+ deg[a]++;deg[b]++;
+ if(Math.hypot(ref[a*2]-ref[b*2],ref[a*2+1]-ref[b*2+1])<2.1)short.push(j);
+}
+function paint(cv,foot,key){
+ const view=D.paths[key],t=state.frame,slot=t-view.at,mask=$("color").value==="event";
+ const w=cv.clientWidth,dpr=Math.min(2,devicePixelRatio||1),pixel=Math.round(w*dpr);
+ if(cv.width!==pixel||cv.height!==pixel){cv.width=pixel;cv.height=pixel}
+ const c=cv.getContext("2d");c.setTransform(pixel/w,0,0,pixel/w,0,0);
+ c.clearRect(0,0,w,w);c.fillStyle="#0d1d29";c.fillRect(0,0,w,w);
+ const XY=new Float32Array(3200),px=new Float32Array(3200),lost=new Uint8Array(1600),reported=new Uint8Array(1600),recent=new Uint8Array(1600);
+ let newCount=0,now=0,removed=0;
+ const dead=j=>view.f[j]<=4*(view.record?view.at:t);
+ for(let j=0;j<src.length;j++){
+  const k=view.f[j],i=src[j],l=dst[j];
+  if(k>0&&k<=4*t){reported[i]++;reported[l]++}
+  if(k>0&&dead(j)){lost[i]++;lost[l]++}
+  if(k>4*view.at&&k<=4*t){
+   newCount++;
+   if(dead(j))removed++;
+   if(k>4*(t-1)){now++;if(mask||dead(j)){recent[i]++;recent[l]++}}
+  }
+ }
+ const amp=Number($("amplitude").value),pad=w*.055,s=(w-2*pad)/(amp>1?48:43);
+ const denom=[0,0],num=[0,0];
+ for(let i=0;i<3200;i++){
+  const p=ref[i]/2,delta=view.x[slot*3200+i]/D.scale;
+  XY[i]=p+delta;num[i%2]+=p*delta;denom[i%2]+=p*p;
+ }
+ for(let i=0;i<3200;i++){
+  const fit=ref[i]/2*(1+num[i%2]/denom[i%2]);
+  px[i]=w*.5+(i%2?-1:1)*s*(fit+amp*(XY[i]-fit));
+ }
+ c.save();c.beginPath();c.rect(4,4,w-8,w-8);c.clip();
+ c.strokeStyle="#254051";c.lineWidth=.75;c.setLineDash([3,5]);c.strokeRect(w*.5-19.5*s,w*.5-19.5*s,39*s,39*s);c.setLineDash([]);
+ const line=j=>{const u=2*src[j],v=2*dst[j];c.moveTo(px[u],px[u+1]);c.lineTo(px[v],px[v+1])};
+ c.beginPath();
+ for(const j of short)if(!dead(j))line(j);
+ c.lineWidth=Math.max(.48,s*.067);c.strokeStyle="#346270";c.stroke();
+ c.beginPath();for(let j=0;j<src.length;j++)if(view.f[j]===0)line(j);
+ c.strokeStyle="#7a8a9999";c.lineWidth=.7;c.stroke();
+ c.beginPath();
+ for(let j=0;j<src.length;j++)if(view.f[j]>view.at*4&&view.f[j]<=4*t&&(mask||dead(j)))line(j);
+ c.strokeStyle="#f663344d";c.lineWidth=Math.max(.5,s*.087);c.stroke();
+ c.beginPath();
+ for(let j=0;j<src.length;j++)if(view.f[j]>Math.max(view.at,t-1)*4&&view.f[j]<=4*t&&(mask||dead(j)))line(j);
+ c.strokeStyle="#ffdf92";c.lineWidth=Math.max(.7,s*.12);c.stroke();
+ const colors=["#7de5d0","#9ad6bd","#e7b680","#ff9763","#ff7346","#ff553f"];
+ const levels=mask?reported:lost;
+ for(let k=0;k<7;k++){
+  c.beginPath();
+  for(let i=0;i<1600;i++){
+   const level=recent[i]>0?6:Math.min(5,Math.ceil(13*levels[i]/deg[i]));
+   if(k!==level)continue;
+   const r=s*(k===6?.25:k===0?.136:.18),x=px[2*i],y=px[2*i+1];
+   c.moveTo(x+r,y);c.arc(x,y,r,0,2*Math.PI);
+  }
+  c.fillStyle=k===6?"#fff4bf":colors[k];c.fill();
+ }
+ const i=state.id,x=px[2*i],y=px[2*i+1];
+ c.beginPath();c.arc(x,y,s*.58+2,0,Math.PI*2);c.lineWidth=3.5;c.strokeStyle="#07202b";c.stroke();c.lineWidth=1.5;c.strokeStyle="#ffffff";c.stroke();
+ c.restore();
+ cv.onclick=e=>{
+  const box=cv.getBoundingClientRect(),cx=e.clientX-box.left,cy=e.clientY-box.top;
+  let best=Infinity;
+  for(let j=0;j<1600;j++){const d=(cx-px[j*2])**2+(cy-px[j*2+1])**2;if(d<best){best=d;state.id=j}}
+  draw();
+ };
+ foot.innerHTML='<div>累计新增事件<b>'+fmt(newCount)+'</b></div><div>实际新断键<b>'+fmt(removed)+'</b></div><div>本帧新增<b>'+fmt(now)+'</b></div>';
+ return {x:XY[2*i],y:XY[2*i+1],removed:lost[i],predicted:reported[i],speed:view.mean_speed[slot]};
+}
+function draw(){
+ const key=$("comparison").value,b=D.paths[key];
+ state.frame=Math.max(b.at,Math.min(64,state.frame));
+ $("slider").min=b.at;
+ $("slider").value=state.frame;
+ $("position").innerHTML=state.frame+'<span> / 64</span>';
+ $("origin").textContent="第 "+b.at+" 帧起算";
+ $("bt").textContent=names[key];
+ $("orange").textContent=$("color").value==="loss"?"失去的连接较多":"预测失效较多";
+ const left=paint($("ca"),$("fa"),"demo19"),right=paint($("cb"),$("fb"),key);
+ $("gap").textContent=nice(b.gap[state.frame-b.at],6);
+ $("why").textContent=key==="record19"?"两组使用同一 FT2 权重，只有左侧会因预测断裂而停止传力。":key==="demo32"?"右侧额外获得了第 20 至 32 帧的真实观测，起点与推演长度不同。":"同一个观测前缀。FT2 额外在自己预测的状态上训练。";
+ const id=state.id;
+ $("point").innerHTML='<b>物元 #'+id+'</b> · 距离差 '+nice(Math.hypot(left.x-right.x,left.y-right.y),5)+' 格距<br><span class="minor">A &nbsp;('+nice(left.x,3)+', '+nice(left.y,3)+')　失效 '+left.removed+' 条<br>B &nbsp;('+nice(right.x,3)+', '+nice(right.y,3)+')　失效 '+right.removed+' 条</span>';
+}
+function stop(){clearInterval(state.timer);state.timer=0;$("run").textContent="播放"}
+function play(){
+ if(state.timer){stop();return}
+ if(state.frame===64)state.frame=Number($("slider").min);
+ draw();$("run").textContent="暂停";
+ state.timer=setInterval(()=>{state.frame++;draw();if(state.frame>=64)stop()},1000/Number($("fps").value));
+}
+$("run").onclick=play;
+$("prev").onclick=()=>{stop();state.frame--;draw()};
+$("next").onclick=()=>{stop();state.frame++;draw()};
+$("slider").oninput=()=>{stop();state.frame=Number($("slider").value);draw()};
+$("comparison").onchange=()=>{stop();draw()};
+$("color").onchange=$("amplitude").onchange=draw;
+$("fps").onchange=()=>{if(state.timer){stop();play()}};
+new ResizeObserver(draw).observe($("ca"));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+draw();
+</script>
+</body>
+</html>

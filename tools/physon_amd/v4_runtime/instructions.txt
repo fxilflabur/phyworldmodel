@@ -1,0 +1,48 @@
+Physon v0.4 · 全 Transformer 独立推演
+
+解压后，在包含 predict_ft.py 的目录中运行。需要 Python 3.10+、NumPy 和 PyTorch 2.x。
+当前模型只处理随包提供的 40×40 网格及相同编号的键，不能直接输入任意照片或 3D 模型。
+
+快速开始
+
+python -B predict_ft.py --check
+python -B predict_ft.py --demo 19 --stage ft2 --seed 101 --output demo19.npz
+python -B predict_ft.py --demo 32 --stage ft2 --seed 101 --output demo32.npz
+python -B predict_ft.py --demo 19 --stage ft1 --seed 101 --output first.npz
+python -B predict_ft.py --demo 19 --record-only --output shadow.npz
+
+默认使用 CPU，已有可用 CUDA 环境和设备授权时可加 --device cuda。在共享 GPU 主机上仍须通过项目租用入口执行。
+输出文件必须为新路径。支持 101 到 116 号种子，每个种子都有 FT1 和 FT2 两种权重，默认 FT2、101。
+FT1 是原生子步多目标监督。FT2 在自己预测出的状态上继续做四子步训练，推理时完全采用物理硬掩码。
+--record-only 仍预测断键，实际传力图保留起点连接。演示数据是单独制作的合成观测前缀，不属于正式测试集。
+
+自有数据
+
+python -B predict_ft.py --input observed.npz --output forecast.npz
+
+输入 NPZ 必须恰好包含以下数组。B 为 1 到 64 个不同场景，T 为 20 或 33，从第 0 帧开始。
+x        [B,T,1600,2]    逐帧观测坐标，使用中心化网格坐标系，格距为 1。
+damage   [B,T,15130]     逐键损伤，范围 0 至 1，单调非减。已断键为 1。
+first    [B,15130]       整数。初始缺口为 0，已经观测的断裂为原生子步编号，其余全部填 257。
+A        [B,2,2]         已知加载方向矩阵，示例为单轴拉伸。
+rate     [B]             已知最终加载幅度。训练范围约 0.056 到 0.082。
+ramp     [B]             到达最终幅度的物理时间。训练范围约 4.2 到 6.8。
+网格编号由 mesh.npz 中 x0、src、dst、rest 唯一确定。每帧含四个 0.03 子步。时间和物元注意力均为因果推进。
+目标为中心化原坐标加 min(t/ramp,1) × rate × A 作用于中心化原坐标得到的位移。第 19 或 32 帧后无真值输入。
+
+结果字段
+
+x 和 v 为起点到第 64 帧末的逐帧位置与速度。起点速度使用后向差分。frames 为帧号。
+first 是预测的首断子步，包含起点前的已知事件。live_end 是最终实际承力图。probability 是末帧风险读出。
+probability 只用于观测起点仍存活的键。连续概率和不可逆提交门槛分别标定，已断键不恢复。
+residuals 是内力、力矩和已扣除已知外力的动量平衡残差峰值。violations 是物理硬检查计数。
+网格中连接的显示和受力应以实际的 live_end 和 first 为准，不能把概率直接解释为材料应力。
+
+Python API
+
+from predict_ft import Predictor, read_case
+net = Predictor(stage="ft2", seed=101, device="cpu")
+result = net.predict(read_case("example_19.npz"))
+
+部署使用确定性 FP32。不同系统、显卡、批量或浮点实现可能在临界断裂附近走向不同轨迹。
+请使用来源可信、校验一致的发布包。清单只检查字节完整性。不要用 Python -O 关闭物理断言。
