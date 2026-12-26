@@ -1,0 +1,77 @@
+{
+  "stage": "P3.3B",
+  "seal": "a4029e47ee6a8c8b201186fadc1e80f5bf1723d497771ccab19e60d632faf289",
+  "panel": "5661af0913e774ade401df3634f661509cfbf38bc953c2296e90f97731855e45",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "valid": [
+    509,
+    512,
+    502,
+    512
+  ],
+  "n": 512,
+  "low": 64,
+  "trajectories": 33984,
+  "equivalent": 37440,
+  "substeps": 6117120,
+  "bootstrap": 10000,
+  "violations": 0,
+  "max_residual": {
+    "force": 1.1185085213583079e-07,
+    "torque": 4.982118895213716e-08,
+    "momentum": 1.3851213509497029e-08
+  },
+  "primary": [
+    {
+      "h": "end",
+      "left": "risk256",
+      "right": "A0",
+      "metric": "pos",
+      "n": 512,
+      "estimate": 0.02161835741517279,
+      "base": 0.021697107300542483,
+      "delta": -7.874988536969371e-05,
+      "lo": -0.00010381241781487931,
+      "hi": -5.294556121044053e-05,
+      "lo975": -0.00010699757624535745,
+      "hi975": -4.916264225983832e-05,
+      "relative": -0.003629510804314673,
+      "primary": true,
+      "better": true
+    },
+    {
+      "h": "end",
+      "left": "gain256",
+      "right": "risk256",
+      "metric": "pos",
+      "n": 512,
+      "estimate": 0.021629605945736333,
+      "base": 0.02161835741517279,
+      "delta": 1.1248530563542913e-05,
+      "lo": 2.33800522437648e-06,
+      "hi": 2.029791052677466e-05,
+      "lo975": 1.237778784003805e-06,
+      "hi975": 2.1678964639590972e-05,
+      "relative": 0.0005203230915059329,
+      "primary": true,
+      "better": false
+    }
+  ],
+  "replacements": [
+    "risk256"
+  ],
+  "exploratory": [
+    "risk64",
+    "risk756",
+    "gain256",
+    "reverse256",
+    "strain256"
+  ],
+  "astra_calls": 0
+}
