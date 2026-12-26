@@ -1,0 +1,100 @@
+{
+  "job": "packFT_0",
+  "worker": "pack-one-w0",
+  "slot": 0,
+  "elapsed": 6.796282629948109,
+  "peak_MiB": 945.1318359375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "split": "fit",
+    "start": 0,
+    "files": [
+      {
+        "file": "obs_fit_0000.pt",
+        "sha": "0e48779b1e58055a4c67e6ae2cc18bed9a65edbcfa288c823812c3d322479863",
+        "size": 203752435,
+        "labels": 1641,
+        "live": 1848709,
+        "batch": 16,
+        "examples": 128,
+        "load_s": 0.06930409115739167,
+        "gpu_ms": 391.7068786621094,
+        "compute_s": 0.3918180288746953,
+        "copy_s": 0.07943474198691547,
+        "write_s": 0.34690121398307383,
+        "hash_s": 0.7409018301405013
+      },
+      {
+        "file": "obs_fit_0016.pt",
+        "sha": "e1ca1c0515c7d644da285a8f81d78cdcca66629fd08d6dd961b0d971fdb43c82",
+        "size": 203752435,
+        "labels": 741,
+        "live": 1891446,
+        "batch": 16,
+        "examples": 128,
+        "load_s": 0.06570000713691115,
+        "gpu_ms": 60.1313591003418,
+        "compute_s": 0.06025353888981044,
+        "copy_s": 0.008673737989738584,
+        "write_s": 0.3401206301059574,
+        "hash_s": 0.721043115016073
+      },
+      {
+        "file": "obs_fit_0032.pt",
+        "sha": "51d5848d072cbebd426a0ea08058364305a97fec3b92cda56bdc7bd20b584edc",
+        "size": 203752435,
+        "labels": 1157,
+        "live": 1888025,
+        "batch": 16,
+        "examples": 128,
+        "load_s": 0.06526894401758909,
+        "gpu_ms": 60.30031967163086,
+        "compute_s": 0.06040524411946535,
+        "copy_s": 0.003649979829788208,
+        "write_s": 0.3390109841711819,
+        "hash_s": 0.7254950988572091
+      },
+      {
+        "file": "obs_fit_0048.pt",
+        "sha": "ef77ffc734a780f143254fdec17029109b72b10022132634a1c4224520f2a996",
+        "size": 203752435,
+        "labels": 1356,
+        "live": 1862445,
+        "batch": 16,
+        "examples": 128,
+        "load_s": 0.06550223077647388,
+        "gpu_ms": 59.401920318603516,
+        "compute_s": 0.05949423019774258,
+        "copy_s": 0.003645770950242877,
+        "write_s": 0.3357552180532366,
+        "hash_s": 0.7293180129490793
+      }
+    ],
+    "work_units": 512,
+    "targets": [
+      "unit",
+      "mag",
+      "force",
+      "event",
+      "inc"
+    ],
+    "features": [
+      "history",
+      "material",
+      "initial",
+      "node",
+      "edge",
+      "active",
+      "root",
+      "s",
+      "peak",
+      "frame",
+      "origin"
+    ],
+    "rate": 98.20549356610891,
+    "seconds": 5.213557627052069,
+    "peak_mib": 945.1318359375
+  }
+}
