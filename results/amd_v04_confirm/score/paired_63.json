@@ -1,0 +1,525 @@
+{
+  "job": "paired_63",
+  "worker": "score-w1",
+  "slot": 4,
+  "elapsed": 49.78050270606764,
+  "peak_MiB": 3815.71630859375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "job": 63,
+    "seed": 116,
+    "offsets": [
+      6,
+      7
+    ],
+    "methods": [
+      "record19",
+      "A019",
+      "risk19",
+      "A032",
+      "hybrid32",
+      "ft_record19",
+      "ft19",
+      "ft_record32",
+      "ft32",
+      "base19",
+      "base32",
+      "one19",
+      "one32",
+      "base_one19",
+      "base_one32"
+    ],
+    "reused": {
+      "one19": "ft19",
+      "base_one19": "base19",
+      "base_one32": "base32"
+    },
+    "setup_s": 0.1075303959660232,
+    "warm_s": 1.9940734039992094,
+    "constraints": false,
+    "prepared_controls": {
+      "full": {
+        "76": {
+          "limit": 1.0,
+          "scale": 1.0
+        },
+        "128": {
+          "limit": 1.6,
+          "scale": 0.25
+        }
+      },
+      "base": {
+        "76": {
+          "limit": 1.0,
+          "scale": 2.0
+        },
+        "128": {
+          "limit": 1.0,
+          "scale": 0.25
+        }
+      }
+    },
+    "old_settings": {
+      "scale": 2.0,
+      "threshold": 0.55
+    },
+    "panel": "72d19a69cc1676639986acd078ee630dae236ca9be0843697d18a641eb753c2a",
+    "stats_sha": "5c1fcdfbc97ae3e88aae3422a95789ea81ea457cd319ca636664006d7339f6e2",
+    "n": 128,
+    "work_units": 1536,
+    "scored_steps": 236544,
+    "elapsed_s": 49.779266675934196,
+    "groups": [
+      {
+        "batch": 6,
+        "offset": 384,
+        "load_s": 0.44043951109051704,
+        "elapsed_s": 25.809932340169325,
+        "paths": {
+          "base19": {
+            "seconds": 2.9566126349382102,
+            "gpu_ms": 2956.53076171875,
+            "peak": 3815.71630859375,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              8.717349686548914e-08,
+              4.075358006616625e-08,
+              7.133091450839402e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0031368720810860395,
+            "captured": false,
+            "read_scale": 2.0,
+            "limit": 1.0
+          },
+          "base32": {
+            "seconds": 2.118185526924208,
+            "gpu_ms": 2118.116943359375,
+            "peak": 3815.43017578125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              7.944174029717033e-08,
+              2.8858417877586362e-08,
+              5.448837381294425e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.002890069968998432,
+            "captured": false,
+            "read_scale": 0.25,
+            "limit": 1.0
+          },
+          "one32": {
+            "seconds": 2.1175996749661863,
+            "gpu_ms": 2117.533447265625,
+            "peak": 3815.43017578125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              8.817744401312666e-08,
+              3.024148753638656e-08,
+              5.733976848887323e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0028250820469111204,
+            "captured": false,
+            "read_scale": 0.25,
+            "limit": 1.0
+          },
+          "record19": {
+            "seconds": 1.2752315958496183,
+            "gpu_ms": 1275.1728515625,
+            "peak": 3093.48876953125,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              8.55147987977034e-08,
+              4.539803555303479e-08,
+              9.20626064271346e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.003113917075097561,
+            "captured": false,
+            "read_scale": 2.0,
+            "limit": null
+          },
+          "A019": {
+            "seconds": 1.2751710240263492,
+            "gpu_ms": 1275.1141357421875,
+            "peak": 3098.1328125,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              8.55147987977034e-08,
+              4.539803555303479e-08,
+              7.581916428023305e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0031320820562541485,
+            "captured": false,
+            "read_scale": 2.0,
+            "limit": null
+          },
+          "risk19": {
+            "seconds": 1.5545550868846476,
+            "gpu_ms": 1554.494140625,
+            "peak": 3098.138671875,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              8.55147987977034e-08,
+              4.539803555303479e-08,
+              6.309367694967705e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0031435610726475716,
+            "captured": false,
+            "read_scale": 2.0,
+            "limit": null
+          },
+          "A032": {
+            "seconds": 0.9337968940380961,
+            "gpu_ms": 933.7517700195312,
+            "peak": 2675.138671875,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              7.578913141514931e-08,
+              2.8605672497405976e-08,
+              6.984337996840395e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0028601689264178276,
+            "captured": false,
+            "read_scale": 2.0,
+            "limit": null
+          },
+          "hybrid32": {
+            "seconds": 0.948515293886885,
+            "gpu_ms": 948.4599609375,
+            "peak": 2078.611328125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              7.578913141514931e-08,
+              2.8915247085592455e-08,
+              4.31568514258629e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.002624441869556904,
+            "captured": false,
+            "read_scale": null,
+            "limit": null
+          },
+          "ft_record19": {
+            "seconds": 2.9552685818634927,
+            "gpu_ms": 2955.16650390625,
+            "peak": 3815.71630859375,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              7.38394518862151e-08,
+              3.430641370982812e-08,
+              7.96605004182993e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0031360320281237364,
+            "captured": false,
+            "read_scale": 1.0,
+            "limit": 1.0
+          },
+          "ft19": {
+            "seconds": 2.955606480129063,
+            "gpu_ms": 2955.526611328125,
+            "peak": 3815.71630859375,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              7.38394518862151e-08,
+              3.7588495871432315e-08,
+              9.892165309111078e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0031947509851306677,
+            "captured": false,
+            "read_scale": 1.0,
+            "limit": 1.0
+          },
+          "ft_record32": {
+            "seconds": 2.116893257945776,
+            "gpu_ms": 2116.8232421875,
+            "peak": 3815.43017578125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              9.459377992016016e-08,
+              4.467581504741247e-08,
+              1.1693682466784594e-08
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0028690199833363295,
+            "captured": false,
+            "read_scale": 0.25,
+            "limit": 1.6
+          },
+          "ft32": {
+            "seconds": 2.1174897090531886,
+            "gpu_ms": 2117.421630859375,
+            "peak": 3815.43017578125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              8.817744401312666e-08,
+              3.024148753638656e-08,
+              4.434448364065702e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.00288146804086864,
+            "captured": false,
+            "read_scale": 0.25,
+            "limit": 1.6
+          }
+        }
+      },
+      {
+        "batch": 7,
+        "offset": 448,
+        "load_s": 0.4257820351049304,
+        "elapsed_s": 23.799034781986848,
+        "paths": {
+          "base32": {
+            "seconds": 2.118030982092023,
+            "gpu_ms": 2117.95751953125,
+            "peak": 3815.43017578125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              8.593672617962511e-08,
+              3.176376850433371e-08,
+              7.553722980446764e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0028999720234423876,
+            "captured": false,
+            "read_scale": 0.25,
+            "limit": 1.0
+          },
+          "one32": {
+            "seconds": 2.117344693047926,
+            "gpu_ms": 2117.26513671875,
+            "peak": 3815.43017578125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              7.763092213508571e-08,
+              4.1868819522505873e-08,
+              4.9606923013811866e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0029685390181839466,
+            "captured": false,
+            "read_scale": 0.25,
+            "limit": 1.0
+          },
+          "record19": {
+            "seconds": 1.275311566889286,
+            "gpu_ms": 1275.24951171875,
+            "peak": 3093.982421875,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              7.824053227523109e-08,
+              4.0965808523196756e-08,
+              9.625620300823812e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0030899480916559696,
+            "captured": false,
+            "read_scale": 2.0,
+            "limit": null
+          },
+          "A019": {
+            "seconds": 1.273964072111994,
+            "gpu_ms": 1273.9053955078125,
+            "peak": 3099.04345703125,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              7.824053227523109e-08,
+              4.0965808523196756e-08,
+              7.239508104106562e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0031360378488898277,
+            "captured": false,
+            "read_scale": 2.0,
+            "limit": null
+          },
+          "risk19": {
+            "seconds": 1.5557198538444936,
+            "gpu_ms": 1555.6541748046875,
+            "peak": 3098.41650390625,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              7.824053227523109e-08,
+              4.0965808523196756e-08,
+              6.581384770498744e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.003152143908664584,
+            "captured": false,
+            "read_scale": 2.0,
+            "limit": null
+          },
+          "A032": {
+            "seconds": 0.9341761809773743,
+            "gpu_ms": 934.1318359375,
+            "peak": 2676.677734375,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              8.268245466069857e-08,
+              3.19713748808681e-08,
+              6.0508891230881545e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.002849017968401313,
+            "captured": false,
+            "read_scale": 2.0,
+            "limit": null
+          },
+          "hybrid32": {
+            "seconds": 0.9490830511786044,
+            "gpu_ms": 949.0275268554688,
+            "peak": 2078.611328125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              9.350814877961966e-08,
+              3.19713748808681e-08,
+              5.1786921417829035e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0026969031896442175,
+            "captured": false,
+            "read_scale": null,
+            "limit": null
+          },
+          "ft_record19": {
+            "seconds": 2.9541538280900568,
+            "gpu_ms": 2954.078125,
+            "peak": 3815.71630859375,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              7.979636507116084e-08,
+              4.270276932061279e-08,
+              7.750892372371254e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.0031661840621382,
+            "captured": false,
+            "read_scale": 1.0,
+            "limit": 1.0
+          },
+          "ft19": {
+            "seconds": 2.9552546180784702,
+            "gpu_ms": 2955.179443359375,
+            "peak": 3815.71630859375,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              7.992601069872762e-08,
+              4.270276932061279e-08,
+              8.218841607288141e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.003117326879873872,
+            "captured": false,
+            "read_scale": 1.0,
+            "limit": 1.0
+          },
+          "ft_record32": {
+            "seconds": 2.116251046070829,
+            "gpu_ms": 2116.182861328125,
+            "peak": 3815.43017578125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              7.763092213508571e-08,
+              4.1868819522505873e-08,
+              9.531633260451144e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.002847768133506179,
+            "captured": false,
+            "read_scale": 0.25,
+            "limit": 1.6
+          },
+          "ft32": {
+            "seconds": 2.1173569541424513,
+            "gpu_ms": 2117.290283203125,
+            "peak": 3815.43017578125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              7.763092213508571e-08,
+              4.1868819522505873e-08,
+              5.456704865736128e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.002876698039472103,
+            "captured": false,
+            "read_scale": 0.25,
+            "limit": 1.6
+          },
+          "base19": {
+            "seconds": 2.9553205501288176,
+            "gpu_ms": 2955.244873046875,
+            "peak": 3815.71630859375,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              8.185180178088558e-08,
+              3.284683458559812e-08,
+              9.222347330251068e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "score_s": 0.00312955304980278,
+            "captured": false,
+            "read_scale": 2.0,
+            "limit": 1.0
+          }
+        }
+      }
+    ]
+  }
+}
