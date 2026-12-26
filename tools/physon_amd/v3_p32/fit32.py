@@ -94,7 +94,7 @@ def evaluate(module,fn,n):
 def trial(arm,seed,smoke=False):
     t0=C.now()
     m,tr,dev,info=setup(arm,seed,smoke)
-    settings=C.utc_job("bench","benchFit",42)["profile"]
+    settings=C.utc_job("bench-r1","benchFit",42)["profile"]
     n=len(tr["s"])
     assert n==(512 if smoke else 4096)
     models={}

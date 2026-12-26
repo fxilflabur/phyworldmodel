@@ -129,6 +129,7 @@ def load_set(mesh,backbone,group,max_shards=None):
             for k in GRAPH_FIELDS:
                 setattr(comp,k,entry[k].to(mesh.device))
             comp.batch=B
+            comp.n=len(comp.roots)
             if select:
                 n=FRAMES.index(f)
                 hist.origin=32 if f>32 and (n+data["offset"])%2 else 19
