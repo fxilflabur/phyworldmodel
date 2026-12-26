@@ -1,0 +1,50 @@
+{
+  "job": "diagCheck_42",
+  "worker": "metric-check-w0",
+  "slot": 2,
+  "elapsed": 16.02295748097822,
+  "peak_MiB": 781.09521484375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "status": "PASS",
+    "arm": "D",
+    "dev_scenes": 16,
+    "schemes": [
+      "record",
+      "write",
+      "record_r",
+      "write_r",
+      "record_zero",
+      "write_zero",
+      "frame",
+      "common",
+      "record_exact",
+      "write_exact",
+      "record_q",
+      "write_q",
+      "late_record",
+      "late_write"
+    ],
+    "component_parity": 48,
+    "finite": true,
+    "no_test": true,
+    "time": {
+      "record": 1.265760539099574,
+      "write": 0.9187271939590573,
+      "record_r": 0.8566081149037927,
+      "write_r": 0.9098190739750862,
+      "record_zero": 0.8555034429300576,
+      "write_zero": 0.9103944411035627,
+      "frame": 0.8579709199257195,
+      "common": 0.9097083979286253,
+      "record_exact": 0.8544715070165694,
+      "write_exact": 0.9042080349754542,
+      "record_q": 1.2109757219441235,
+      "write_q": 1.249679746106267,
+      "late_record": 0.6291217019315809,
+      "late_write": 0.6694452331867069
+    }
+  }
+}

@@ -160,7 +160,7 @@ def evaluate_scales(d,res,origin):
 
 def calibration(m,nets):
     # Both selection and scoring occur only on the explicit calibration split here.
-    datasets=[C.load_part(f,keep=FIELDS) for f in C.shards("cal")]
+    datasets=[cohort("cal")]
     devloss=torch.zeros(len(SCALES),device=m.device,dtype=torch.float64)
     total=0
     reference=torch.zeros(6,2,dtype=torch.float64,device=m.device)
@@ -197,8 +197,7 @@ def release(m,nets,settings):
         gram=torch.zeros(4,4,dtype=torch.float64,device=m.device)
         rhs=torch.zeros(4,dtype=torch.float64,device=m.device)
         n=0
-        for file in C.shards("release"):
-            d=C.load_part(file,keep=FIELDS+("internal",))
+        for d in [cohort("release",fields=FIELDS+("internal",))]:
             sink=Ridge(m,d["internal"])
             y=forecast(m,nets,*user_inputs(d,C.EARLY),C.EARLY,Mode(commit),**settings,collector=sink)
             validate(y)
@@ -216,8 +215,7 @@ def oracle_dev(m,nets,settings,sol):
     accum={}
     for k,flag in (("record",False),("write",True),("known_graph",True)):
         counts=torch.zeros(6,2,device=m.device,dtype=torch.float64)
-        for f in C.shards("dev"):
-            d=C.load_part(f,keep=FIELDS)
+        for d in [cohort("dev")]:
             rec=forecast(m,nets,*user_inputs(d,C.EARLY),C.EARLY,Mode(flag),**settings,
                          beta=sol["write"]["beta"],oracle_steps=d["first"] if k=="known_graph" else None)
             validate(rec)
@@ -229,6 +227,7 @@ def oracle_dev(m,nets,settings,sol):
 @torch.no_grad()
 def tune(arm,seed):
     assert C.utc_job("invariant-strict","invariant",42)["status"]=="PASS"
+    assert C.utc_job("speed-strict","speed",42)["fastest"]==64
     tick=C.now()
     m=C.Mesh()
     nets=restore(arm,seed)

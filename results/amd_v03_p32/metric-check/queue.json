@@ -1,0 +1,85 @@
+{
+  "phase": "metric-check",
+  "registered": "2026-12-26T03:41:18.293063+00:00",
+  "eligible": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "diagCheck_42",
+      "arm": "diagCheck",
+      "seed": 42,
+      "est": 5,
+      "status": "done",
+      "worker": "metric-check-w0",
+      "slot": 2,
+      "started": "2026-12-26T03:41:20.222404+00:00",
+      "seconds": 16.02295748097822,
+      "peak_MiB": 781.09521484375,
+      "finished": "2026-12-26T03:41:36.246067+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "audit32.py": "e7b1d41bef38c71684ef87a02dd3fa113c23b95d33bf5489f777761b3e0fe66a",
+    "core32.py": "ece26df2f925f839dbf46e709c87f2b4f088667e8e0dbceb938f21818f27baa6",
+    "downstream.py": "58d75aa0cfd0af79859860a6a9d1bf6cbbd11ec573e123af569dcf57d4b6646e",
+    "engine32.py": "42d94b33fca2ddb5e94b1046491004c1ab5853a5bde3c9b39e460ce0fba39621",
+    "fit32.py": "d4bb6456adcc5bcff7e8118dd2293350229eea1a79fb915638951461272d24cf",
+    "heads32.py": "3065eafc344b97306e61d351092beeb76e14b42fc6855760dea0ad4219da3c69",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "profile32.py": "2087083c7f4e2501eb6af06f4fd6cecc169f1560347fce90bed7f337b65fc8b9",
+    "regions32.py": "6aab15bf5199ac079807a288b98dbcd1b71a1147ed3cddd7766c8360e870cc6c",
+    "run32.py": "73d8968bf69930fde26449893d72e047310e6fa2579560c533888a286aaf6e7b",
+    "samples32.py": "3b93354eeb2ba8fc7d7bae342b32b03d80855c5da7cf6e0fc3728c914ba18d38",
+    "score32.py": "fa7e292459b813dbde2011d07a8c07765e90e7baf3d7393bbc32a1265d746b61",
+    "teacher32.py": "f948e1aa1c386d27d1a60d585a5c3c8b71d03e1a43ac143ec686a8591c9cfed7",
+    "P32-measurement.md": "b8b284805bdf2ef53997849d2c8e0e3f0958a3fecd964e6e28792b0fcf6ad884",
+    "PROTOCOL-v0.3-P32.md": "f843be00d1b795a0f42d030b49a568c7c6725cf7e3f8f1de9c4cb9138d618184",
+    "attention.json": "9ae206ad3cc3ee6d5cb0f81fb3dc9fa31afb7a435e5456cf8bc3caeea87f30a7"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "metric-check-w0": 0
+  },
+  "finished": "2026-12-26T03:41:42.336867+00:00",
+  "wall_s": 22.498513576108962,
+  "leases": [
+    {
+      "worker": "metric-check-w0",
+      "kind": "lock",
+      "at": "2026-12-26T03:41:20.192204+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "metric-check-w0",
+      "kind": "release",
+      "at": "2026-12-26T03:41:42.331805+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 22.1396,
+      "peak_MiB": 1691
+    }
+  ]
+}
