@@ -1,0 +1,78 @@
+{
+  "job": "generate_8",
+  "worker": "ref-data-w3",
+  "slot": 2,
+  "elapsed": 12.532192282844335,
+  "peak_MiB": 719.654296875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "group": "dev",
+    "offset": 0,
+    "at": "2026-12-26T03:18:50.198061+00:00",
+    "files": [
+      {
+        "name": "dev_0000.pt",
+        "sha": "ae3852ae8cda0966ffc7bcc7eeb8100226154b6a9850edfb3e9560a52cd095a6",
+        "size": 406763647
+      },
+      {
+        "name": "dev_0016.pt",
+        "sha": "a5d807aa48716432a67a3cdd732f3921a4ec81d4a73fde4fc0b8fb99a1acf550",
+        "size": 406763647
+      },
+      {
+        "name": "dev_0032.pt",
+        "sha": "8057c08adcb2ba8ff616e95648df9012371f236463f081583f9b43e737d490e5",
+        "size": 406763647
+      },
+      {
+        "name": "dev_0048.pt",
+        "sha": "a84151d7c21124bf08ffa8a7441f1f741d7481b5598004ebb7e63678e14b335f",
+        "size": 406763647
+      }
+    ],
+    "samples": [
+      {
+        "batch": 16,
+        "compute_s": 0.4018496200442314,
+        "cuda_ms": 401.7373046875,
+        "transfer_s": 0.007195207057520747,
+        "buffer_s": 0.14317160588689148
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.1258097740355879,
+        "cuda_ms": 125.73942565917969,
+        "transfer_s": 0.0071757931727916,
+        "buffer_s": 0.14765877090394497
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.12178459903225303,
+        "cuda_ms": 121.72447967529297,
+        "transfer_s": 0.007191021926701069,
+        "buffer_s": 7.944880053400993e-06
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.1230585069861263,
+        "cuda_ms": 122.99798583984375,
+        "transfer_s": 0.007129832869395614,
+        "buffer_s": 6.458023563027382e-06
+      }
+    ],
+    "paired_copy": [],
+    "modes": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "seconds": 7.88379396405071,
+    "rate": 8.11791889689576,
+    "steady_compute_rate": 129.50121955887994,
+    "peak_mib": 719.654296875
+  }
+}

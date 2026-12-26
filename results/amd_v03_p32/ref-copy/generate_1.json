@@ -1,0 +1,99 @@
+{
+  "job": "generate_1",
+  "worker": "ref-copy-w0",
+  "slot": 0,
+  "elapsed": 8.528210754971951,
+  "peak_MiB": 719.654296875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "group": "fit",
+    "offset": 64,
+    "at": "2026-12-26T03:18:06.067543+00:00",
+    "files": [
+      {
+        "name": "fit_0064.pt",
+        "sha": "10d5648d19e22957b82852da4b11df2dc3aa3db2ea4fdf7264b854967ddab88a",
+        "size": 406763647
+      },
+      {
+        "name": "fit_0080.pt",
+        "sha": "acc33e444c0d07d7216eabeb8965cdb1a70802d4e2fabbe57e8e280040be8297",
+        "size": 406763647
+      },
+      {
+        "name": "fit_0096.pt",
+        "sha": "01568a9cf987230e9ae646a74f93f6e85cb360c908627df2372e6219c12d49c2",
+        "size": 406763647
+      },
+      {
+        "name": "fit_0112.pt",
+        "sha": "ce8bf8409c52766bfd59c56e7c200121f735d97f91eb4f2c3123e60356c1a8e3",
+        "size": 406763647
+      }
+    ],
+    "samples": [
+      {
+        "batch": 16,
+        "compute_s": 0.4052340369671583,
+        "cuda_ms": 405.144775390625,
+        "transfer_s": 0.0071749279741197824,
+        "buffer_s": 0.13266754103824496
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.12952850479632616,
+        "cuda_ms": 129.46131896972656,
+        "transfer_s": 0.007139929104596376,
+        "buffer_s": 0.13304571597836912
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.12853426299989223,
+        "cuda_ms": 128.48013305664062,
+        "transfer_s": 0.007156137842684984,
+        "buffer_s": 7.672002539038658e-06
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.12456991407088935,
+        "cuda_ms": 124.51219177246094,
+        "transfer_s": 0.007156432140618563,
+        "buffer_s": 6.509013473987579e-06
+      }
+    ],
+    "paired_copy": [
+      {
+        "pageable_s": 0.2569048630539328,
+        "pinned_s": 0.0071749279741197824,
+        "bitwise_equal": true
+      },
+      {
+        "pageable_s": 0.2557155529502779,
+        "pinned_s": 0.007139929104596376,
+        "bitwise_equal": true
+      },
+      {
+        "pageable_s": 0.25383152812719345,
+        "pinned_s": 0.007156137842684984,
+        "bitwise_equal": true
+      },
+      {
+        "pageable_s": 0.2526403160300106,
+        "pinned_s": 0.007156432140618563,
+        "bitwise_equal": true
+      }
+    ],
+    "modes": [
+      12,
+      21,
+      12,
+      19
+    ],
+    "seconds": 5.006350836949423,
+    "rate": 12.783762481775618,
+    "steady_compute_rate": 125.44668104610805,
+    "peak_mib": 719.654296875
+  }
+}

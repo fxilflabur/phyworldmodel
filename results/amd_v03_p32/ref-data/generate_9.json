@@ -1,0 +1,78 @@
+{
+  "job": "generate_9",
+  "worker": "ref-data-w6",
+  "slot": 6,
+  "elapsed": 11.202131500001997,
+  "peak_MiB": 719.654296875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "group": "cal",
+    "offset": 0,
+    "at": "2026-12-26T03:18:50.203297+00:00",
+    "files": [
+      {
+        "name": "cal_0000.pt",
+        "sha": "8e7e43342afb27a72cd48d873951dae19c653ffe29a9fc5237188756c0c107eb",
+        "size": 406763647
+      },
+      {
+        "name": "cal_0016.pt",
+        "sha": "fb49fdece941463e819a3f91e34cd6b53f32806168428f2c8e0133d107e862af",
+        "size": 406763647
+      },
+      {
+        "name": "cal_0032.pt",
+        "sha": "887fb93d3d4e7a96cf71d74eca69292c7cd870e80eeec51bedcc664ae1ab1954",
+        "size": 406763647
+      },
+      {
+        "name": "cal_0048.pt",
+        "sha": "ecd72b51b794c16179b4bd09d429b454bd091806ecbb3c1b14a2c692e242b244",
+        "size": 406763647
+      }
+    ],
+    "samples": [
+      {
+        "batch": 16,
+        "compute_s": 0.3892896429169923,
+        "cuda_ms": 389.1906433105469,
+        "transfer_s": 0.007221334148198366,
+        "buffer_s": 0.1451652639079839
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.11848433804698288,
+        "cuda_ms": 118.40214538574219,
+        "transfer_s": 0.007164143957197666,
+        "buffer_s": 0.144103046040982
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.11480200500227511,
+        "cuda_ms": 114.74348449707031,
+        "transfer_s": 0.007195244077593088,
+        "buffer_s": 1.6343779861927032e-05
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.1170790980104357,
+        "cuda_ms": 117.01974487304688,
+        "transfer_s": 0.0071374059189110994,
+        "buffer_s": 7.54394568502903e-06
+      }
+    ],
+    "paired_copy": [],
+    "modes": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "seconds": 7.741321505047381,
+    "rate": 8.267322311606833,
+    "steady_compute_rate": 136.99981326589221,
+    "peak_mib": 719.654296875
+  }
+}

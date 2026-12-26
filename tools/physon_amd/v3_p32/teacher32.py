@@ -233,6 +233,8 @@ def generate(job):
     m=Mesh()
     sample=[]
     files=[]
+    paired=[]
+    buffers=[None,None]
     amounts=np.zeros(4,np.int64)
     start=now()
     with ThreadPoolExecutor(2) as pool:
@@ -248,19 +250,35 @@ def generate(job):
             assert torch.isfinite(obs["x"]).all() and torch.isfinite(obs["v"]).all()
             assert torch.isfinite(obs["mag"]).all() and torch.isfinite(obs["damage"]).all()
             assert (obs["x"].abs()<36.).all()
-            t=now()
-            host=transfer(obs)
-            transfer_s=now()-t
-            amounts+=np.bincount(host["mode"].numpy(),minlength=4)
             if len(writes)>=2:
                 files.append(writes.pop(0).result())
+            slot=((j-origin)//B)%2
+            alloc=now()
+            if buffers[slot] is None:
+                buffers[slot]={k:torch.empty_like(v,device="cpu",pin_memory=True) for k,v in obs.items()}
+            host=buffers[slot]
+            alloc_s=now()-alloc
+            # Transfer calibration reads the exact same tensors, never creates extra scenes.
+            if job==1:
+                t=now()
+                ref=transfer(obs)
+                pageable=now()-t
+            t=now()
+            for k,v in obs.items():
+                host[k].copy_(v,non_blocking=True)
+            transfer_s=now()-t
+            if job==1:
+                assert all(torch.equal(host[k],ref[k]) for k in obs)
+                paired.append(dict(pageable_s=pageable,pinned_s=transfer_s,bitwise_equal=True))
+                del ref
+            amounts+=np.bincount(host["mode"].numpy(),minlength=4)
             writes.append(pool.submit(write_data,group,j,host))
-            sample.append(dict(batch=B,compute_s=compute,cuda_ms=a.elapsed_time(b),transfer_s=transfer_s))
+            sample.append(dict(batch=B,compute_s=compute,cuda_ms=a.elapsed_time(b),transfer_s=transfer_s,buffer_s=alloc_s))
             del obs,host
         files.extend(v.result() for v in writes)
     elapsed=now()-start
     print("GENERATED",group,origin,"64 scenes",elapsed,flush=True)
-    return dict(group=group,offset=origin,at=started,files=files,samples=sample,
+    return dict(group=group,offset=origin,at=started,files=files,samples=sample,paired_copy=paired,
                 modes=amounts.tolist(),seconds=elapsed,rate=64/elapsed,
                 steady_compute_rate=48/sum(z["compute_s"] for z in sample[1:]),
                 peak_mib=torch.cuda.max_memory_allocated()/2**20)
