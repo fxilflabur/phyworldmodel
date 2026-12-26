@@ -58,6 +58,12 @@ def recipe():
     assert set(checks)==set(TRAIN)
     assert len(set(v["sample_id_sha256"] for v in checks.values()))==1
     assert all(608%v["micro"]==0 for v in checks.values())
+    clean("kernel")
+    ker=record("kernel","benchKernel",42)["selected"]
+    checks["T"].update(ker)
+    for d in (R,P):
+        assert not (d/"attention.json").exists()
+        save_json(d/"attention.json",ker)
     result=dict(arms=checks,at=stamp(),declared="P3.0",status="PASS",gpu_tests=len(rc["controls"]))
     assert not (P/"recipe.json").exists()
     save_json(P/"recipe.json",result)

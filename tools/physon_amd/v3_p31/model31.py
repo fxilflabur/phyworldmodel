@@ -28,6 +28,8 @@ class LastAttention(nn.Module):
     """Single pre-norm Transformer layer; the last query sees every and only preceding token and itself."""
     def __init__(self):
         super().__init__()
+        choice=W/"protocol/attention.json"
+        self.kernel=read_json(choice)["kernel"] if choice.is_file() else "sdpa"
         self.pre=nn.LayerNorm(C)
         self.q=nn.Linear(C,C)
         self.kv=nn.Linear(C,2*C)
@@ -48,7 +50,19 @@ class LastAttention(nn.Module):
         l,n,_=kv.shape
         q=self.q(self.pre(x)).view(n,4,1,24)
         k,v=kv.view(l,n,2,4,24).permute(2,1,3,0,4).unbind(0)
-        a=F.scaled_dot_product_attention(q,k,v,dropout_p=0.)
+        if self.kernel=="sdpa":
+            a=F.scaled_dot_product_attention(q,k,v,dropout_p=0.)
+        elif self.kernel=="batched":
+            keys,values=kv.view(l,n,2,4,24).permute(2,1,3,0,4).contiguous().view(2,n*4,l,24).unbind(0)
+            scores=torch.bmm(q.reshape(n*4,1,24),keys.transpose(1,2))*(24**-.5)
+            a=torch.bmm(scores.float().softmax(-1).to(values.dtype),values)
+        elif self.kernel=="direct":
+            keys,values=kv.view(l,n,2,4,24).unbind(2)
+            scores=(q.view(n,4,24)*keys).sum(-1)*(24**-.5)
+            weights=scores.float().softmax(0).to(values.dtype)
+            a=(values*weights[...,None]).sum(0)
+        else:
+            raise ValueError(self.kernel)
         return self._finish(x,a.reshape(n,C))
 
     def full(self,x):

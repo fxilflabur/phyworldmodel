@@ -74,12 +74,14 @@ class Stepper:
         return total,grad.detach()
 
 
-def unit_probe(kind,seed,data,orders,micro,graph,warm,reps):
+def unit_probe(kind,seed,data,orders,micro,graph,warm,reps,kernel=None):
     gc.collect()
     torch.cuda.empty_cache()
     begin=now()
     torch.cuda.reset_peak_memory_stats()
     net=M.model(kind,seed)
+    if kernel is not None:
+        net.delta.kernel=kernel
     step=Stepper(net,M.objective(data),micro,graph)
     setup=now()-begin
     trace=torch.empty((len(orders),2),device="cuda")
@@ -248,6 +250,9 @@ def stage(kind,seed,mode):
 
 
 def execute(name,seed):
+    if name=="benchKernel":
+        from kernels31 import compare
+        return compare(seed)
     if name.startswith("bench"):
         return bench(name[5:],seed)
     if name.startswith("pilot"):
