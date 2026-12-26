@@ -1,1 +1,5 @@
 * text=auto eol=lf
+
+# P0/P1 producer tables use csv.writer CRLF. Preserve their sealed byte digests.
+/results/amd_v03_p0/*.csv text eol=crlf
+/results/amd_v03_p1/*.csv -text whitespace=cr-at-eol
