@@ -1,0 +1,100 @@
+{
+  "job": "fitAll_106",
+  "worker": "adapt-w3",
+  "slot": 5,
+  "elapsed": 44.75541463308036,
+  "peak_MiB": 8434.64697265625,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "seed": 106,
+    "model": {
+      "name": "all",
+      "seed": 106,
+      "weights": "bfe3a10d4fef555b702df3ac39d23ac52231ff8f5a227c6f643ad7fb3ea8d24e",
+      "prior": "93104e7ae8166c0e482ed7315a4c158e3f65baadec44e857f681ffa810e31f24",
+      "trainable": 43060,
+      "changed": [
+        "bond_time",
+        "bonds",
+        "cells",
+        "node_time",
+        "now",
+        "particles"
+      ],
+      "chosen": 6,
+      "best": 0.859473705291748,
+      "lr": 0.0005,
+      "batch": 16,
+      "graph": true,
+      "epochs": 8,
+      "windows": 32768,
+      "history": [
+        {
+          "epoch": 1,
+          "train": 0.9592946171760559,
+          "dev": 0.8718735575675964,
+          "elapsed_s": 5.00278614112176
+        },
+        {
+          "epoch": 2,
+          "train": 0.918903112411499,
+          "dev": 0.8748211860656738,
+          "elapsed_s": 9.305422764038667
+        },
+        {
+          "epoch": 3,
+          "train": 0.9154262542724609,
+          "dev": 0.8619153499603271,
+          "elapsed_s": 13.611089898040518
+        },
+        {
+          "epoch": 4,
+          "train": 0.9128872156143188,
+          "dev": 0.8613751530647278,
+          "elapsed_s": 17.921200183220208
+        },
+        {
+          "epoch": 5,
+          "train": 0.9106128215789795,
+          "dev": 0.8614155054092407,
+          "elapsed_s": 22.234320115065202
+        },
+        {
+          "epoch": 6,
+          "train": 0.9091199636459351,
+          "dev": 0.859473705291748,
+          "elapsed_s": 26.549970460124314
+        },
+        {
+          "epoch": 7,
+          "train": 0.9077165126800537,
+          "dev": 0.8602139949798584,
+          "elapsed_s": 30.863982296083122
+        },
+        {
+          "epoch": 8,
+          "train": 0.9069329500198364,
+          "dev": 0.8601913452148438,
+          "elapsed_s": 35.17786392220296
+        }
+      ],
+      "train_s": 32.802706773392856,
+      "load_s": 2.3670256009791046,
+      "total_s": 37.578943509142846,
+      "shuffle": 6606
+    },
+    "train_info": {
+      "windows": 4096,
+      "seconds": 1.3912156708538532,
+      "bytes": 6519914496
+    },
+    "dev_info": {
+      "windows": 512,
+      "seconds": 0.17492129700258374,
+      "bytes": 814989312
+    },
+    "work_units": 32768
+  }
+}

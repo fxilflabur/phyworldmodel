@@ -1,0 +1,75 @@
+{
+  "phase": "pilot",
+  "registered": "2026-12-26T07:49:09.091891+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "pilotAll_101",
+      "arm": "pilotAll",
+      "seed": 101,
+      "est": 22,
+      "status": "done",
+      "worker": "pilot-w0",
+      "slot": 0,
+      "started": "2026-12-26T07:49:31.844741+00:00",
+      "seconds": 11.695708096027374,
+      "peak_MiB": 1540.5458984375,
+      "finished": "2026-12-26T07:49:43.541278+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "downstream.py": "d4cafed1ec528607b75da7c370000007c2129e39d1bc2cd22b0a7e502d027f4d",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "train_motion.py": "0fb6b4fac8ab6a6f00aa8f3322a99bcb2f4b92dd3c34b83ba0ee8e395d4545c4",
+    "FT6-protocol.md": "6e8e7009be14787b2983640e5c86278804b40602667ff935d6b24fca829eef4f"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "pilot-w0": 0
+  },
+  "finished": "2026-12-26T07:49:49.053634+00:00",
+  "wall_s": 26.821050140075386,
+  "leases": [
+    {
+      "worker": "pilot-w0",
+      "kind": "lock",
+      "at": "2026-12-26T07:49:31.812037+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "pilot-w0",
+      "kind": "release",
+      "at": "2026-12-26T07:49:49.048838+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 17.2368,
+      "peak_MiB": 6299
+    }
+  ]
+}
