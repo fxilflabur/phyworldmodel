@@ -1,0 +1,79 @@
+{
+  "phase": "traj",
+  "registered": "2026-12-26T07:25:07.203933+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "probeRoll_101",
+      "arm": "probeRoll",
+      "seed": 101,
+      "est": 45,
+      "status": "done",
+      "worker": "traj-w0",
+      "slot": 0,
+      "started": "2026-12-26T07:25:29.189117+00:00",
+      "seconds": 35.398336498998106,
+      "peak_MiB": 4667.76123046875,
+      "finished": "2026-12-26T07:26:04.588656+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "compare_fast.py": "e7aadc5d4913de4f5b19610d4beef72bf6b347397dbad0374b559ba66a24e085",
+    "downstream.py": "cd5292925e53457f4744a5bd857e5fa076f11d5fdefc582661862f44417393a3",
+    "fast_impl.py": "5a77f62753e70c74ed3aebe8ffdf58f6612b6d81e55ae210ede1fafe71cc6d91",
+    "full_run.py": "94760b06d97074161c9ae02c35c23f93069b89b6f965df3648b433962ad0bab0",
+    "fused4.py": "5a660e46e4e3d79b72488b4be9b2b0b81c13f3a48d0b5b400363679044c99472",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "profile4.py": "5457a5259ea365313a32cda5b9059ed0eed6139241e0d0312121576261eeb268",
+    "FT4-protocol.md": "e0ea41f24a0a458ca57a14ac2ede2dfbfb713bcfb3af3d3853cfc90da016ce89"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "traj-w0": 0
+  },
+  "finished": "2026-12-26T07:26:09.560471+00:00",
+  "wall_s": 50.229580705054104,
+  "leases": [
+    {
+      "worker": "traj-w0",
+      "kind": "lock",
+      "at": "2026-12-26T07:25:29.155421+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 3,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "traj-w0",
+      "kind": "release",
+      "at": "2026-12-26T07:26:09.555291+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 40.3999,
+      "peak_MiB": 6937
+    }
+  ]
+}

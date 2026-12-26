@@ -1,0 +1,77 @@
+{
+  "phase": "ops",
+  "registered": "2026-12-26T07:23:58.735189+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "probeOps_101",
+      "arm": "probeOps",
+      "seed": 101,
+      "est": 18,
+      "status": "done",
+      "worker": "ops-w0",
+      "slot": 0,
+      "started": "2026-12-26T07:24:24.637886+00:00",
+      "seconds": 8.338975987862796,
+      "peak_MiB": 3792.3974609375,
+      "finished": "2026-12-26T07:24:32.977793+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "compare_fast.py": "e7aadc5d4913de4f5b19610d4beef72bf6b347397dbad0374b559ba66a24e085",
+    "downstream.py": "cd5292925e53457f4744a5bd857e5fa076f11d5fdefc582661862f44417393a3",
+    "fused4.py": "5a660e46e4e3d79b72488b4be9b2b0b81c13f3a48d0b5b400363679044c99472",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "profile4.py": "5457a5259ea365313a32cda5b9059ed0eed6139241e0d0312121576261eeb268",
+    "FT4-protocol.md": "e0ea41f24a0a458ca57a14ac2ede2dfbfb713bcfb3af3d3853cfc90da016ce89"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "ops-w0": 0
+  },
+  "finished": "2026-12-26T07:24:39.099393+00:00",
+  "wall_s": 30.51802978408523,
+  "leases": [
+    {
+      "worker": "ops-w0",
+      "kind": "lock",
+      "at": "2026-12-26T07:24:24.603106+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 2,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "ops-w0",
+      "kind": "release",
+      "at": "2026-12-26T07:24:39.094134+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 14.491,
+      "peak_MiB": 6105
+    }
+  ]
+}
