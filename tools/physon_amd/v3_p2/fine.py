@@ -4,7 +4,7 @@ import numpy as np
 import torch
 from torch import nn
 from torch.nn import functional as F
-from common import (S,W,P1_FILE,SPLITS,CENTER,pack,read_json,now,cpu_state,digest)
+from common import (S,W,P1_FILE,SPLITS,CENTER,pack,read_json,save_json,now,cpu_state,digest)
 from training import Step,benchmark
 from models_p1_fine import P1DualQKV,_coupled_outputs,survival_coupled_loss,survival_prob_and_logit
 
@@ -173,7 +173,48 @@ def calibrate(y,z):
     return dict(scale=float(ab[0]),bias=float(ab[1]),**stats(y,scaled))
 
 
+def recover(arm,seed,dest,graph):
+    """Recover only the original eight checkpoints, checking development PR against the log."""
+    started=now()
+    original=read_json(W/"records/fm-fit/queue.json")
+    job=next(j for j in original["jobs"] if j["arm"]==arm and j["seed"]==seed)
+    assert job["status"]=="failed" and job["error"]=="NameError"
+    log=(W/"logs"/(job["worker"]+".log")).read_text()
+    assert "name 'save_json' is not defined" in log
+    lines=[line.split() for line in log.splitlines() if line.startswith(f"{arm} {seed} ")]
+    assert [int(v[2]) for v in lines]==list(range(3,19,3))
+    history=[[int(v[2]),float(v[6])] for v in lines]
+    best_ep,best_pr=max(history,key=lambda v:v[1])
+    before=digest(dest)
+    p,par=setup_data()
+    ctx=load_context(seed)
+    net=Fine(p["ls"],p["ld"],arm=="FC")
+    net.load_state_dict(pack(dest))
+    net=net.cuda().eval()
+    center=torch.where(p["center_bond_mask"])[0].cuda()
+    dev=materialize(p,par,"dev",ctx)
+    m,y,_=center_data(dev,center)
+    pr=stats(y[m].cpu().numpy(),logits(net,dev,center)[m].cpu().numpy())["pr"]
+    assert abs(pr-best_pr)<.0001,(pr,best_pr)
+    del dev
+    cal=materialize(p,par,"cal",ctx)
+    m,y,base=center_data(cal,center)
+    yy=y[m].cpu().numpy()
+    c=dict(fine=calibrate(yy,logits(net,cal,center)[m].cpu().numpy()),base=calibrate(yy,base[m].cpu().numpy()))
+    assert before==digest(dest)
+    save_json(S/"models"/f"{arm}_{seed}.json",c)
+    return dict(arm=arm,seed=seed,params=sum(p.numel() for p in net.parameters()),calibration=c,epochs=EPOCHS,
+                batch=BS,train_examples=608*48*EPOCHS,graph=graph,recovered_from=job["worker"],
+                first_attempt_s=job["seconds"],recheck_dev_pr=pr,best_epoch=best_ep,dev_history=history,
+                train_s=None,loss_each_3=[float(v[4]) for v in lines],weights_sha=before,wall_s=now()-started)
+
+
 def train(arm,seed,graph):
+    existing=S/"models"/f"{arm}_{seed}.pt"
+    if existing.exists():
+        if existing.with_suffix(".json").exists():
+            raise FileExistsError("Model already complete")
+        return recover(arm,seed,existing,graph)
     start=now()
     make,obj,p,par,ctx=make_train(seed,arm=="FC")
     net=make()
