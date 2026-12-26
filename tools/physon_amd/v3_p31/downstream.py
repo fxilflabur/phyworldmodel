@@ -10,7 +10,7 @@ def execute(arm,seed,graph):
     if arm=="wiring":
         from checks31 import wiring
         return wiring()
-    assert read_json(W/"records/interfaces/wiring_42.json")["result"]["status"]=="PASS"
+    assert read_json(W/"records/interfaces-r1/wiring_42.json")["result"]["status"]=="PASS"
     if arm.startswith("bench") or arm.startswith("pilot") or arm.startswith("fit"):
         import fit31
         return fit31.execute(arm,seed)

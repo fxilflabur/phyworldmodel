@@ -96,7 +96,7 @@ class TemporalAP(nn.Module):
         if arm in ("AP","F","R","Tnow"):
             x=x[:,-1:]
         length=x.size(1)
-        cur=x[:,-1]
+        cur=x[:,-1].contiguous()
         summary,axis=cur[:,:,:32],cur[:,:,38:40]
         start=self.base.encode(cur)
         risk=self.base.risk(start).float().squeeze(-1) if aux else None
@@ -111,7 +111,6 @@ class TemporalAP(nn.Module):
         kv=[]
         if arm=="T" and past and not full_attention:
             kv=list(self.delta.project(older).unbind(0))
-        obs=None
         preds=[]
         current=start
         for step in range(16):

@@ -1,0 +1,78 @@
+{
+  "phase": "interfaces-r1",
+  "registered": "2026-12-26T02:33:40.312358+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "wiring_42",
+      "arm": "wiring",
+      "seed": 42,
+      "est": 1,
+      "status": "done",
+      "worker": "interfaces-r1-w0",
+      "slot": 0,
+      "started": "2026-12-26T02:34:12.224434+00:00",
+      "seconds": 8.579511920921504,
+      "peak_MiB": 220.48046875,
+      "finished": "2026-12-26T02:34:20.804864+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "checks31.py": "1fc4e52aaab94965db3168ae38ff5afce05da6bf72ed8f9e1335494c1019779b",
+    "downstream.py": "669285bb8a586ef739e63829fd097251ffb0e4f923915c9fb1910623b83be828",
+    "fit31.py": "ce22a2c4956d753719d45e0290fec0163718842612b32bd9a8b8d1a649265af4",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "model31.py": "f850aa5942444bbfef029a90ea5d4bddc14c402a48f8028fb698b3dd27bf66e6",
+    "P3-first-matrix.json": "f1b8767607e45c060680a4e6e43ce09712a569c0ac248c7219bc4d1445e7e35a",
+    "PROTOCOL-v0.3-P31.md": "65e8761cc0ccd2fbe467ec98f693fe20f2ddd7106cbd1f0c584f7486179c1619"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "interfaces-r1-w0": 0
+  },
+  "finished": "2026-12-26T02:34:27.714790+00:00",
+  "wall_s": 31.50719203799963,
+  "leases": [
+    {
+      "worker": "interfaces-r1-w0",
+      "kind": "lock",
+      "at": "2026-12-26T02:34:12.193349+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "interfaces-r1-w0",
+      "kind": "release",
+      "at": "2026-12-26T02:34:27.709718+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 15.5164,
+      "peak_MiB": 917
+    }
+  ]
+}

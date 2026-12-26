@@ -216,7 +216,11 @@ def wiring():
                 bad=features(corrupt,n,t,arm)
                 assert all(torch.equal(u,v) for u,v in zip(ins,bad))
                 bypass=m(*ins,bypass=True)[0]
-                assert torch.equal(ref,bypass),arm
+                assert torch.equal(x,ins[0][:,-1]) and torch.equal(state,ins[1]) and torch.equal(ext,ins[2])
+                old_layout=m.base(ins[0][:,-1],ins[1],ins[2],16,True)[0]
+                layout_diff=float((old_layout-ref).abs().max())
+                if not torch.equal(ref,bypass):
+                    raise AssertionError((arm,"AP bypass after contiguous",float((ref-bypass).abs().max()),layout_diff))
                 y=m(*ins)[0]
                 assert torch.isfinite(y).all() and torch.equal(y,m(*bad,aux=False)[0])
                 changed=m(*ins,intervene=True,aux=False)[0]
@@ -233,7 +237,7 @@ def wiring():
                 assert order_error<1e-6
                 full_error=float((m(*ins,full_attention=True)[0]-y).abs().max()) if arm=="T" else 0.
                 assert full_error<1e-5
-                out[f"{arm}_{seed}"]=dict(bypass=0.,future=0.,aux=0.,readout_delta=effect,action_delta=delta,
+                out[f"{arm}_{seed}"]=dict(bypass=0.,strided_ap_max_diff=layout_diff,future=0.,aux=0.,readout_delta=effect,action_delta=delta,
                                             order_delta=order_error,full_error=full_error,params=sum(z.numel() for z in m.parameters()))
     return dict(controls=out,restored=restored,parity=p,status="PASS")
 
