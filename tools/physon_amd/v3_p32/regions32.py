@@ -9,6 +9,10 @@ from common import ALPHA,BETA
 from model31 import TemporalAP,DELTA
 
 
+# Retained for reproducing the supervised feature cache. Rollouts disable mixed precision.
+MIXED=True
+
+
 class Components:
     """One current owner per physical node. Every live cross bond contributes to one interface."""
     def __init__(self,m,active):
@@ -167,7 +171,7 @@ class History:
     @torch.no_grad()
     def encoded(self,x,g,f,readout=True):
         b=self.model.base
-        with torch.amp.autocast("cuda",dtype=torch.bfloat16,enabled=x.is_cuda):
+        with torch.amp.autocast("cuda",dtype=torch.bfloat16,enabled=x.is_cuda and MIXED):
             enc=b.enc(x)
             u=g.propagate(enc,b.msg[0].weight,b.msg[0].bias)
             h=b.norm(enc+g.propagate(F.silu(u),b.msg[2].weight,b.msg[2].bias))

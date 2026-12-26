@@ -10,6 +10,9 @@ from heads32 import init_static,local_support,dynamic,hazard_input,convert,key_s
 from audit32 import residuals
 
 
+MIXED=True
+
+
 @dataclass(frozen=True)
 class Mode:
     commit: bool
@@ -150,14 +153,14 @@ def forecast(m,models,prefix,drive,origin,mode,*,scale=1.,threshold=.55,beta=Non
                                   [oldd[j] for j in (-1,-2,0)],physical,k//4,olda[0],olda[-2],st)
             z,nt=history.append(obs,k//4)
             contexts.append(nt)
-            with torch.amp.autocast("cuda",dtype=torch.bfloat16,enabled=x.is_cuda):
+            with torch.amp.autocast("cuda",dtype=torch.bfloat16,enabled=x.is_cuda and MIXED):
                 event_context=hazard.context(m,z)
         # Frame-only contrast leaves the feature stale, never the actual force mask.
         if k%4==0 or (mode.refresh and mode.commit):
             support=local_support(m,physical)
         dyn=dynamic(m,controls,x,v,k,st,unit,support)
         extra=hazard_input(dyn,st,peak)
-        with torch.amp.autocast("cuda",dtype=torch.bfloat16,enabled=x.is_cuda):
+        with torch.amp.autocast("cuda",dtype=torch.bfloat16,enabled=x.is_cuda and MIXED):
             estimate=elastic(m,z,base,dyn)
             raw=hazard.read(event_context,base,dyn,extra)
             if mode.refine:

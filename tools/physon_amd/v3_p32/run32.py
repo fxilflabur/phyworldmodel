@@ -16,6 +16,20 @@ FIELDS=("x","v","first","axis","rate","ramp","A","damage")
 QUOTA=C.E//5
 
 
+def configure(strict=True,mixed=False):
+    import regions32,engine32
+    torch.set_float32_matmul_precision("highest")
+    torch.backends.cudnn.allow_tf32=False
+    torch.use_deterministic_algorithms(strict)
+    regions32.MIXED=engine32.MIXED=mixed
+
+
+def cohort(split,offset=0,n=64,fields=FIELDS):
+    fs=list(C.shards(split))[offset//C.B:(offset+n)//C.B]
+    pieces=[C.load_part(f,keep=fields) for f in fs]
+    return {k:torch.cat([v[k] for v in pieces]) for k in fields}
+
+
 def validate(res):
     assert bool(res["finite"]), "non-finite rollout"
     assert not bool(res["violations"].any()),res["violations"].tolist()
@@ -85,6 +99,7 @@ def mechanism(m,models,d,arm):
 
 @torch.no_grad()
 def firewall(mesh,seed):
+    configure()
     d=C.load_part(C.path_for("dev",0),keep=FIELDS)
     tiny={k:v[:2] for k,v in d.items()}
     out=[]
@@ -213,7 +228,7 @@ def oracle_dev(m,nets,settings,sol):
 
 @torch.no_grad()
 def tune(arm,seed):
-    assert C.utc_job("invariant-r1","invariant",42)["status"]=="PASS"
+    assert C.utc_job("invariant-strict","invariant",42)["status"]=="PASS"
     tick=C.now()
     m=C.Mesh()
     nets=restore(arm,seed)
@@ -235,8 +250,10 @@ def tune(arm,seed):
 
 
 def execute(name,seed):
+    configure()
     if name=="speed":
-        return rollout_bench(seed)
+        from profile32 import sweep
+        return sweep(seed)
     if name.startswith("tune"):
         return tune(name[-1],seed)
     from score32 import evaluate
