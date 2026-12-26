@@ -1,0 +1,83 @@
+{
+  "phase": "integrity",
+  "registered": "2026-12-26T04:31:37.431697+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "verifyZ_42",
+      "arm": "verifyZ",
+      "seed": 42,
+      "est": 55,
+      "status": "done",
+      "worker": "integrity-w0",
+      "slot": 0,
+      "started": "2026-12-26T04:32:02.457845+00:00",
+      "seconds": 42.40346369589679,
+      "peak_MiB": 3124.4521484375,
+      "finished": "2026-12-26T04:32:44.862443+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "downstream.py": "02e7ab18e2348c7b74370ff61687612d47607f0b79852407b472f19ba0e0e7c4",
+    "fastz.py": "ec29ab3738c44020babc00c7d5852196a212beaae8419745129c8580bbb1d73a",
+    "featuresz.py": "312e194a7634a7e531d2397216833c367b2380883f3a647f4fe01d635d2b2bb2",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "loopz.py": "cbdc792f95d1aac78e27b43debf188d6744b6f1a2ff691187a8494f3e7e759b5",
+    "panelz.py": "2bbac53a07a181a982bf9d4375f1f248d679986a0f4641a617331684b7fa5097",
+    "predictz.py": "2964e93192cf197b0e8362c85e584f32e15db8f17bfb4e5e6e81176b53002bd9",
+    "spatial.py": "4f646df5364c5dfe95c73a0de1015a649f719cd4d26d9c67cfcc239e148389c5",
+    "test_spatial.py": "c25c5a106caf64071b144ab5c0d33aa1cae3f2ca3943b2964bbbe604222d4892",
+    "trainz.py": "a5d244cf0875143e82697494604930555081306c6acbf1b85792dff4205a9fa5",
+    "PROTOCOL-v0.3-P33A.md": "b3cac7f39ad15898ed66d6ee9997c37e9bec6df27bfc6f52cd3c22f8291f1b1e",
+    "attention.json": "9ae206ad3cc3ee6d5cb0f81fb3dc9fa31afb7a435e5456cf8bc3caeea87f30a7"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "integrity-w0": 0
+  },
+  "finished": "2026-12-26T04:32:51.640390+00:00",
+  "wall_s": 62.76946240081452,
+  "leases": [
+    {
+      "worker": "integrity-w0",
+      "kind": "lock",
+      "at": "2026-12-26T04:32:02.425355+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "integrity-w0",
+      "kind": "release",
+      "at": "2026-12-26T04:32:51.635297+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 49.21,
+      "peak_MiB": 5441
+    }
+  ]
+}

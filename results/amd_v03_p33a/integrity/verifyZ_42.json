@@ -1,0 +1,370 @@
+{
+  "job": "verifyZ_42",
+  "worker": "integrity-w0",
+  "slot": 0,
+  "elapsed": 42.40346369589679,
+  "peak_MiB": 3124.4521484375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "status": "PASS",
+    "work_units": 896,
+    "arm": "D",
+    "seed": 42,
+    "source": "dev",
+    "signature": "ef11314270cfab96bde80d9a097af7d6bd8befe99d0a193232e84f4746d1c0db",
+    "setup_s": 2.0982821967918426,
+    "parent_check": {
+      "record": {
+        "parity": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true
+        },
+        "stats": {
+          "seconds": 1.2831136919558048,
+          "cuda_ms": 1282.9859619140625,
+          "n": 64,
+          "peak_mib": 3713.75244140625,
+          "residual": [
+            9.419633784091275e-08,
+            3.916411728255298e-08,
+            1.0474589196007855e-08
+          ],
+          "violations": 0,
+          "allocated": 1932.10302734375,
+          "reads": 0,
+          "eligible": 0,
+          "steps": 180
+        }
+      },
+      "A0": {
+        "parity": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true
+        },
+        "stats": {
+          "seconds": 1.2844371809624135,
+          "cuda_ms": 1284.3497314453125,
+          "n": 64,
+          "peak_mib": 3718.28564453125,
+          "residual": [
+            8.315977595430013e-08,
+            3.916411728255298e-08,
+            7.898686149587775e-09
+          ],
+          "violations": 0,
+          "allocated": 1932.10302734375,
+          "reads": 0,
+          "eligible": 0,
+          "steps": 180
+        }
+      },
+      "A1": {
+        "parity": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true
+        },
+        "stats": {
+          "seconds": 1.7173191527836025,
+          "cuda_ms": 1717.2391357421875,
+          "n": 64,
+          "peak_mib": 3723.11572265625,
+          "residual": [
+            8.315977595430013e-08,
+            3.916411728255298e-08,
+            6.293511489730008e-09
+          ],
+          "violations": 0,
+          "allocated": 1932.2470703125,
+          "reads": 34859520,
+          "eligible": 169299178,
+          "steps": 180
+        }
+      }
+    },
+    "flat": {
+      "Mean": false,
+      "A2": false,
+      "A3": false,
+      "A4": false
+    },
+    "checks": {
+      "Mean": {
+        "order": [
+          "standard",
+          "flat"
+        ],
+        "match": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true
+        },
+        "max_abs_x": 0.0,
+        "different_times": 0,
+        "speedup": 0.7646636571946192,
+        "stats": {
+          "standard": {
+            "seconds": 1.8312114020809531,
+            "cuda_ms": 1831.1461181640625,
+            "n": 64,
+            "peak_mib": 2941.5693359375,
+            "residual": [
+              8.843514365253213e-08,
+              3.916411728255298e-08,
+              8.720137500972669e-09
+            ],
+            "violations": 0,
+            "allocated": 977.66748046875,
+            "reads": 34859520,
+            "eligible": 169970365,
+            "steps": 180
+          },
+          "flat": {
+            "seconds": 2.3947932987939566,
+            "cuda_ms": 2394.730712890625,
+            "n": 64,
+            "peak_mib": 3898.09375,
+            "residual": [
+              8.843514365253213e-08,
+              3.916411728255298e-08,
+              8.720137500972669e-09
+            ],
+            "violations": 0,
+            "allocated": 1932.24755859375,
+            "reads": 34859520,
+            "eligible": 169970365,
+            "steps": 180
+          }
+        }
+      },
+      "A2": {
+        "order": [
+          "flat",
+          "standard"
+        ],
+        "match": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true
+        },
+        "max_abs_x": 0.0,
+        "different_times": 0,
+        "speedup": 0.6402033299255334,
+        "stats": {
+          "flat": {
+            "seconds": 3.174310665111989,
+            "cuda_ms": 3174.240234375,
+            "n": 64,
+            "peak_mib": 3010.408203125,
+            "residual": [
+              8.315977595430013e-08,
+              3.916411728255298e-08,
+              7.297226822799985e-09
+            ],
+            "violations": 0,
+            "allocated": 977.66748046875,
+            "reads": 34859520,
+            "eligible": 169705399,
+            "steps": 180
+          },
+          "standard": {
+            "seconds": 2.03220425802283,
+            "cuda_ms": 2032.14013671875,
+            "n": 64,
+            "peak_mib": 3958.38134765625,
+            "residual": [
+              8.315977595430013e-08,
+              3.916411728255298e-08,
+              7.297226822799985e-09
+            ],
+            "violations": 0,
+            "allocated": 1932.103515625,
+            "reads": 34859520,
+            "eligible": 169705399,
+            "steps": 180
+          }
+        }
+      },
+      "A3": {
+        "order": [
+          "standard",
+          "flat"
+        ],
+        "match": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true
+        },
+        "max_abs_x": 0.0,
+        "different_times": 0,
+        "speedup": 0.5663631996561108,
+        "stats": {
+          "standard": {
+            "seconds": 2.2501633709762245,
+            "cuda_ms": 2250.087890625,
+            "n": 64,
+            "peak_mib": 3043.23291015625,
+            "residual": [
+              8.315977595430013e-08,
+              3.916411728255298e-08,
+              8.328083112019158e-09
+            ],
+            "violations": 0,
+            "allocated": 977.66748046875,
+            "reads": 34859520,
+            "eligible": 170065119,
+            "steps": 180
+          },
+          "flat": {
+            "seconds": 3.9730042000301182,
+            "cuda_ms": 3972.90087890625,
+            "n": 64,
+            "peak_mib": 3997.89990234375,
+            "residual": [
+              8.315977595430013e-08,
+              3.916411728255298e-08,
+              8.328083112019158e-09
+            ],
+            "violations": 0,
+            "allocated": 1932.103515625,
+            "reads": 34859520,
+            "eligible": 170065119,
+            "steps": 180
+          }
+        }
+      },
+      "A4": {
+        "order": [
+          "flat",
+          "standard"
+        ],
+        "match": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true
+        },
+        "max_abs_x": 0.0,
+        "different_times": 0,
+        "speedup": 0.5116410867523769,
+        "stats": {
+          "flat": {
+            "seconds": 4.717502181883901,
+            "cuda_ms": 4717.40869140625,
+            "n": 64,
+            "peak_mib": 3084.00439453125,
+            "residual": [
+              8.315977595430013e-08,
+              3.916411728255298e-08,
+              7.516877786883924e-09
+            ],
+            "violations": 0,
+            "allocated": 977.66748046875,
+            "reads": 34859520,
+            "eligible": 170277579,
+            "steps": 180
+          },
+          "standard": {
+            "seconds": 2.4136679430957884,
+            "cuda_ms": 2413.59619140625,
+            "n": 64,
+            "peak_mib": 4036.47705078125,
+            "residual": [
+              8.315977595430013e-08,
+              3.916411728255298e-08,
+              7.516877786883924e-09
+            ],
+            "violations": 0,
+            "allocated": 1932.66357421875,
+            "reads": 34859520,
+            "eligible": 170277579,
+            "steps": 180
+          }
+        }
+      }
+    },
+    "blocked": {
+      "x": true,
+      "v": true,
+      "first": true,
+      "cum": true
+    },
+    "probes": {
+      "F0": {
+        "seconds": 0.2534709870815277,
+        "cuda_ms": 253.42147827148438,
+        "n": 64,
+        "peak_mib": 2878.181640625,
+        "residual": [
+          6.612366121316882e-08,
+          2.5249425661399982e-08,
+          2.3886497224623326e-09
+        ],
+        "violations": 0,
+        "allocated": 1910.93115234375,
+        "reads": 0,
+        "eligible": 0,
+        "steps": 24
+      },
+      "A2random": {
+        "seconds": 0.35343400202691555,
+        "cuda_ms": 353.3846130371094,
+        "n": 64,
+        "peak_mib": 3122.216796875,
+        "residual": [
+          6.612366121316882e-08,
+          2.5249425661399982e-08,
+          2.3886497224623326e-09
+        ],
+        "violations": 0,
+        "allocated": 1910.93115234375,
+        "reads": 4647936,
+        "eligible": 22982713,
+        "steps": 24
+      },
+      "A2strain": {
+        "seconds": 0.3519179718568921,
+        "cuda_ms": 351.8707580566406,
+        "n": 64,
+        "peak_mib": 3118.71533203125,
+        "residual": [
+          6.612366121316882e-08,
+          2.5249425661399982e-08,
+          2.3886497224623326e-09
+        ],
+        "violations": 0,
+        "allocated": 1910.93115234375,
+        "reads": 4647936,
+        "eligible": 22982691,
+        "steps": 24
+      },
+      "A2full": {
+        "seconds": 0.6199855620507151,
+        "cuda_ms": 619.9358520507812,
+        "n": 64,
+        "peak_mib": 3124.4521484375,
+        "residual": [
+          6.612366121316882e-08,
+          2.5249425661399982e-08,
+          2.3886497224623326e-09
+        ],
+        "violations": 0,
+        "allocated": 1910.93115234375,
+        "reads": 22982691,
+        "eligible": 22982691,
+        "steps": 24
+      }
+    },
+    "elapsed_s": 38.27565147099085
+  }
+}
