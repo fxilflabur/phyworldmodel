@@ -55,15 +55,15 @@ def controls():
 def freeze():
     prior=dependency()
     models,config=controls()
-    success("speed",1)
-    t=read(R/"speed/speed_101.json")["result"]
+    success("speed-r1",1)
+    t=read(R/"speed-r1/speed_101.json")["result"]
     assert t["status"]=="PASS" and t["role"]=="dev"
     assert not list((S/"data").iterdir())
     scripts={str(f.relative_to(W)):digest(f) for group_name in ("src","protocol") for f in (W/group_name).glob("*") if f.is_file()}
     persist("lock",dict(role="FT3",seeds=SEEDS,mask_seeds=SUBSET,starts=FIRST,configs=GENERATORS,sizes=SIZES,
                         heterogeneity=SIGMAS,paths=COMPLETE,controls=AUX,primary=MAIN,partitions=PARTITIONS,
                         old=PARENT,ft1=FCHECK,ft2=prior,programs=scripts,weights=models,policies=config,
-                        bootstrap=50000,rng=2026124040,speed=digest(R/"speed/speed_101.json")))
+                        bootstrap=50000,rng=2026124040,speed=digest(R/"speed-r1/speed_101.json")))
     print("LOCK",len(models),len(config),len(scripts),digest(R/"lock.json"),flush=True)
 
 
@@ -71,7 +71,7 @@ def check(full=True):
     lock=read(R/"lock.json")
     assert lock["role"]=="FT3" and lock["old"]==PARENT and lock["ft1"]==FCHECK
     assert lock["ft2"]==digest(FW/"records/frozen.json")
-    assert lock["speed"]==digest(R/"speed/speed_101.json")
+    assert lock["speed"]==digest(R/"speed-r1/speed_101.json")
     for file,h in lock["programs"].items():
         assert digest(W/file)==h,file
     if full:

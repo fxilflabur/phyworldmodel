@@ -191,7 +191,7 @@ def evaluate(job):
     seed,batches=partition(job)
     start=C.now()
     q=panel.check(False)
-    use_graph=read(R/"speed/speed_101.json")["result"]["selected"]
+    use_graph=read(R/"speed-r1/speed_101.json")["result"]["selected"]
     m=prepare_mesh(C.Mesh())
     has_aux=seed in CONTROL_SEEDS and batches[0]<8
     old,models,config,access=load_all(m,seed,has_aux)

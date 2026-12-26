@@ -1,0 +1,231 @@
+{
+  "job": "refit_113",
+  "worker": "refit-w6",
+  "slot": 7,
+  "elapsed": 69.34695177711546,
+  "peak_MiB": 13078.89111328125,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "seed": 113,
+    "phase": "refit",
+    "prior": "ec84cf05627ca168f06f3e4972ad037588e8373eb74fbd325410f8c46dd42d77",
+    "runs": [
+      {
+        "kind": "STE",
+        "batch": 16,
+        "epochs": 3,
+        "windows": 12288,
+        "lr": 0.0001,
+        "curve": [
+          {
+            "epoch": 1,
+            "train": 0.3894924521446228,
+            "valid": 0.3573223948478699,
+            "compute": 9.24905502400361
+          },
+          {
+            "epoch": 2,
+            "train": 0.3833359479904175,
+            "valid": 0.3537440896034241,
+            "compute": 18.49558086390607
+          },
+          {
+            "epoch": 3,
+            "train": 0.38143420219421387,
+            "valid": 0.3530511260032654,
+            "compute": 27.741775215836242
+          }
+        ],
+        "best": 0.3530511260032654,
+        "chosen": 3,
+        "delta": 1.5798762727103777,
+        "graph": true,
+        "weights": "5fdf210c9e79c8ec4b9baa1a48cd0d8f971bad6148d8e2e3838931889ec71648",
+        "compute_s": 27.741775215836242,
+        "wall_s": 29.69464210094884,
+        "rate": 442.9420938060756,
+        "peak_mib": 13078.89111328125
+      }
+    ],
+    "cache": {
+      "fit": {
+        "windows": 4096,
+        "seconds": [
+          {
+            "split": "fit",
+            "batch": 0,
+            "origin": 19,
+            "scenes": 64,
+            "load_s": 0.17710709082894027,
+            "rollout_s": 2.488729674834758,
+            "copy_s": 0.006541258189827204
+          },
+          {
+            "split": "fit",
+            "batch": 0,
+            "origin": 32,
+            "scenes": 64,
+            "load_s": 0.0,
+            "rollout_s": 1.721870003035292,
+            "copy_s": 0.0011295389849692583
+          },
+          {
+            "split": "fit",
+            "batch": 1,
+            "origin": 19,
+            "scenes": 64,
+            "load_s": 0.17363258311524987,
+            "rollout_s": 2.4878930079285055,
+            "copy_s": 0.0011362889781594276
+          },
+          {
+            "split": "fit",
+            "batch": 1,
+            "origin": 32,
+            "scenes": 64,
+            "load_s": 0.0,
+            "rollout_s": 1.7221378730610013,
+            "copy_s": 0.001128906151279807
+          },
+          {
+            "split": "fit",
+            "batch": 2,
+            "origin": 19,
+            "scenes": 64,
+            "load_s": 0.17656177701428533,
+            "rollout_s": 2.4882149160839617,
+            "copy_s": 0.0011346489191055298
+          },
+          {
+            "split": "fit",
+            "batch": 2,
+            "origin": 32,
+            "scenes": 64,
+            "load_s": 0.0,
+            "rollout_s": 1.721255050972104,
+            "copy_s": 0.0011311869602650404
+          },
+          {
+            "split": "fit",
+            "batch": 3,
+            "origin": 19,
+            "scenes": 64,
+            "load_s": 0.18725660699419677,
+            "rollout_s": 2.4885543638374656,
+            "copy_s": 0.0011364691890776157
+          },
+          {
+            "split": "fit",
+            "batch": 3,
+            "origin": 32,
+            "scenes": 64,
+            "load_s": 0.0,
+            "rollout_s": 1.72125688707456,
+            "copy_s": 0.001142165856435895
+          },
+          {
+            "split": "fit",
+            "batch": 4,
+            "origin": 19,
+            "scenes": 64,
+            "load_s": 0.19262364809401333,
+            "rollout_s": 2.4887346299365163,
+            "copy_s": 0.0011338361073285341
+          },
+          {
+            "split": "fit",
+            "batch": 4,
+            "origin": 32,
+            "scenes": 64,
+            "load_s": 0.0,
+            "rollout_s": 1.7211847968865186,
+            "copy_s": 0.001130941091105342
+          },
+          {
+            "split": "fit",
+            "batch": 5,
+            "origin": 19,
+            "scenes": 64,
+            "load_s": 0.16256869584321976,
+            "rollout_s": 2.4889698019251227,
+            "copy_s": 0.0011334610171616077
+          },
+          {
+            "split": "fit",
+            "batch": 5,
+            "origin": 32,
+            "scenes": 64,
+            "load_s": 0.0,
+            "rollout_s": 1.7215547380037606,
+            "copy_s": 0.0011428231373429298
+          },
+          {
+            "split": "fit",
+            "batch": 6,
+            "origin": 19,
+            "scenes": 64,
+            "load_s": 0.1982679448556155,
+            "rollout_s": 2.4895013549830765,
+            "copy_s": 0.0011414780747145414
+          },
+          {
+            "split": "fit",
+            "batch": 6,
+            "origin": 32,
+            "scenes": 64,
+            "load_s": 0.0,
+            "rollout_s": 1.7217425459530205,
+            "copy_s": 0.00113736093044281
+          },
+          {
+            "split": "fit",
+            "batch": 7,
+            "origin": 19,
+            "scenes": 64,
+            "load_s": 0.15931405895389616,
+            "rollout_s": 2.4895012711640447,
+            "copy_s": 0.0011317119933664799
+          },
+          {
+            "split": "fit",
+            "batch": 7,
+            "origin": 32,
+            "scenes": 64,
+            "load_s": 0.0,
+            "rollout_s": 1.7221873530652374,
+            "copy_s": 0.001145827118307352
+          }
+        ],
+        "bytes": 8417058816
+      },
+      "dev": {
+        "windows": 512,
+        "seconds": [
+          {
+            "split": "dev",
+            "batch": 0,
+            "origin": 19,
+            "scenes": 64,
+            "load_s": 0.2588845391292125,
+            "rollout_s": 2.489206060068682,
+            "copy_s": 0.0017431899905204773
+          },
+          {
+            "split": "dev",
+            "batch": 0,
+            "origin": 32,
+            "scenes": 64,
+            "load_s": 0.0,
+            "rollout_s": 1.7218806280288845,
+            "copy_s": 0.0011349699925631285
+          }
+        ],
+        "bytes": 1052132352
+      }
+    },
+    "work_units": 12288,
+    "elapsed_s": 69.34577523404732
+  }
+}
