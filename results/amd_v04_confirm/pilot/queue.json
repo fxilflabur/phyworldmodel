@@ -1,0 +1,68 @@
+{
+  "phase": "pilot",
+  "registered": "2026-12-26T06:53:05.691908+00:00",
+  "eligible": [
+    0
+  ],
+  "jobs": [
+    {
+      "name": "pilotMask_101",
+      "arm": "pilotMask",
+      "seed": 101,
+      "est": 12,
+      "status": "done",
+      "worker": "pilot-w0",
+      "slot": 0,
+      "started": "2026-12-26T06:53:07.945333+00:00",
+      "seconds": 6.948104372015223,
+      "peak_MiB": 1443.802734375,
+      "finished": "2026-12-26T06:53:14.894271+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "controls4.py": "51f7321974686fc011daf8471486b1be5109548e607445b4b3772257508683f1",
+    "downstream.py": "f5a731c6c84370d68401e32340f1609be27798cf38e35d9776c291a382954bbb",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "FT3-protocol.md": "4b27d70ca5fc6c53ad716142d4002d2c24dac13de2c64800f07383f7f43d5572"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "pilot-w0": 0
+  },
+  "finished": "2026-12-26T06:53:15.684287+00:00",
+  "wall_s": 8.340114207006991,
+  "leases": [
+    {
+      "worker": "pilot-w0",
+      "kind": "lock",
+      "at": "2026-12-26T06:53:07.913834+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "pilot-w0",
+      "kind": "release",
+      "at": "2026-12-26T06:53:15.679528+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 7.7657,
+      "peak_MiB": 2247
+    }
+  ]
+}

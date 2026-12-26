@@ -1,0 +1,73 @@
+{
+  "phase": "speed-r1",
+  "registered": "2026-12-26T07:00:41.365226+00:00",
+  "eligible": [
+    2,
+    3
+  ],
+  "jobs": [
+    {
+      "name": "speed_101",
+      "arm": "speed",
+      "seed": 101,
+      "est": 58,
+      "status": "done",
+      "worker": "speed-r1-w0",
+      "slot": 2,
+      "started": "2026-12-26T07:00:43.626485+00:00",
+      "seconds": 30.033401682972908,
+      "peak_MiB": 3724.4892578125,
+      "finished": "2026-12-26T07:01:13.661066+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "controls4.py": "51f7321974686fc011daf8471486b1be5109548e607445b4b3772257508683f1",
+    "downstream.py": "f5a731c6c84370d68401e32340f1609be27798cf38e35d9776c291a382954bbb",
+    "holdout4.py": "2ce6a3305eaa82f73cca74417f54590a4da14ae981ad3d2cc697a39be8acb882",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "legacy4.py": "88cd6d40b65276e7bad0728dd7101a245fe6cadc433fa30161b346f77c17249c",
+    "matrix4.py": "d761774d99d282729097fb958c9b0e2a505888505b77cf21bc856e2186335bfc",
+    "paired4.py": "c8af17a84d67c527e9ea54afed01da6361e91f528e6a6c16bbe38c7846370a8f",
+    "FT3-protocol.md": "4b27d70ca5fc6c53ad716142d4002d2c24dac13de2c64800f07383f7f43d5572"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "speed-r1-w0": 0
+  },
+  "finished": "2026-12-26T07:01:14.511753+00:00",
+  "wall_s": 31.448078942019492,
+  "leases": [
+    {
+      "worker": "speed-r1-w0",
+      "kind": "lock",
+      "at": "2026-12-26T07:00:43.593376+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "speed-r1-w0",
+      "kind": "release",
+      "at": "2026-12-26T07:01:14.506714+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 30.9134,
+      "peak_MiB": 11198
+    }
+  ]
+}

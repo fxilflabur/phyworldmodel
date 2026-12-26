@@ -1,0 +1,40 @@
+{
+  "job": "pilotMask_101",
+  "worker": "pilot-w0",
+  "slot": 0,
+  "elapsed": 6.948104372015223,
+  "peak_MiB": 1443.802734375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "status": "PASS",
+    "checks": {
+      "now": {
+        "weights": "cc53c28d56140c032ad48c8e5d69f66fd9ae10ceeabf07138f5f57de017702d3",
+        "identity": true,
+        "replay": {
+          "origin": 32,
+          "n": 16,
+          "windows": 4,
+          "hard_exact": true,
+          "ste_exact": true
+        },
+        "seconds": 2.342506875982508
+      },
+      "self": {
+        "weights": "23a2a75b7aba90d0e73f97a8103f0c8fe1cb0d314b99d9a24ed7eff02a06da4b",
+        "identity": true,
+        "replay": {
+          "origin": 32,
+          "n": 16,
+          "windows": 4,
+          "hard_exact": true,
+          "ste_exact": true
+        },
+        "seconds": 1.9663426671177149
+      }
+    },
+    "work_units": 64
+  }
+}
