@@ -10,7 +10,8 @@ import torch
 
 def data(group,offset=0,n=64):
     assert group in ("cal","dev","fit","release") and n%16==0
-    blocks=[C.load_part(source(group,i),keep=PUBLIC) for i in range(offset,offset+n,16)]
+    # Reference speed is only used by the scorer. inputs() never exposes it to the model.
+    blocks=[C.load_part(source(group,i),keep=PUBLIC+("v",)) for i in range(offset,offset+n,16)]
     return {k:torch.cat([v[k] for v in blocks]) for k in PUBLIC}
 
 

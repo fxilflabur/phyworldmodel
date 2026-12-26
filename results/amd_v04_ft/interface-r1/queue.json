@@ -1,0 +1,88 @@
+{
+  "phase": "interface-r1",
+  "registered": "2026-12-26T06:32:24.235707+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "checkFT_201",
+      "arm": "checkFT",
+      "seed": 201,
+      "est": 50,
+      "status": "failed",
+      "worker": "interface-r1-w0",
+      "slot": 6,
+      "started": "2026-12-26T06:32:44.010710+00:00",
+      "seconds": 5.381131800124422,
+      "error": "KeyError",
+      "finished": "2026-12-26T06:32:49.392312+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "decide4.py": "853c98f6c68969609c1bb6c1052632207ffbc3d8954c4b0a8beb2667b80f0649",
+    "dev4.py": "c400eeae2e4eab989d05377575b1ab4833231091c779751c4c40bca5fc65a8ab",
+    "downstream.py": "b9838f7d2860bd1abb5feb3b7a23a7732e5142120d1678ac29d3f2ad2387cec1",
+    "features4.py": "2b49b8753f195de22f0c7ba7dc4dab17ca1165c63a82c0c3410de1bb42757c9f",
+    "inputs4.py": "715d71767f30815cfe67d5ddb9839c0d5c58d7acf0c890ceed486496bbc0a46c",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "load4.py": "1d6876634d5b1c3253664dcb6fdb61305cf7f2518a066bdd278d56f91360c7dc",
+    "lock4.py": "e6a7e3dacbeafee94a1ed9bebe2536dce2295221733f1d7ee9cb0c815e6c5044",
+    "physics4.py": "a850a958fd9a2371ff4a62e812b12e446ebef4bc28b55d660839f1d3976c871c",
+    "train4.py": "6c3d987737408cb88e2bb177887703238bb1590cd5f43eedea06f124d23b36f8",
+    "transformer4.py": "7c7cca4bcfed4e647ea0910897d548715a4c7d8ad84a9296abae35caa649306a",
+    "world4.py": "d7415844132d23ee581fb474cec53b9380305287d5e756f770d019f410c6d26f",
+    "FT0-snapshot.md": "f64e682915ae1fb5948eeaac47b9eac0281a6b23b6b43be6b67c9cdf3e70c765",
+    "FT1-design.md": "0e91a715eadfa6c26886a52892d3e2710a6ab1975eaba7f20d57198ee9748d42",
+    "FT1-dev.md": "9b49b7af1e017120fe94306f6060d271493d7a82527a53dea63978728b0bd521",
+    "FT1-training.md": "54c225fcf8467f84261c530cff7100e63396324deda2277b32322b388150b04e",
+    "train4.json": "3ef37a1fa98b38a549891314623de82bbcdc0974ea1b1c2630cb34e95923515f"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "interface-r1-w0": 1
+  },
+  "finished": "2026-12-26T06:32:53.888566+00:00",
+  "wall_s": 18.244641280034557,
+  "leases": [
+    {
+      "worker": "interface-r1-w0",
+      "kind": "lock",
+      "at": "2026-12-26T06:32:43.976354+00:00",
+      "gpu": 6,
+      "uuid": "GPU-a9d2ded0-cd95-857b-0862-6bf1f82d96fd",
+      "before": {
+        "uuid": "GPU-a9d2ded0-cd95-857b-0862-6bf1f82d96fd",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-a9d2ded0-cd95-857b-0862-6bf1f82d96fd",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "interface-r1-w0",
+      "kind": "release",
+      "at": "2026-12-26T06:32:53.883366+00:00",
+      "gpu": 6,
+      "code": 1,
+      "seconds": 9.907,
+      "peak_MiB": 819
+    }
+  ]
+}
