@@ -60,7 +60,7 @@ def profile(seed):
         tests[kind]=benchmark(lambda:head(kind).cuda(),objective(m,tr,stage,event),samples,LR[stage],warm=4,reps=12)
         print("PROFILE",kind,tests[kind]["selected"],tests[kind]["speedup"],flush=True)
     # Check both observation origins and ensure the frozen training targets are identical.
-    z,aligned=data_for(m,restored("D",seed)[0],"dev",1,True)
+    z,aligned=data_for(m,restored("D",seed)[0][0],"dev",1,True)
     assert all(torch.equal(v,z[k]) for k,v in dev.items() if k!="z")
     delta=(dev["z"].float()-z["z"].float()).abs().mean()
     assert delta>0 and torch.isfinite(delta)
@@ -117,7 +117,7 @@ def train(code,seed):
     matched=code=="F"
     a="D" if matched else code
     assert a in ("D","R")
-    config=C.utc_job("bench","benchZ",42)
+    config=C.utc_job("bench-r1","benchZ",42)
     assert config["status"]=="PASS"
     t=C.now()
     m=attach(C.Mesh())
