@@ -1,0 +1,72 @@
+{
+  "status": "proposal_only",
+  "training_started": false,
+  "unit": "P3.1",
+  "source": {
+    "architecture_notes": "7e16df5e79b3988d87b0ef78e49edf54070f9c20",
+    "p2_release": "62e70a16989d67ed00aaa1fecf8e6f88dc7f5f98",
+    "source_document_sha256": "7e4b0a7efa738cee05335b65c565ca209b9a27c5c718b091475b27290812da9c"
+  },
+  "grid": {
+    "side": 40, "block_side": 4, "cutoff": 2.6,
+    "raw_bonds": 15130, "internal": 8200, "across": 6930,
+    "region_pairs": 342, "candidate_blocks": 36, "candidate_bonds": 2952,
+    "region_tokens": 100, "input_channels": 50, "hidden_channels": 96
+  },
+  "frame": {
+    "dt": 0.12, "micro_dt": 0.03, "steps_per_frame": 4,
+    "raw_indices_inclusive": [0,64], "observed_tokens": 16,
+    "first_history_lag": 4, "prediction_steps": 16,
+    "train_origin_inclusive": [19,48], "eval_origins": [24,30,36,42,48],
+    "horizons": [1,4,8,16], "temporal_train_mask": "causal",
+    "rollout_truth_inputs_after_origin": [], "frozen_fields_after_origin": ["pooled32","physical_adjacency"]
+  },
+  "data": {
+    "fit_half_open": [0,608], "reserved_policy_half_open": [608,716],
+    "validation_half_open": [716,793], "calibration_half_open": [793,870],
+    "prior_test_reference_only_half_open": [870,1024],
+    "confirmatory_panel": {
+      "status": "not_generated", "families": 256, "per_loading_mode": 64,
+      "planned_material_seed_half_open": [930000,930256], "planned_schedule_seed": 2026122619,
+      "heterogeneity": 0.25, "bootstrap_unit": "scene_family"
+    }
+  },
+  "arms": [
+    {"id":"AP","train":false,"context":"frozen_p2","history":"none","added_params":0},
+    {"id":"F","train":true,"context":"initial","history":"mlp","width":384,"added_params":74208},
+    {"id":"R","train":true,"context":"refresh","history":"mlp","width":384,"added_params":74208},
+    {"id":"D","train":true,"context":"refresh","history":"lag_diff","lags":[1,4,15],"width":152,"added_params":73208},
+    {"id":"G","train":true,"context":"refresh","history":"gru","width":104,"added_params":73104},
+    {"id":"T","train":true,"context":"refresh","history":"causal_transformer","layers":1,"heads":4,"ffn":192,"added_params":74784}
+  ],
+  "controls": {
+    "paired_seeds": [42,43,44,45,46],
+    "baseline_trainable_params": 130195,
+    "trainable_parameter_spread_max": 0.05,
+    "training_epochs": 48, "eval_period": 4,
+    "effective_batch": 608, "microbatch_candidates": [38,76,152,304,608],
+    "optimizer": "AdamW", "initial_lr": 0.002, "weight_decay": 0.0001, "clip_norm": 2,
+    "loss": "P2_AP_16step_plus_same_origin_auxiliary",
+    "test_competitor": "choose_one_by_mean_dev_H16_before_test",
+    "eligible_baselines": ["AP","F","R","D","G"],
+    "inference_batch_sizes": [1,32], "bootstrap_resamples": 10000, "bootstrap_seed": 2026122620,
+    "observed_prefix_shuffle_seed": 2026122621,
+    "pilot": {"fit_scenes": 64, "dev_scenes": 16, "epochs": 2, "allow_test": false}
+  },
+  "proposed_T_promotion": {
+    "primary": "h16_mean_region_euclidean_error",
+    "minimum_relative_reduction": 0.05,
+    "upper_95_percent_limit_of_paired_delta_below": 0,
+    "minimum_winning_seeds": 4,
+    "max_h8_relative_increase": 0.02,
+    "max_h16_velocity_relative_increase": 0.02,
+    "max_h16_p95_relative_increase": 0.05,
+    "max_center_velocity_absolute": 0.000001,
+    "maximum_nonfinite_rollouts": 0,
+    "max_batch32_latency_ratio": 1.5,
+    "max_batch32_memory_ratio": 1.5,
+    "history_negative_controls": ["prefix_truncate","prefix_permute_content_keep_clocks","time_only"],
+    "if_failed": "retain_best_non_T_and_test_topology_independently"
+  },
+  "scope": {"launch_jobs": false,"external_llm_vlm_calls": 0, "preserve_P2_and_prior_protocols":true}
+}
