@@ -1,0 +1,78 @@
+{
+  "job": "generate_15",
+  "worker": "test-data-w4",
+  "slot": 7,
+  "elapsed": 9.096640662988648,
+  "peak_MiB": 719.654296875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "group": "test",
+    "offset": 256,
+    "at": "2026-12-26T03:44:53.046875+00:00",
+    "files": [
+      {
+        "name": "test_0256.pt",
+        "sha": "db8b14e3a1c278190d0be75173e0cdd677295cee51ee7177ca7c392d14bf39d1",
+        "size": 406763647
+      },
+      {
+        "name": "test_0272.pt",
+        "sha": "b58b23520fea4d8119a9c144aee06677dc5eac99fb1ff653583952135a3b414e",
+        "size": 406763647
+      },
+      {
+        "name": "test_0288.pt",
+        "sha": "61907d07595296856e4df414c7f6aa7318917d239caf91064cfd6286a914d1ee",
+        "size": 406763647
+      },
+      {
+        "name": "test_0304.pt",
+        "sha": "b710398e3fe76ca3e22bdaadfd4512562d9ec25b656b8d55900f60e49d1d155b",
+        "size": 406763647
+      }
+    ],
+    "samples": [
+      {
+        "batch": 16,
+        "compute_s": 0.4429149499628693,
+        "cuda_ms": 442.7752380371094,
+        "transfer_s": 0.007254362106323242,
+        "buffer_s": 0.1381451499182731
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.16363630606792867,
+        "cuda_ms": 163.56442260742188,
+        "transfer_s": 0.007226992165669799,
+        "buffer_s": 0.13392445701174438
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.15915795299224555,
+        "cuda_ms": 159.09129333496094,
+        "transfer_s": 0.007646047975867987,
+        "buffer_s": 1.5624798834323883e-05
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.1637678910046816,
+        "cuda_ms": 163.5828094482422,
+        "transfer_s": 0.007197460159659386,
+        "buffer_s": 1.4690915122628212e-05
+      }
+    ],
+    "paired_copy": [],
+    "modes": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "seconds": 5.060962442075834,
+    "rate": 12.64581603449904,
+    "steady_compute_rate": 98.65132335838678,
+    "peak_mib": 719.654296875
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "job": "generate_14",
+  "worker": "test-data-w2",
+  "slot": 6,
+  "elapsed": 13.056746443035081,
+  "peak_MiB": 719.654296875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "group": "test",
+    "offset": 192,
+    "at": "2026-12-26T03:44:53.034487+00:00",
+    "files": [
+      {
+        "name": "test_0192.pt",
+        "sha": "43b541f808ec095a0e7168b173311cab3f7e079da6b581d09c980a9d305f36b6",
+        "size": 406763647
+      },
+      {
+        "name": "test_0208.pt",
+        "sha": "6d7c116ec81464ecb5de3ce06fa49bb816d367ad3e74960a5e8c63e72cfffa21",
+        "size": 406763647
+      },
+      {
+        "name": "test_0224.pt",
+        "sha": "c91440673942923002397becf5f6463dcaaecddc14904c9e99e5752364b1af58",
+        "size": 406763647
+      },
+      {
+        "name": "test_0240.pt",
+        "sha": "7ed27789d4fdb8056e5901cedfae283fe38c8525c2b79556df84a38525fd6370",
+        "size": 406763647
+      }
+    ],
+    "samples": [
+      {
+        "batch": 16,
+        "compute_s": 0.38820913690142334,
+        "cuda_ms": 388.0830993652344,
+        "transfer_s": 0.007179704029113054,
+        "buffer_s": 0.1367630308959633
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.11680501699447632,
+        "cuda_ms": 116.7325439453125,
+        "transfer_s": 0.007167378906160593,
+        "buffer_s": 0.13891980308108032
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.11232957593165338,
+        "cuda_ms": 112.27295684814453,
+        "transfer_s": 0.007251462899148464,
+        "buffer_s": 9.598908945918083e-06
+      },
+      {
+        "batch": 16,
+        "compute_s": 0.1162578808143735,
+        "cuda_ms": 116.19055938720703,
+        "transfer_s": 0.007215606048703194,
+        "buffer_s": 1.0018004104495049e-05
+      }
+    ],
+    "paired_copy": [],
+    "modes": [
+      19,
+      16,
+      15,
+      14
+    ],
+    "seconds": 6.756253749132156,
+    "rate": 9.472705196755054,
+    "steady_compute_rate": 138.97233914848672,
+    "peak_mib": 719.654296875
+  }
+}
