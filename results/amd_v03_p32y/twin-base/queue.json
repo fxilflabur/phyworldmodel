@@ -1,0 +1,71 @@
+{
+  "phase": "twin-base",
+  "registered": "2026-12-26T04:11:39.817994+00:00",
+  "eligible": [
+    0,
+    3,
+    4
+  ],
+  "jobs": [
+    {
+      "name": "twins_0",
+      "arm": "twins",
+      "seed": 0,
+      "est": 15,
+      "status": "done",
+      "worker": "twin-base-w0",
+      "slot": 0,
+      "started": "2026-12-26T04:12:09.664760+00:00",
+      "seconds": 7.060069733997807,
+      "peak_MiB": 386.7294921875,
+      "finished": "2026-12-26T04:12:16.730071+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "downstream.py": "e1d15974a70b091265294aa1c9e98db997e7cb368a47a0f28acc0edea20185c0",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "twins.py": "c46b499d257356a28bbe708438d505b8bc06263bd414ef2079aec88c19ccdd15",
+    "P32Y-design.md": "310b4dbe3e9f17b4422311cec4e1a8648bd3c2667e816923a8d9e427cc1d5b72",
+    "attention.json": "9ae206ad3cc3ee6d5cb0f81fb3dc9fa31afb7a435e5456cf8bc3caeea87f30a7"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "twin-base-w0": 0
+  },
+  "finished": "2026-12-26T04:12:17.606626+00:00",
+  "wall_s": 8.398191689047962,
+  "leases": [
+    {
+      "worker": "twin-base-w0",
+      "kind": "lock",
+      "at": "2026-12-26T04:12:09.635092+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "twin-base-w0",
+      "kind": "release",
+      "at": "2026-12-26T04:12:17.601253+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 7.9662,
+      "peak_MiB": 1031
+    }
+  ]
+}

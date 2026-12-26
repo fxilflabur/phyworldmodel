@@ -1,0 +1,163 @@
+{
+  "phase": "twin-rest",
+  "registered": "2026-12-26T04:13:06.076285+00:00",
+  "eligible": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "twins_1",
+      "arm": "twins",
+      "seed": 1,
+      "est": 7,
+      "status": "done",
+      "worker": "twin-rest-w2",
+      "slot": 0,
+      "started": "2026-12-26T04:13:21.886748+00:00",
+      "seconds": 10.897680582012981,
+      "peak_MiB": 386.7294921875,
+      "finished": "2026-12-26T04:13:32.789839+00:00"
+    },
+    {
+      "name": "twins_2",
+      "arm": "twins",
+      "seed": 2,
+      "est": 7,
+      "status": "done",
+      "worker": "twin-rest-w0",
+      "slot": 1,
+      "started": "2026-12-26T04:13:21.909445+00:00",
+      "seconds": 10.979102805024013,
+      "peak_MiB": 386.7294921875,
+      "finished": "2026-12-26T04:13:32.893639+00:00"
+    },
+    {
+      "name": "twins_3",
+      "arm": "twins",
+      "seed": 3,
+      "est": 7,
+      "status": "done",
+      "worker": "twin-rest-w1",
+      "slot": 3,
+      "started": "2026-12-26T04:13:25.641524+00:00",
+      "seconds": 7.419696789933369,
+      "peak_MiB": 386.7294921875,
+      "finished": "2026-12-26T04:13:33.066322+00:00"
+    }
+  ],
+  "workers": 3,
+  "sources": {
+    "downstream.py": "e1d15974a70b091265294aa1c9e98db997e7cb368a47a0f28acc0edea20185c0",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "twins.py": "c46b499d257356a28bbe708438d505b8bc06263bd414ef2079aec88c19ccdd15",
+    "P32Y-design.md": "310b4dbe3e9f17b4422311cec4e1a8648bd3c2667e816923a8d9e427cc1d5b72",
+    "attention.json": "9ae206ad3cc3ee6d5cb0f81fb3dc9fa31afb7a435e5456cf8bc3caeea87f30a7"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "twin-rest-w0": 0,
+    "twin-rest-w1": 0,
+    "twin-rest-w2": 0
+  },
+  "finished": "2026-12-26T04:13:37.885219+00:00",
+  "wall_s": 20.509890706976876,
+  "leases": [
+    {
+      "worker": "twin-rest-w0",
+      "kind": "lock",
+      "at": "2026-12-26T04:13:21.878596+00:00",
+      "gpu": 1,
+      "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+      "before": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "twin-rest-w0",
+      "kind": "release",
+      "at": "2026-12-26T04:13:33.748011+00:00",
+      "gpu": 1,
+      "code": 0,
+      "seconds": 11.8694,
+      "peak_MiB": 1031
+    },
+    {
+      "worker": "twin-rest-w1",
+      "kind": "lock",
+      "at": "2026-12-26T04:13:25.609200+00:00",
+      "gpu": 3,
+      "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+      "before": {
+        "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "twin-rest-w1",
+      "kind": "release",
+      "at": "2026-12-26T04:13:37.879941+00:00",
+      "gpu": 3,
+      "code": 0,
+      "seconds": 12.2708,
+      "peak_MiB": 1031
+    },
+    {
+      "worker": "twin-rest-w2",
+      "kind": "lock",
+      "at": "2026-12-26T04:13:21.855637+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 3,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "twin-rest-w2",
+      "kind": "release",
+      "at": "2026-12-26T04:13:33.596124+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 11.7405,
+      "peak_MiB": 1031
+    }
+  ]
+}
