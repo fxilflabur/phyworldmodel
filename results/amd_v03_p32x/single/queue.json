@@ -1,0 +1,80 @@
+{
+  "phase": "single",
+  "registered": "2026-12-26T04:05:05.435221+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "baseline_42",
+      "arm": "baseline",
+      "seed": 42,
+      "est": 13,
+      "status": "done",
+      "worker": "single-w0",
+      "slot": 0,
+      "started": "2026-12-26T04:05:30.656271+00:00",
+      "seconds": 14.832111943978816,
+      "peak_MiB": 5615.40185546875,
+      "finished": "2026-12-26T04:05:45.489192+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "datax.py": "0e618c04d91c62e1d728855764328b857fd756a02645424fee0b7c7a928b5d99",
+    "downstream.py": "b447222536cf884ea6ed48475eee6970693eb15862e2af1804d3b3484529e70c",
+    "inspectx.py": "5a65100a0ad845797fc4b5b20d16eb1a65bece0ab16979d8ec6d2120a5fb0540",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "lockx.py": "9c9e9dd8fecad05468bfe5db34d832e0c1b66cd5e4d6657b8061ce65d8027132",
+    "measurex.py": "99633d862ad2114882922ec24f416fad0556791ca43d72804dd8b69c3ba11b9b",
+    "rollx.py": "83f7d51a8941fdfb93ec939b89941d56ca52b9ea274ef62ae1834758e82cb49e",
+    "PROTOCOL-v0.3-P32X.md": "fcb49d32a0bbbe8a7270a347b93c7fee08cd07c278d4c00e5412036bb62bebe5",
+    "attention.json": "9ae206ad3cc3ee6d5cb0f81fb3dc9fa31afb7a435e5456cf8bc3caeea87f30a7"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "single-w0": 0
+  },
+  "finished": "2026-12-26T04:05:49.968727+00:00",
+  "wall_s": 33.43858085991815,
+  "leases": [
+    {
+      "worker": "single-w0",
+      "kind": "lock",
+      "at": "2026-12-26T04:05:30.623816+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 1,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "single-w0",
+      "kind": "release",
+      "at": "2026-12-26T04:05:49.963673+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 19.3399,
+      "peak_MiB": 6685
+    }
+  ]
+}
