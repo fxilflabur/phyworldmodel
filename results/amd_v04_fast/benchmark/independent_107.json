@@ -1,0 +1,464 @@
+{
+  "job": "independent_107",
+  "worker": "benchmark-w2",
+  "slot": 7,
+  "elapsed": 41.38337237294763,
+  "peak_MiB": 3173.7666015625,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "seed": 107,
+    "work_units": 774,
+    "scored_steps": 119196,
+    "groups": [
+      {
+        "seed": 107,
+        "offset": 0,
+        "size": 64,
+        "origin": 19,
+        "limit": 1.6,
+        "order": [
+          "old",
+          "standard",
+          "fast"
+        ],
+        "equality": {
+          "all": true,
+          "fields": {
+            "x": true,
+            "v": true,
+            "first": true,
+            "cum": true,
+            "residual": true,
+            "violations": true
+          },
+          "max_x": 0.0,
+          "max_v": 0.0,
+          "changed_first": 0,
+          "changed_live": 0
+        },
+        "perf": {
+          "old": {
+            "seconds": 1.5595033571589738,
+            "gpu_ms": 1559.4232177734375,
+            "peak": 2457.14697265625,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              8.46973549073482e-08,
+              3.331369313741561e-08,
+              8.569006837433335e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 7.548835128545761e-06
+          },
+          "standard": {
+            "seconds": 2.9562285379506648,
+            "gpu_ms": 2956.166015625,
+            "peak": 3173.9853515625,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              9.775546772061716e-08,
+              5.0292495501480516e-08,
+              9.711558668357156e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.18466334510594606
+          },
+          "fast": {
+            "seconds": 2.1611757010687143,
+            "gpu_ms": 2161.1015625,
+            "peak": 3173.9853515625,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              9.775546772061716e-08,
+              5.0292495501480516e-08,
+              9.711558668357156e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.2085576020181179
+          }
+        }
+      },
+      {
+        "seed": 107,
+        "offset": 0,
+        "size": 64,
+        "origin": 32,
+        "limit": 2.8,
+        "order": [
+          "old",
+          "fast",
+          "standard"
+        ],
+        "equality": {
+          "all": true,
+          "fields": {
+            "x": true,
+            "v": true,
+            "first": true,
+            "cum": true,
+            "residual": true,
+            "violations": true
+          },
+          "max_x": 0.0,
+          "max_v": 0.0,
+          "changed_first": 0,
+          "changed_live": 0
+        },
+        "perf": {
+          "old": {
+            "seconds": 0.9556441861204803,
+            "gpu_ms": 955.5733642578125,
+            "peak": 1436.736328125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              6.37697183947239e-08,
+              3.034706352877947e-08,
+              4.885174931246183e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 6.5481290221214294e-06
+          },
+          "fast": {
+            "seconds": 1.5537419351749122,
+            "gpu_ms": 1553.6939697265625,
+            "peak": 3173.9853515625,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              7.002272184308822e-08,
+              3.422255900886739e-08,
+              5.760082633088359e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.14066083496436477
+          },
+          "standard": {
+            "seconds": 2.119026441127062,
+            "gpu_ms": 2118.947998046875,
+            "peak": 3173.9853515625,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              7.002272184308822e-08,
+              3.422255900886739e-08,
+              5.760082633088359e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.13666921202093363
+          }
+        }
+      },
+      {
+        "seed": 107,
+        "offset": 0,
+        "size": 1,
+        "origin": 19,
+        "limit": 1.6,
+        "order": [
+          "old",
+          "standard",
+          "fast"
+        ],
+        "equality": {
+          "all": true,
+          "fields": {
+            "x": true,
+            "v": true,
+            "first": true,
+            "cum": true,
+            "residual": true,
+            "violations": true
+          },
+          "max_x": 0.0,
+          "max_v": 0.0,
+          "changed_first": 0,
+          "changed_live": 0
+        },
+        "perf": {
+          "old": {
+            "seconds": 1.103886870900169,
+            "gpu_ms": 1103.81689453125,
+            "peak": 225.08935546875,
+            "n": 1,
+            "steps": 180,
+            "residual": [
+              4.385550411711847e-08,
+              1.8898630216312995e-08,
+              2.553826705664619e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 7.175840437412262e-06
+          },
+          "standard": {
+            "seconds": 1.0256236249115318,
+            "gpu_ms": 1025.5732421875,
+            "peak": 235.77490234375,
+            "n": 1,
+            "steps": 180,
+            "residual": [
+              4.526759767031763e-08,
+              2.430813417220179e-08,
+              4.505185113856669e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.004899146966636181
+          },
+          "fast": {
+            "seconds": 0.9696994519326836,
+            "gpu_ms": 969.645263671875,
+            "peak": 235.77490234375,
+            "n": 1,
+            "steps": 180,
+            "residual": [
+              4.526759767031763e-08,
+              2.430813417220179e-08,
+              4.505185113856669e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.0047238729894161224
+          }
+        }
+      },
+      {
+        "seed": 107,
+        "offset": 0,
+        "size": 1,
+        "origin": 32,
+        "limit": 2.8,
+        "order": [
+          "old",
+          "fast",
+          "standard"
+        ],
+        "equality": {
+          "all": true,
+          "fields": {
+            "x": true,
+            "v": true,
+            "first": true,
+            "cum": true,
+            "residual": true,
+            "violations": true
+          },
+          "max_x": 0.0,
+          "max_v": 0.0,
+          "changed_first": 0,
+          "changed_live": 0
+        },
+        "perf": {
+          "old": {
+            "seconds": 0.6354922179598361,
+            "gpu_ms": 635.4346923828125,
+            "peak": 209.14453125,
+            "n": 1,
+            "steps": 128,
+            "residual": [
+              4.196627045871537e-08,
+              1.8477388508131298e-08,
+              1.8616075347921424e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 1.1262018233537674e-05
+          },
+          "fast": {
+            "seconds": 0.6960462320130318,
+            "gpu_ms": 696.0064697265625,
+            "peak": 235.77490234375,
+            "n": 1,
+            "steps": 128,
+            "residual": [
+              2.6510337036711462e-08,
+              1.030299490167863e-08,
+              2.536135523811822e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.0037642400711774826
+          },
+          "standard": {
+            "seconds": 0.7351206908933818,
+            "gpu_ms": 735.0715942382812,
+            "peak": 235.77490234375,
+            "n": 1,
+            "steps": 128,
+            "residual": [
+              2.6510337036711462e-08,
+              1.030299490167863e-08,
+              2.536135523811822e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.0036311279982328415
+          }
+        }
+      },
+      {
+        "seed": 107,
+        "offset": 64,
+        "size": 64,
+        "origin": 19,
+        "limit": 1.6,
+        "order": [
+          "standard",
+          "fast",
+          "old"
+        ],
+        "equality": {
+          "all": true,
+          "fields": {
+            "x": true,
+            "v": true,
+            "first": true,
+            "cum": true,
+            "residual": true,
+            "violations": true
+          },
+          "max_x": 0.0,
+          "max_v": 0.0,
+          "changed_first": 0,
+          "changed_live": 0
+        },
+        "perf": {
+          "standard": {
+            "seconds": 2.9577274171169847,
+            "gpu_ms": 2957.659912109375,
+            "peak": 3173.7666015625,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              8.693778141832809e-08,
+              3.980307994311261e-08,
+              1.0530567529087875e-08
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.1885813381522894
+          },
+          "fast": {
+            "seconds": 2.1634228269103914,
+            "gpu_ms": 2163.3115234375,
+            "peak": 3174.6611328125,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              8.693778141832809e-08,
+              3.980307994311261e-08,
+              1.0530567529087875e-08
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.18362427409738302
+          },
+          "old": {
+            "seconds": 1.5610470208339393,
+            "gpu_ms": 1560.9871826171875,
+            "peak": 2456.06689453125,
+            "n": 64,
+            "steps": 180,
+            "residual": [
+              8.780730809121451e-08,
+              3.1952840373605795e-08,
+              8.36664071357518e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 6.783986464142799e-06
+          }
+        }
+      },
+      {
+        "seed": 107,
+        "offset": 64,
+        "size": 64,
+        "origin": 32,
+        "limit": 2.8,
+        "order": [
+          "fast",
+          "old",
+          "standard"
+        ],
+        "equality": {
+          "all": true,
+          "fields": {
+            "x": true,
+            "v": true,
+            "first": true,
+            "cum": true,
+            "residual": true,
+            "violations": true
+          },
+          "max_x": 0.0,
+          "max_v": 0.0,
+          "changed_first": 0,
+          "changed_live": 0
+        },
+        "perf": {
+          "fast": {
+            "seconds": 1.5538248631637543,
+            "gpu_ms": 1553.73974609375,
+            "peak": 3173.7666015625,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              8.205160639818132e-08,
+              3.222373834432801e-08,
+              1.0099290292941987e-08
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.1375943459570408
+          },
+          "old": {
+            "seconds": 0.9541975161992013,
+            "gpu_ms": 954.13818359375,
+            "peak": 1436.517578125,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              7.157566983551078e-08,
+              2.917655272938191e-08,
+              3.960044736572854e-09
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 6.026122719049454e-06
+          },
+          "standard": {
+            "seconds": 2.1205767279025167,
+            "gpu_ms": 2120.517578125,
+            "peak": 3173.7666015625,
+            "n": 64,
+            "steps": 128,
+            "residual": [
+              8.205160639818132e-08,
+              3.222373834432801e-08,
+              1.0099290292941987e-08
+            ],
+            "violations": 0,
+            "finite": true,
+            "transfer_s": 0.13245068513788283
+          }
+        }
+      }
+    ],
+    "warm_s": 2.454181225039065,
+    "seconds": 33.002560100052506,
+    "identical": true
+  }
+}

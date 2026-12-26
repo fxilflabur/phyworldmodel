@@ -1,0 +1,76 @@
+{
+  "phase": "dev",
+  "registered": "2026-12-26T07:33:29.897063+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "devMem_101",
+      "arm": "devMem",
+      "seed": 101,
+      "est": 46,
+      "status": "done",
+      "worker": "dev-w0",
+      "slot": 0,
+      "started": "2026-12-26T07:34:01.833744+00:00",
+      "seconds": 34.577004665043205,
+      "peak_MiB": 3157.4931640625,
+      "finished": "2026-12-26T07:34:36.412002+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "chunked.py": "5c70be408bfb5cb087853e8845a4cbd05fd875145f09c1047aeda475b85a3e12",
+    "downstream.py": "2e24f12209302f208387788372c9eacf66db3d4f474cfc186fa5909ef2af3537",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "memory4.py": "7ff5872a4a4c4089a2fa902cb4f6e23a491187fa06c119368334af2c235d515a",
+    "FT4M-protocol.md": "a9381f994e3e6017394dc3a69162d9af871ae0082fdd3fa93bfd2dc83c8316a0"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "dev-w0": 0
+  },
+  "finished": "2026-12-26T07:34:40.800392+00:00",
+  "wall_s": 50.96887840004638,
+  "leases": [
+    {
+      "worker": "dev-w0",
+      "kind": "lock",
+      "at": "2026-12-26T07:34:01.799655+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "dev-w0",
+      "kind": "release",
+      "at": "2026-12-26T07:34:40.795942+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 38.9963,
+      "peak_MiB": 6019
+    }
+  ]
+}
