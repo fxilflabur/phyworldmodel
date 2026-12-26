@@ -8,7 +8,7 @@ import core32 as C
 from engine32 import forecast,Mode,user_inputs,Ridge
 from fit32 import restore
 from heads32 import init_static,local_support,dynamic,hazard_input
-from regions32 import prior_obs,init_history,program
+from regions32 import program
 
 SCALES=(.5,.75,1.,1.5,2.)
 THRESHOLDS=(.25,.40,.55,.70,.85)
@@ -213,7 +213,7 @@ def oracle_dev(m,nets,settings,sol):
 
 @torch.no_grad()
 def tune(arm,seed):
-    assert C.utc_job("invariant","invariant",42)["status"]=="PASS"
+    assert C.utc_job("invariant-r1","invariant",42)["status"]=="PASS"
     tick=C.now()
     m=C.Mesh()
     nets=restore(arm,seed)

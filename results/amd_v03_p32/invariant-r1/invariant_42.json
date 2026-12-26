@@ -1,0 +1,48 @@
+{
+  "job": "invariant_42",
+  "worker": "invariant-r1-w0",
+  "slot": 0,
+  "elapsed": 5.870863918913528,
+  "peak_MiB": 359.927734375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "assertions": [
+      {
+        "arm": "R",
+        "ledger_disagreements": 29926,
+        "shadow_gap": 2.86102294921875e-06,
+        "future_gap": 2.86102294921875e-06,
+        "same_first_step": 1.9073486328125e-06,
+        "after_break_gap": 0.00984954833984375,
+        "inactive_second_force": 0.0,
+        "changed_k": 0.022683270275592804,
+        "changed_event": 3.453282594680786
+      },
+      {
+        "arm": "D",
+        "ledger_disagreements": 29926,
+        "shadow_gap": 3.814697265625e-06,
+        "future_gap": 3.814697265625e-06,
+        "same_first_step": 9.5367431640625e-07,
+        "after_break_gap": 0.009889602661132812,
+        "inactive_second_force": 0.0,
+        "changed_k": 0.033499326556921005,
+        "changed_event": 2.7120072841644287
+      },
+      {
+        "arm": "T",
+        "ledger_disagreements": 29926,
+        "shadow_gap": 3.814697265625e-06,
+        "future_gap": 3.814697265625e-06,
+        "same_first_step": 1.9073486328125e-06,
+        "after_break_gap": 0.009853363037109375,
+        "inactive_second_force": 0.0,
+        "changed_k": 0.02779805287718773,
+        "changed_event": 4.056342124938965
+      }
+    ],
+    "status": "PASS"
+  }
+}
