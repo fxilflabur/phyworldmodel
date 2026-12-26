@@ -1,0 +1,77 @@
+{
+  "phase": "baseline",
+  "registered": "2026-12-26T04:55:41.917989+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "chain_101",
+      "arm": "chain",
+      "seed": 101,
+      "est": 175,
+      "status": "done",
+      "worker": "baseline-w0",
+      "slot": 0,
+      "started": "2026-12-26T04:56:08.931257+00:00",
+      "seconds": 149.1906984199304,
+      "peak_MiB": 4520.296875,
+      "finished": "2026-12-26T04:58:38.122923+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "chainr.py": "d19fbe2dec1b191a25383c4f4f3cb0e6578e41903773fd1bcb8c73a7e6101a47",
+    "downstream.py": "09386a588f0c5d325ff1d373f833f8b304b847a12aa190153217f3e9f0f4f704",
+    "inputs_r.py": "7894ae178721e0eb9e275a7a697cab1387d0a1a1d40a7cf8dd50675650cb9870",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "PROTOCOL-v0.3-P33R.md": "dfcf3ea092f1c48da2228abd06a4ce58e02e3e8e638e593988845282c23f4f9a",
+    "attention.json": "9ae206ad3cc3ee6d5cb0f81fb3dc9fa31afb7a435e5456cf8bc3caeea87f30a7"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "baseline-w0": 0
+  },
+  "finished": "2026-12-26T04:58:41.405035+00:00",
+  "wall_s": 168.43008728791028,
+  "leases": [
+    {
+      "worker": "baseline-w0",
+      "kind": "lock",
+      "at": "2026-12-26T04:56:08.898993+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "baseline-w0",
+      "kind": "release",
+      "at": "2026-12-26T04:58:41.400184+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 152.5012,
+      "peak_MiB": 8667
+    }
+  ]
+}
