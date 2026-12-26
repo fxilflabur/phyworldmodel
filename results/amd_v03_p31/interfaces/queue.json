@@ -1,0 +1,77 @@
+{
+  "phase": "interfaces",
+  "registered": "2026-12-26T02:31:34.622062+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "wiring_42",
+      "arm": "wiring",
+      "seed": 42,
+      "est": 1,
+      "status": "failed",
+      "worker": "interfaces-w0",
+      "slot": 0,
+      "started": "2026-12-26T02:32:02.018926+00:00",
+      "seconds": 4.23247842094861,
+      "error": "AssertionError",
+      "finished": "2026-12-26T02:32:06.252541+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "checks31.py": "da93904651aadf19a961b0b07383126cad0a930ff4f908abcfbceaa4e86e5edc",
+    "downstream.py": "bdd6d324b8bc3862d785ca7a73bbec0d5a3eeb83f7842c8da1f40e783fd5ac4e",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "model31.py": "3a395bc5511aa31bf65a6fd68dd082291f2989b7fb561fe7352b471d2a3a0ed1",
+    "P3-first-matrix.json": "f1b8767607e45c060680a4e6e43ce09712a569c0ac248c7219bc4d1445e7e35a",
+    "PROTOCOL-v0.3-P31.md": "65e8761cc0ccd2fbe467ec98f693fe20f2ddd7106cbd1f0c584f7486179c1619"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "interfaces-w0": 1
+  },
+  "finished": "2026-12-26T02:32:12.771344+00:00",
+  "wall_s": 22.600570127135143,
+  "leases": [
+    {
+      "worker": "interfaces-w0",
+      "kind": "lock",
+      "at": "2026-12-26T02:32:01.989441+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "interfaces-w0",
+      "kind": "release",
+      "at": "2026-12-26T02:32:12.766144+00:00",
+      "gpu": 0,
+      "code": 1,
+      "seconds": 10.7767,
+      "peak_MiB": 843
+    }
+  ]
+}
