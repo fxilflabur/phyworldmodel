@@ -1,0 +1,92 @@
+{
+  "stage": "P3.3R",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116
+  ],
+  "n": 256,
+  "low": 64,
+  "seal": "4a30e78b3ed6fbd6da1e6ca5de1f5f5d6eb662111456e072ec00ecef67727a93",
+  "panel": "27dabb1aeb2cfcf16cb96b7eb87a18474f5ce9cb1602f998a99f105b4ea729ab",
+  "valid": {
+    "19": [
+      256,
+      256,
+      254,
+      256
+    ],
+    "32": [
+      168,
+      256,
+      254,
+      256
+    ]
+  },
+  "gates": [
+    {
+      "path": "risk19",
+      "control": "A019",
+      "delta": -0.00019587748781191294,
+      "relative": -0.00944880260985617,
+      "wins": 14,
+      "lo": -0.00031202401179761805,
+      "hi": -8.730726181873646e-05,
+      "position16": -4.382825238141736e-05,
+      "terminal_velocity": -0.013996716632732685,
+      "f1_change": -0.007928226419371298,
+      "low_fp": 0.0,
+      "time_ratio": 1.2175042384999542,
+      "memory_ratio": 0.9998045396878148,
+      "support": true,
+      "constraints": true,
+      "replicated": true
+    },
+    {
+      "path": "hybrid32",
+      "control": "A032",
+      "delta": -6.13570311145395e-05,
+      "relative": -0.005082041569259642,
+      "wins": 13,
+      "lo": -0.00012104804223582733,
+      "hi": -3.6811708046257384e-06,
+      "position16": -0.021455273132902637,
+      "terminal_velocity": -0.024664355073737102,
+      "f1_change": 0.0070755416715337915,
+      "low_fp": 0.0,
+      "time_ratio": 1.0136493979048682,
+      "memory_ratio": 0.7754309180280621,
+      "support": true,
+      "constraints": true,
+      "replicated": true
+    }
+  ],
+  "draws": 50000,
+  "rng": 2026123433,
+  "trajectories": 25600,
+  "substeps": 4075520,
+  "max_residual": {
+    "force": 1.0948719619818803e-07,
+    "torque": 4.872357450835807e-08,
+    "momentum": 1.5186175872372587e-08
+  },
+  "violations": 0,
+  "replicated": [
+    "risk19",
+    "hybrid32"
+  ],
+  "astra_calls": 0
+}
