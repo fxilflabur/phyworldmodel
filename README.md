@@ -1,10 +1,14 @@
 # phyworldmodel
 
-## P3 规划 · Transformer 接入物理推演
+## P3.0 / P3.1 · 2026-12-26
 
-[路线与首轮方案](docs/P3-Transformer路线与首轮方案.md) · [首轮实验矩阵](docs/P3-first-matrix.json) · [原始三种架构讨论](docs/Transformer驱动物元世界模型的三种架构.md)
+**P3.0 接口通过，P3.1 完成，保留历史差分 D。** 在 256 个新构型上，16 步位置误差为 D 0.00310675、时间 Transformer 0.00311008。读入历史比相同结构只看当前向量改善 0.77%，尚未达到替换 D 的 5% 门槛。下一步建议先验证断裂预测能否正确改变后续传力。P3.2 未启动。
 
-建议先在 100 个区域上验证时间记忆能否改善内部作用预测，再独立验证断键回写与动态传力。方案仍在评审，尚未启动 P3 训练。运行 `python -B tools/physon_amd/plans/check_p3.py` 可以在 CPU 上核对计划与 P2 证据。
+- [P3.1 验收、对照与决策](docs/P31-acceptance.md) · [P3.0 接口和单卡效率](docs/P30-interfaces.md) · [离线交互图表](docs/P31-review.html)（下载后在浏览器打开）
+- [执行协议](docs/PROTOCOL-v0.3-P31.md) · [复验命令](docs/P31-reproduction.md) · [机器裁决](results/amd_v03_p31/tables/summary.json) · [完整清单](results/amd_v03_p31/SHA256SUMS)
+- [原路线与方案](docs/P3-Transformer路线与首轮方案.md) · [原设计矩阵](docs/P3-first-matrix.json) · [原始三种架构讨论](docs/Transformer驱动物元世界模型的三种架构.md)
+
+原方案中的未启动说明记录了当时的设计阶段。当前状态以验收报告为准。
 
 ## Physon-AMD v0.3 · 2026-12-26
 
