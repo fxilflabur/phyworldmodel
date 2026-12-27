@@ -11,4 +11,8 @@ def execute(arm,seed,graph):
     if arm=="fast":
         from variant import test
         return test(seed)
+    if arm in ("dev","confirm","demo"):
+        from score import score,demo
+        if arm=="demo":return demo(seed)
+        return score(seed,dev=arm=="dev")
     raise ValueError(arm)
