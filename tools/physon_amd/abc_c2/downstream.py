@@ -36,4 +36,8 @@ def execute(arm,seed,graph):
     if arm in ("fit","speed"):
         from learn import fit,speed
         return (speed if arm=="speed" else fit)(seed)
+    if arm in ("grid","cal","confirm"):
+        from scoring import sweep,run
+        if arm=="grid":return sweep(seed)
+        return run(seed,cal=arm=="cal")
     raise ValueError(arm)
