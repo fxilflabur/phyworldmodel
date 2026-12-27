@@ -12,6 +12,7 @@ from statistics17 import splits,contrast,decide,mean_stats,replacement
 W,S=[Path(os.environ[k]) for k in ("W","S")]
 R=W/"records"
 OUT=R/"tables"
+ROUNDING=[]
 SEAL="9135b80b9fb79a205abd8f061a069ba79c5dafff52e93ce8a22aebc2c2fa48f4"
 
 
@@ -121,7 +122,17 @@ def load(stage,panel):
                 old,new,lost=z.transpose(3,0,1,2)
                 np.testing.assert_allclose(lost.mean(-1),col("support_cost"),atol=1.e-7)
                 np.testing.assert_allclose((old+new).sum(-1)*.03,col("leakage"),atol=2.e-4,rtol=2.e-6)
-                np.testing.assert_allclose(lost[...,-1],col("lost255"),atol=1.e-5)
+                # Positive FP32 sums are reduced once as [B,T,E] and once as [B,E].
+                # Keep the original endpoint column for all decisions and preserve both values.
+                old=col("lost255")
+                endpoint=lost[...,-1]
+                gap=abs(endpoint-old)
+                ulps=gap/np.spacing(old.astype("float32")).astype(float)
+                np.testing.assert_allclose(endpoint,old,rtol=1.e-5,atol=1.e-5)  # same as locked metrics17.py
+                assert (ulps<=8).all() and not np.any((old==0.)!=(endpoint==0.))
+                ROUNDING.append(dict(path=k,n=int(old.size),outside_old=int((gap>1e-5+1e-7*abs(old)).sum()),
+                        delta=float(gap.max()),relative=float((gap/np.maximum(1.,abs(old))).max()),
+                        ulps=float(ulps.max()),above4=int((ulps>4).sum())))
                 np.testing.assert_allclose(old[...,-1]+new[...,-1],col("drag255"),rtol=1.e-5,atol=1.e-5)
                 assert max(abs(col(q)).max() for q in ("closure","kin_closure"))<=2.e-6
     return {a:(vs[a],curves[a],names[a],layout) for a in stages},timing,receipts,dict(
@@ -199,7 +210,7 @@ def export():
     for stage,(methods,curves,names,ids) in computed.items():
         for key,z in methods.items():
             save(stage,key,z,names,ids)
-    outputs.update(gates=gates,paired=scores,trajectory=traces,performance=costs,timing=timing)
+    outputs.update(reduction=ROUNDING,gates=gates,paired=scores,trajectory=traces,performance=costs,timing=timing)
     for k,v in outputs.items():
         write(k,v)
     for k,obj in (("summary",summary),("inventory",inv)):
