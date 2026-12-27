@@ -15,12 +15,28 @@ CONTROLS=("random","fixed","pre")+(("per_goal",) if JOINT else ())
 ARMS=("active","none","one","silent","wrong")+CONTROLS+(("material",) if JOINT else ())
 
 
+class Inference:
+    """Fix the matrix shape, including for serial execution. Padded rows never enter scoring."""
+    def __init__(self,net):
+        self.net=net
+
+    def __call__(self,g,s):
+        rows=[]
+        for x,y in zip(g.split(1024),s.split(1024)):
+            b=len(x)
+            if b<1024:
+                x=torch.nn.functional.pad(x,(0,0,0,1024-b))
+                y=torch.nn.functional.pad(y,(0,0,0,0,0,1024-b))
+            rows.append(tuple(v[:b] for v in self.net(x.contiguous(),y.contiguous())))
+        return tuple(torch.cat(block) for block in zip(*rows))
+
+
 def modules(seed,manifest):
     prior=parents() if JOINT else manifest
     world=fetch(World(),"world",seed,prior)
     probe=fetch(Probe(),"probe",seed,prior)
     plan=fetch(Probe(),"goal",seed,manifest,local=True) if JOINT else probe
-    return world,probe,plan
+    return Inference(world),probe,plan
 
 
 def measure(z,p,y):
@@ -142,7 +158,7 @@ def run(seed,cal=False):
 
 
 def calibration(path):
-    rows=list(details(path,LINE+"-cal"))
+    rows=list(details(path,LINE+"-cal2"))
     assert len(rows)==len(SEEDS)
     pair=np.mean([q["pair"] for q in rows],axis=0)
     fixed=int(pair.mean(0).argmin())
@@ -155,7 +171,7 @@ def calibration(path):
 
 
 def freeze():
-    for phase in ("prepare","pspeed","policy","cal"):list(details(RECORD,LINE+"-"+phase))
+    for phase in ("prepare","pspeed","policy","cal2"):list(details(RECORD,LINE+"-"+phase))
     manifest=files(True)
     receipt=read(RECORD/("receipt.json" if JOINT else "release.json"))
     assert receipt["weights"]==(inherited() if JOINT else manifest)
