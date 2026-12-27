@@ -1,5 +1,13 @@
 # phyworldmodel
 
+## Physon C5 · 三维强度后验与可恢复的双假设状态
+
+**常规概率评分改善，联合压力验收未过。** 相对等权先验，Brier 概率误差常规下降 37.45%，联合留出仅下降 1.02%。低幅同证据对与缺图回退均通过。已交接第 44 步物理状态和八份 Transformer 权重。
+
+[验收报告](docs/ABC-C5-results.md) · [交互结果](docs/ABC-C5-review.html) · [实验协议](docs/ABC-C5-protocol.md) · [复验与恢复](docs/ABC-C5-reproduction.md) · [独立裁决](results/abc_c5/decision.json)
+
+下方保留本分支起点的共享研究记录。
+
 ## Physon C4 · 多假设材料状态与跨几何预测
 
 **联合留出反力误差相对 C3 降低 71.26%，多假设独立验收未过。** 使用相同物理参考表的单值对照反力误差略低。四个主比较仅同分布概率评分一项通过，保留全部负结果和配对强度压力测试。
