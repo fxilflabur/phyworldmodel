@@ -1,0 +1,69 @@
+{
+  "job": "kit16_101",
+  "worker": "qa-w1",
+  "slot": 1,
+  "elapsed": 22.68649163702503,
+  "peak_MiB": 2600.30712890625,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "stage": 16,
+    "seed": 101,
+    "source": "dev",
+    "isolated": true,
+    "package": "b13b391628421069b3db5dce5f4df62b7513f5d4f0251efce9ed3ea7913451f8",
+    "script": "2cdc5c24bf3fd38bbb60c1294b0f86c4c18d7f8bdde352837f2bc36a0047babc",
+    "runner": "4765df2556ad67f4f861aef3fecd66adf52bfad94d652a973566c0e21ea981df",
+    "work_units": 384,
+    "fields": {
+      "estimate": {
+        "material": true,
+        "sd": true,
+        "prob": true,
+        "absent": true
+      },
+      "impact": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "contact": true,
+        "hit": true,
+        "impulse": true,
+        "energy": true,
+        "correction": true,
+        "work": true,
+        "jumps": true,
+        "residual": true,
+        "violations": true
+      },
+      "joint": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "contact": true,
+        "hit": true,
+        "impulse": true,
+        "energy": true,
+        "correction": true,
+        "work": true,
+        "jumps": true,
+        "residual": true,
+        "violations": true,
+        "local": true,
+        "quality": true
+      }
+    },
+    "examples": {
+      "ft16_prior_estimate.npz": "101882db3aa2768caac5b0bd81e547cd410b48ebe7276e1f4fffdca982f7bca2",
+      "ft16_prior.npz": "30c08254858925810b6420eb16ee78ff211a5e2a2a36c6e197e13b3912b2fbc8",
+      "ft16_A_estimate.npz": "7ba70c2df0559c729bc5932da08c2790934807eceb7a07a7514bb95f9f9f67b4",
+      "ft16_A_impact.npz": "f9c771dd9c7e3b820bd64f60993e55a9a04097b0c3525fbc73c60752bb1b4f7d",
+      "ft16_A_joint.npz": "197c0d2912a8e1f53159222e911ec4465324e69210434203ca62119a87d0478c",
+      "ft16_B_estimate.npz": "e80efcd733d5bd57e4956c79772e73edd8e7559ff08e405348969d3225160e41",
+      "ft16_B_impact.npz": "d3d8478551b560056a352d87d9934fce2bd893d0567f862373fafa8f28e26175",
+      "ft16_B_joint.npz": "e5d0913647dd94dfdec386ea983c964a4991ec3483dc3c62a9043cadf5c0858c"
+    },
+    "n": 64
+  }
+}

@@ -1,0 +1,34 @@
+Physon v0.4 · 逐物元更新、未见内核与连接支撑
+
+解压进入 physon-field。需要 Python 3.10+、PyTorch 和 NumPy。模型默认用 CPU 和训练种子 101，也可用 102 至 108。CUDA 模式在取得项目租用后使用。程序不覆盖同名输出。独立示例是标定合成数据，不能直接输入未知相机的自然视频。
+
+python -B field17.py --check
+python -B field17.py --stage ft15 --mode local --output tracked.npz
+python -B field17.py --stage ft15 --mode body --output centroids.npz
+python -B field17.py --stage estimate --twin A --output inferred_A.npz
+python -B field17.py --stage estimate --twin B --output inferred_B.npz
+python -B field17.py --stage impact --estimate inferred_A.npz --output next_A.npz
+python -B field17.py --stage joint --twin A --estimate inferred_A.npz --output tracked_A.npz
+python -B field17.py --stage ft17 --mode kv --output support.npz
+python -B field17.py --stage ft17 --mode LATCH --positions-only --output stopped.npz
+
+FT15 使用 sample/moving.npz 和 sample/tracking。整体、刚体、八分区、平滑、只记录、无动态历史、自身令牌、可见点、完整逐点更新对应 body、rigid、blocks、smooth、log、memoryless、point、visible、local。每个 camera_TTT.npz 的 rgb 为 B×3×192×192×3 uint8，depth 为 B×3×192×192 的 16 位整数，零表示不可用，比例为每格 2048。三台标定正交相机依照 base/model/rig13.py，表面标记只区分两物体。时间为第 8、20、32、44、56、68、80、96 子步。每四个子步记录一帧，41 个时点含起点。断键和接触时刻的单位均为子步，0 表示预存缺键，161 为未发生。
+
+FT16 的 A、B 共享同一个 sample/public.npz。质量统一 1.18，36 个内核位置在 shell 标记为 -1。每次低幅探测以同一初态独立启动，沿三轴施加的已知边界激励见 model/probe16.py。sample/surveyA 与 surveyB 的四次测量对应 20、44、68、96 子步，传感器数组多一条加载轴，即 B×3 种加载×3 个视角×192×192。输出 material、sd 是 36 个连续组分均值和预测标准差。prob 和 absent 是 227 条内边的缺失概率和硬判断，core 和 edges 为网格中的原始编号，a 和 b 为内核内的局部端点编号。用同一个已保存状态即可改变合法初速度进行独立撞击，不需重新探测。impact 不读取碰撞图像，joint 另用独立撞击中的观测更新运动。两种方式都不改变探测得到的材料估计。
+
+FT17 默认使用第 32 帧二维前缀和 36、40、44、48 帧的已知测量，可加 --positions-only 隐藏连接报告。支持 HR、LATCH、dense、force、coarse、blind、self、bias 和 kv。post_force 和 post_loss 分别记录每一自主子步的力幅值与支撑损失，实际真值漏断或支撑误差只能由外部评分器判断。budget 是模型估计的支撑成本和限制。旧版输入规范见 base/prior/frozen/README.txt。
+
+接口示例
+
+from field17 import FieldLab, load, image, DATES
+lab = FieldLab()
+session = lab.stream(load("sample/moving.npz"))
+for t in DATES:
+    state = session.frame(t, *image("sample/tracking", t))
+result = session.finish()
+
+outer = load("sample/public.npz")
+estimate = lab.infer(outer, "sample/surveyA")
+prediction = lab.roll(outer, None, estimate=estimate)
+
+可用 assay(outer) 创建逐包探测会话，frame 和 finish 的界限同上。任一正式成绩和限制都以对应试验的验收报告为准。
