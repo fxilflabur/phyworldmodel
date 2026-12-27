@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physon · 状态估计与反事实推演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#142b36;font:15px/1.6 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;--sea:#056852;--quiet:#536e72;--line:#d7e1df;--sky:#75e8c7}
+h1,h2,h3,p{margin:0}main{width:min(94%,1220px);margin:auto;padding:25px 0 42px}
+header,.line,.choices,.modes,nav,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:9px 15px}
+header,.line{justify-content:space-between}header{margin-bottom:19px}.eyebrow{color:var(--sea);font-size:12px;font-weight:750;letter-spacing:.17em}
+h1{font-size:clamp(23px,2.25vw,34px);letter-spacing:-.018em}h2{font-size:20px}h3{font-size:16px}.small,small,footer{font-size:13px;color:var(--quiet)}
+button,select,input{font:inherit;color:inherit;accent-color:#008a76;cursor:pointer;min-width:0;max-width:100%}
+button,select{border:1px solid #c2cfcc;background:#fff;min-height:38px;padding:6px 12px;border-radius:8px}
+button:hover,select:hover,button:focus-visible,select:focus-visible{border-color:#1d937e}
+button[aria-pressed="true"],button.primary{background:#105d50;border-color:#105d50;color:white}
+nav{gap:6px;border-bottom:1px solid #bcccc7;padding-bottom:14px}
+nav button{padding:10px 18px;flex:1;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:650;white-space:nowrap}
+nav button b{color:#287d6a;letter-spacing:.06em;font:700 13px ui-monospace,monospace}nav button[aria-pressed=true] b{color:var(--sky)}
+mark{background:#e1f5eb;color:var(--sea);padding:4px 9px;border-radius:6px;font-size:13px;font-weight:660}.warn{background:#ffeadc;color:#954429}
+#explain{margin:17px 0 14px;max-width:1050px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:13px 0 17px}
+.card,section{background:white;border:1px solid var(--line);border-radius:14px}
+.card{padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.card span{font-weight:650}.card strong{color:var(--sea);line-height:1.34;font-size:clamp(1.35rem,2.3vw,2rem);letter-spacing:-.015em}.card.caution strong{color:#ac5127}
+section{padding:20px 23px;margin-top:13px}#stage{background:#0b2030;color:#e6f3f4;border:0;padding:19px 22px}
+#stage .small{color:#b1c6ce}#stage .eyebrow{color:var(--sky);font-size:11px}#stage .choices{gap:7px 13px}
+#stage label{display:flex;align-items:center;gap:6px;font-size:14px}#stage button,#stage select{background:#173646;color:#e6f6fc;border-color:#365263;padding:5px 12px;min-height:34px}
+#stage button:hover{background:#284c5b}#stage .primary{background:var(--sky);color:#09362f;font-weight:650;border-color:transparent}
+#view{display:block;margin:9px 0 4px;width:100%;height:410px;touch-action:none;cursor:grab;border-radius:10px}
+#view:active{cursor:grabbing}#stage .legend{gap:6px 18px;font-size:13px;color:#b8ccd4;margin:9px 0 5px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#guide{color:#b6d0d6;font-size:13px}#ticker{display:flex;align-items:center;gap:10px;margin-top:10px}#slider{flex:1;width:100%;min-width:20px;accent-color:#79edd0}#time{white-space:nowrap;color:#dcfffc;min-width:103px;text-align:right}
+#plot{display:block;width:100%;height:87px;margin:3px 0 8px;cursor:crosshair}
+#numbers{margin:10px 0 2px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:11px 2px 0;border-top:1px solid #294150}
+#numbers span{font-size:12px;color:#aed1dc}#numbers b{display:block;font-size:18px;color:white}
+#controls{margin-top:12px}.modes{gap:5px}.modes button{padding:5px 11px}#label{margin:11px 0}
+#headline{font-weight:650;margin-bottom:9px;color:#0f5347}
+.pan{overflow-x:auto;max-width:100%}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}th,td{padding:9px 12px;font-size:14px;border-bottom:1px solid #e6edec}th{font-size:13px;color:var(--quiet);background:#f5f8f7}
+th:first-child,td:first-child{text-align:left;min-width:132px}td:first-child{font-weight:580}
+tr.pick td{color:#075e4d;font-weight:660;background:#e7f6ef}tr:last-child td{border-bottom:0}
+td.bar{min-width:135px;position:relative}td.bar span{display:block;position:relative}td.bar i{position:absolute;height:8px;bottom:5px;left:10px;border-radius:3px;background:#c9e0df}tr.pick .bar i{background:#79d8b7}
+#notes{background:#f6f9f8;border-radius:10px;padding:12px 15px;color:#274b53;margin-top:13px;font-size:14px}
+#diag{padding-top:14px;border-top:1px solid var(--line);margin-top:18px}#checks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+#checks article{border-left:3px solid #37a88a;padding-left:13px}#checks article.fail{border-color:#c06131}
+#checks p{font-size:14px}.float{font-size:13px;padding:3px 0;margin-top:10px}.float b{color:var(--sea)}
+footer{margin-top:18px;max-width:1100px}summary{cursor:pointer;font-weight:650}details p{margin:8px 0 3px}
+#stage:fullscreen{overflow:auto;border-radius:0}#stage:fullscreen #view{height:clamp(325px,calc(100vh - 368px),840px)}
+[hidden]{display:none!important}
+@media(max-width:860px){nav button{padding:10px 6px;display:block;font-size:14px}nav button b{display:block;font-size:11px}#view{height:320px}#stage,section{padding:16px}.card{padding:12px}.kpis{gap:8px}.card span,.card small{font-size:12px}}
+@media(max-width:640px){main{width:94%;padding-top:14px}h2{font-size:17px}header{gap:4px}#stamp{font-size:12px}
+nav{gap:4px}nav button{white-space:normal;font-size:13px;padding:8px 3px}#explain{font-size:14px}#view{height:550px}
+.kpis{display:flex;flex-direction:column}.card{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 14px}.card strong{grid-row:1/3;grid-column:2/3;font-size:1.34rem}.card small{grid-column:1;padding-right:8px}
+#checks,#numbers{grid-template-columns:repeat(2,1fr)}#checks{grid-template-columns:1fr}#numbers{gap:6px}
+#stage,section{padding:12px}#titleBox .choices{width:100%;justify-content:space-between}
+#stage label{font-size:13px;max-width:100%;flex-wrap:wrap}#stage select{max-width:100%;padding:5px 8px}
+#stage button{padding:5px 9px}#time{min-width:auto;font-size:13px}.modes button{font-size:13px;padding:6px 8px}#numbers b{font-size:16px}td,th{font-size:13px}#ticker{gap:6px}}
+
+#ledger{width:100%;height:390px;display:block;touch-action:none;cursor:crosshair}
+#gallery{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#gallery canvas{width:82px;height:82px;background:#0a1521;border-radius:9px}
+#gallery .small{max-width:450px}
+#snapshot{color:#b1cee2;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
+#status{display:inline-block;color:#b1c6d1;font-size:13px}#statsTop{margin-bottom:10px}
+#plateHint{font-variant-numeric:tabular-nums;min-height:28px;padding-top:4px;font-size:14px}
+#tag{background:#1c4650;color:#a2f8dc}#report .line{gap:8px}
+th:first-child{min-width:100px}#tabs button{flex-basis:20%;padding:10px 9px}
+@media(max-width:640px){#tabs{display:grid;grid-template-columns:1fr 1fr}#tabs button{padding:7px 6px}#gallery canvas{width:65px;height:65px}#stage:fullscreen #view{height:540px}#ledger{height:340px}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">PHYSON &nbsp; / &nbsp; WORLD MODEL &nbsp; 0.4</div><h1>同一份物理状态，接下来会怎样？</h1></div><div id="stamp" class="small"></div></header>
+<nav id="tabs" aria-label="研究方向">
+<button data-part="A"><b>FT 18</b> 未知扰动</button>
+<button data-part="B"><b>FT 19</b> 跨动作复用</button>
+<button data-part="P"><b>FT 20-P</b> 逐例支撑</button>
+<button data-part="V"><b>FT 20-V</b> 三维断裂</button>
+</nav>
+<div class="line" style="margin-top:13px"><div class="modes" id="toggleRound"><button data-round="0">首轮</button><button data-round="1">独立复核</button></div><small id="period"></small></div>
+<p id="explain"></p><div class="kpis" id="kpis"></div>
+<section id="stage" hidden>
+<div class="line" id="titleBox"><div><div class="eyebrow">SINGLE CASE &nbsp; / &nbsp; 独立演示</div><h2 id="caseName"></h2></div><div class="choices"><button id="reset">还原视角</button><button id="expand">全屏</button></div></div>
+<div id="controls" class="choices">
+<label><span id="kind"></span><select id="case"></select></label>
+<label><span id="variant"></span><select id="method"></select></label>
+<label><input type="checkbox" id="opt"><span id="toggle"></span></label></div>
+<div id="snapshot"></div>
+<canvas id="view" aria-label="参考运动和预测运动的同步三维投影"></canvas>
+<div class="line"><div class="legend" id="legend"></div><span id="status">拖动同步旋转 · 点击曲线定位</span></div>
+<canvas id="plot" aria-label="实测时间序列"></canvas>
+<div id="ticker"><button id="play" class="primary">播放</button><button id="back" aria-label="前一时刻">−</button>
+<input type="range" min="0" max="40" value="24" id="slider" aria-label="物理时刻">
+<button id="next" aria-label="后一时刻">+</button><span id="time"></span></div>
+<div id="numbers"></div>
+<div id="gallery" hidden><canvas></canvas><canvas></canvas><canvas></canvas><div><b id="cameraTitle"></b><div class="small" id="caption"></div><button id="channel">切换深度</button></div></div>
+</section>
+<section id="plane" hidden><div class="line"><h2>哪些试件同时满足两项限制？</h2><div class="choices">
+<select id="sensor" aria-label="观测"><option value="X">X · 只看位置</option><option value="XB">XB · 加部分键</option></select>
+<select id="population" aria-label="构型组"><option value="main">同分布</option><option value="stress">压力组</option></select>
+<select id="policy" aria-label="支撑策略"><option value="new">FT20-P</option><option value="prev">FT17R</option></select></div></div>
+<canvas id="ledger"></canvas><div id="plateHint"></div>
+<div class="small">每点为一份构型对八个种子的平均。横轴为末次错误力降低百分比，纵轴为末次支撑损失增加百分比。右下方的绿点同时达标。悬停或点击查看数值，图外的极端值钉在边缘。</div>
+</section>
+<section id="report"><div class="line" id="statsTop"><h2>正式面板 · 全部试件</h2>
+<div class="choices"><label>分组 <select id="group"></select></label><small id="amount"></small></div></div>
+<div class="pan"><table id="data"></table></div>
+<div id="notes"></div><div id="diag"><h3>预先登记的主比较</h3><div id="checks"></div></div>
+</section>
+<section><details><summary>如何看这些数字</summary><p>运动监测采用已标定三视角 RGB-D。真实扰动发生在采样之间，模型没有读取真实时刻。第 96 子步停测，继续推演到 160。形变误差先移除平移和正旋转，再按内部物元和表面物元的位置计分。</p>
+<p>几何复用从同一内核后验出发，加载前恢复原状。切口只移除公开外壳，保留原有内核身份。四动作位置是侧撞、扭转、交变加载和切口撞击的等权终点误差。三维错误力积分在子步 96–159 上计算，包括真实初始缺键与后来断裂。超限按每个实际内核对种子先取平均，再对照原策略。</p>
+<p>首轮包含 2,752 个独立单位，三维反演与三维断裂共用试件。独立复核另有 2,624 个单位，不合并统计。八个种子不当作八倍独立构型。主比较显示双侧 97.5% 差值区间，按独立单位、种子两轴重采样 50,000 次。绿色行表示主要候选，仍可能有指标退化。横条便于比较同一列。</p></details></section>
+<footer>Physon · 合成物理实验 · 本轮推演使用公开几何和可复位的低幅探测。演示图不进入正式统计。使用中的相机标定、候选连接和加载边界均有明确的适用范围。</footer>
+</main>
+<script>
+"use strict";
+const data=__EVIDENCE__,D=data.replay,$=key=>document.getElementById(key),all=q=>Array.from(document.querySelectorAll(q));
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),fix=(v,n=4)=>v==null?"—":Number(v).toFixed(n),pct=v=>v==null?"—":fix(100*v,2)+"%";
+const mint="#74edc7",gold="#ffbf65",ice="#a8caff",red="#ff746c",ink="#effafa",fog="#97b7c4";
+let S=data.records,rev=0,section="A",yaw=-.32,tip=.67,cursor=24,playback=false,depth=false,frameID=0,start=0;
+function unpack(s){
+ const b=atob(s),v=new Uint8Array(b.length);
+ for(let i=0;i<v.length;i++)v[i]=b.charCodeAt(i);
+ return new Int16Array(v.buffer);
+}
+function size(canvas){
+ let r=canvas.getBoundingClientRect(),k=Math.min(2,window.devicePixelRatio||1),w=Math.round(r.width),h=Math.round(r.height);
+ if(canvas.width!==Math.round(k*w)||canvas.height!==Math.round(k*h)){canvas.width=Math.round(k*w);canvas.height=Math.round(k*h)}
+ let c=canvas.getContext("2d");c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h);return [c,w,h];
+}
+function txt(c,x,y,s,n=14,color=ink,bold=500,align="left"){
+ c.fillStyle=color;c.font=bold+" "+n+'px system-ui,"Microsoft YaHei",sans-serif';c.textAlign=align;c.fillText(s,x,y);
+}
+function line(c,x,y,u,v,color,width=1){c.beginPath();c.strokeStyle=color;c.lineWidth=width;c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function dot(c,x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()}
+function blend(a,b,t){return "rgb("+a.map((v,i)=>Math.round(v*(1-t)+t*b[i])).join(",")+")"}
+function paint(c,x,y,r,color){
+ let g=c.createRadialGradient(x-r*.35,y-r*.48,r*.01,x,y,r);
+ g.addColorStop(0,"#f9ffff");g.addColorStop(.37,color);g.addColorStop(.69,color);g.addColorStop(1,"#122b3f");
+ dot(c,x+1,y+1,r+1,"#04141f96");dot(c,x,y,r,g)
+}
+function bg(c,w,h){let g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,"#142e40");g.addColorStop(1,"#0b1b29");c.fillStyle=g;c.fillRect(0,0,w,h)}
+const labels={terminal:"末次补充",protected:"复核分配",first:"本轮首版",alternate:"单路投影",quiet:"常规成像",noise:"更强噪声",field:"内核与扰动变化",harsh:"联合压力",late:"最后一次观测前",double:"两次扰动",missing:"全缺测",main:"基础条件",wide:"未见长度",depth:"未见厚度",shift:"材料与成像变化",joint:"联合留出",blank:"空白探测",stress:"压力组",low:"低载",
+ off:"不更新",fixed:"固定时刻",always:"每次更新",threshold:"位移阈值",change:"相对首帧",coherent:"相邻一致性",instant:"即时开关",online:"在线门控",
+ still:"无额外扰动",kick:"有扰动",normal:"6 × 5 × 5",long:"8 × 5 × 5",strike:"正撞",side:"侧撞",twist:"扭转",cycle:"交变加载",notch:"切口后正撞",
+ prior:"先验",paired:"成对交换",oracle:"真实内核诊断",LATCH:"LATCH",prev:"FT17R",new:"FT20-P",native:"原概率",initial:"初版软分配",direct:"直接推进",guarded:"风险分配"};
+const titles={A:"FT18",B:"FT19",P:"FT20-P",V:"FT20-V"};
+const cols={
+ A:[["ever","开启率"],["early","过早开启"],["by_two","两次内检出"],["pos","末帧位置"],["shape","形变"],["hidden","内部形变"],["j_err","冲量误差"],["f1","断键 F1"]],
+ B:[["mse","材料 MSE"],["missing_mse","缺键 Brier"],["missing_f1","缺键 F1"],["covered","区间覆盖"],["pos","四动作位置"],["side_pos","侧撞"],["twist_pos","扭转"],["cycle_pos","交变"],["notch_pos","切口撞击"]],
+ P:[["joint_rate","双达标率"],["over","支撑超限率"],["drag255","末次错误力"],["lost255","末次支撑损失"],["leakage","错误力积分"],["support_cost","支撑损失均值"],["pos","位置误差"],["f1","断裂 F1"]],
+ V:[["leakage","错误力积分"],["support","平均支撑损失"],["over","支撑超限率"],["initial","初始漏判贡献"],["earlier","早期断裂贡献"],["later","后期断裂贡献"],["f1","断裂 F1"],["pos","末帧位置"]]
+};
+function display(k){
+ if(section==="B")return ({field:"冻结反演",joint:"联合修正",material:"只改材料",links:"只改缺键",original:"原 FT19"})[k]||labels[k];
+ let [a,b]=k.split("_"),v=labels[b]||b;
+ if(section==="V"&&b==="joint")v="探测一致性";
+ if(section==="P"&&b==="prior")v="旧风险新分配";
+ if(section==="P"&&b==="fixed")v="新风险统一额度";
+ return (labels[a]||a)+" · "+v
+}
+function opts(id,options,value){
+ $(id).innerHTML=options.map(([k,v])=>'<option value="'+k+'">'+v+"</option>").join("");
+ if(value!=null)$(id).value=value
+}
+function stats(){
+ const group=$("group").value,z=S[section][group],n=Object.values(z)[0].n;
+ const flag=k=>section==="A"?k.endsWith(rev?"_terminal":"_online"):section==="B"?k===(rev?"joint":"field"):section==="P"?k.endsWith(rev?"_protected":"_new"):k.endsWith("_joint");
+ const columns=cols[section],largest=Math.max(...Object.values(z).map(a=>a[columns[0][0]]||0),1e-9);
+ $("amount").textContent=n+(section==="P"?" 个构型":" 个匹配家族")+" × 8 种子";
+ $("data").innerHTML="<thead><tr><th>方法</th>"+columns.map(q=>"<th>"+q[1]+"</th>").join("")+"</tr></thead><tbody>"+Object.entries(z).map(([k,row])=>
+ '<tr class="'+(flag(k)?"pick":"")+'"><td>'+display(k)+"</td>"+columns.map(([m],i)=>{
+ let v=row[m],s=["ever","early","by_two","over","joint_rate","covered"].includes(m)?pct(v):fix(v,v>=1?3:5);
+ if(section==="A"&&k.startsWith("still_")&&(m==="by_two"||m==="early"))s="—";
+ if(section==="P"&&(group==="low"||k.endsWith("_LATCH"))&&(m==="joint_rate"||m==="over"))s="—";
+ return i===0&&s!=="—"?'<td class="bar"><i style="width:'+fix((v||0)/largest*85,2)+'%"></i><span>'+s+"</span></td>":"<td>"+s+"</td>";
+ }).join("")+"</tr>").join("")+"</tbody>";
+ $("notes").textContent=rev?({A:"第 96 子步是最后一次曝光。补充判断只在此前没有打开时参与。晚间隔中只有一次曝光可用，过早打开不算检出。",B:"主比较为联合留出，针对原 FT19。单改材料、单改连接可以分别查看。修正发生在新世界首次初始化之前，所有后续复用同一份状态。",P:"复核与首轮都用同一批新构型，对各自 LATCH 计算双达标。主比较是相对 FT17R 的百分点变化。同步参照需要额外基线推进。"}[section]):{
+ A:"无额外扰动行的开启率即误开率。计为检出时，第一次开启必须发生在真实扰动之后。两次扰动只按首次时刻评估开启，后续形变包含两次影响。阴性条件下有真实扰动但没有相机输入。",
+ B:"材料与缺键误差越低越好，F1 越高越好。侧撞、扭转、交变加载和切口撞击都从原内核分叉。联合留出时材料 MSE 仍可劣于先验，动作预测变好不足以证明材料已准确辨识。",
+ P:"支撑超限率按同一个构型对八个种子先取平均，比较真实存活键的丢失权重。低载组不凭零基数判断双达标。X 只读位置，XB 还接收部分连接状态。",
+ V:"比较三维靶体上的实际结构力，软衰减与误删都计入代价。初始漏判、早期和后期三项相加等于积分。证据只影响软分配，不更改起点二值拓扑。"
+ }[section];
+ $("checks").innerHTML=(rev?data.followup:data).checks.filter(x=>x.part===section).map(x=>{
+ let ok=x.passed==="True",key=x.metric,metric=key==="found"?"末间隔检出率":cols[section].find(q=>q[0]===key)?.[1]||key;
+ let val=key==="joint_rate"||key==="found"?((+x.delta>=0?"+":"")+fix(100*x.delta,2)+" 个百分点"):pct(x.relative);
+ return '<article class="'+(ok?"":"fail")+'"><div class="line"><b>'+metric+" "+val+'</b><mark class="'+(ok?"":"warn")+'">'+(ok?"通过":"未通过")+"</mark></div><p>"+labels[x.group]+" · "+display(x.left)+" 对 "+display(x.right)+'</p><div class="small">绝对差值区间 ['+fix(x.lo,5)+", "+fix(x.hi,5)+"] · "+x.wins+"/8 种子改善</div></article>"
+ }).join("")
+}
+function revisionCards(){
+ const a=S.A.late,b=S.B.joint,q=S.P.main;
+ const diff=(x,y)=>pct(x/y-1);
+ const fault=a.still_terminal.ever>.05;
+ const items={
+ A:["若扰动发生在第 84 至 95 子步之间，只剩下一次曝光。补充校正仅能读取截止时刻已经到达的图像。",
+ ["末间隔检出",pct(a.kick_terminal.found),"原 FT18 "+pct(a.kick_online.found)],
+ ["末间隔形变变化",diff(a.kick_terminal.shape,a.kick_online.shape),"相对原在线判断",a.kick_terminal.shape>a.kick_online.shape],
+ ["无扰误开",pct(a.still_terminal.ever),"同一批末间隔试件",fault]],
+ B:["材料和连接分别重建。冻结后再施加不同控制，确认能否把反演收益带到新的动作上。",
+ ["联合组材料 MSE",diff(b.joint.mse,b.original.mse),"相对原 FT19"],
+ ["四动作位置变化",diff(b.joint.pos,b.original.pos),"相对原 FT19"],
+ ["联合组缺键 F1",fix(b.joint.missing_f1),"原 FT19 "+fix(b.original.missing_f1)]],
+ P:["在 1,024 个全新的试件上复核。同一试件的错误力和有效支撑都符合要求，才算同时达标。",
+ ["X 同时达标",q.X_protected.joint_n+" / 1024","FT17R 为 "+q.X_prev.joint_n+" 个"],
+ ["XB 同时达标",q.XB_protected.joint_n+" / 1024","FT17R 为 "+q.XB_prev.joint_n+" 个"],
+ ["XB 支撑超限",pct(q.XB_protected.over),"FT17R 为 "+pct(q.XB_prev.over),true]]}[section];
+ $("explain").textContent=items[0];
+ $("kpis").innerHTML=items.slice(1).map(x=>'<div class="card '+(x[3]?"caution":"")+'"><span>'+x[0]+"</span><strong>"+x[1]+"</strong><small>"+x[2]+"</small></div>").join("")
+}
+function cards(){
+ if(rev)return revisionCards();
+ const a=S.A.harsh,b=S.B.wide,p=S.P.main,v=S.V.wide,d=(x,y)=>pct(x/y-1);
+ const base={A:["相机什么时候值得相信？模型在八次图像到达时依次判断，不知道真实扰动发生时间。",["压力组无扰误开",pct(a.still_online.ever),"原固定判定 "+pct(a.still_fixed.ever),a.still_online.ever>.10],
+ ["两次观测内检出",pct(a.kick_online.by_two),"联合压力 · 过早开启不算",a.kick_online.by_two<.65],
+ ["受扰形变变化",d(S.A.quiet.kick_online.shape,S.A.quiet.kick_off.shape),"常规成像 · 相对不更新"]],
+ B:["先用三向表面响应反演内核，再复制冻结状态。侧撞、扭转、交变加载、切掉外壳后正撞都不能回填初态。",["未见长度材料 MSE",d(b.field.mse,b.prior.mse),"相对训练先验"],["四个后续的位置",d(b.field.pos,b.prior.pos),"未见长度 · 平均末帧误差"],["联合留出材料 MSE",d(S.B.joint.field.mse,S.B.joint.prior.mse),"相对先验 · 仍有局限",true]],
+ P:["每个试件分别检查错误力至少减少 5%、支撑损失增幅最多 5%。跨构型求平均之前，先把达标和超限的试件数清楚。",["X 同时达标",p.X_new.joint_n+" / 512","原方案 "+p.X_prev.joint_n+" 个"],["XB 同时达标",p.XB_new.joint_n+" / 512","原方案 "+p.XB_prev.joint_n+" 个"],["X 支撑仍超限",pct(p.X_new.over),"旧版 "+pct(p.X_prev.over),true]],
+ V:["把同一份连接估计装入两条三维分支，逐子步比较。红色高亮真实已断但仍在传力的键，切换后看真实存活键上的支撑损失。",["基础正撞误传力",d(S.V.main.strike_joint.leakage,S.V.main.strike_direct.leakage),"最后 64 子步积分"],["加长切口误传力",d(v.notch_joint.leakage,v.notch_direct.leakage),"对照同一内核直接推进"],["切口支撑超限率",pct(v.notch_joint.over),"未见长度 · 每个真实内核",true]]}[section];
+ $("explain").textContent=base[0];
+ $("kpis").innerHTML=base.slice(1).map(x=>'<div class="card '+(x[3]?"caution":"")+'"><span>'+x[0]+"</span><strong>"+x[1]+"</strong><small>"+x[2]+"</small></div>").join("")
+}
+let hit=[];
+function chart(){
+ const k=$("sensor").value+"_"+$("policy").value,g=$("population").value,points=(rev?data.followup:data).scatter[g][k];
+ let [c,w,h]=size($("ledger"));
+ const a=48,b=w-18,top=38,low=h-43,x=v=>a+(b-a)*cl((v+10)/35,0,1),y=v=>low-(low-top)*cl((v+30)/68,0,1);
+ c.fillStyle="#e3f5ef";c.fillRect(x(5),y(5),b-x(5),low-y(5));
+ for(let i=-10;i<=25;i+=5){line(c,x(i),top,x(i),low,"#cfdedb");txt(c,x(i),low+18,i+"",11,"#5b6b70",500,"center")}
+ for(let i=-30;i<=30;i+=10){line(c,a,y(i),b,y(i),"#cfdedb");txt(c,a-7,y(i)+4,i+"",11,"#5b6b70",500,"right")}
+ c.setLineDash([4,4]);line(c,x(5),top,x(5),low,"#007759",1.5);line(c,a,y(5),b,y(5),"#007759",1.5);c.setLineDash([]);
+ txt(c,3,19,"支撑损失变化 %",13,"#526872",600);txt(c,b,h-3,"错误力降幅 %",13,"#526872",600,"right");
+ hit=points.map((z,i)=>{let u=x(z[0]),v=y(z[1]);dot(c,u,v,w<600?2.5:3.5,z[3]?"#008265a8":z[1]>5?"#d46432ab":"#507fa9a1");return {u,v,z,i}});
+ txt(c,b-8,low-10,"同时达标 "+points.filter(z=>z[3]).length+" / "+points.length,13,"#095e52",680,"right");
+ $("plateHint").textContent="绿色 · 同时达标　橙色 · 支撑超限　蓝色 · 错误力改善不足";
+}
+function inspect(e){
+ const box=$("ledger").getBoundingClientRect();
+ let dist=p=>(p.u-e.clientX+box.left)**2+(p.v-e.clientY+box.top)**2;
+ const {i,z}=hit.reduce((a,b)=>dist(a)<dist(b)?a:b);
+ $("plateHint").textContent="组内 "+(i+1)+" 号 · 模式 "+z[2]+" · 错误力 "+fix(z[5],3)+" → "+fix(z[4],3)+" · 支撑损失 "+fix(z[7],3)+" → "+fix(z[6],3)+(z[3]?" · 达标":" · 未同时达标")
+}
+$("ledger").onpointermove=inspect;$("ledger").onpointerdown=inspect;
+for(let id of ["sensor","population","policy"])$(id).onchange=chart;
+$("group").onchange=stats;
+function perspective(w,h,angle,tilt,inner=false){
+ const ca=Math.cos(angle),sa=Math.sin(angle),cb=Math.cos(tilt),sb=Math.sin(tilt);
+ const scale=Math.min(w/(inner?6.6:12.45),h/(inner?5.5:9.6));
+ return (x,y,z)=>{
+  x-=inner?0:1.08;
+  let a=x*ca-y*sa,b=x*sa+y*ca,k=b*cb-z*sb,dep=b*sb+z*cb,sz=scale*36/(36-dep);
+  return [w*.5+a*sz,h*.53-k*sz,dep,sz];
+ }
+}
+function plane(c,w,h,project,inner=false){
+ bg(c,w,h);let e=inner?4:8,t=inner?-1.85:-4.15;
+ for(let i=-e;i<=e;i++){
+  let p=project(-e,i,t),q=project(e,i,t),r=project(i,-e,t),s=project(i,e,t);
+  line(c,p[0],p[1],q[0],q[1],"#9acdd91c");line(c,r[0],r[1],s[0],s[1],"#9acdd91c")
+ }
+}
+function fitCamera(w,h,scene,angle,tilt){
+ const proj=perspective(w,h,angle,tilt);
+ let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+ const x=scene.ref.x;
+ for(let i=0;i<x.length;i+=3){
+  let [a,b,,scale]=proj(x[i]/2700,x[i+1]/2700,x[i+2]/2700);
+  x0=Math.min(x0,a-.39*scale);x1=Math.max(x1,a+.39*scale);
+  y0=Math.min(y0,b-.39*scale);y1=Math.max(y1,b+.39*scale);
+ }
+ let r=Math.min((w-25)/(x1-x0),(h-63)/(y1-y0)),mx=(x1+x0)*.5,my=(y1+y0)*.5;
+ return (x,y,z)=>{let [a,b,d,s]=proj(x,y,z);return [(a-mx)*r+w*.5,(b-my)*r+h*.5+4,d,s*r]}
+}
+function rawTracks(){
+ function unpackOne(y){y.x=unpack(y.x);y.error=unpack(y.error)}
+ for(let item of Object.values(D.motion))for(let s of [item.ref,...Object.values(item.runs)])unpackOne(s);
+ for(let item of Object.values(data.secondary.motion))for(let r of [item.ref,...Object.values(item.runs)])unpackOne(r);
+ for(let obj of Object.values(data.secondary.geometry))for(let g of Object.values(obj.actions))unpackOne(g.direct);
+ for(let obj of Object.values(D.geometry))for(let s of Object.values(obj.actions))for(let k of ["ref","direct","guarded"])unpackOne(s[k])
+}
+function scene(c,w,h,g,y,t,ang,angle,mode="plain",load=null,at=0){
+ const camera=fitCamera(w,h,g,ang,angle),frame=Math.floor(t),frac=t-frame,n=g.n*3;
+ plane(c,w,h,camera);
+ const px=k=>((1-frac)*y.x[n*frame+k]+frac*y.x[n*Math.min(40,frame+1)+k])/2700;
+ let highlighted=new Set(load?(mode==="weak"?load.weak[at]:load.bad[at]):[]),inner=new Set(g.inside||[]);
+ let pos=Array.from({length:g.n},(_,i)=>camera(px(i*3),px(i*3+1),px(i*3+2)));
+ const hide=i=>mode==="inside"&&!inner.has(i);
+ let queue=[],broken=0;
+ for(let i=0;i<pos.length;i++)if(!hide(i))queue.push([pos[i][2],i,false]);
+ for(let i of g.wire){
+  let a=pos[g.a[i]],b=pos[g.b[i]];
+  if(!hide(g.a[i])&&!hide(g.b[i])&&y.first[i]>t*4)queue.push([(a[2]+b[2])*.5-.12,i,true])
+ }
+ queue.sort((a,b)=>a[0]-b[0]);
+ for(let [,i,bond] of queue){
+  if(bond){
+   let a=pos[g.a[i]],b=pos[g.b[i]];
+   line(c,a[0],a[1],b[0],b[1],load?"#a6d6f337":"#bcd6f380",Math.max(1.,a[3]*.056));
+  }else{
+   let [x,v,,u]=pos[i];
+   let q=(y===g.ref&&g.real?g.real:g.mix)[i];
+   let col=i>=g.bound?ice:mode==="heat"?blend([76,213,182],[255,99,73],cl(y.error[g.bound*frame+i]/1100,0,1)):blend([56,226,185],[255,183,85],q);
+   if(load)dot(c,x,v,u*.155,i>=g.bound?"#7590b5":"#87aebc");
+   else paint(c,x,v,Math.max(2.4,u*(mode==="inside"?.32:.226)),col)
+  }
+ }
+ for(let i=0;i<g.a.length;i++){
+  let a=pos[g.a[i]],b=pos[g.b[i]],now=y.first[i]>0&&y.first[i]<=t*4;
+  if(now)broken++;
+  if(hide(g.a[i])||hide(g.b[i]))continue;
+  if(highlighted.has(i)){
+    let col=mode==="weak"?gold:red;line(c,a[0],a[1],b[0],b[1],col,Math.max(2.4,a[3]*.095));dot(c,a[0],a[1],3,col);dot(c,b[0],b[1],3,col)
+  }else if(!load&&((now&&t*4-y.first[i]<11)||(mode==="inside"&&y.first[i]===0))){
+   let x=(a[0]+b[0])*.5,z=(a[1]+b[1])*.5;line(c,x-3,z-3,x+3,z+3,red,1.6);line(c,x-3,z+3,x+3,z-3,red,1.6)
+  }
+ }
+ return broken
+}
+function plot(c,w,h,items,t,end,cut=null,label=""){
+ const height=h-25,left=8,dx=(w-19)/end,max=Math.max(.00001,...items.flatMap(x=>x[0]))*1.06;
+ for(let i=0;i<3;i++)line(c,left,17+i*height/2,w-10,17+i*height/2,"#46607170");
+ if(cut!=null){
+  let x=left+cut*dx;c.fillStyle="#57b0a71c";c.fillRect(x,15,w-10-x,height);
+  txt(c,x-4,11,label,11,mint,600,"right");
+ }
+ for(let [list,color] of items){
+  c.beginPath();c.strokeStyle=color;c.lineWidth=2.1;
+  list.forEach((v,i)=>{let x=left+dx*i,y=17+height*(1-v/max);i?c.lineTo(x,y):c.moveTo(x,y)});
+  c.stroke();
+ }
+ let x=left+t*dx;line(c,x,13,x,h-5,"#f1f9fd9f",1.1);
+ for(let [z,col] of items){let j=Math.floor(t);dot(c,x,17+height*(1-z[j]/max),3.5,col)}
+}
+const dates=[8,20,32,44,56,68,80,96];
+const code=x=>x.map(k=>[k,labels[k]]);
+function tabs(part){
+ pause();section=part;
+ if(part==="V")rev=0;
+ S=rev?data.followup.records:data.records;
+ for(let b of all("[data-round]")){b.setAttribute("aria-pressed",String(+b.dataset.round===rev));b.disabled=part==="V"&&b.dataset.round==="1"}
+ $("period").textContent=part==="V"?"三维受力保护沿用首轮确认":rev?"第二批新构型 · 六项独立判断":"第一批独立构型 · 八项主比较";
+ opts("policy",rev?[["protected","FT20-PR"],["first","FT20-P"],["prev","FT17R"],["alternate","单路投影"]]:[["new","FT20-P"],["prev","FT17R"]]);
+ $("stamp").textContent=(D?"本地回放与统计":"统计复核版")+"   /   "+(rev?data.followup:data).report.trajectories.toLocaleString("en-US")+" 条评分推演";
+ for(let b of all("[data-part]"))b.setAttribute("aria-pressed",String(b.dataset.part===part));
+ $("plane").hidden=part!=="P";$("stage").hidden=!D||part==="P";
+ opts("group",code(Object.keys(S[part])),({A:rev?"late":"harsh",B:rev?"joint":"wide",P:"main",V:"wide"})[part]);
+ cards();stats();
+ if(part==="P"){chart();return}
+ if(!D)return;
+ const a=part==="A",v=part==="V";
+ $("caseName").textContent=a?"观察器在第几步开始校正？":v?"哪些连接仍在错误传力？":"同一内核沿不同后续推演";
+ $("kind").textContent=a?"试件":"尺寸";$("variant").textContent=a?"方法":"动作";
+ opts("case",a?(rev?[["late","末间隔受扰"],["still","无扰动"]]:code(["kick","still"])):code(["long","normal"]));
+ opts("method",a?code(rev?["terminal","online"]:["online","off","fixed","always"]):v?code(["notch","strike"]):code(["notch","side","twist","cycle","strike"]));
+ $("toggle").textContent=a?"显示形变误差":v?"显示支撑损失":"仅看内核";
+ $("opt").checked=false;$("slider").max=v?63:40;
+ $("gallery").hidden=!a;
+ cursor=a?(rev?24:14):v?63:36;
+ reset()
+}
+function legend(items){$("legend").innerHTML=items.map(([v,col])=>'<span><i style="background:'+col+'"></i>'+v+"</span>").join("")}
+function digits(items){$("numbers").innerHTML=items.map(([k,v])=>"<div><span>"+k+"</span><b>"+v+"</b></div>").join("")}
+function photos(item,index){
+ const j=dates.reduce((p,t,i)=>t<=index*4?i:p,-1);
+ const canvases=all("#gallery canvas");
+ $("cameraTitle").textContent=j<0?"等待第一帧":"子步 "+dates[j]+" · 三台相机的"+(depth?"量化深度":"RGB 画面");
+ $("caption").textContent="只显示已经收到的最近一组图像。第 96 子步之后不再提供新图像。";
+ $("channel").textContent=depth?"切换 RGB":"切换深度";
+ if($("gallery").dataset.last===JSON.stringify([rev,$("case").value,j,depth]))return;
+ $("gallery").dataset.last=JSON.stringify([rev,$("case").value,j,depth]);
+ const n=192*192;
+ const a=j<0?null:Uint8Array.from(atob(item.shots[j][depth?"depth":"rgb"]),x=>x.charCodeAt(0));
+ const z=a&&depth?new Uint16Array(a.buffer):null;
+ canvases.forEach((cv,i)=>{
+  cv.width=cv.height=192;const c=cv.getContext("2d"),p=c.createImageData(192,192);
+  if(j>=0)for(let k=0;k<n;k++){
+   let t=n*i+k;
+   if(!depth){p.data[4*k]=a[3*t];p.data[4*k+1]=a[3*t+1];p.data[4*k+2]=a[3*t+2]}
+   else if(z[t]){
+    let w=cl((z[t]/2048-6)/12,0,1);
+    p.data[4*k]=245*(1-w);p.data[4*k+1]=206-50*w;p.data[4*k+2]=85+164*w
+   }
+   p.data[4*k+3]=255
+  }
+  c.putImageData(p,0,0)
+ })
+}
+function draw(){
+ if(section==="P"){chart();return}
+ if(!D)return;
+ let a=section==="A",v=section==="V",k=$("case").value,method=$("method").value,flag=$("opt").checked;
+ const src=rev?data.secondary:D;
+ const source=a?src.motion[k]:src.geometry[k],g=a?source:rev?{...D.geometry[k].actions[method],...source.actions[method]}:source.actions[method];
+ let left=v?g.direct:g.ref,right=a?g.runs[method]:v?g.guarded:g.direct;
+ let t=v?(96+cursor)/4:cursor,i=Math.floor(t),j=Math.floor(cursor);
+ $("slider").value=j;
+ $("snapshot").textContent=a?("独立试件 · "+(g.event<=96?"子步 "+g.event+" 后施加隐藏扰动":"未施加额外扰动")+" · 观测截止于 96"):
+ "冻结状态 "+source.tag.slice(0,12)+"  /  "+source.n+" 个内部物元，"+source.edges+" 条内部候选键  /  当前合计 "+g.n+" 点";
+ const mode=a?(flag?"heat":"plain"):v?(flag?"weak":"bad"):flag?"inside":"plain";
+ let [c,w,h]=size($("view")),vertical=w<=570,gap=7,ww=vertical?w:(w-gap)/2,hh=vertical?(h-gap)/2:h;
+ const scores=[];
+ [left,right].forEach((record,idx)=>{
+  c.save();c.translate(vertical?0:idx*(ww+gap),vertical?idx*(hh+gap):0);c.beginPath();c.rect(0,0,ww,hh);c.clip();
+  let force=v?(idx===0?g.directForces:g.guardedForces):null;
+  let breaks=scene(c,ww,hh,g,record,t,yaw,tip,mode,force,j);
+  scores.push(breaks);
+  let label=idx===0?(v?"直接推进":"参考轨迹"):a?labels[method]:v?"风险分配":"冻结内核预测";
+  let value=v?(flag?"支撑损失 ":"错误力 ")+fix((flag?force.lost:force.drag)[j],2):breaks+" 条新断键";
+  txt(c,14,24,label,ww>350?15:13,idx?mint:ink,670);
+  txt(c,ww-13,24,value,ww>350?14:12,fog,530,"right");
+  if(v)txt(c,ww-12,hh-12,"最多高亮 30 条 · 数值汇总全部靶体键",12,fog,520,"right");
+  c.restore()
+ });
+ let [p,pw,ph]=size($("plot"));
+ if(v){
+  let first=g.directForces,last=g.guardedForces,field=flag?"lost":"drag";
+  plot(p,pw,ph,[[first[field],gold],[last[field],mint]],cursor,63);
+  legend([["直接推进",gold],["风险分配",mint],[flag?"存活键支撑损失":"真断键处仍传力",flag?gold:red]]);
+  $("time").textContent="子步 "+(j+96)+" / 159";
+  digits([["直接推进 · 累计错误力积分",fix(first.pulse[j])],["风险分配 · 累计积分",fix(last.pulse[j])],
+          ["原支撑损失",fix(first.lost[j],3)],["新支撑损失",fix(last.lost[j],3)]])
+ }else{
+  $("time").textContent="子步 "+(4*i)+" / 160";
+  plot(p,pw,ph,[[right.pos,gold],[right.shape,mint]],t,40,a?24:null,"停测");
+  if(a){
+   if(k==="kick"||k==="late"){
+    const x=8+(pw-19)*g.event/160;
+    line(p,x,15,x,ph-6,red,1.5);txt(p,x-4,11,"扰动",11,red,560,"right")
+   }
+   for(let l=0;l<8;l++)dot(p,8+(pw-19)*dates[l]/160,ph-8,3.6,g.runs[rev?"terminal":"online"].gate[l][0]?mint:ice);
+   photos(g,i)
+  }
+  legend(a?[["全体位置误差",gold],["对齐形变误差",mint],["在线门控关闭",ice],["在线门控开启",mint]]:[["位置误差",gold],["对齐形变误差",mint],[flag?"初始缺键与近期断裂":"近期断裂",red]]);
+  let d=dates.reduce((n,t,j)=>t<=i*4?j:n,-1),prob=a&&d>=0?g.runs[rev?"terminal":"online"].gate[d]:null;
+  digits([["位置误差",fix(right.pos[i],5)],["形变误差",fix(right.shape[i],5)],["新增断键 · 参考 / 预测",scores.join(" / ")],
+   a?[rev&&d===7?"补充开关 · 概率":"在线开关 · 概率",rev&&d===7?(g.opened?"开  ":"关  ")+pct(g.confidence):prob?(prob[0]?"开  ":"关  ")+pct(prob[1]):"尚未观测"]:["冻结时间", "起始状态 0"]])
+ }
+}
+function reset(){yaw=section==="B"?-.35:-.23;tip=.67;draw()}
+function pause(){cancelAnimationFrame(frameID);playback=false;$("play").textContent="播放"}
+function seek(v){pause();cursor=cl(Math.round(v),0,+$("slider").max);draw()}
+function animate(now){
+ if(!playback)return;const max=+$("slider").max;
+ cursor=cl((now-start)*max/8100,0,max);draw();
+ if(cursor>=max)pause();else frameID=requestAnimationFrame(animate)
+}
+$("play").onclick=()=>{
+ if(playback){pause();return}
+ const max=+$("slider").max;if(cursor===max)cursor=0;start=performance.now()-cursor*8100/max;
+ playback=true;$("play").textContent="暂停";frameID=requestAnimationFrame(animate);
+};
+$("slider").oninput=()=>seek(+$("slider").value);
+$("back").onclick=()=>seek(cursor-1);$("next").onclick=()=>seek(cursor+1);
+$("plot").onclick=e=>{const p=e.currentTarget.getBoundingClientRect();seek((e.clientX-p.left-8)/(p.width-19)*+$("slider").max)};
+$("channel").onclick=()=>{depth=!depth;draw()};$("reset").onclick=reset;
+for(let k of ["case","method","opt"])$(k).onchange=draw;
+let drag=null,screenView=$("view");
+screenView.onpointerdown=e=>{screenView.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tip]};
+screenView.onpointermove=e=>{if(drag){yaw=drag[2]+.011*(e.clientX-drag[0]);tip=cl(drag[3]+.011*(e.clientY-drag[1]),-1.55,1.55);draw()}};
+screenView.onlostpointercapture=()=>drag=null;
+$("expand").hidden=!document.fullscreenEnabled;
+$("expand").onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await $("stage").requestFullscreen()};
+document.addEventListener("fullscreenchange",()=>{$("expand").textContent=document.fullscreenElement?"退出全屏":"全屏";draw()});
+window.addEventListener("resize",draw);
+for(let b of all("[data-round]"))b.onclick=()=>{rev=+b.dataset.round;tabs(section)};
+for(let b of all("#tabs button"))b.onclick=()=>tabs(b.dataset.part);
+$("stamp").textContent=(D?"本地回放与统计":"统计复核版")+"   /   "+data.report.trajectories.toLocaleString("en-US")+" 条评分推演";
+if(D)rawTracks();
+tabs(D?"A":"P");
+</script></body></html>
