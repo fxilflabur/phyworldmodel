@@ -1,0 +1,50 @@
+{
+  "stage": "FT7B",
+  "trajectories": 81920,
+  "substeps": 10485760,
+  "scenes": 320,
+  "main": 256,
+  "low": 64,
+  "residual": {
+    "force": 1.160207290240578e-07,
+    "torque": 5.287602533599056e-08,
+    "momentum": 1.7243532823840724e-08
+  },
+  "decisions": [
+    {
+      "prior": "FT2",
+      "mode": "X",
+      "drop_stiffness": true,
+      "quality": true,
+      "memory": false
+    },
+    {
+      "prior": "FT2",
+      "mode": "XB",
+      "drop_stiffness": true,
+      "quality": true,
+      "memory": false
+    },
+    {
+      "prior": "FT6",
+      "mode": "X",
+      "drop_stiffness": true,
+      "quality": true,
+      "memory": false
+    },
+    {
+      "prior": "FT6",
+      "mode": "XB",
+      "drop_stiffness": true,
+      "quality": false,
+      "memory": false
+    }
+  ],
+  "violations": 0,
+  "astra_calls": 0,
+  "program": "b869c55fd17e0473862690858897c8ad26f5c55ddd5fbd52c311d466e88b499d",
+  "intermediate": "94db3c9f3f9ad8bd8bf36b431cc5664ba4551332b7c58566db2fd446abb5a70f",
+  "original": "f21e86195b00e72693205fe9487e404449edb4ad8e0fe90da83cdaba231cf822",
+  "lock": "f7afe9687334784ca49f6997a13116ab092dedec6dd1d4472e4d967b3e3d5f6d",
+  "panel": "835602006b368d5094b2a8609757eb0a0a499f4c00017cba320bd49576eb32ef"
+}
