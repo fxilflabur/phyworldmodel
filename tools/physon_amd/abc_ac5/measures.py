@@ -88,13 +88,24 @@ def run(seed,dry=False):
     if dry:
         from choice import calibration
         cfg=calibration()
-        panels=dict(dev=64);phase=LINE+"-prepare"
+        panels=dict(sweep=32);phase=LINE+"-stable"
     else:
         cfg=locked();panels=PANELS;phase=LINE+"-holdout"
     model=load_plan(seed,networks())
     data=[];effects=[];cases={};log={}
     for split,n in panels.items():
-        db=load_data(split,n,seed,phase)
+        if dry:
+            from scene import file
+            assert seed==101
+            cached=file("sweep",0)
+            receipt=next(t for t in details(RECORD,phase) if t.get("split")=="sweep")
+            assert digest(cached)==receipt["sha"]
+            stored=torch.load(cached,weights_only=True,map_location="cuda")
+            sample=stored["results"][0]
+            assert seed==sample["seed"]
+            db=dict(actual=stored["actual"],amp=stored["amp"],initial_damage=stored["initial_damage"],**sample)
+        else:
+            db=load_data(split,n,seed,phase)
         rows,detail,example,info=collect(split,n,seed,db,model,cfg,dry)
         data.extend(rows);effects.extend(detail);log[split]=info
         if example:cases[split]=example
