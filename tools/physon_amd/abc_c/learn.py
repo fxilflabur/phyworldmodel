@@ -91,7 +91,7 @@ def fit(seed):
     strict()
     m=P.Plate()
     start=now()
-    b=read(RECORD/"c-speed/speed_101.json")["result"]["batch"]
+    b=read(RECORD/"c-speed2/speed_101.json")["result"]["batch"]
     tx,ty=data(m,"fit",512)
     vx,vy=data(m,"dev",64)
     n=len(tx["live"])

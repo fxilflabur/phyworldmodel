@@ -115,5 +115,5 @@ def objective(m,module,X,Y,arm):
     k,c=effective(X,pr)
     # Loss is on retained effective constants, never the hidden integral itself.
     mask=X["live"]
-    e=(k/4.-Y["k"]/4.).square()+(c/.08-Y["c"]/.08).square()
+    e=(k/4.-Y["k"]/4.).square()+(c/.08-Y["crit"]/.08).square()
     return (e*mask).sum()/mask.sum().clamp_min(1)*100
