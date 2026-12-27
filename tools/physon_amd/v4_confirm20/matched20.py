@@ -36,7 +36,7 @@ def solve(level,p,prior,active,load0,loss0,setting):
 
 
 class Paired(Shield):
-    def rule(self,nets,params,shadow):
+    def attach_control(self,nets,params,shadow):
         self.configure(nets["calibrated"],nets["kv"],("student",2.,.6,.6,.0,4,.0))
         self.rule20=params
         self.base_force,self.base_loss=shadow
@@ -73,7 +73,7 @@ class Paired(Shield):
 
 def adjusted(prefix,nets,params,reference):
     # The complete baseline is convenient for batching; law indexes only the current tick.
-    w=split(prefix,Paired).rule(nets,params,(reference["post_force"],reference["post_loss"]))
+    w=split(prefix,Paired).attach_control(nets,params,(reference["post_force"],reference["post_loss"]))
     w.advance(64)
     z=w.output()
     return z

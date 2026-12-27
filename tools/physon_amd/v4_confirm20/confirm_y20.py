@@ -11,7 +11,7 @@ from generate_r20 import record,DEV,TRAIN
 from design_y20 import METHODS,GROUPS,SHARDS,SEEDS,RNG,ACTIONS
 from stats_y20 import PRIMARY as HYPOTHESES
 
-PHASES=dict(probe=1,prices=3,init=2,cache=226,pilot=2,fit=16,margin=16,finalp=24,tuneab=32,matched=16)
+PHASES=dict(probe=1,prices=3,init=2,cache=226,pilot=2,fit=16,margin=16,finalp=24,tuneab=32,paired0=1,paired1=15)
 
 
 def selection():

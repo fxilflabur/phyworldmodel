@@ -44,8 +44,9 @@ def evaluate(index):
 
 def choose():
     from margin20 import grade
-    success("matched",16)
-    data=[read(R/f"matched/matchedP_{i}.json")["result"] for i in range(16)]
+    success("paired0",1)
+    success("paired1",15)
+    data=[read(R/("paired0" if not i else "paired1")/f"matchedP_{i}.json")["result"] for i in range(16)]
     original=read(R/"costs.json")["params"]
     controls=[["project",original]]+[["paired",list(o)] for o in OPTIONS]
     ranking=[]
