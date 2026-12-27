@@ -13,13 +13,16 @@ from grid19 import Brick
 from families20 import SHAPES
 from interior19 import Field,profile
 
-LR=dict(A=.0014,B=.0018,P=.0016,V=.0015)
-EPOCHS=dict(A=22,B=52,P=18,V=18)
-BATCHES=dict(A=(32,64,128),B=(32,64,128),P=(32,64,128),V=(32,64,128))
+LR=dict(A=.0014,B=.0018,P=.0016,V=.0015,E=.0013)
+EPOCHS=dict(A=22,B=52,P=18,V=18,E=26)
+BATCHES=dict(A=(32,64,128),B=(32,64,128),P=(32,64,128),V=(32,64,128),E=(32,64,128))
 
 
 def make(part,seed):
     torch.manual_seed(3948300+1000*ord(part)+seed)
+    if part=="E":
+        from consistency20 import Evidence
+        return Evidence().cuda()
     if part=="A":
         return Reliability().cuda()
     if part=="B":
@@ -38,6 +41,9 @@ def size(d):
 
 
 def objective(part,d):
+    if part=="E":
+        from evidence20 import objective as coherence
+        return coherence(d)
     if part=="A":
         def observer(net,ix):
             z=net(d["signal"][ix])

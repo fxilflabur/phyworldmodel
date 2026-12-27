@@ -17,6 +17,12 @@ def dispatch(task,part,index):
     if task=="dev" and part=="A":
         from agreement18 import score
         return score(index)
+    if task=="grid" and part=="E":
+        from evidencegrid20 import develop
+        return develop(task,index)
+    if task=="profile" and part=="E":
+        from shortlist20 import evaluate
+        return evaluate(index)
     if task=="guard":
         from guards20 import verify
         return verify(part,index)

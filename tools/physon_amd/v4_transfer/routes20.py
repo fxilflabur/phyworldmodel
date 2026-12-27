@@ -19,6 +19,8 @@ from mechanics20 import run_volume
 from focus20 import focus
 from ledger20 import protect
 from event20 import timely
+from consistency20 import supplemental
+from reconcile20 import reconcile
 from policy20 import branch
 from testplane20 import sheet_model
 from layout20 import A_ARMS,P_ARMS,B_ARMS,METHODS,ACTIONS
@@ -33,7 +35,7 @@ def load_models(part,seed,official=False):
     if part=="B":
         b=read(RVJ/"records/strategy.json")
         core,_=components(seed)
-        return dict(net=solid(seed),field=load("B",seed,official),hazard=load("V",seed,official),
+        return dict(net=solid(seed),field=load("B",seed,official),hazard=load("V",seed,official),evidence=load("E",seed,official),
                     old=core["inverse"],prior=core["prior"],enhanced=previous(16,seed),
                     aug={k:torch.tensor(v,device="cuda",dtype=torch.float32) for k,v in b["prior"].items()})
     return sheet_model(seed,official)
@@ -111,6 +113,8 @@ def motion(a,d,inputs,opt):
 
 
 def delayed(mode,m,p,estimate,net,key,hazard,params):
+    if mode=="residual":
+        return reconcile(m,p,estimate,net,key,hazard,params)
     if mode=="timely":
         return timely(m,p,estimate,net,key,hazard,params)
     if mode=="initial":
@@ -129,9 +133,14 @@ def internal(a,geom,d,sensor,opt):
         x=observe(m,rig,p,a["net"],sensor,True)
         return x,estimate(m,a["field"],x,p,opt["prior"],opt["decode"])
     (x,est),time=timed(encode,64)
+    if opt["volume"][0]=="residual":
+        check,extra_time=timed(lambda:supplemental(m,p,a["net"],x,est,a["evidence"]),64)
+        est["uncertain"]=check
     snap={k:v.clone() for k,v in est.items()}
-    probes=hypotheses(m,p,est,opt)
+    probes=hypotheses(m,p,{k:est[k] for k in ("material","sd","absent","prob")},opt)
     logs=dict(sensor=time)
+    if "uncertain" in est:
+        logs["evidence"]=extra_time
     values,series={},{}
     post={}
     inv,phys={},{}

@@ -47,7 +47,9 @@ def create(part,index):
     assert part in PARTS and not (R/"lock.json").exists()
     strict()
     g,j,seed=offset(part,index)
-    if part=="P":
+    if part=="E":
+        from evidence20 import build_cache as maker
+    elif part=="P":
         from shield20 import training_sheet as maker
     elif part=="V":
         from fracture20 import training_volume as maker
