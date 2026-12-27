@@ -1,0 +1,75 @@
+{
+  "phase": "first",
+  "registered": "2026-12-27T11:12:06.223860+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "warmData_0",
+      "arm": "warmData",
+      "seed": 0,
+      "est": 8,
+      "status": "done",
+      "worker": "first-w0",
+      "slot": 0,
+      "started": "2026-12-27T11:12:32.260481+00:00",
+      "seconds": 5.699474998982623,
+      "peak_MiB": 440.33740234375,
+      "finished": "2026-12-27T11:12:37.960599+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "downstream.py": "7f24906a3f26bb66aae6ba858abc0543df1990a69dd7e818a8d22073e7191f97",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "paper.py": "7507f173322661dacb0dce293b31ee3acec42e538637ea700b691b8a5afa4f10",
+    "FT8-10-protocol.md": "71e66c567ace860bb50d75d7ee7bb12c315556ae0cc989e5e6a59a076ab97946"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "first-w0": 0
+  },
+  "finished": "2026-12-27T11:12:45.794504+00:00",
+  "wall_s": 24.344180061947554,
+  "leases": [
+    {
+      "worker": "first-w0",
+      "kind": "lock",
+      "at": "2026-12-27T11:12:32.223649+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "first-w0",
+      "kind": "release",
+      "at": "2026-12-27T11:12:45.789277+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 13.5657,
+      "peak_MiB": 663
+    }
+  ]
+}
