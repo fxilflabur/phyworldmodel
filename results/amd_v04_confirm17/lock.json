@@ -1,0 +1,233 @@
+{
+  "parent": "e3c39c575fa8527e48e970d8a21b93937c6a523b6f60d9b4a12fb7474d6b462f",
+  "programs": {
+    "src/design17.py": "09ba41769a2071779329852646f7a855134587075914aeb4d65cdec3ae73723b",
+    "src/lockr17.py": "1dd76e72246b88cb3e6e4b2e83802fefe7201aacc51bda899e4d3a5570b79489",
+    "src/trainr17.py": "8827f5346d6d496030de779f3eb42e4f376703d222aa671775d86a5e13049eb5",
+    "src/statistics17.py": "ae929c94fdb951f18689fbbac91e78779238f53910dcbfc7859052e7f613b94b",
+    "src/preflight17.py": "de32df6c960ee92a850f520ed18bfa88dbfd09fc0bab4a4448db3196c8ac4674",
+    "src/trust17.py": "c8a84f23ccc30c90461d1c216bb73852010b6228e28fff4235aa29c9b9a89461",
+    "src/twins17.py": "6c14818d5e9811ca6c191255e680344b11c5382cd6b446b9a077f1efa334649a",
+    "src/launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "src/shared17.py": "e2a1d58a45dbfaf277437232633fb18758ec82e6adf7d5b8d207e8ed755231d3",
+    "src/predict17.py": "f1718d70f990df199660a218a47dc3916161bd84b6d02c784976cb3e038be23c",
+    "src/downstream.py": "47407777468992a8f354d52ec94a13ddff26fedd53c4eafb5f3e3b9941a46f00",
+    "protocol/FT15-17-recheck-design.md": "7459e8f1db5823f5d1671c95d89bf610e527ecee3c8f56c3b579a1ce4d589eb8",
+    "protocol/FT15-17-recheck.md": "7d7ead795b94e66535d1ab13fd38a9b62b324c57f8012605744c0e3108939b26"
+  },
+  "weights": {
+    "r15_trust_101.pt": "16257bb15eab57074e0fe2f61aa9020f7ca637687bd54de07b68cc8b72ce531b",
+    "r15_trust_102.pt": "3fceff8503332054dbc94711b5babf7b39b4b65944d81897c30da50341212d2e",
+    "r15_trust_103.pt": "cae066bc7fa7ff7609cd89fdd7493a39c723181d991394346231d9d5dfb30912",
+    "r15_trust_104.pt": "e8341ab09f8d02f6e30b3ec939df4b8190cc61bd1b6d21a307aec041d21dd67a",
+    "r15_trust_105.pt": "d963e66f69f04a994da0c95f8d67c73fe952ac35cfad9844b55a6294bcc66b49",
+    "r15_trust_106.pt": "b53c5d7eca8edefdf8ef8528d8f2e833af6a1ec5d7341a9fc76fdd139322ae43",
+    "r15_trust_107.pt": "31c4a74f0acffbea0e2af824c6433f3b31ec5e5ab9cfd7e3891787c647805af3",
+    "r15_trust_108.pt": "3cd6baf441aac9bf0318039318d207d0e6d282eb8c54223d0a095cdde1452295",
+    "r16_aug_101.pt": "b2e578167b097905cc32fc0190303c1e94d4fd98084aa89ce005060dc7161242",
+    "r16_aug_102.pt": "ae6a7bf945218289c3067e04736799f9e9f09de6a94bce8c111ae429b8d571ea",
+    "r16_aug_103.pt": "8631cf707d5d1ddc00e5f6f46f6407294186bf7c4ba7f9bec78769be8fdd6dd5",
+    "r16_aug_104.pt": "620b59f85f81509f5331429f16ac897677d4a13cacec818da2a0f02972059247",
+    "r16_aug_105.pt": "b543ea389ae8c930caa897589cec284c627622333906bed171fbcc3e2af67702",
+    "r16_aug_106.pt": "2a7fbe4899f8ff988b90e9febdcc0588adc64be90372bc85d5e1406e7f8434f7",
+    "r16_aug_107.pt": "777b107fc7bd164dfe23ae8edcafa4d0706c6644cff2de9fa65f1d18e949cba8",
+    "r16_aug_108.pt": "9c43102241635b157a17f44905a17b2728e2c2da60b7de372a5f855cf303d741"
+  },
+  "strategy": "1d493a18a9dbacb7639736af6b3d4f87eae85b4ae7c054a9497b6a4314dbb72a",
+  "policy": {
+    "rms": 0.013,
+    "prob": 0.5,
+    "enhanced": [
+      1.0,
+      0.4
+    ],
+    "coarse": [
+      3.0,
+      0.7,
+      1.0,
+      0.0
+    ],
+    "15": [
+      0.95,
+      0.75
+    ],
+    "16": [
+      1.2,
+      0.4
+    ],
+    "17": [
+      2.0,
+      0.71,
+      1.0,
+      0.0
+    ]
+  },
+  "arms": {
+    "15": [
+      "quiet_off",
+      "quiet_raw",
+      "quiet_always",
+      "quiet_rms",
+      "quiet_trust",
+      "quiet_known",
+      "quiet_aug_off",
+      "quiet_aug_trust",
+      "flex_off",
+      "flex_raw",
+      "flex_always",
+      "flex_rms",
+      "flex_trust",
+      "flex_known",
+      "flex_aug_off",
+      "flex_aug_trust"
+    ],
+    "16": [
+      "prior",
+      "field",
+      "paired",
+      "aug"
+    ],
+    "17": [
+      "X_HR",
+      "X_LATCH",
+      "X_coarse",
+      "X_kv",
+      "XB_HR",
+      "XB_LATCH",
+      "XB_coarse",
+      "XB_kv"
+    ]
+  },
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "material": [
+    [
+      3710000,
+      3720000,
+      3730000
+    ],
+    2026188200
+  ],
+  "simulation": 2026187300,
+  "random": {
+    "15": 2026188515,
+    "16": 2026188516,
+    "17": 2026188517
+  },
+  "sources": {
+    "16": [
+      [
+        "main",
+        0
+      ],
+      [
+        "main",
+        32
+      ],
+      [
+        "main",
+        64
+      ],
+      [
+        "main",
+        96
+      ],
+      [
+        "main",
+        128
+      ],
+      [
+        "main",
+        160
+      ],
+      [
+        "main",
+        192
+      ],
+      [
+        "main",
+        224
+      ],
+      [
+        "miss",
+        0
+      ],
+      [
+        "miss",
+        32
+      ],
+      [
+        "stress",
+        0
+      ],
+      [
+        "stress",
+        32
+      ],
+      [
+        "stress",
+        64
+      ],
+      [
+        "stress",
+        96
+      ]
+    ],
+    "17": [
+      [
+        "main",
+        0
+      ],
+      [
+        "main",
+        64
+      ],
+      [
+        "main",
+        128
+      ],
+      [
+        "main",
+        192
+      ],
+      [
+        "main",
+        256
+      ],
+      [
+        "main",
+        320
+      ],
+      [
+        "main",
+        384
+      ],
+      [
+        "main",
+        448
+      ],
+      [
+        "low",
+        0
+      ],
+      [
+        "stress",
+        0
+      ],
+      [
+        "stress",
+        64
+      ]
+    ]
+  },
+  "draws": 50000,
+  "at": "2026-12-27T15:05:06.310696+00:00"
+}

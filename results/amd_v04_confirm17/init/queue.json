@@ -1,0 +1,77 @@
+{
+  "phase": "init",
+  "registered": "2026-12-27T14:59:53.035390+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "joint_0",
+      "arm": "joint",
+      "seed": 0,
+      "est": 6,
+      "status": "done",
+      "worker": "init-w0",
+      "slot": 0,
+      "started": "2026-12-27T15:00:20.566765+00:00",
+      "seconds": 7.65040252590552,
+      "peak_MiB": 3005.32666015625,
+      "finished": "2026-12-27T15:00:28.217885+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "downstream.py": "47407777468992a8f354d52ec94a13ddff26fedd53c4eafb5f3e3b9941a46f00",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "shared17.py": "e2a1d58a45dbfaf277437232633fb18758ec82e6adf7d5b8d207e8ed755231d3",
+    "trust17.py": "c8a84f23ccc30c90461d1c216bb73852010b6228e28fff4235aa29c9b9a89461",
+    "twins17.py": "6c14818d5e9811ca6c191255e680344b11c5382cd6b446b9a077f1efa334649a",
+    "FT15-17-recheck.md": "7d7ead795b94e66535d1ab13fd38a9b62b324c57f8012605744c0e3108939b26"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "init-w0": 0
+  },
+  "finished": "2026-12-27T15:00:36.390516+00:00",
+  "wall_s": 31.049427435034886,
+  "leases": [
+    {
+      "worker": "init-w0",
+      "kind": "lock",
+      "at": "2026-12-27T15:00:20.526515+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "init-w0",
+      "kind": "release",
+      "at": "2026-12-27T15:00:36.385487+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 15.859,
+      "peak_MiB": 4585
+    }
+  ]
+}
