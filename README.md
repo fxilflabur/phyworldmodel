@@ -1,5 +1,13 @@
 # phyworldmodel
 
+## Physon A3 · 目标排序与 A3 × C3 联合闭环
+
+**大板规划通过，联合主动探测未通过。** A3 的四选一后悔值相对 FT2 下降 43.52%，总损失下降 1.46%，主要减少附带断键。联合试验同分布有测量收益，跨结构与退化律的迁移仍有损失。详见 [联合验收](docs/ABC-AC3-results.md) · [联合协议](docs/ABC-AC3-protocol.md) · [联合评分](results/abc_ac3/decision.json)。
+
+[验收报告](docs/ABC-A3-results.md) · [交互结果](docs/ABC-A3-review.html) · [实验协议](docs/ABC-A3-protocol.md) · [复验与恢复](docs/ABC-A3-reproduction.md) · [独立裁决](results/abc_a3/decision.json)
+
+下方保留本分支起点的共享研究记录。
+
 ## Physon A2 · 多阶段动作与断裂联合训练
 
 **边界夹持通过，全场伺服未通过。** 在 256 个新来源上，第二次动作响应误差在边界组相对原 FT2 降低 11.75%，相对第一轮 A 降低 5.29%。配对监督有小幅增益，新增动作特征未显示独立优势。

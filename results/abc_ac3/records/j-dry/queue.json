@@ -1,0 +1,87 @@
+{
+  "phase": "j-dry",
+  "registered": "2026-12-27T14:03:10.962864+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "dry_101",
+      "arm": "dry",
+      "seed": 101,
+      "est": 8,
+      "status": "done",
+      "worker": "j-dry-w0",
+      "slot": 1,
+      "started": "2026-12-27T14:03:13.725706+00:00",
+      "seconds": 5.8072235870640725,
+      "peak_MiB": 827.2236328125,
+      "finished": "2026-12-27T14:03:19.533665+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "apparatus.py": "e7df6d7da2c6ee88893cf92353abbc9c24818c28a67fae80b9543793f7ae3455",
+    "bank.py": "09f2c349557b0ae98f78633f70b7c2c6e9c3889ccd54a05f1b37396162364230",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "7a122c240a23491ce7f45947268f861a0acb341aeb375cefdc5caa8ffa0c08eb",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "live.py": "a43b5494bc0c2049025780535d42ea46742ec3f51a00190307929a01cff5c581",
+    "mission.py": "04cbb4485ce90f9a4bf6b413ce994110a367cb64292f047f052b225fcacba1f3",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "perception.py": "dd2ac9648a414739ddd4b65aa1428b1512643a0dbccb2d83dafad7ffd29a93f9",
+    "plate.py": "e276d7a69660e3b2f0610f770d9056948d99c97731416a561ad3ad981fcfa873",
+    "policy.py": "554ed19212de44a6574d2a453cf24ccc3c06da5ca8508b48971d01c533b803b2",
+    "scoring.py": "34158942a14f8c7d5fe94438b62049043c6d943305d8eee354954f5c13c09d6a",
+    "training.py": "e40afeadf5d7d4c348c98eb6f767074141e5a85a9c48f821de419b0003405b5c",
+    "trial.py": "656921cda6dde7de486c31e327a650eec5ee9056b8e89835275bedd71ddd1d23",
+    "ABC-AC3-protocol.md": "a86bea6f676fa7fe581a35eb44cd99353c320693e49a614278b4297c17191d6b",
+    "ABC-AC3-protocol2.md": "331210700532a91e0d63fcc8fb013a5b2d04d1959d7f886fd6e1fb125ffc5b15"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "j-dry-w0": 0
+  },
+  "finished": "2026-12-27T14:03:20.129959+00:00",
+  "wall_s": 7.211514079943299,
+  "leases": [
+    {
+      "worker": "j-dry-w0",
+      "kind": "lock",
+      "at": "2026-12-27T14:03:13.697446+00:00",
+      "gpu": 1,
+      "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+      "before": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "j-dry-w0",
+      "kind": "release",
+      "at": "2026-12-27T14:03:20.124782+00:00",
+      "gpu": 1,
+      "code": 0,
+      "seconds": 6.4274,
+      "peak_MiB": 1657
+    }
+  ]
+}
