@@ -49,7 +49,7 @@ def layout(m,split,start,n):
             a=g.uniform(-math.pi/2,math.pi/2) if mode==2 else th+math.pi/2+g.uniform(-.25,.25)
         notch.append((u,v,g.uniform(.2,.4),a))
         k0,c0=g.uniform(.9,1.1),.095*g.uniform(.66,.85)
-        sigma=.35 if split=="place" and False else .25
+        sigma=.25
         ks.append(2*k0*(1.+sigma*g.uniform(-1,1,m.e)))
         cs.append(c0*(1.+sigma*g.uniform(-1,1,m.e)))
         # Two mirror patches. Offset and width extrapolations have separate streams.
@@ -94,7 +94,14 @@ def external(m,c,h,x,v,j):
     if h is None:
         return 4.*(m.ref+c["eps"][:,j+1,None,None]*c["axis"]-x)-.6*v
     goal=m.ref+h["eps"][:,j,None,None]*c["axis"]
-    return (4.*(goal-x)-.6*v)*h["mask"]+h["patch"]*h["push"][:,j,None,:]
+    return (4.*(goal-x)-.6*v)*h["mask"]+injection(h,j)
+
+
+def injection(h,j):
+    u=h["patch"]*h["push"][:,j,None,:]
+    if "second" in h:
+        u=u+h["second"]*h["pulse2"][:,j,None,:]
+    return u
 
 
 def advance_ref(m,c,z,truth,steps,control=None):
@@ -163,10 +170,15 @@ def observe(m,net,obs,u,at):
 
 def features(m,c,h,x,v,j):
     # Only physical controls for the current step, no future records.
-    applied=h["patch"]*h["push"][:,j,None,:]
+    applied=injection(h,j)
     on=h["mask"].expand(len(x),m.n,1)
     target_diff=(h["eps"][:,j]-c["eps"][:,h["at"]+j+1])[:,None,None]*c["axis"]
-    return torch.cat((applied,on-1.,target_diff),-1).clamp(-3.,3.)
+    signal=[applied,on-1.,target_diff]
+    if "second" in h:
+        early=h["patch"]*h["history1"][:,j,None,:]
+        late=h["second"]*h["history2"][:,j,None,:]
+        signal.extend((early,late))
+    return torch.cat(signal,-1).clamp(-3.,3.)
 
 
 def transition(m,c,h,net,z,access="base",time=None,mat=None):
@@ -175,9 +187,10 @@ def transition(m,c,h,net,z,access="base",time=None,mat=None):
     live=z["live"]
     st,unit=m.geometry(x)
     nodes,edges=P.current(m,c,x,v,k,st,unit,live,peak)
-    if access in ("act","masked"):
+    if access in ("act","masked","joint","single","full"):
         local=features(m,c,h,x,v,k-z["at"])
-        nodes=torch.cat((nodes,local if access=="act" else torch.zeros_like(local)),2)
+        if access=="act":local=local[...,:5]
+        nodes=torch.cat((nodes,local if access!="masked" else torch.zeros_like(local)),2)
     pred=net.transition(m,z["time"] if time is None else time,z["mat"] if mat is None else mat,
                         z["base"],nodes,edges,live,m.pieces(live),FULL)
     return pred,st,unit
