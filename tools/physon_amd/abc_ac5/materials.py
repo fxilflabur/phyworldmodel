@@ -23,7 +23,8 @@ def specimens(m,split,offset,n,kind=None):
         x=coords.copy();x[m.bound:]+=np.array([.5*(m.shape[0]-1)+2.+gen.uniform(.30,.56),*gen.uniform(-.48,.48,2)])
         vel=np.zeros_like(x);vel[m.bound:]=np.array([-gen.uniform(1.92,2.40),*gen.uniform(-.28,.28,2)])
         rot=rotation(gen.uniform(-.58,.58,3))
-        height=gen.uniform(.37,.84)
+        # Include both informative loading and a subcritical, ambiguous region.
+        height=gen.uniform(.68,1.00) if i%4 else gen.uniform(.33,.62)
         category=int(gen.integers(2))
         for twin in (0,1):
             g=np.random.default_rng([PREFIX+SPLIT[split]+i,0 if split in ("twins","paired") else twin,379])
