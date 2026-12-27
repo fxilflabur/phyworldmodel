@@ -84,7 +84,7 @@ def by_slate(y,n):
 
 @torch.no_grad()
 def estimate_rows(w,tape,z,width,mode="posterior"):
-    g,s,index=public_inputs(z["geo"],width,z["read"])
+    g,s,index=public_inputs(z["geo"],z["read"],width)
     est=estimate(w,tape,g,s,index,mode)
     return est,s,index
 
@@ -107,7 +107,7 @@ def calibration(seed):
 
 
 def chosen():
-    rows=[z["cost"] for z in details(RECORD,"j-price")]
+    rows=[z["cost"] for z in details(RECORD,"j-price2")]
     assert len(rows)==8
     prices=torch.tensor(rows,dtype=torch.float64).mean((0,2))
     return OPTIONS[int(prices.argmin())],prices.tolist()
