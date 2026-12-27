@@ -11,4 +11,7 @@ def execute(arm,seed,graph):
     if arm in ("speed","fit"):
         from training import fit
         return fit(seed,arm=="speed")
+    if arm in ("pspeed","policy"):
+        from policy import fit
+        return fit(seed,arm=="pspeed")
     raise ValueError(arm)
