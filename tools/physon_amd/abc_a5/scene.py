@@ -65,7 +65,7 @@ def audit(m,pred,truth,reference,z):
                live=(present-support).abs().mean(2),missing=((~hit)&actual).float().mean(2),
                premature=(hit&(~actual)).float().mean(2),shape=(y[:,:,:5]-r[:,:,:5]).abs().mean(2))
     field=(truth["field"]-z["material"]).square().mean(1)
-    gap=(truth["gap"]-z["prob"]).square().mean(1)
+    gap=(truth["gap"].float()-z["prob"]).square().mean(1)
     return dict(**delta,material=field,topology=gap)
 
 
