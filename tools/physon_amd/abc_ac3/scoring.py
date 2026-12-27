@@ -179,7 +179,7 @@ def calibration(path):
 
 
 def freeze():
-    for phase in ("prepare","pspeed","policy","cal2"):list(details(RECORD,LINE+"-"+phase))
+    for phase in ("prepare","pspeed","policy","cal2","dry"):list(details(RECORD,LINE+"-"+phase))
     manifest=files(True)
     receipt=read(RECORD/("receipt.json" if JOINT else "release.json"))
     assert receipt["weights"]==(inherited() if JOINT else manifest)
