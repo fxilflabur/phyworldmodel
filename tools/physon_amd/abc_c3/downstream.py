@@ -17,4 +17,7 @@ def execute(arm,seed,graph):
     if arm in ("cal","confirm","dry"):
         from scoring import run
         return run(seed,arm=="cal",arm=="dry")
+    if arm=="resolution":
+        from diagnostics import resolution
+        return resolution(seed)
     raise ValueError(arm)
