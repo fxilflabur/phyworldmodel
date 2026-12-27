@@ -23,6 +23,9 @@ def execute(arm,seed,graph):
     if arm=="challenge11":
         from tune11 import check
         return check(seed)
+    if arm.startswith("practice"):
+        from measure14 import practice
+        return practice(stage,seed)
     if arm.startswith("source"):
         from confirm14 import source
         return source(stage,seed)
