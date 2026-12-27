@@ -16,7 +16,7 @@ from online import execute,verify
 MARGINS=(0.,.001,.003,.006)
 PANELS=dict(test=256,both=256,place=128,notch=128,width=128,novel=128,noise=128)
 CONTROLS=("none","fixed","goal2","goal","pre","pre2","random")
-ARMS=CONTROLS+("roll","one","two","mute","wrong","point","mean","legacy","same16","kernel")
+ARMS=CONTROLS+("roll","one","two","paired","mute","wrong","point","mean","legacy","same16","kernel")
 
 
 def files():

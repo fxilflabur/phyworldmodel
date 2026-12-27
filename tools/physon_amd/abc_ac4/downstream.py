@@ -15,4 +15,7 @@ def execute(arm,seed,graph):
     if arm=="cal":
         from evaluate import calibrate
         return calibrate(seed)
+    if arm in ("dry","confirm","extra"):
+        from scoreboard import run,extra
+        return extra(seed) if arm=="extra" else run(seed,arm=="dry")
     raise ValueError(arm)
