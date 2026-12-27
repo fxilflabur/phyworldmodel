@@ -1,0 +1,169 @@
+{
+  "phase": "init",
+  "registered": "2026-12-27T14:21:38.326159+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "cache15_0",
+      "arm": "cache15",
+      "seed": 0,
+      "est": 25,
+      "status": "done",
+      "worker": "init-w2",
+      "slot": 2,
+      "started": "2026-12-27T14:21:54.543907+00:00",
+      "seconds": 10.14900643308647,
+      "peak_MiB": 1053.84130859375,
+      "finished": "2026-12-27T14:22:04.693664+00:00"
+    },
+    {
+      "name": "cache16_0",
+      "arm": "cache16",
+      "seed": 0,
+      "est": 24,
+      "status": "done",
+      "worker": "init-w1",
+      "slot": 1,
+      "started": "2026-12-27T14:21:54.552069+00:00",
+      "seconds": 7.810103927971795,
+      "peak_MiB": 2212.052734375,
+      "finished": "2026-12-27T14:22:02.362774+00:00"
+    },
+    {
+      "name": "cache17_0",
+      "arm": "cache17",
+      "seed": 0,
+      "est": 23,
+      "status": "done",
+      "worker": "init-w0",
+      "slot": 0,
+      "started": "2026-12-27T14:21:56.954981+00:00",
+      "seconds": 9.852526219096035,
+      "peak_MiB": 3833.00146484375,
+      "finished": "2026-12-27T14:22:06.808278+00:00"
+    }
+  ],
+  "workers": 3,
+  "sources": {
+    "downstream.py": "991c5354b1dc1ab690aa1c73c3a9d75f62702665e610396488b175d4c0ac4d87",
+    "families.py": "d1ad056cf76e367884200d549314971a768cf0dcd71d800b3df281907cbaa44b",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "local15.py": "3962865b6eda4b72e2d7e160d27d65e1f3d3bfca391fa75a7e5b092dadad4ad4",
+    "matter16.py": "98ae9343bbaca50c04bdae80bcaad5605798f2d13f96e18d00dde79399039e89",
+    "origin17.py": "0b94b485e2968a80c49669d38aa84d4b7e331c29444249c6040bc67d3b7d8995",
+    "prepare17.py": "a25dfbca8bcddf745ac4751ca6b1d39e4b5deb704dd2275cf0992d0b04c77102",
+    "probe16.py": "e0ecff7f8499e4189ef5e8efbef99983d764931527b42084552f592020e77723",
+    "support17.py": "aa284a5c3d88f5c6e1955e1446df960bca7171bb10b6ac081f4dc5484acd1dff",
+    "FT15-17-protocol.md": "92af38d05644caceb802aeb8d56e14c83a34f50972821c63fa84d853d6dbdf42"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "init-w0": 0,
+    "init-w1": 0,
+    "init-w2": 0
+  },
+  "finished": "2026-12-27T14:22:13.974205+00:00",
+  "wall_s": 26.120196213945746,
+  "leases": [
+    {
+      "worker": "init-w0",
+      "kind": "lock",
+      "at": "2026-12-27T14:21:56.915824+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 3,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 3,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "init-w0",
+      "kind": "release",
+      "at": "2026-12-27T14:22:13.968838+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 17.053,
+      "peak_MiB": 5311
+    },
+    {
+      "worker": "init-w1",
+      "kind": "lock",
+      "at": "2026-12-27T14:21:54.514245+00:00",
+      "gpu": 1,
+      "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+      "before": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "init-w1",
+      "kind": "release",
+      "at": "2026-12-27T14:22:03.090448+00:00",
+      "gpu": 1,
+      "code": 0,
+      "seconds": 8.5762,
+      "peak_MiB": 659
+    },
+    {
+      "worker": "init-w2",
+      "kind": "lock",
+      "at": "2026-12-27T14:21:54.505340+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "init-w2",
+      "kind": "release",
+      "at": "2026-12-27T14:22:05.453287+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 10.948,
+      "peak_MiB": 1901
+    }
+  ]
+}
