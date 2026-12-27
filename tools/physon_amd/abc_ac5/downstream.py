@@ -11,4 +11,7 @@ def execute(arm,seed,graph):
     if arm=="bridge":
         from handoff import reopen
         return reopen(seed)
+    if arm=="cal":
+        from choice import calibrate
+        return calibrate(seed)
     raise ValueError(arm)

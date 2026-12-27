@@ -11,4 +11,7 @@ def execute(arm,seed,graph):
     if arm in ("speed","fit"):
         from planner import train
         return train(seed,arm=="speed")
+    if arm=="cal":
+        from choice import calibrate
+        return calibrate(seed)
     raise ValueError(arm)
