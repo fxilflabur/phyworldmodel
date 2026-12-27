@@ -12,4 +12,7 @@ def execute(arm,seed,graph):
     if arm in ("pilot","fit"):
         from stopper import fit
         return fit(seed,arm=="pilot")
+    if arm=="cal":
+        from evaluate import calibrate
+        return calibrate(seed)
     raise ValueError(arm)
