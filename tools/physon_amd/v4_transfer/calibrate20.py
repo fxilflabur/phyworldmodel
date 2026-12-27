@@ -23,6 +23,9 @@ def dispatch(task,part,index):
     if part=="P":
         from testplane20 import develop
         return develop(task,index)
+    if part=="V" and task=="audit":
+        from price20 import develop
+        return develop(task,index)
     if part=="V" and task=="dev":
         from focusgrid20 import develop
         return develop(task,index)
