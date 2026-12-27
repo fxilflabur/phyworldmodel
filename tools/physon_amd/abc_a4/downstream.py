@@ -8,4 +8,7 @@ def execute(arm,seed,graph):
     if arm=="size":
         from compare import pilot
         return pilot(seed)
+    if arm in ("pilot","fit"):
+        from learning import fit
+        return fit(seed,arm=="pilot")
     raise ValueError(arm)
