@@ -46,18 +46,22 @@ def create(split,index,benchmark=False):
     t=now();api=runtime(seed)
     opened,active,private=specimen_group(api,split,index*BATCH)
     mid=now()
-    data,z=hidden(api,opened,active)
-    target=grade(private,z)
-    assert all(v.isfinite().all() for v in (*data.values(),*target.values()))
+    seeds=(seed,) if split=="fit" else SEEDS
+    stack=[]
+    for s in seeds:
+        data,z=hidden(runtime(s),opened,active)
+        target=grade(private,z)
+        assert all(v.isfinite().all() for v in (*data.values(),*target.values()))
+        stack.append({k:v.cpu() for k,v in {**data,**target}.items()})
     stop=now()
     raw=cache(split,index)
-    with raw.open("xb") as f:torch.save({k:v.cpu() for k,v in {**data,**target}.items()},f)
+    with raw.open("xb") as f:torch.save(dict(seeds=seeds,values=stack),f)
     pred=analytic(data,4)
     result=dict(split=split,shard=index,seed=seed,families=BATCH,observed=float(data["context"][:,2].mean()),
                 visible=float(data["context"][:,7].mean()),broken=float(target["damage"].mean()),
                 separation=float(target["contrast"].mean()),explicit=float((pred-target["label"]).square().mean()),
                 min_s=float(data["context"][:,0].min()),max_s=float(data["context"][:,0].max()),
-                reference_s=mid-t,encode_s=stop-mid,total_s=now()-t,sha=digest(raw),work_units=BATCH*2)
+                reference_s=mid-t,encode_s=stop-mid,total_s=now()-t,sha=digest(raw),work_units=BATCH*2*len(seeds))
     print(result,flush=True)
     return result
 
