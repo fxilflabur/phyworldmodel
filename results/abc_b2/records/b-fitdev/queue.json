@@ -1,0 +1,128 @@
+{
+  "phase": "b-fitdev",
+  "registered": "2026-12-27T12:30:26.103006+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "fit_101",
+      "arm": "fit",
+      "seed": 101,
+      "est": 175,
+      "status": "done",
+      "worker": "b-fitdev-w0",
+      "slot": 2,
+      "started": "2026-12-27T12:30:40.644769+00:00",
+      "seconds": 149.4850709370803,
+      "peak_MiB": 15260.1689453125,
+      "finished": "2026-12-27T12:33:10.130925+00:00"
+    },
+    {
+      "name": "fit_102",
+      "arm": "fit",
+      "seed": 102,
+      "est": 175,
+      "status": "done",
+      "worker": "b-fitdev-w1",
+      "slot": 1,
+      "started": "2026-12-27T12:30:40.645150+00:00",
+      "seconds": 147.21462903288193,
+      "peak_MiB": 15260.1689453125,
+      "finished": "2026-12-27T12:33:07.861010+00:00"
+    }
+  ],
+  "workers": 2,
+  "sources": {
+    "analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "a0996e1df26b1914106494b55009867a52c6fde45261e14c5a1f83152c5be847",
+    "fast.py": "c0abdc05be92b997d0922852f9e2ede65c5a403a69b780aa6d1c4e24025e8b31",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "learn2.py": "6be7646c0e79498dc53fb19551b2048a839d52726a7f1aef5df8af3bce5f6491",
+    "ledger.py": "89ce10bf461426048b45733bff4eca6c96dba526832086808d89ebb79c06ff72",
+    "mechanics.py": "0d7be25180c87ca33f0b585018f962f4d5b91c7792a28894bd6fd949a78abae5",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "probe.py": "3db220809c9a9ef1924e3a752112c58e40e6c391ef8014ee660a6e22a10e758e",
+    "trial.py": "ee69a4e01f088e8aec8532a18e7c28fdea07f8ce6f9d4eca8e59973a397aa921",
+    "ABC-B2-protocol.md": "8eaab087a8a55bb0e83bba10ed9b6ae555fe9db34795ce296a739ef2d7b898ba",
+    "ABC-B2-protocol2.md": "d1a2999de3ff919bb125820ddbca253966c4c4f9656c5312f9756a848eaa3132"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "b-fitdev-w0": 0,
+    "b-fitdev-w1": 0
+  },
+  "finished": "2026-12-27T12:33:11.135547+00:00",
+  "wall_s": 155.8543974540662,
+  "leases": [
+    {
+      "worker": "b-fitdev-w0",
+      "kind": "lock",
+      "at": "2026-12-27T12:30:40.616369+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "b-fitdev-w0",
+      "kind": "release",
+      "at": "2026-12-27T12:33:11.130519+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 150.5142,
+      "peak_MiB": 24773
+    },
+    {
+      "worker": "b-fitdev-w1",
+      "kind": "lock",
+      "at": "2026-12-27T12:30:40.617158+00:00",
+      "gpu": 1,
+      "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+      "before": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "b-fitdev-w1",
+      "kind": "release",
+      "at": "2026-12-27T12:33:08.901746+00:00",
+      "gpu": 1,
+      "code": 0,
+      "seconds": 148.2846,
+      "peak_MiB": 24773
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "job": "profile_101",
+  "worker": "b-probe-w0",
+  "slot": 1,
+  "elapsed": 41.32680168794468,
+  "peak_MiB": 2158.41357421875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "verified": [
+      {
+        "at": 76,
+        "exact": true,
+        "resumed": true,
+        "reference": true
+      },
+      {
+        "at": 128,
+        "exact": true,
+        "resumed": true,
+        "reference": true
+      }
+    ],
+    "trials": [
+      {
+        "method": "standard",
+        "batch": 16,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 48,
+        "wall_s": 2.3474859551060945,
+        "rate": 20.447406680152277,
+        "median_s": 0.7826571438927203,
+        "p95_s": 0.7827497071353718,
+        "peak_mib": 830.63623046875,
+        "seconds": [
+          0.7827599919401109,
+          0.7826571438927203,
+          0.7820347719825804
+        ]
+      },
+      {
+        "method": "standard",
+        "batch": 32,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 96,
+        "wall_s": 3.1887723540421575,
+        "rate": 30.105629797720837,
+        "median_s": 1.0632214660290629,
+        "p95_s": 1.0633101277053356,
+        "peak_mib": 1625.7744140625,
+        "seconds": [
+          1.0632214660290629,
+          1.0621988060884178,
+          1.0633199790026993
+        ]
+      },
+      {
+        "method": "standard",
+        "batch": 64,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 192,
+        "wall_s": 6.300686012022197,
+        "rate": 30.472872260837807,
+        "median_s": 2.1005459919106215,
+        "p95_s": 2.1005965871736407,
+        "peak_mib": 3214.4931640625,
+        "seconds": [
+          2.1006022088695318,
+          2.0995032710488886,
+          2.1005459919106215
+        ]
+      },
+      {
+        "method": "fast",
+        "batch": 64,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 192,
+        "wall_s": 4.057080253958702,
+        "rate": 47.32467389883543,
+        "median_s": 1.3520800780970603,
+        "p95_s": 1.3537114764098077,
+        "peak_mib": 2158.41357421875,
+        "seconds": [
+          1.3510749200358987,
+          1.353892742889002,
+          1.3520800780970603
+        ]
+      }
+    ],
+    "prior": {
+      "inherited": {},
+      "archive": "d76e7b652dc3c1380a0983e7dad19e8fb37413111c17cce7986a31aaaf80f461",
+      "mesh": "cca6b64345e3036e80087a0411aa2260067bb88587a31318ce23d3e646d0f03f",
+      "engine": {
+        "core32.py": "bba995b75937769c0130a1418bca8692ea8330431dfe08fe8cb96ba4572cbc59",
+        "physics4.py": "a850a958fd9a2371ff4a62e812b12e446ebef4bc28b55d660839f1d3976c871c",
+        "transformer4.py": "7c7cca4bcfed4e647ea0910897d548715a4c7d8ad84a9296abae35caa649306a",
+        "world4.py": "d7415844132d23ee581fb474cec53b9380305287d5e756f770d019f410c6d26f"
+      },
+      "weights": {
+        "101": "76d797790d891c29ecb875face852a35b12ec620b3ae0aaca058a317127f9405",
+        "102": "7fa38b9318e7c774f512add2006e581fd4dde5e7d48c8a93f5272e1455522dc4",
+        "103": "bbe5b2baadc4b172c35291bf0ea1d3529ab0672f0b4868e633826afefa02ca6d",
+        "104": "8afaa7cafb45a408ea4d88a44d86ad05241bae83d1dd6ead964021e4270b6a8c",
+        "105": "c83ecbffbe32f91ba7ae493954a06a34307135e2468694cde3a796bf1b02dca6",
+        "106": "93104e7ae8166c0e482ed7315a4c158e3f65baadec44e857f681ffa810e31f24",
+        "107": "50f84900124a5844134e869893c052535961b5c961ea61c3015dd68057df0b5f",
+        "108": "2255867cd2e4911b1d68449d2db823b51ee9bc6b550511a6715a2670dd9e84ac"
+      },
+      "manifest": "826b097062f0b0414db9beb36d639d3a46a556f20ff3f2af06e041c8a09f1123"
+    },
+    "acceleration": {
+      "archive": "9c59dc671b437b5a7ee80d9144c7f747ab1a4542b01a0aa295e3bc94a54875db",
+      "chunked.py": "5c70be408bfb5cb087853e8845a4cbd05fd875145f09c1047aeda475b85a3e12",
+      "compare_fast.py": "ecf71b7fd015b032223e36583037ca650affd6c5781dc8c90e4970d5b6da7c9e",
+      "core32.py": "bba995b75937769c0130a1418bca8692ea8330431dfe08fe8cb96ba4572cbc59",
+      "fast_impl.py": "5a77f62753e70c74ed3aebe8ffdf58f6612b6d81e55ae210ede1fafe71cc6d91",
+      "fused4.py": "5a660e46e4e3d79b72488b4be9b2b0b81c13f3a48d0b5b400363679044c99472",
+      "physics4.py": "a850a958fd9a2371ff4a62e812b12e446ebef4bc28b55d660839f1d3976c871c",
+      "transformer4.py": "7c7cca4bcfed4e647ea0910897d548715a4c7d8ad84a9296abae35caa649306a",
+      "world4.py": "d7415844132d23ee581fb474cec53b9380305287d5e756f770d019f410c6d26f"
+    },
+    "work_units": 1216,
+    "enabled": true
+  }
+}

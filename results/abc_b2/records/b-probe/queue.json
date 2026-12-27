@@ -1,0 +1,82 @@
+{
+  "phase": "b-probe",
+  "registered": "2026-12-27T12:26:06.675370+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "profile_101",
+      "arm": "profile",
+      "seed": 101,
+      "est": 60,
+      "status": "done",
+      "worker": "b-probe-w0",
+      "slot": 1,
+      "started": "2026-12-27T12:26:22.116664+00:00",
+      "seconds": 41.32680168794468,
+      "peak_MiB": 2158.41357421875,
+      "finished": "2026-12-27T12:27:03.444199+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "78bebe62b59d48a21c0aa876a26f1ba11b87a2afbf139941a6ba4f872a713407",
+    "fast.py": "c0abdc05be92b997d0922852f9e2ede65c5a403a69b780aa6d1c4e24025e8b31",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "ledger.py": "89ce10bf461426048b45733bff4eca6c96dba526832086808d89ebb79c06ff72",
+    "mechanics.py": "0d7be25180c87ca33f0b585018f962f4d5b91c7792a28894bd6fd949a78abae5",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "probe.py": "3db220809c9a9ef1924e3a752112c58e40e6c391ef8014ee660a6e22a10e758e",
+    "trial.py": "ee69a4e01f088e8aec8532a18e7c28fdea07f8ce6f9d4eca8e59973a397aa921",
+    "ABC-B2-protocol.md": "8eaab087a8a55bb0e83bba10ed9b6ae555fe9db34795ce296a739ef2d7b898ba"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "b-probe-w0": 0
+  },
+  "finished": "2026-12-27T12:27:07.518097+00:00",
+  "wall_s": 52.47844339394942,
+  "leases": [
+    {
+      "worker": "b-probe-w0",
+      "kind": "lock",
+      "at": "2026-12-27T12:26:22.087408+00:00",
+      "gpu": 1,
+      "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+      "before": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "b-probe-w0",
+      "kind": "release",
+      "at": "2026-12-27T12:27:07.513146+00:00",
+      "gpu": 1,
+      "code": 0,
+      "seconds": 45.4258,
+      "peak_MiB": 4897
+    }
+  ]
+}
