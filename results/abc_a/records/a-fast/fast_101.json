@@ -1,0 +1,87 @@
+{
+  "job": "fast_101",
+  "worker": "a-fast-w0",
+  "slot": 3,
+  "elapsed": 43.9680147129111,
+  "peak_MiB": 3608.033203125,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "trials": [
+      {
+        "arm": "base",
+        "at": 76,
+        "standard": 2.1165907378308475,
+        "accelerated": 1.3639142010360956,
+        "exact": true,
+        "resumed": false
+      },
+      {
+        "arm": "base",
+        "at": 128,
+        "standard": 2.1169624300673604,
+        "accelerated": 1.3626559919212013,
+        "exact": true,
+        "resumed": false
+      },
+      {
+        "arm": "act",
+        "at": 76,
+        "standard": 2.123641792219132,
+        "accelerated": 1.3719214019365609,
+        "exact": true,
+        "resumed": true
+      },
+      {
+        "arm": "act",
+        "at": 128,
+        "standard": 2.125827871961519,
+        "accelerated": 1.3701528820674866,
+        "exact": true,
+        "resumed": true
+      },
+      {
+        "arm": "masked",
+        "at": 76,
+        "standard": 2.1236664801836014,
+        "accelerated": 1.3706098140683025,
+        "exact": true,
+        "resumed": false
+      },
+      {
+        "arm": "masked",
+        "at": 128,
+        "standard": 2.1255798789206892,
+        "accelerated": 1.3694887028541416,
+        "exact": true,
+        "resumed": false
+      }
+    ],
+    "cut": {
+      "cut": 430,
+      "ref_gap": 0.0,
+      "ft2_gap": 0.0,
+      "trained_gap": 0.0,
+      "cone_max": [
+        0.0,
+        1.9073486328125e-06
+      ],
+      "sources": 8,
+      "work_units": 80
+    },
+    "accelerator": {
+      "archive": "9c59dc671b437b5a7ee80d9144c7f747ab1a4542b01a0aa295e3bc94a54875db",
+      "chunked.py": "5c70be408bfb5cb087853e8845a4cbd05fd875145f09c1047aeda475b85a3e12",
+      "compare_fast.py": "ecf71b7fd015b032223e36583037ca650affd6c5781dc8c90e4970d5b6da7c9e",
+      "core32.py": "bba995b75937769c0130a1418bca8692ea8330431dfe08fe8cb96ba4572cbc59",
+      "fast_impl.py": "5a77f62753e70c74ed3aebe8ffdf58f6612b6d81e55ae210ede1fafe71cc6d91",
+      "fused4.py": "5a660e46e4e3d79b72488b4be9b2b0b81c13f3a48d0b5b400363679044c99472",
+      "physics4.py": "a850a958fd9a2371ff4a62e812b12e446ebef4bc28b55d660839f1d3976c871c",
+      "transformer4.py": "7c7cca4bcfed4e647ea0910897d548715a4c7d8ad84a9296abae35caa649306a",
+      "world4.py": "d7415844132d23ee581fb474cec53b9380305287d5e756f770d019f410c6d26f"
+    },
+    "enabled": true,
+    "work_units": 1168
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "phase": "a-fast",
+  "registered": "2026-12-27T11:25:37.944982+00:00",
+  "eligible": [
+    3,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "fast_101",
+      "arm": "fast",
+      "seed": 101,
+      "est": 48,
+      "status": "done",
+      "worker": "a-fast-w0",
+      "slot": 3,
+      "started": "2026-12-27T11:25:40.337160+00:00",
+      "seconds": 43.9680147129111,
+      "peak_MiB": 3608.033203125,
+      "finished": "2026-12-27T11:26:24.305912+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "adapt.py": "02a460060f0cd503d72cd3f90f9d9ee3de38b019e9f753c6c95294a0892fedc2",
+    "analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "68b363322a51410b334d6022bf82002b9fad980342ca9b1d2f5eac3c5e518249",
+    "intervene.py": "c99b1c0c2b9b1b4b43f1ef72cf05e1f215311e93ffbe6a4da7a6e6126f4e27b1",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "mechanics.py": "2999d0ae1c1e3d2a3c177a18b2d895d6f9a1d3e1d6d8d94c64a5cdf22c08e2cd",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "pilot.py": "3656eb648d62a3e1531de34b08db85ea3080517cd687efc7b480d55ebd7f0be9",
+    "trial.py": "eb7bac5900301bdfae13b021fe3cf2b3d47b40f34b0592510a11d70ac9c69a41",
+    "variant.py": "1148db7c3cd41d0a442827c60a91b1f4293ceee34f777d05e8ab480bd182c705",
+    "ABC-A-protocol.md": "dccff532ef658c114587d6b6c8f02f7d1f9b0f31e41e8d24ae5c54e906110448",
+    "ABC-A-protocol2.md": "e3c1410feabf541681892fedb95e75193d8200e7475263d5770291f97af8476f"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "a-fast-w0": 0
+  },
+  "finished": "2026-12-27T11:26:25.133579+00:00",
+  "wall_s": 45.39132426911965,
+  "leases": [
+    {
+      "worker": "a-fast-w0",
+      "kind": "lock",
+      "at": "2026-12-27T11:25:40.307790+00:00",
+      "gpu": 3,
+      "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+      "before": {
+        "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "a-fast-w0",
+      "kind": "release",
+      "at": "2026-12-27T11:26:25.128622+00:00",
+      "gpu": 3,
+      "code": 0,
+      "seconds": 44.8208,
+      "peak_MiB": 5549
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "phase": "a-bench2",
+  "registered": "2026-12-27T11:16:29.942439+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "bench_101",
+      "arm": "bench",
+      "seed": 101,
+      "est": 30,
+      "status": "done",
+      "worker": "a-bench2-w0",
+      "slot": 2,
+      "started": "2026-12-27T11:16:43.991259+00:00",
+      "seconds": 25.092391309095547,
+      "peak_MiB": 3364.119140625,
+      "finished": "2026-12-27T11:17:09.084449+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "4f9108560e2e81e984de4c769a981f7c9d0a8518ee0276b7aa9c0fbf05a12b51",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "mechanics.py": "2999d0ae1c1e3d2a3c177a18b2d895d6f9a1d3e1d6d8d94c64a5cdf22c08e2cd",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "pilot.py": "3656eb648d62a3e1531de34b08db85ea3080517cd687efc7b480d55ebd7f0be9",
+    "trial.py": "eb7bac5900301bdfae13b021fe3cf2b3d47b40f34b0592510a11d70ac9c69a41",
+    "ABC-A-protocol.md": "dccff532ef658c114587d6b6c8f02f7d1f9b0f31e41e8d24ae5c54e906110448"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "a-bench2-w0": 0
+  },
+  "finished": "2026-12-27T11:17:12.282868+00:00",
+  "wall_s": 34.87361567700282,
+  "leases": [
+    {
+      "worker": "a-bench2-w0",
+      "kind": "lock",
+      "at": "2026-12-27T11:16:43.960997+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "a-bench2-w0",
+      "kind": "release",
+      "at": "2026-12-27T11:17:12.277747+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 28.3168,
+      "peak_MiB": 4507
+    }
+  ]
+}

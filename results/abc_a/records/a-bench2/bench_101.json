@@ -1,0 +1,98 @@
+{
+  "job": "bench_101",
+  "worker": "a-bench2-w0",
+  "slot": 2,
+  "elapsed": 25.092391309095547,
+  "peak_MiB": 3364.119140625,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "status": "PASS",
+    "line": "a",
+    "source": {
+      "archive": "d76e7b652dc3c1380a0983e7dad19e8fb37413111c17cce7986a31aaaf80f461",
+      "mesh": "cca6b64345e3036e80087a0411aa2260067bb88587a31318ce23d3e646d0f03f",
+      "engine": {
+        "core32.py": "bba995b75937769c0130a1418bca8692ea8330431dfe08fe8cb96ba4572cbc59",
+        "physics4.py": "a850a958fd9a2371ff4a62e812b12e446ebef4bc28b55d660839f1d3976c871c",
+        "transformer4.py": "7c7cca4bcfed4e647ea0910897d548715a4c7d8ad84a9296abae35caa649306a",
+        "world4.py": "d7415844132d23ee581fb474cec53b9380305287d5e756f770d019f410c6d26f"
+      },
+      "weights": {
+        "101": "76d797790d891c29ecb875face852a35b12ec620b3ae0aaca058a317127f9405",
+        "102": "7fa38b9318e7c774f512add2006e581fd4dde5e7d48c8a93f5272e1455522dc4",
+        "103": "bbe5b2baadc4b172c35291bf0ea1d3529ab0672f0b4868e633826afefa02ca6d",
+        "104": "8afaa7cafb45a408ea4d88a44d86ad05241bae83d1dd6ead964021e4270b6a8c",
+        "105": "c83ecbffbe32f91ba7ae493954a06a34307135e2468694cde3a796bf1b02dca6",
+        "106": "93104e7ae8166c0e482ed7315a4c158e3f65baadec44e857f681ffa810e31f24",
+        "107": "50f84900124a5844134e869893c052535961b5c961ea61c3015dd68057df0b5f",
+        "108": "2255867cd2e4911b1d68449d2db823b51ee9bc6b550511a6715a2670dd9e84ac"
+      },
+      "manifest": "826b097062f0b0414db9beb36d639d3a46a556f20ff3f2af06e041c8a09f1123"
+    },
+    "trials": [
+      {
+        "batch": 16,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 48,
+        "wall_s": 2.2805970711633563,
+        "rate": 21.047119899840396,
+        "median_s": 0.7595237388741225,
+        "p95_s": 0.7616699318867177,
+        "peak_mib": 958.71875,
+        "seconds": [
+          0.761908397777006,
+          0.7591313209850341,
+          0.7595237388741225
+        ]
+      },
+      {
+        "batch": 32,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 96,
+        "wall_s": 3.2143155029043555,
+        "rate": 29.86638987780054,
+        "median_s": 1.0714297231752425,
+        "p95_s": 1.0714523075846956,
+        "peak_mib": 1759.20654296875,
+        "seconds": [
+          1.0714297231752425,
+          1.0714548169635236,
+          1.0713949888013303
+        ]
+      },
+      {
+        "batch": 64,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 192,
+        "wall_s": 6.349067487055436,
+        "rate": 30.240661387117427,
+        "median_s": 2.1164186510723084,
+        "p95_s": 2.116420461772941,
+        "peak_mib": 3364.119140625,
+        "seconds": [
+          2.1161944051273167,
+          2.1164186510723084,
+          2.1164206629619002
+        ]
+      }
+    ],
+    "old_match": true,
+    "reload": true,
+    "release_trajectories": 4,
+    "reloads": [
+      20,
+      43,
+      96
+    ],
+    "oracle_exact": true,
+    "locked_exact": true,
+    "rejects_future": true,
+    "benchmark_rollouts": 448,
+    "best": 64
+  }
+}

@@ -5,7 +5,7 @@ from pathlib import Path
 def build(out):
     d=Path(__file__).resolve().parent
     root=d.parents[2]
-    inputs={f"src/{p.name}":p for p in d.glob("*.py") if p.name not in ("pack.py","verify.py","report.py","plot.py")}
+    inputs={f"src/{p.name}":p for p in d.glob("*.py") if p.name not in ("pack.py","verify.py","report.py","plot.py","independent.py","archive.py","replay.py","review.py")}
     inputs.update({"src/"+n:d.parent/"v3_p2"/n for n in ("launch.py","common.py")})
     inputs["src/pd_reference_v4.py"]=d.parent/"v3_p0"/"pd_reference_v4.py"
     inputs["src/env.sh"]=d/"env.sh"
