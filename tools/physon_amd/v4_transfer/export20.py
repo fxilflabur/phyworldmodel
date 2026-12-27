@@ -66,6 +66,12 @@ def load(part):
         idx=seed-101
         for key in areas:
             cols=data["volume_columns" if key=="V" else "columns"].tolist()
+            if key=="A":
+                # Legacy score3 reports premature breaks, while motion_metrics appends an early
+                # trigger indicator. Keep both raw columns unchanged and distinguish their headers.
+                assert len(cols)==48 and [i for i,k in enumerate(cols) if k=="early"]==[15,40]
+                assert cols[14:17]==["fm","early","true_events"] and cols[39:42]==["ever","early","by_two"]
+                cols[15]="premature_breaks"
             if not job:
                 names[key]=cols
                 assert len(cols)==len(set(cols))
