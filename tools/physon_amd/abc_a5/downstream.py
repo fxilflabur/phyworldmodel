@@ -5,4 +5,7 @@ def execute(arm,seed,graph):
     if arm=="slate":
         from branches import benchmark
         return benchmark(seed)
+    if arm.startswith("sim"):
+        from scene import simulate
+        return simulate(arm[3:],seed,arm=="simsweep")
     raise ValueError(arm)
