@@ -1,0 +1,29 @@
+Physon 0.4 · 多视角材料推演
+
+推荐从 FT13 开始。在本目录执行 Python 3.10+、NumPy、PyTorch 和 Pillow，默认 CPU，时间以模拟子步编号计。研究推理路径在云端 GPU 验证，若要指定 GPU 请遵循设备租用规则。勿用 -O。输出文件名若存在会报错。
+
+python -B suite14.py --check
+python -B suite14.py --stage ft13 --output tracked.npz
+python -B suite14.py --stage ft13 --mode open --output open.npz
+python -B suite14.py --stage ft13 --mode single --output one.npz
+python -B suite14.py --stage ft14 --output hidden.npz
+python -B suite14.py --stage ft14 --mode known --input samples/ft14_known.npz --output launch_known.npz
+python -B suite14.py --stage ft11 --mode dense --output dense.npz
+python -B suite14.py --stage ft11 --mode selective --output targeted.npz
+python -B suite14.py --stage ft12 --mode VD --method gate --output restored.npz
+
+FT13 读取 samples/ft13.npz。FT14 默认读取 samples/ft14.npz，初速度有偏差，四个假设各自接受运动校正。改为 known 时使用给定发射速度，图像只参与假设后验。两组均读取 samples/ft13 或 samples/ft14 中的三路传感器，每路文件夹为 cam0、cam1、cam2，其中包括 rgb_008.png、depth_008.png 等。输出 x、v 包含 41 个时点，first 和 hit 用子步编号，161 为未发生，0 为预存缺键。jumps 的五列分别是平均位置修正、平均速度修正、线动量跳变范数、角动量跳变范数和动能跳变。correction 是累计观测动能，work 是内力功。
+
+from suite14 import Fusion, load_npz, pixels, DATES
+model = Fusion(101)
+session = model.stream(load_npz("samples/ft13.npz"))
+for step in DATES:
+    observed = session.frame(step, *pixels("samples/ft13", step))
+    print(step, observed["x"].shape)
+result = session.finish()
+
+网络只读取已到达的帧。支持按时间顺序送入完整三视角，或提前结束并自主推演到 160。缺一台相机时，在相应位置填零。每次仅允许提交下一个时点，空时点可用三路全零包。输入 RGB 为 B×3×192×192×3 uint8，深度为 B×3×192×192 整型，0 表示缺失，刻度为每格 2048。三个正交相机的位置关系、色彩约定和内参见 model/rig13.py。样本为带标记、颜色区分物体的受控合成数据，不能直接输入任意实拍视频。
+
+FT14 以 hidden=True 创建 session。外部须给定已标定几何和材料描述符，36 个未标记位置在 shell 中为 -1，质量统一 1.18。候选 0–3 依次对应材料 0 无缺键、材料 0 有缺键、材料 1 无缺键、材料 1 有缺键。缺键是指定平面内 49 条边。probabilities 和 online_x 为观测时点的真实在线判断。x、v、first 是最后选择的同一分支全程轨迹，不能用最后选支回看的历史冒充当时的在线输出。各分支从未恢复已切断的键。branch_x、branch_first 保留候选轨迹。
+
+FT11 默认使用 LATCH，另有 HR、rule、current、dense、selective。FT12 读取 samples/jpeg65 的实际 JPEG 编解码后光栅与原深度，可用 --images prior/sample 改读无损图像。--mode V 和 VD 分别使用 RGB 及 RGB-D。--method old、gauss、net、gate 指原网络、显式匹配、新网络和追加置信度降权。其余二维输入约定见 prior/README.txt 和 prior/OBSERVATIONS.txt。推演策略的约束和适用范围以本轮验收报告为准。
