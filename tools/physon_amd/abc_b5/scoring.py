@@ -9,7 +9,7 @@ import mechanics as M
 
 GRID={"miss":(.42,.58,.72,.85),"guard":(.34,.46,.58,.73),"explicit":(1.22,1.42,1.62,1.82)}
 CAP=16
-MODES=("b3","ft2","explicit","miss","guard")
+MODES=("b3","ft2","explicit","miss","guard","soft","hybrid")
 
 
 def models():
@@ -76,12 +76,13 @@ def run(idx,cal=False):
         cfg=locked()
         seed=SEEDS[idx//len(PANELS)]
         split,offset=PANELS[idx%len(PANELS)]
-        rates={m:(m,cfg["thresholds"].get(m,0.)) for m in MODES}
+        rates={m:(m,cfg["thresholds"].get(m,cfg["thresholds"]["guard"])) for m in MODES}
         files=read(RECORD/"lock.json")["weights"]
     m=M.mesh();base,limits=prior(m,seed)
     net=network(base,seed)
     ft=accelerate(base)
     learned={k:fetch(seed,k,files) for k in ("miss","guard")}
+    learned.update(soft=learned["guard"],hybrid=learned["guard"])
     rows=[];elapsed=[];physical=0.;causal=False
     for at in STEPS:
         obs,u,c,p,truth,r=M.make(m,split,offset,64,at)
@@ -101,7 +102,7 @@ def run(idx,cal=False):
                 quiet=Correction(m,limits[at],"disabled",learned["guard"],1.,CAP)
                 intact=M.rollout(m,c,h,z,net,limits[at],correct=quiet)
                 M.equal(y,intact,("x","v","first","haz","damage"));del intact
-            if name==("guard1" if cal else "guard") and (cal or (offset==0 and split=="test")):
+            if name in (("guard1",) if cal else ("guard","soft","hybrid")) and (cal or (offset==0 and split=="test")):
                 check=Correction(m,limits[at],mode,learned[mode],threshold,CAP)
                 short=M.rollout(m,c,h,z,net,limits[at],correct=check,stop=56)
                 for key in ("x","v"):

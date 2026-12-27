@@ -53,10 +53,12 @@ class Correction:
         self.predictor=predictor;self.threshold=threshold;self.cap=cap
         self.history=None;self.sample=[];self.commits=None
         self.initial=None
+        self.reduction=None
 
     def __call__(self,z,st,raw,stiff,dh,inc):
         m=self.m
-        if z["k"]%4!=0:return stiff,dh,inc
+        if z["k"]%4!=0:
+            return stiff if self.reduction is None else stiff*(1.-self.reduction),dh,inc
         live=z["live"];a=m.s;b=m.d
         if self.initial is None:
             self.initial=m.sum_to_nodes(z["initial"].float()).clamp_min(1.)
@@ -89,12 +91,17 @@ class Correction:
         else:
             y=self.predictor(seq.flatten(0,1)).view(len(st),SHORT,2)
             score=y[:,:,0].sigmoid()
-            if self.mode=="guard":
+            if self.mode in ("guard","soft","hybrid"):
                 score=score/(1.+.35*F.softplus(y[:,:,1]))
         if self.mode=="disabled":return stiff,dh,inc
         strength,order=score.masked_fill(~ok,-100.).topk(self.cap,1)
         fire=strength>=self.threshold
         which=ix.gather(1,order)
+        if self.mode in ("soft","hybrid"):
+            # A bounded, temporary reduction for the current measurement window.
+            self.reduction=torch.zeros_like(stiff).scatter_(1,which,.40*strength.clamp(0.,1.))
+            stiff=stiff*(1.-self.reduction)
+            if self.mode=="soft":fire=torch.zeros_like(fire)
         add=torch.zeros_like(dh).scatter_(1,which,fire.float()*(self.limit+1.))
         self.commits+=fire.sum(1)
         return stiff,dh+add,inc
