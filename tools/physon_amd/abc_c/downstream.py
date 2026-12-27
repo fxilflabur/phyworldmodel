@@ -65,4 +65,7 @@ def execute(arm,seed,graph):
     if arm in ("fit","speed"):
         from learn import fit,pilot
         return (fit if arm=="fit" else pilot)(seed)
+    if arm in ("cal","confirm","dry"):
+        from scoring import run
+        return run(seed,cal=arm=="cal",precheck=arm=="dry")
     raise ValueError(arm)
