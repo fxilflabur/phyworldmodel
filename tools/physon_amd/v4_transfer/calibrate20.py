@@ -20,6 +20,9 @@ def dispatch(task,part,index):
     if part=="P":
         from testplane20 import develop
         return develop(task,index)
+    if part=="V" and task=="dev":
+        from focusgrid20 import develop
+        return develop(task,index)
     if part=="V":
         from testvolume20 import develop
         return develop(task,index)
