@@ -1,0 +1,100 @@
+{
+  "stage": "FT7B",
+  "parent": "068b2d6f343a2e3dc420833555bbeb0c646e46f654accbd8b60f929c4597c325",
+  "programs": {
+    "src/summary7b.py": "f21e86195b00e72693205fe9487e404449edb4ad8e0fe90da83cdaba231cf822",
+    "src/contrast7b.py": "1dd76497db1d41cadf483693b9d1c66277a763b3051701486bea80e52a5fec42",
+    "src/trial7.py": "aabfa7e4ac6304cb5c00dd6823f1a48ad5a78bdad44c513f0af027f5022f458c",
+    "src/separate7.py": "4580c965bc84a7cb74ed778c6817f1554f3404cf426d350bde654e3306d5ec64",
+    "src/launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "src/downstream.py": "9f0408d15a63eb045a300781418603684670334a6b717b6f2497f28615958895",
+    "protocol/FT7B-protocol.md": "f63a6e2f54f02ed68ebbf72cd45bf1fab53a73048484ee5cc4f5501e54837fcd"
+  },
+  "pilot": "0e073109e3b29f70f55f6bd23e984a0af5578d2694c88146b63947ea1ece4ee0",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "weights": {
+    "FT2_101.pt": "b37d206da723d389aefed7c44786ca964745ec5851ba7ceea7b2e958f041cfe7",
+    "FT2_102.pt": "b5409d83553f0962db0e881ad37bf6e3b1ec1ed131b2d0e9c5a163d4472ba90d",
+    "FT2_103.pt": "1d214df0fae5129f4268120041b2aa6afa282e16483db98beafa9ad02b4d28aa",
+    "FT2_104.pt": "9bfa6708b7f32a89fb3813e25d272884303ae100f785d41aadac91b66b77b4a2",
+    "FT2_105.pt": "0d6dcaf6ed648da435277ec6389eb56698746be9e7b02f47774fc996d193af53",
+    "FT2_106.pt": "811ef443b0806201c8351bb070441a05b0e071379b834182d1a385ace1178bd8",
+    "FT2_107.pt": "71530722441b2a9f2b85dd0c5a0e57a8477dd3a29e11e24b86150ce3e8c17c09",
+    "FT2_108.pt": "fe56cfc50367d40fcf9ebc3fc7d442655a428301fda3acd547bf9e8b15c467c1",
+    "FT6_101.pt": "ed190d32ed0723c115fc0f8040fe279bb6c628807c02d4ae1d259c844f3cdbe7",
+    "FT6_102.pt": "06ff1f56c6285f54838a8c47b9e94d7442071294f6f0955b66383a2f944f9d60",
+    "FT6_103.pt": "f67cbece1c561624592d2b1e45360efbfd7545b313c53d3ab7c4a03cfe5842b7",
+    "FT6_104.pt": "9ce5254910d64b288ed6bf1549c917d691e02f2357009ebf56b9a401f9b92f35",
+    "FT6_105.pt": "e3b697f4dc7765f1838a9f04e0ef53dedfc214f4fa7fb300edde75b9ffdd6448",
+    "FT6_106.pt": "4fe20f670047abcbe34ef2fdb21f4fcb01c62b8eb56bdbb9caeef2af2a6513fd",
+    "FT6_107.pt": "8a49144b8bbb2964c05850085dc4103ba5a977b2148f33fd5fc608cd053c2308",
+    "FT6_108.pt": "87132985c01716468588594ab7e242069b79a374e8361dd102703e01eac64ba8"
+  },
+  "policies": {
+    "FT2": {
+      "alpha": 1.0,
+      "beta": 1.5,
+      "stiffness": 0.65,
+      "failure": 0.2,
+      "missed": 0.7,
+      "cut": 0.75
+    },
+    "FT6": {
+      "alpha": 0.95,
+      "beta": 0.5,
+      "stiffness": 0.65,
+      "failure": 0.45,
+      "missed": 1.0,
+      "cut": 0.55
+    }
+  },
+  "times": [
+    36,
+    40,
+    44,
+    48
+  ],
+  "starts": [
+    2600000,
+    2610000
+  ],
+  "configs": [
+    2026127201,
+    2026127202
+  ],
+  "sensor": [
+    2026127211,
+    2026127212
+  ],
+  "low": 2026127203,
+  "paths": [
+    "X_K",
+    "X_N",
+    "X_M",
+    "X_R",
+    "X_C",
+    "X_Q",
+    "X_I",
+    "X_Z",
+    "XB_K",
+    "XB_N",
+    "XB_M",
+    "XB_R",
+    "XB_C",
+    "XB_Q",
+    "XB_I",
+    "XB_Z"
+  ],
+  "bootstrap": 50000,
+  "rng": 2026127250,
+  "at": "2026-12-27T09:26:01.526016+00:00"
+}
