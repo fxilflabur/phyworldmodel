@@ -26,7 +26,7 @@ def first_break(m,y,at):
     return torch.where(t==257,-1,region[:,0]*4+region[:,1]),t
 
 
-def compare(m,p,at,ref,y,first):
+def compare(m,at,ref,y,first):
     out=M.metrics(y,ref,first)
     zone,t=first_break(m,ref,at)
     guess,v=first_break(m,y,at)
@@ -223,7 +223,7 @@ def execute(job,dev=False,demo=False):
 
 
 def freeze():
-    for phase in ("a-traincheck","a-fitdev","a-parity","a-fit","a-graph","a-probe","a-audit","a-dev"):
+    for phase in ("a-traincheck","a-fitdev","a-parity","a-fit","a-graph","a-probe","a-audit","a-dev2"):
         jobs=list(details(RECORD,phase))
         if phase=="a-parity":assert all(j["exact"] and j["accelerator"]==fingerprints() for j in jobs)
         if phase=="a-audit":assert all(j["exact"] and not j["isolated_max"] for j in jobs)
