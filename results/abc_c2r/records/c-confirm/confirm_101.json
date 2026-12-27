@@ -1,0 +1,57 @@
+{
+  "job": "confirm_101",
+  "worker": "c-confirm-w1",
+  "slot": 0,
+  "elapsed": 2.065209890017286,
+  "peak_MiB": 1720.4541015625,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "table": "confirm_101.csv.gz",
+    "sha": "dded8e65c7dc14e9cb5bc22038b26e9f5cffd7d8b7ae849d5da4ae9d692cba7f",
+    "rows": 256,
+    "work_units": 1536,
+    "reference_units": 384,
+    "sensitivity_hash": "bcfc251cf7cb58a9bd6259ce88bf570c6349c852a0825b12e2d7bb41f28d43b4",
+    "seed": 108,
+    "split": "both",
+    "offset": 0,
+    "physics": 2.43085565898582e-07,
+    "violations": 0,
+    "timing": [
+      {
+        "arm": "norm",
+        "n": 384,
+        "load_encode": 0.02935078996233642,
+        "probe": 0.3189462081063539,
+        "score": 0.002661272883415222
+      },
+      {
+        "arm": "raw",
+        "n": 384,
+        "load_encode": 0.02887961990199983,
+        "probe": 0.31814977107569575,
+        "score": 0.0027591621037572622
+      },
+      {
+        "arm": "blind",
+        "n": 384,
+        "load_encode": 0.028900793986395,
+        "probe": 0.31772499484941363,
+        "score": 0.002717140130698681
+      },
+      {
+        "arm": "swap",
+        "n": 384,
+        "load_encode": 0.028822728898376226,
+        "probe": 0.31801468902267516,
+        "score": 0.0027386960573494434
+      }
+    ],
+    "prepare": 0.6530541370157152,
+    "nodes": 96,
+    "edges": 326,
+    "wall_s": 2.05987597303465
+  }
+}

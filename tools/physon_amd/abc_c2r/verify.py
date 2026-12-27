@@ -112,6 +112,12 @@ def lease_audit():
     if LINE=="c":
         for seed,h in lock["settings"]["cal"].items():
             assert digest(R/f"cal_{seed}.json")==h
+        fine={}
+        for item in (R/"c-confirm").glob("confirm_*.json"):
+            v=load(item)["result"]
+            key=(v["split"],v["offset"])
+            fine.setdefault(key,[]).append(v["sensitivity_hash"])
+        assert len(fine)==13 and all(len(a)==8 and len(set(a))==1 and a[0] for a in fine.values())
     else:
         g=load(R/(LINE+"-graph")/"graph_101.json")["result"]["trials"]
         assert len(g)==3 and all(v["exact"] and v["take"] for v in g)

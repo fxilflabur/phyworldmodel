@@ -76,6 +76,10 @@ def audit(src):
         assert members["stats/fourway.npz"]["sha256"]==demo["sha"]
     for fname,h in manifest["prior"]["inherited"].items():
         assert members["inherited/"+fname]["sha256"]==h
+    for receipt in (TARGET/"records/c-confirm").glob("confirm_*.json"):
+        run=load(receipt)["result"]
+        fname="stats/resolution_"+run["split"]+"_"+str(run["offset"])+".npz"
+        assert members[fname]["sha256"]==run["sensitivity_hash"]
     return dict(line=LINE,version=REV,base="ad77edd83147b699e4d8f9e6819c455bb2ea9de5",filename=src.name,
                 sha256=digest(src),bytes=src.stat().st_size,entries=len(members),weights=len(inventory),
                 phases=phases,versions=sorted(snapshots),evidence=digest(TARGET/"SHA256SUMS"),
