@@ -5,4 +5,7 @@ def execute(arm,seed,graph):
     if arm in ("grid","isolate"):
         from intervene import sweep,isolation
         return (sweep if arm=="grid" else isolation)(seed)
+    if arm in ("fit","speed"):
+        from adapt import fit,speed
+        return (fit if arm=="fit" else speed)(seed)
     raise ValueError(arm)
