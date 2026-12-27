@@ -1,0 +1,90 @@
+{
+  "phase": "initv",
+  "registered": "2026-12-27T15:51:03.493666+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "dataV_0",
+      "arm": "dataV",
+      "seed": 0,
+      "est": 15,
+      "status": "done",
+      "worker": "initv-w0",
+      "slot": 0,
+      "started": "2026-12-27T15:51:29.619542+00:00",
+      "seconds": 7.321076642954722,
+      "peak_MiB": 2216.2119140625,
+      "finished": "2026-12-27T15:51:36.941351+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "actions19.py": "546df1fabddda121f47ee62ba2c7e8177f9bf0b422599e92ee93dfd1ee4430b1",
+    "batch20.py": "40061eb1862cc5bbd886e0030338b6075a2e6e99bb397e4f3386a05162d2537f",
+    "calibrate20.py": "8b1260d416423606787e13d53d26774c289840525e8a08ca7926c15fe3ce7591",
+    "collect20.py": "9d4d2bdd81c4c4a1e077f77ec05ef348b0b66c7677ba977dba96d7f212ad13c6",
+    "counts20.py": "1b560dd976889ddea70b76699f7c381acfb4cb514ae236fbac8157f477592335",
+    "downstream.py": "fb55ddc1c673242a4fb1d6f8d33292b248df9974d84eb7178d5eff1fdef20aca",
+    "families20.py": "5e77d9bfa02dea0caa17b3df40f21ad8cfa68eee4c26567f9a541947a3631a2d",
+    "fracture20.py": "25a21f3f010615ae4b74fc2e705d489546445e232672bfef8c52aea70d10938d",
+    "grid19.py": "cd93fa445e4d73e745d22b8723a2b58df61a99bd9df45e12377e9f0ab70c7376",
+    "interior19.py": "a834c2a0735a5205bda05941478d66d238cc1597f0306cbddce6b19082a6b864",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "learn20.py": "13c276ebd1d916f0c8582a2ed90f369e8dc0da9d319d7025fa118bb448d49426",
+    "mechanics20.py": "d9cd3e2c9292ce0af0343e924c3513c870c857259bd4b7beefea37e6f6905b7b",
+    "monitor18.py": "46854d8e75e5fa6700e2ee7533b95c34acb8185d02c384fb6e4d5b4302c2d13b",
+    "optics20.py": "3bf6e145ff043bdb008f5ffc57fa178e17f0e206a538bd78d94df678545736d8",
+    "parents20.py": "eeb178284437996d5def353372bb35425494c311f15360a4bb73fedf0266f3e5",
+    "sheets20.py": "fd2dd2b14d93b92651c8eda93797ace86b86384bdabc09ce15393a03c2ac6c15",
+    "shield20.py": "f76ec6c7bcd14f35a6564e1dd73ce60a8cf65ddec402da16418cfabdf92e60c9",
+    "FT18-20-protocol.md": "602b98fdb6fa7dbaa59d69d466abf47ce08c789b9a5ca024016736078ac242b2"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "initv-w0": 0
+  },
+  "finished": "2026-12-27T15:51:43.927611+00:00",
+  "wall_s": 27.4445879959967,
+  "leases": [
+    {
+      "worker": "initv-w0",
+      "kind": "lock",
+      "at": "2026-12-27T15:51:29.578587+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "initv-w0",
+      "kind": "release",
+      "at": "2026-12-27T15:51:43.922373+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 14.3438,
+      "peak_MiB": 3363
+    }
+  ]
+}
