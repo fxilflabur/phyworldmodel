@@ -99,17 +99,25 @@ def output(seed,split,select,pairs,pre,active):
 
 
 @torch.no_grad()
-def run(seed,cal=False):
+def run(seed,cal=False,dry=False):
     if cal:
         manifest=files(True);cfg={};panels={"cal":256}
+    elif dry:
+        cfg=calibration(RECORD);manifest=files(True)
+        panels={"cal":256,"widebench":128}
     else:
         cfg=locked()
         manifest=read(RECORD/"lock.json")["weights"];panels=PANELS
     world,probe,plan=modules(seed,manifest)
     data=[];audit={};meta={};start=now()
     for split,n in panels.items():
-        width=12 if split in ("place","both") else 8
-        z=load(split,n)
+        width=12 if split in ("place","both","widebench") else 8
+        if dry and split=="widebench":
+            import apparatus as sim
+            m=sim.Rig(12)
+            chunks=[sim.bank(m,*sim.specimens(m,split,i,32)) for i in range(0,n,32)]
+            z={key:torch.cat([x[key] for x in chunks]) for key in chunks[0]}
+        else:z=load(split,n)
         g=z["geo"]
         p,y,s=predict(world,g,width,z["read"])
         task=requests(g.device,not JOINT)
@@ -153,7 +161,7 @@ def run(seed,cal=False):
             meta[split]=sample
         data.extend(output(seed,split,select,pairs,pre,active))
         print(split,seed,round(now()-start,2),audit[split]["maximum"],flush=True)
-    if not cal:meta.update(save_rows("confirm"+str(seed),data))
+    if not cal:meta.update(save_rows(("dry" if dry else "confirm")+str(seed),data))
     return dict(**meta,audit=audit,work_units=sum(panels.values())*len(task),wall_s=now()-start)
 
 
