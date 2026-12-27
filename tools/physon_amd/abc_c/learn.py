@@ -30,7 +30,7 @@ def init(seed):
 
 
 def gradient(net):
-    groups={name:0. for name in ("node_time","bond_time","cells","particles","bonds","local")}
+    groups={name:0. for name in ("node_time","bond_time","now","cells","particles","bonds","local")}
     for name,t in net.named_parameters():
         if t.grad is not None:
             assert torch.isfinite(t.grad).all()
@@ -91,7 +91,7 @@ def fit(seed):
     strict()
     m=P.Plate()
     start=now()
-    b=read(RECORD/"c-speed2/speed_101.json")["result"]["batch"]
+    b=read(RECORD/"c-speed3/speed_101.json")["result"]["batch"]
     tx,ty=data(m,"fit",512)
     vx,vy=data(m,"dev",64)
     n=len(tx["live"])
