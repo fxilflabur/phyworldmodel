@@ -7,7 +7,7 @@ from policy import precommit,adapt,requests,JOINT,SECOND
 
 @torch.no_grad()
 def online(split,start,count,world,policy,twin=False,trace=False,steps=sim.STEPS):
-    rig=sim.Rig(12 if split in ("place","both") else 8)
+    rig=sim.Rig(12 if split in ("place","both","widebench") else 8)
     pr,geo=sim.specimens(rig,split,start,count,twin=twin)
     task=requests(geo.device,not JOINT)
     g=len(task)
