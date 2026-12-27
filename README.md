@@ -1,5 +1,13 @@
 # phyworldmodel
 
+## Physon B3 · 传力与断裂双头 Transformer
+
+**未通过联合验收。** 八个种子末帧速度误差都低于 FT2，平均下降 2.38%。位置和断键 F1 守住了预设范围，但动能误差增加 4.85%。报告保留单换读出、匹配重训及 B2 对照。
+
+[验收报告](docs/ABC-B3-results.md) · [交互结果](docs/ABC-B3-review.html) · [实验协议](docs/ABC-B3-protocol.md) · [复验与恢复](docs/ABC-B3-reproduction.md) · [独立裁决](results/abc_b3/decision.json)
+
+下方保留本分支起点的共享研究记录。
+
 ## Physon B2 · 联合训练与刚度、断裂通路交叉验证
 
 联合训练的速度误差较 FT2 降低 3.31%，动能误差却增加 21.10%。独立通路交换发现，F1 下降主要随新事件输出发生。只换刚度保住了断键精度，但仍未达到联合目标。保留原 FT2。
