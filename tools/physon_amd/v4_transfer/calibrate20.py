@@ -23,6 +23,9 @@ def dispatch(task,part,index):
     if task=="profile" and part=="E":
         from shortlist20 import evaluate
         return evaluate(index)
+    if task=="audit" and part in ("A","B"):
+        from empty20 import check
+        return check(part,index)
     if task=="guard":
         from guards20 import verify
         return verify(part,index)

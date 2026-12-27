@@ -152,7 +152,8 @@ def internal(a,geom,d,sensor,opt):
     phys["oracle"]={}
     n_hyp=1 if not x[...,3].gt(0.).any() else 3
     if n_hyp==1:
-        assert all(torch.equal(v[k],est[k]) for v in probes.values() for k in est)
+        assert torch.equal(est["uncertain"],est["prob"])
+        assert all(torch.equal(v[k],est[k]) for v in probes.values() for k in v)
     if m.shape==(6,5,5):
         for which in ("old","enhanced"):
             enhanced=which=="enhanced"
