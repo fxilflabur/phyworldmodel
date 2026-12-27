@@ -8,4 +8,7 @@ def execute(arm,seed,graph):
     if arm.startswith("sim"):
         from scene import simulate
         return simulate(arm[3:],seed,arm=="simsweep")
+    if arm in ("speed","fit"):
+        from planner import train
+        return train(seed,arm=="speed")
     raise ValueError(arm)
