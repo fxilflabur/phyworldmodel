@@ -131,7 +131,9 @@ class World:
             k=torch.lerp(k,mu_k,weight.clamp_max(1.))
         if self.path!="KONLY":
             # Remaining uncertainty that an apparently intact bond has already failed.
-            k=k*(1.-valid*self.cfg.missed*miss)
+            # Confirmed cuts have no load path. Keep their constitutive stiffness positive.
+            attenuate=torch.where(self.first>END,valid*miss,0.)
+            k=k*(1.-self.cfg.missed*attenuate)
             width=sd_c*(3.**.5/3.141592653589793)
             dh=(F.softplus((stretch-mu_c)/width)-F.softplus((self.peak-mu_c)/width)).clamp_min(0.)+1.e-9
             w=valid*self.cfg.failure*(.012/sd_c).clamp(.5,1.25)

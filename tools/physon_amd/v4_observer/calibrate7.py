@@ -84,15 +84,42 @@ def tune(p,i):
     return run(p,i,True)
 
 
+def calibration_files():
+    q=read(R/"tune/queue.json")
+    assert q["finished"]
+    all_names={f"tune{k}_{i}" for k in PRIORS for i in range(len(MIX))}
+    pending={v["name"] for v in q["jobs"] if v["status"]!="done"}
+    assert {v["name"] for v in q["jobs"]}==all_names
+    if pending:
+        recovered=success("tune-r1",len(pending))
+        assert q["finished"]<recovered["registered"]
+        assert {v["name"] for v in recovered["jobs"]}==pending
+    out={}
+    for name in sorted(all_names):
+        folder="tune-r1" if name in pending else "tune"
+        obj=read(R/f"{folder}/{name}.json")["result"]
+        assert obj["group"]=="cal" and obj["config"]==asdict(reset(obj["prior"],obj["index"]))
+        assert len(obj["rows"])==8
+        if folder=="tune" and pending:
+            assert obj["config"]["missed"]<1.
+        out[name]=folder
+    return out
+
+
 def choose(phase):
     assert phase in ("gain","tune")
-    success(phase,16)
+    if phase=="gain":
+        success(phase,16)
+        mapping={}
+    else:
+        mapping=calibration_files()
     selected={}
     for prior in PRIORS:
-        rows=[read(R/phase/f"{phase}{prior}_{i}.json")["result"] for i in range(8)]
+        names=[f"{phase}{prior}_{i}" for i in range(8)]
+        rows=[read(R/mapping.get(name,phase)/(name+".json"))["result"] for name in names]
         best=min(rows,key=lambda q:(q["objective"],q["index"]))
         selected[prior]=dict(index=best["index"],config=best["config"],scores=[r["objective"] for r in rows])
-    persist("gain" if phase=="gain" else "fusion",dict(values=selected,seeds=CAL_SEEDS,source="cal",
+    persist("gain" if phase=="gain" else "fusion",dict(values=selected,seeds=CAL_SEEDS,source="cal",mapping=mapping,
                 script=digest(W/"src/calibrate7.py")))
     print("SELECTION",phase,selected,flush=True)
 
