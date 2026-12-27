@@ -1,0 +1,97 @@
+{
+  "job": "confirm_3",
+  "worker": "c-confirm-w1",
+  "slot": 2,
+  "elapsed": 4.22853450383991,
+  "peak_MiB": 1103.5869140625,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "table": "confirm_3.csv.gz",
+    "sha": "0a76b6d9c959daa9a170c8e4277199ce1817527eb7fdc5b352edb0ac69b629b9",
+    "rows": 1792,
+    "work_units": 10752,
+    "reference_units": 3072,
+    "checks": {
+      "maximum_final_motion": 0.0,
+      "equal_peak": true,
+      "equal_graph": true,
+      "equal_command_alt": true,
+      "equal_event_hold": true,
+      "alt_peak_diff": 0.00028785475296899676
+    },
+    "timings": [
+      {
+        "name": "current",
+        "load_encode": 0.054516245843842626,
+        "probe": 0.3814763880800456,
+        "score": 0.004024588968604803,
+        "n": 1536,
+        "total": 0.440017222892493
+      },
+      {
+        "name": "peak",
+        "load_encode": 0.05319855408743024,
+        "probe": 0.38034674199298024,
+        "score": 0.0038451310247182846,
+        "n": 1536,
+        "total": 0.43739042710512877
+      },
+      {
+        "name": "history",
+        "load_encode": 0.05349961877800524,
+        "probe": 0.38248081412166357,
+        "score": 0.0037177850026637316,
+        "n": 1536,
+        "total": 0.43969821790233254
+      },
+      {
+        "name": "accum",
+        "load_encode": 0.05326539394445717,
+        "probe": 0.3802364158909768,
+        "score": 0.003778320038691163,
+        "n": 1536,
+        "total": 0.4372801298741251
+      },
+      {
+        "name": "command",
+        "load_encode": 0.05346547486260533,
+        "probe": 0.3822775799781084,
+        "score": 0.0038122781552374363,
+        "n": 1536,
+        "total": 0.4395553329959512
+      },
+      {
+        "name": "variation",
+        "load_encode": 0.00028539099730551243,
+        "probe": 0.3821121659129858,
+        "score": 0.003892238950356841,
+        "n": 1536,
+        "total": 0.38628979586064816
+      },
+      {
+        "name": "rule",
+        "load_encode": 0.00025177793577313423,
+        "probe": 0.383105113171041,
+        "score": 0.0037606528494507074,
+        "n": 1536,
+        "total": 0.38711754395626485
+      }
+    ],
+    "physics": 2.279189743603638e-07,
+    "violations": 0,
+    "numerics": {
+      "p95": 0.00390625,
+      "mean": 0.0028101603966206312,
+      "flips": 6,
+      "changed_order": 0,
+      "total": 1536,
+      "pairs": 128
+    },
+    "seed": 101,
+    "split": "test",
+    "prep_s": 1.2072401638142765,
+    "elapsed": 4.221035613911226
+  }
+}

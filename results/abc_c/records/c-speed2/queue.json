@@ -1,0 +1,81 @@
+{
+  "phase": "c-speed2",
+  "registered": "2026-12-27T11:21:26.138329+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "speed_101",
+      "arm": "speed",
+      "seed": 101,
+      "est": 20,
+      "status": "failed",
+      "worker": "c-speed2-w0",
+      "slot": 5,
+      "started": "2026-12-27T11:21:37.691246+00:00",
+      "seconds": 8.004320981912315,
+      "error": "KeyError",
+      "finished": "2026-12-27T11:21:45.695967+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "2af870f89c15bcdfb041d0af76f02c70096ca23e70455115e19acbdfcd395a3f",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "learn.py": "9f1653524fd3bdd92874792696411b9604405a8d3f87c6cb34f8a71435ad4f0c",
+    "memory.py": "b718895c2bee5b2a15d327bd6a2db243a4fca19e313a42c6c3390f3dd357f9d5",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "plate.py": "f099fe3bd98825068080dccd30a32c15e2eddf146519a5d6755938ba52c7684b",
+    "trial.py": "dc6529e0f142b8712201f2e32630f7a46c6d2821e7e53ce0a706503040d31787",
+    "ABC-C-protocol.md": "fd68eab1000a3376e14642a6ac023fdfc4eb7cebaef6624898041a658bf8a75d",
+    "ABC-C-protocol2.md": "aaeaa7f8f772094be89499d3fbe6ef6f3799c880745e4bea0762bffdec4a8890"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "c-speed2-w0": 1
+  },
+  "finished": "2026-12-27T11:21:46.432546+00:00",
+  "wall_s": 14.823113200021908,
+  "leases": [
+    {
+      "worker": "c-speed2-w0",
+      "kind": "lock",
+      "at": "2026-12-27T11:21:37.661959+00:00",
+      "gpu": 5,
+      "uuid": "GPU-e8c498dc-2732-4e83-dcbf-d7a3712ff68d",
+      "before": {
+        "uuid": "GPU-e8c498dc-2732-4e83-dcbf-d7a3712ff68d",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-e8c498dc-2732-4e83-dcbf-d7a3712ff68d",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "c-speed2-w0",
+      "kind": "release",
+      "at": "2026-12-27T11:21:46.427395+00:00",
+      "gpu": 5,
+      "code": 1,
+      "seconds": 8.7655,
+      "peak_MiB": 1567
+    }
+  ]
+}

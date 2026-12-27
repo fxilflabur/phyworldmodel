@@ -1,0 +1,173 @@
+{
+  "phase": "c-fit",
+  "registered": "2026-12-27T11:25:05.400110+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "jobs": [
+    {
+      "name": "fit_103",
+      "arm": "fit",
+      "seed": 103,
+      "est": 65,
+      "status": "done",
+      "worker": "c-fit-w0",
+      "slot": 1,
+      "started": "2026-12-27T11:25:08.129804+00:00",
+      "seconds": 59.606324195163324,
+      "peak_MiB": 2579.52490234375,
+      "finished": "2026-12-27T11:26:07.737611+00:00"
+    },
+    {
+      "name": "fit_104",
+      "arm": "fit",
+      "seed": 104,
+      "est": 65,
+      "status": "done",
+      "worker": "c-fit-w1",
+      "slot": 2,
+      "started": "2026-12-27T11:25:08.253692+00:00",
+      "seconds": 59.53910154500045,
+      "peak_MiB": 2579.52490234375,
+      "finished": "2026-12-27T11:26:07.794124+00:00"
+    },
+    {
+      "name": "fit_105",
+      "arm": "fit",
+      "seed": 105,
+      "est": 65,
+      "status": "done",
+      "worker": "c-fit-w1",
+      "slot": 2,
+      "started": "2026-12-27T11:26:07.920947+00:00",
+      "seconds": 56.1448025398422,
+      "peak_MiB": 2579.59912109375,
+      "finished": "2026-12-27T11:27:04.066949+00:00"
+    },
+    {
+      "name": "fit_106",
+      "arm": "fit",
+      "seed": 106,
+      "est": 65,
+      "status": "done",
+      "worker": "c-fit-w0",
+      "slot": 1,
+      "started": "2026-12-27T11:26:07.953694+00:00",
+      "seconds": 55.79667642596178,
+      "peak_MiB": 2579.59912109375,
+      "finished": "2026-12-27T11:27:03.751461+00:00"
+    },
+    {
+      "name": "fit_107",
+      "arm": "fit",
+      "seed": 107,
+      "est": 65,
+      "status": "done",
+      "worker": "c-fit-w0",
+      "slot": 1,
+      "started": "2026-12-27T11:27:03.860440+00:00",
+      "seconds": 55.59521838906221,
+      "peak_MiB": 2579.59912109375,
+      "finished": "2026-12-27T11:27:59.456717+00:00"
+    },
+    {
+      "name": "fit_108",
+      "arm": "fit",
+      "seed": 108,
+      "est": 65,
+      "status": "done",
+      "worker": "c-fit-w1",
+      "slot": 2,
+      "started": "2026-12-27T11:27:04.192660+00:00",
+      "seconds": 56.02910584397614,
+      "peak_MiB": 2579.59912109375,
+      "finished": "2026-12-27T11:28:00.222853+00:00"
+    }
+  ],
+  "workers": 2,
+  "sources": {
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "2af870f89c15bcdfb041d0af76f02c70096ca23e70455115e19acbdfcd395a3f",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "learn.py": "320ea770bce4c41aec75ca52c8679b9d4993a821791a1977f7ec0891748cbb0d",
+    "memory.py": "b718895c2bee5b2a15d327bd6a2db243a4fca19e313a42c6c3390f3dd357f9d5",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "plate.py": "f099fe3bd98825068080dccd30a32c15e2eddf146519a5d6755938ba52c7684b",
+    "trial.py": "dc6529e0f142b8712201f2e32630f7a46c6d2821e7e53ce0a706503040d31787",
+    "ABC-C-protocol.md": "fd68eab1000a3376e14642a6ac023fdfc4eb7cebaef6624898041a658bf8a75d",
+    "ABC-C-protocol2.md": "aaeaa7f8f772094be89499d3fbe6ef6f3799c880745e4bea0762bffdec4a8890"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "c-fit-w0": 0,
+    "c-fit-w1": 0
+  },
+  "finished": "2026-12-27T11:28:01.069332+00:00",
+  "wall_s": 173.81840990390629,
+  "leases": [
+    {
+      "worker": "c-fit-w0",
+      "kind": "lock",
+      "at": "2026-12-27T11:25:08.101247+00:00",
+      "gpu": 1,
+      "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+      "before": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "c-fit-w0",
+      "kind": "release",
+      "at": "2026-12-27T11:28:00.338184+00:00",
+      "gpu": 1,
+      "code": 0,
+      "seconds": 172.237,
+      "peak_MiB": 4019
+    },
+    {
+      "worker": "c-fit-w1",
+      "kind": "lock",
+      "at": "2026-12-27T11:25:08.224493+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "c-fit-w1",
+      "kind": "release",
+      "at": "2026-12-27T11:28:01.064258+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 172.8398,
+      "peak_MiB": 4019
+    }
+  ]
+}

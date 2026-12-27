@@ -1,0 +1,125 @@
+{
+  "phase": "c-fitdev",
+  "registered": "2026-12-27T11:23:12.732089+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "fit_101",
+      "arm": "fit",
+      "seed": 101,
+      "est": 180,
+      "status": "done",
+      "worker": "c-fitdev-w0",
+      "slot": 0,
+      "started": "2026-12-27T11:23:24.115312+00:00",
+      "seconds": 63.968430635053664,
+      "peak_MiB": 2579.52490234375,
+      "finished": "2026-12-27T11:24:28.084933+00:00"
+    },
+    {
+      "name": "fit_102",
+      "arm": "fit",
+      "seed": 102,
+      "est": 180,
+      "status": "done",
+      "worker": "c-fitdev-w1",
+      "slot": 2,
+      "started": "2026-12-27T11:23:24.128449+00:00",
+      "seconds": 64.0786641780287,
+      "peak_MiB": 2579.52490234375,
+      "finished": "2026-12-27T11:24:28.208313+00:00"
+    }
+  ],
+  "workers": 2,
+  "sources": {
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "2af870f89c15bcdfb041d0af76f02c70096ca23e70455115e19acbdfcd395a3f",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "learn.py": "320ea770bce4c41aec75ca52c8679b9d4993a821791a1977f7ec0891748cbb0d",
+    "memory.py": "b718895c2bee5b2a15d327bd6a2db243a4fca19e313a42c6c3390f3dd357f9d5",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "plate.py": "f099fe3bd98825068080dccd30a32c15e2eddf146519a5d6755938ba52c7684b",
+    "trial.py": "dc6529e0f142b8712201f2e32630f7a46c6d2821e7e53ce0a706503040d31787",
+    "ABC-C-protocol.md": "fd68eab1000a3376e14642a6ac023fdfc4eb7cebaef6624898041a658bf8a75d",
+    "ABC-C-protocol2.md": "aaeaa7f8f772094be89499d3fbe6ef6f3799c880745e4bea0762bffdec4a8890"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "c-fitdev-w0": 0,
+    "c-fitdev-w1": 0
+  },
+  "finished": "2026-12-27T11:24:29.036361+00:00",
+  "wall_s": 67.86840812000446,
+  "leases": [
+    {
+      "worker": "c-fitdev-w0",
+      "kind": "lock",
+      "at": "2026-12-27T11:23:24.084800+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 3,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "c-fitdev-w0",
+      "kind": "release",
+      "at": "2026-12-27T11:24:28.874823+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 64.79,
+      "peak_MiB": 3793
+    },
+    {
+      "worker": "c-fitdev-w1",
+      "kind": "lock",
+      "at": "2026-12-27T11:23:24.099294+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "c-fitdev-w1",
+      "kind": "release",
+      "at": "2026-12-27T11:24:29.031320+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 64.932,
+      "peak_MiB": 3793
+    }
+  ]
+}

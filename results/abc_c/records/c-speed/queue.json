@@ -1,0 +1,80 @@
+{
+  "phase": "c-speed",
+  "registered": "2026-12-27T11:20:00.014220+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "speed_101",
+      "arm": "speed",
+      "seed": 101,
+      "est": 30,
+      "status": "failed",
+      "worker": "c-speed-w0",
+      "slot": 0,
+      "started": "2026-12-27T11:20:24.466127+00:00",
+      "seconds": 4.87314439797774,
+      "error": "KeyError",
+      "finished": "2026-12-27T11:20:29.339654+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "2af870f89c15bcdfb041d0af76f02c70096ca23e70455115e19acbdfcd395a3f",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "learn.py": "d834d5580e16012d3337f1d9b3abb285843a06beb57e001b65d0573831551529",
+    "memory.py": "6b9ab7b99ce399ecdd8cb015606d4496ff85ca9fa092e02d5828e8a861055a10",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "plate.py": "f099fe3bd98825068080dccd30a32c15e2eddf146519a5d6755938ba52c7684b",
+    "trial.py": "dc6529e0f142b8712201f2e32630f7a46c6d2821e7e53ce0a706503040d31787",
+    "ABC-C-protocol.md": "fd68eab1000a3376e14642a6ac023fdfc4eb7cebaef6624898041a658bf8a75d"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "c-speed-w0": 1
+  },
+  "finished": "2026-12-27T11:20:33.620553+00:00",
+  "wall_s": 23.118166813859716,
+  "leases": [
+    {
+      "worker": "c-speed-w0",
+      "kind": "lock",
+      "at": "2026-12-27T11:20:24.435875+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "c-speed-w0",
+      "kind": "release",
+      "at": "2026-12-27T11:20:33.615698+00:00",
+      "gpu": 0,
+      "code": 1,
+      "seconds": 9.1798,
+      "peak_MiB": 1533
+    }
+  ]
+}

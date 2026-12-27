@@ -1,0 +1,75 @@
+{
+  "job": "cal_2",
+  "worker": "c-cal-w1",
+  "slot": 2,
+  "elapsed": 2.27884976612404,
+  "peak_MiB": 1076.34033203125,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "table": "cal_2.csv.gz",
+    "sha": "d5ab64d498ff661b5eeb43e4c4c0da50becc7ce614bc47c79e8b2593af27641a",
+    "rows": 1280,
+    "calibration": "2ac67346745e0c10c5f860c76caedd0fcaac87d3519f7370a21ff4aeaca2cb64",
+    "work_units": 7680,
+    "reference_units": 1536,
+    "checks": {
+      "maximum_final_motion": 0.0,
+      "equal_peak": true,
+      "equal_graph": true,
+      "equal_command_alt": true,
+      "equal_event_hold": true,
+      "alt_peak_diff": 0.0002917685778811574
+    },
+    "timings": [
+      {
+        "name": "current",
+        "load_encode": 0.052968143951147795,
+        "probe": 0.31461347499862313,
+        "score": 0.004446642007678747,
+        "n": 1536,
+        "total": 0.3720282609574497
+      },
+      {
+        "name": "peak",
+        "load_encode": 0.05308025702834129,
+        "probe": 0.3142289989627898,
+        "score": 0.00431611598469317,
+        "n": 1536,
+        "total": 0.37162537197582424
+      },
+      {
+        "name": "history",
+        "load_encode": 0.052459236001595855,
+        "probe": 0.31530094309709966,
+        "score": 0.0043864320032298565,
+        "n": 1536,
+        "total": 0.3721466111019254
+      },
+      {
+        "name": "accum",
+        "load_encode": 0.05324905598536134,
+        "probe": 0.3138035258743912,
+        "score": 0.004239680944010615,
+        "n": 1536,
+        "total": 0.37129226280376315
+      },
+      {
+        "name": "command",
+        "load_encode": 0.052551190136000514,
+        "probe": 0.31471566506661475,
+        "score": 0.0042839678935706615,
+        "n": 1536,
+        "total": 0.3715508230961859
+      }
+    ],
+    "physics": 2.0743193829275697e-07,
+    "violations": 0,
+    "numerics": null,
+    "seed": 103,
+    "split": "cal",
+    "prep_s": 0.3364946851506829,
+    "elapsed": 2.230238721007481
+  }
+}
