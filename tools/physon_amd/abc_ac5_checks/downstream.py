@@ -173,6 +173,9 @@ def mesh(seed,offset):
         p,d=specimens(m,"mesh",offset,H)
         p["shell"][:,m.faces]=0
         d["gap"].zero_()
+        # The generator draws its level after a variable-length edge vector. Use the
+        # same independent binary realization across the two resolutions.
+        if side==7:d["level"]=results[6][2].clone()
         scale=5./(side-1)
         signals=survey(m,rig,p,d,"mesh",offset)
         z,_=frozen(api,m,rig,p,signals)
