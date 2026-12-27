@@ -8,4 +8,7 @@ def execute(arm,seed,graph):
     if arm.startswith("sim"):
         from scene import simulate
         return simulate(arm[3:],seed,arm=="simsweep")
+    if arm=="bridge":
+        from handoff import reopen
+        return reopen(seed)
     raise ValueError(arm)
