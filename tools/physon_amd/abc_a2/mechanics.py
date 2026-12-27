@@ -220,13 +220,16 @@ def rollout(m,c,h,z,net,limit,*,access="base",record=False,schedule=None,oracle_
     """Alternative histories can only enter through an explicit diagnostic override."""
     z=dict(z)
     at=z["at"]
+    offset=z["k"]-at
+    assert 0<=offset and offset+stop<=NATIVE
     n=len(z["x"])
     xp=z["x"].new_empty(n,stop+1,m.n,2)
     vp=torch.empty_like(xp)
     xp[:,0],vp[:,0]=z["x"],z["v"]
     check=xp.new_zeros(3)
     bad=torch.zeros(4,device=m.device,dtype=torch.long)
-    for j in range(stop):
+    for segment in range(stop):
+        j=offset+segment
         if j in checkpoint:
             z,c,h=state_bytes(z,c,h)
         k=z["k"]
@@ -274,8 +277,8 @@ def rollout(m,c,h,z,net,limit,*,access="base",record=False,schedule=None,oracle_
         z["k"]=k+1
         if monitor is not None:
             monitor(j,x,v,force,ext,nxt,st,stiff,live,broken)
-        xp[:,j+1],vp[:,j+1]=z["x"],nxt
-    out=dict(x=xp,v=vp,first=z["first"],damage=z["damage"],haz=z["haz"],residual=check,violations=bad)
+        xp[:,segment+1],vp[:,segment+1]=z["x"],nxt
+    out=dict(x=xp,v=vp,first=z["first"],damage=z["damage"],haz=z["haz"],residual=check,violations=bad,state=z)
     out["finite"]=torch.isfinite(xp).all()&torch.isfinite(vp).all()&torch.isfinite(z["haz"]).all()&torch.isfinite(z["damage"]).all()
     return F.safe(out)
 
