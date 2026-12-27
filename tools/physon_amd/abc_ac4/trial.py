@@ -17,6 +17,9 @@ SPLIT = {"fit":0, "dev":100000, "cal":200000, "test":300000, "low":400000,
          "place":500000, "width":600000, "bench":700000, "sweep":800000,"policy":1000000,"policydev":1100000,"check":1200000,"twins":1300000, "both":900000, "notch":1400000,"novel":1500000, "jointdev":1600000,"extra":1700000,"calstop":1800000,"noise":1900000}
 
 
+SPLIT["widebench"]=2000000
+
+
 def utc():
     return datetime.now(timezone.utc).isoformat()
 
