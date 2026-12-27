@@ -14,4 +14,7 @@ def execute(arm,seed,graph):
     if arm in ("pspeed","policy"):
         from policy import fit
         return fit(seed,arm=="pspeed")
+    if arm in ("cal","confirm"):
+        from scoring import run
+        return run(seed,arm=="cal")
     raise ValueError(arm)
