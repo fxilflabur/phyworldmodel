@@ -154,7 +154,25 @@ def observations(m,front,field,start):
     return torch.cat(rows,1)
 
 
-def fork_table(m,c,z,t,field,plans,at,onset,verify=False):
+def groups(m,c,state,t,plans,initial,onset,count):
+    items=[(j,h) for (a,j),h in plans.items() if a==initial]
+    n=len(state["x"])
+    for i in range(0,len(items),count):
+        block=items[i:i+count]
+        width=len(block)
+        def cat(x):return torch.cat([x]*width)
+        full={k:(cat(v) if torch.is_tensor(v) else v) for k,v in state.items()}
+        controls=[continuation(h,onset) for j,h in block]
+        pack=dict(mask=controls[0]["mask"])
+        for name in ("push","patch","pulse2","second","eps"):
+            pack[name]=torch.cat([op[name] for op in controls])
+        res=M.advance_ref(m,dict(axis=cat(c["axis"])),full,dict(k=cat(t["k"]),crit=cat(t["crit"])),128-onset,pack)
+        for index,(j,h) in enumerate(block):
+            yield j,h,{key:value[index*n:index*n+n] for key,value in res.items() if key in ("x","v","first","final_d")}
+        del res
+
+
+def fork_table(m,c,z,t,field,plans,at,onset,verify=False,count=1):
     out=[];signals=[];quality=0.;checked=[]
     for a in range(7):
         first=plans[(a,0)]
@@ -162,9 +180,8 @@ def fork_table(m,c,z,t,field,plans,at,onset,verify=False):
         state=restart(front,at+onset)
         y0=front["x"][:,-13::4]
         signals.append(observations(m,front,field,z))
-        for (i,j),h in plans.items():
-            if i!=a:continue
-            tail=M.advance_ref(m,c,state,t,128-onset,continuation(h,onset))
+        i=a
+        for j,h,tail in groups(m,c,state,t,plans,a,onset,count):
             y1=tail["x"][:,-29::4]
             if (i,j)==(0,0):
                 base0=y0.clone();base1=y1.clone();basehit=tail["first"]
@@ -218,9 +235,10 @@ def simulate(split,idx,verify=False):
     at=STEPS[idx%2];start=idx//2*BATCH
     o,u,c,f,ctx,h,on,pool,act,t,r,pub,spring=source(m,split,start,at)
     prep=now()-tic
-    ref,meas,audit=fork_table(m,c,r,t,f,pool,at,on,verify)
+    size=1 if verify else read(RECORD/"a-size/size_101.json")["result"]["group"]
+    ref,meas,audit=fork_table(m,c,r,t,f,pool,at,on,verify,size)
     cost=now()-tic-prep
-    elastic,expected,_=fork_table(m,c,pub,spring,f,pool,at,on)
+    elastic,expected,_=fork_table(m,c,pub,spring,f,pool,at,on,count=size)
     elapsed=now()-tic
     table=dict(ref=ref,read=meas,elastic=elastic,sensor=expected,ctx=ctx,cmd=act)
     assert all(torch.isfinite(v).all() for v in table.values())
@@ -228,7 +246,7 @@ def simulate(split,idx,verify=False):
     with path.open("xb") as stream:torch.save({k:v.cpu() for k,v in table.items()},stream)
     return dict(**dict(split=split,idx=idx,batch=BATCH,at=at,onset=on,sha=digest(path),checked=len(audit)),
                 setup_s=prep,physics_s=cost,nominal_s=elapsed-cost-prep,wall_s=now()-tic,
-                work_units=BATCH*len(ACTIONS)*(2+int(verify)),materials=BATCH)
+                work_units=BATCH*len(ACTIONS)*(2+int(verify)),materials=BATCH,group=size)
 
 
 @torch.no_grad()

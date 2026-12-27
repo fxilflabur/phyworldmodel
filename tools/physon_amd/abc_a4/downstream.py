@@ -5,4 +5,7 @@ def execute(arm,seed,graph):
     if arm=="old":return e.baseline("bench",seed,True)
     if arm.startswith("sim"):return e.simulate(arm[3:],seed)
     if arm.startswith("base"):return e.baseline(arm[4:],seed)
+    if arm=="size":
+        from compare import pilot
+        return pilot(seed)
     raise ValueError(arm)
