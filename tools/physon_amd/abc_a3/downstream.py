@@ -8,4 +8,7 @@ def execute(arm,seed,graph):
     if arm in ("speed","fit"):
         from rank import train
         return train(seed,arm=="speed")
+    if arm in ("cal","confirm"):
+        from scoring import run
+        return run(seed,arm=="cal")
     raise ValueError(arm)
