@@ -15,7 +15,7 @@ def main():
     index={}
     paths={}
     for stage in range(11,15):
-        result=read(R/f"qa/release{stage}_101.json")["result"]
+        result=read(R/f"qa-r1/release{stage}_101.json")["result"]
         assert result["status"]=="PASS" and result["package"]==package["sha"]
         for name,h in result["examples"].items():
             f=W/"demo"/name

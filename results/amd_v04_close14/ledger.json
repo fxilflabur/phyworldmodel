@@ -1,0 +1,172 @@
+{
+  "astra_calls": 0,
+  "comparison_paths": 25,
+  "fields": 346,
+  "hours": 1.9684628611111112,
+  "illustrations": 41,
+  "independent": 2688,
+  "inventory": {
+    "bytes": 17906452030,
+    "files": 342
+  },
+  "leases": 79,
+  "nonzero": 7,
+  "overlap": false,
+  "peak_mib": 6892,
+  "phases": {
+    "main": {
+      "base": {
+        "cards": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "hours": 0.012161027777777778,
+        "jobs": 4,
+        "peak": 4,
+        "wall_s": 15.08448596810922,
+        "workers": 4
+      },
+      "fit": {
+        "cards": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "hours": 0.05756513888888888,
+        "jobs": 32,
+        "peak": 4,
+        "wall_s": 53.317679645027965,
+        "workers": 4
+      },
+      "new": {
+        "cards": [
+          6,
+          7
+        ],
+        "hours": 0.026028805555555555,
+        "jobs": 42,
+        "peak": 2,
+        "wall_s": 70.80312379891984,
+        "workers": 2
+      },
+      "score": {
+        "cards": [
+          0,
+          2,
+          6,
+          7
+        ],
+        "hours": 0.9380145833333333,
+        "jobs": 80,
+        "peak": 4,
+        "rate_per_gpu_hour": 225429.3310116447,
+        "wall_s": 961.1554770250805,
+        "workers": 4
+      }
+    },
+    "recheck": {
+      "choose": {
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "hours": 0.09408191666666667,
+        "jobs": 58,
+        "peak": 8,
+        "wall_s": 49.547760569956154,
+        "workers": 8
+      },
+      "new": {
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "hours": 0.04884625,
+        "jobs": 42,
+        "peak": 8,
+        "wall_s": 46.213684228947386,
+        "workers": 8
+      },
+      "score": {
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "hours": 0.5191228611111112,
+        "jobs": 80,
+        "peak": 8,
+        "rate_per_gpu_hour": 324485.8059987191,
+        "wall_s": 259.9744014979806,
+        "workers": 8
+      }
+    }
+  },
+  "prior": "fc04ca01430a96a2dfe5a4662d58c81de7bf9f88",
+  "rollouts": 379904,
+  "stages": [
+    {
+      "astra_calls": 0,
+      "gpu_hours": 1.2138857777777778,
+      "leases": 37,
+      "nonzero": 3,
+      "peak_mib": 6839,
+      "scored_rollouts": 211456,
+      "scored_substeps": 31080448,
+      "stage": "fusion"
+    },
+    {
+      "astra_calls": 0,
+      "gpu_hours": 0.036240888888888885,
+      "leases": 6,
+      "nonzero": 4,
+      "peak_mib": 6767,
+      "scored_rollouts": 0,
+      "scored_substeps": 0,
+      "stage": "fusekit"
+    },
+    {
+      "astra_calls": 0,
+      "gpu_hours": 0.6953649444444444,
+      "leases": 32,
+      "nonzero": 0,
+      "peak_mib": 6227,
+      "scored_rollouts": 168448,
+      "scored_substeps": 25804800,
+      "stage": "refine"
+    },
+    {
+      "astra_calls": 0,
+      "gpu_hours": 0.022971250000000006,
+      "leases": 4,
+      "nonzero": 0,
+      "peak_mib": 6892,
+      "scored_rollouts": 0,
+      "scored_substeps": 0,
+      "stage": "close14"
+    }
+  ],
+  "steps": 56885248,
+  "violations": 0,
+  "worlds": 5376
+}

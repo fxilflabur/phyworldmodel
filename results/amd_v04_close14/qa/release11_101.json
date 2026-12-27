@@ -1,0 +1,38 @@
+{
+  "job": "release11_101",
+  "worker": "qa-w2",
+  "slot": 2,
+  "elapsed": 18.46927743195556,
+  "peak_MiB": 3591.8701171875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "stage": 11,
+    "source": "dev",
+    "status": "PASS",
+    "package": "6a5aec1b9504144115bd1785ebf7a00fd29a0224ebc361dde586f32b6448c1cd",
+    "reference": "e2f25c0aa75f98fe594e4c0192bbea75f0b71dbe59ff5a19b0e3d91f7d8cc971",
+    "runner": "626223d8efc4170dabfe71e4c0218d213746522c0268740277c025e402d33a12",
+    "isolated": true,
+    "seed": 101,
+    "work_units": 128,
+    "fields": {
+      "force": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "risk": true,
+        "residual": true,
+        "violations": true,
+        "dynamic": true,
+        "work": true
+      }
+    },
+    "n": 64,
+    "examples": {
+      "ft11_force.npz": "6505d597d725d6d3843437c87b650e62c9c4817a13b297be757a0b06edcc4108"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+Physon FT11R–14R 独立复核入口
+
+先读 QUICKSTART.txt。保留 suite14.py 的首轮策略，另由 refined14.py 调用同一份网络和标定参数。复核策略用于研究。使用哪一条路径请参照报告中的联合判定。校准时仅选择增益和候选权重，没有重新训练基础网络。
+
+python -B refined14.py --check
+python -B refined14.py --stage ft13 --mode contact --output flight.npz
+python -B refined14.py --stage ft13 --mode drop_contact --output two_views.npz
+python -B refined14.py --stage ft14 --mode blend --output posterior.npz
+python -B refined14.py --stage ft14 --mode contact_blend --output combined.npz
+python -B refined14.py --stage ft11 --mode force --output load_aware.npz
+python -B refined14.py --stage ft12 --mode velocity --output velocity.npz
+
+FT13 的 contact 在三维运动更新中混合原多视角 Transformer 和已校准的显式增益。候选允许压低接触期相对运动，但选中组合的两项相对分量均保留 100%。drop 和 drop_contact 表示在原始和混合路径上按时点轮流屏蔽 1 台相机。FT14 的 blend 沿用原运动并混合显式与学习到的假设概率，contact_blend 同时换成新运动校正。FT11 的 force 在停测后以估计的受力强度调节支撑，不能恢复已断键。FT12 的 velocity 仅用于 RGB，保留位置修正，缩放观测注入速度。各实验的云端统计、负结果与外推限制见归档文档。
+
+流式接口使用 from refined14 import Controlled，按 QUICKSTART.txt 设置会话。FT13 调用 model.stream(initial, "contact")，FT14 联合推断调用 model.stream(initial, "contact_blend", hidden=True)。在没有图像的时点可传入全零像素，禁止传递真实内部连接或未来状态。

@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physon · 三维观测与物元推演</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152b3a;--quiet:#506878;--line:#d5dfdf;--mint:#08745f;--paper:#f2f5f2;margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1230px;width:94%;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.4rem,2.2vw,1.95rem);letter-spacing:-.01em}h2{font-size:1.22rem}h3{font-size:1rem}
+small,footer,.dim{font-size:.86rem;color:var(--quiet)}strong{color:var(--mint)}[hidden]{display:none!important}
+header,.line,.choices,.control,.legend,.badge,.axes,.keyline{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+header,.line,.axes,.keyline{justify-content:space-between}header{padding:22px 0 16px}
+mark{display:inline-block;font-size:.79rem;border-radius:5px;padding:3px 8px;background:#def3e9;color:#0b6855;font-weight:640}
+.bad{background:#ffe8db;color:#9c3e25}.brand{font-size:.78rem;letter-spacing:.18em;font-weight:760;color:var(--mint)}.stamp{text-align:right;color:var(--quiet)}
+button,select,input{font:inherit;color:inherit;min-width:0}button,select{background:white;border:1px solid #bfcecc;border-radius:8px;padding:7px 11px;line-height:1.5;font-size:.9rem;cursor:pointer;max-width:100%}
+button:hover{border-color:#0a8467}button:disabled{opacity:.42;cursor:auto}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #eea530;outline-offset:1px}
+input{accent-color:var(--mint)}label{display:flex;align-items:center;gap:7px;color:var(--quiet);font-size:.84rem}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}nav button{display:flex;align-items:center;gap:12px;padding:13px 14px;text-align:left;border-radius:12px;font-size:1rem;font-weight:660}
+nav b,#ticker{font:640 .82rem ui-monospace,monospace;color:var(--mint);letter-spacing:.05em}nav [aria-pressed=true],#play{background:#11483f;color:#fff;border-color:#11483f}nav [aria-pressed=true] b{color:#89f1d1}
+article{margin:18px 0 14px 1px}article p{color:var(--quiet);max-width:100ch;margin-top:2px}
+.panel{border:1px solid var(--line);background:white;border-radius:16px;overflow:hidden;margin-bottom:18px}
+.viewport{display:grid;grid-template-columns:minmax(0,1.79fr) minmax(335px,1fr)}
+.viewer{display:flex;flex-direction:column;justify-content:space-between;background:#0b1b26;color:#d1e4ef}
+.axes,.keyline{padding:11px 16px;font-size:.82rem;gap:8px}.axes{color:#b3cdd7}.axes b{color:#f8ffff}#ticker{color:#bff6e6}#scene{width:100%;height:clamp(320px,33vw,439px);display:block;touch-action:none;cursor:grab}
+#scene.flat{touch-action:pan-y;cursor:default}.legend{font-size:.81rem;gap:7px 13px}.legend i{width:9px;height:9px;margin-right:5px;display:inline-block;border-radius:50%}
+.side{padding:15px 17px;display:flex;flex-direction:column;gap:11px;justify-content:center}.framehead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#sensors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:6px}.shot{position:relative;background:#0c1b28;border-radius:8px;overflow:hidden;padding:0;border:0}
+.shot canvas{width:100%;aspect-ratio:1;display:block}.shot span{position:absolute;top:0;left:0;padding:2px 6px;border-radius:0 0 5px 0;font-size:.73rem;font-weight:630;background:#143042d9;color:white}
+#details{font-size:.84rem;color:#3c5660;min-height:42px}
+#status{font-size:.84rem;font-weight:650}#stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#stats div{display:flex;flex-direction:column;padding:7px 10px;background:#f0f5f3;border-radius:8px}
+#stats b{font-size:1.19rem;color:#125145;overflow-wrap:anywhere}#stats small{font-size:.78rem}
+#plot{display:block;width:100%;height:93px}.focus{color:#086f5b;font-weight:660}#models{max-width:100%}
+#posterior{font-size:.83rem}.belief{display:grid;grid-template-columns:106px 1fr 58px;align-items:center;gap:6px;margin-top:2px}.belief>div{background:#e8eeef;height:11px;border-radius:3px;overflow:hidden}.belief i{height:100%;background:#458eaa;display:block}.belief.ready i{background:#07966f}.belief span:last-child{text-align:right}.belief.ready span{color:#076453;font-weight:680}
+.bar{position:relative;isolation:isolate}.bar i{position:absolute;inset:6px auto 6px 0;background:#d8ebe5;z-index:-1;border-radius:4px}.focus .bar i{background:#a9ded0}
+.control{padding:12px 15px;border-top:1px solid var(--line);gap:8px}.control.tight{padding:10px 15px;gap:10px 14px}.control .dim{flex:1;min-width:205px}
+#slider,#at{flex:1;min-width:85px}#number{min-width:75px;text-align:right;font-size:.88rem}.control.tight button{padding:4px 10px}#zoom{width:86px}#play{min-width:68px}#play:hover{background:#176452}
+.report{padding:20px}.line{margin:0 0 10px}.line>*{min-width:0}.choices{font-size:.87rem}.choices label{flex-wrap:wrap}.box{background:#edf4f0;color:#314f54;border-left:3px solid #619e92;padding:11px 15px;font-size:.92rem;margin:12px 0}
+#decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:10px;margin:14px 0}
+.decision{padding:13px 14px;border:1px solid var(--line);border-radius:11px}.decision .line{margin-bottom:5px}
+.decision p{font-size:.8rem;color:var(--quiet)}.decision b{font-size:.9rem}.big{font-size:1.36rem;font-weight:700;color:var(--mint)}.big.loss{color:#aa472e}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:8px 9px;overflow-wrap:anywhere}th{font-size:.8rem;color:var(--quiet);font-weight:550}
+tr td:first-child,tr th:first-child{text-align:left}td small{margin-left:5px;font-size:.79rem;font-weight:500}#units{margin-top:8px}
+#graph{display:block;width:100%;height:194px}.cmp{color:#b65121;font-weight:620}.case{color:var(--mint);font-weight:620}.space{margin-top:19px}
+#foot{padding:4px 2px 28px}dialog{border:1px solid #b9cad3;border-radius:13px;max-width:94vw;max-height:92vh;padding:13px}dialog::backdrop{background:#061622b8}
+#zoomed{width:min(69vh,76vw);display:block;background:#0b1b26;image-rendering:pixelated}#caseKey{font-weight:630}
+@media(max-width:960px){.viewport{grid-template-columns:minmax(0,1.45fr) minmax(282px,1fr)}.side{padding:12px;gap:9px}#scene{height:367px}nav button{font-size:.93rem;gap:6px;padding:10px}.badge{gap:6px}.stamp{font-size:.83rem}.report{padding:15px}td,th{padding:7px 5px}.choices{gap:7px}}
+@media(max-width:760px){.stamp{display:none}header{padding:12px 0}nav{grid-template-columns:1fr 1fr;gap:6px}nav button{line-height:1.4;gap:7px;font-size:.9rem}nav b{font-size:.77rem}article{margin:14px 0}article p{font-size:.87rem}h2{font-size:1.1rem}.viewport{grid-template-columns:minmax(0,1fr)}.side{padding:12px 15px}#scene{height:clamp(230px,73vw,365px)}
+.axes,.keyline{padding:9px 10px;font-size:.78rem}.legend{gap:6px 10px;font-size:.76rem}#plot{height:80px}#stats div{padding:5px 10px}.control{gap:6px;padding:10px}.control.tight{padding:9px 10px}#slider{order:7;flex-basis:100%}#number{min-width:48px;margin-left:auto}.control button,.control select{padding:6px 8px}.control.tight .dim{flex-basis:96%}.report{padding:12px}.choices{width:100%;align-items:end}.choices select,#models{font-size:.83rem;padding:6px}#table{table-layout:fixed}#table tr>*:nth-child(n+4){display:none}#table tr>*:first-child{width:34%}#table tr>*:nth-child(2){width:36%}td,th{font-size:.78rem;padding:6px 3px}td small{display:block;margin:0;font-size:.71rem}#graph{height:157px}.space select{max-width:133px}#at{flex-basis:60%}.line{gap:7px 9px}.statusread{font-size:.84rem}}
+</style></head>
+<body><main>
+<header><div><div class="brand">PHYSON &nbsp; / &nbsp; AMD &nbsp; 0.4</div><h1>三维观测与物元推演</h1></div><div class="stamp"><b>1,344 个独立构型或家族 · 8 个训练种子</b><br>40 份新权重 · 全 Transformer</div></header>
+<nav aria-label="实验方向"><button data-stage="13"><b>FT13</b>三维观测</button><button data-stage="14"><b>FT14</b>隐结构反演</button><button data-stage="11"><b>FT11</b>停测后续推</button><button data-stage="12"><b>FT12</b>压缩与遮挡</button></nav>
+<article><h2 id="title"></h2><p id="lead"></p></article>
+<section class="panel" id="demo" hidden>
+<div class="viewport">
+<div class="viewer"><div class="axes"><b id="sceneName"></b><span id="ticker"></span></div>
+<canvas id="scene" aria-label="独立模拟场景的物元位置和结构断裂"></canvas>
+<div class="keyline"><div class="legend" id="legend"></div><span id="gesture"></span></div></div>
+<div class="side">
+<div class="framehead"><mark>独立演示 · 101</mark><select id="models" aria-label="演示方法"></select></div>
+<div id="cameraBox"><div class="framehead"><span id="status"></span><select id="channel" aria-label="图像通道"><option value="rgb">RGB</option><option value="depth">深度</option></select></div>
+<div id="sensors"><button class="shot" aria-label="查看相机一"><canvas width="192" height="192"></canvas><span>01</span></button><button class="shot" aria-label="查看相机二"><canvas width="192" height="192"></canvas><span>02</span></button><button class="shot" aria-label="查看相机三"><canvas width="192" height="192"></canvas><span>03</span></button></div></div>
+<div id="stats"></div><div id="posterior" hidden></div>
+<div id="curvePanel"><div class="framehead"><b id="smallValue"></b><select id="curve" aria-label="演示曲线"></select></div><canvas id="plot" aria-label="推演误差、受力或断键随时间的变化"></canvas></div>
+<div id="details"></div>
+</div></div>
+<div class="control"><button id="play">播放</button><button id="prev" aria-label="上一帧">−1</button><button id="next" aria-label="下一帧">+1</button><input id="slider" type="range" aria-label="记录帧"><output id="number"></output>
+<select id="speed" aria-label="播放速度"><option value="4">0.5×</option><option value="8" selected>1×</option><option value="16">2×</option></select><button id="cutoff">停测</button></div>
+<div class="control tight"><select id="caseKey" aria-label="内部结构样例" hidden><option value="ft14">同外观 · D</option><option value="alt0">同外观 · A</option><option value="alt1">同外观 · B</option><option value="alt2">同外观 · C</option></select>
+<label id="slicing"><input type="checkbox" id="core">只看内核</label><label><input type="checkbox" id="reference">参考位置</label><label id="turn"><input type="checkbox" id="orbit">旋转</label>
+<label id="zoomLabel">缩放<input type="range" id="zoom" min="70" max="180" value="100"></label><button id="reset">复位视角</button>
+<span class="dim" id="caption"></span></div></section>
+<section class="panel report">
+<div class="line"><h2>独立构型验收</h2><div class="choices"><label>面板<select id="round"><option value="main">首轮</option><option value="again">新样本复核</option></select></label><label id="feedLabel">输入<select id="feed"></select></label><label>场景<select id="group"></select></label></div></div>
+<p class="box" id="take"></p><div id="decisions"></div>
+<div class="line"><h3 id="comparison"></h3><label>比较指标<select id="metric"></select></label></div>
+<table id="table"><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table>
+<p class="dim" id="units"></p>
+<div class="line space"><h3 id="axisTitle">平均位置误差</h3><div class="choices"><label class="case">候选<select id="modelA"></select></label><label class="cmp">对照<select id="modelB"></select></label></div></div>
+<canvas id="graph" aria-label="正式测试集两种方法的位置误差曲线"></canvas>
+<div class="line statusread"><input type="range" id="at" aria-label="查看统计时点"><b id="time"></b><span class="case" id="outA"></span><span class="cmp" id="outB"></span></div>
+<div class="dim" id="units2"></div></section>
+<footer id="foot">每个主比较按构型或家族和训练种子两轴重采样 50,000 次。两轮各 1,344 个独立构型或家族，互不混合。合计 5,376 个物理情形。独立演示只用于解释模型，未参与验收。所有结果均来自受控合成场景。</footer>
+<dialog id="picture"><div class="line"><b id="zoomTitle"></b><button id="close">关闭</button></div><canvas id="zoomed" width="192" height="192"></canvas></dialog>
+</main>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),data=JSON.parse($("dataset").textContent),film=data.lab;
+const names={force:"按受力降权",velocity:"分离速度增益",contact:"混合运动校正",drop:"轮流缺一路",drop_contact:"缺一路 + 混合",blend:"后验混合",contact_blend:"运动与后验混合",analytic:"显式判别",HR:"原始 HR",LATCH:"冻结 LATCH",rule:"显式规则",current:"当前时刻",dense:"连续降权",selective:"选择性降权",clear:"无损原模型",restored:"无损新模型",jpeg:"有损原模型",gauss:"显式光学匹配",net:"关闭置信度降权",gate:"完整校正",
+ open:"无更新",early:"提前停测",single:"相机 1",second:"相机 2",third:"相机 3",multi:"三视角更新",fixed:"固定增益",memoryless:"仅当前时刻",log:"只记录",rgb:"移除深度",ideal:"运动已知参照",
+ prior:"等概率先验",explicit:"显式残差",learned:"学习后验",oracle:"真实结构参照",biased:"发射速度有偏",joint:"运动与结构联合",joint_explicit:"联合显式残差",joint_oracle:"联合真实结构参照",at44:"第 44 步停判",at68:"第 68 步停判",known:"发射速度已知"};
+const descriptions={
+ 13:["三个视角怎样改变下一次受力？","从预测位置投影到三幅图，融合测量残差，再把运动校正写回三维物理主干。第 32 子步后有一次未知速度扰动，第 96 子步停测，继续自主推演 64 子步。"],
+ 14:["外壳相同，能从形变判断内部结构吗？","每个家族的四个物体外壳、质量、初态和相机噪声一致。模型在四条独立物理分支之间更新概率，推断内核材料和内部缺键。仅检验已知的四种结构模板。"],
+ 11:["停止接收测量后，哪些连接仍应传力？","第 48 帧末停止观测，时序 Transformer 每两帧读取模拟的应变、风险和材料历史。分别考察已失效键的残余力与存活键的支撑损失。"],
+ 12:["颜色压缩后，还能保持测量精度吗？","标定薄片的 RGB 按帧做 JPEG 编解码，深度保持无损。可对比显式光学拟合、增强训练和误差降权，查看停测后 16 帧的轨迹。"]
+};
+let stage=13;
+const fmt=(n,k=6)=>n==null?"—":Number(n).toFixed(k);
+const pct=x=>fmt(x*100,2)+"%";
+function options(id,items,selected){
+ const s=$(id);s.replaceChildren();
+ for(const [k,n] of Object.entries(items))s.add(new Option(n,k));
+ if(Object.hasOwn(items,selected))s.value=selected;
+}
+function fit(canvas){
+ const d=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
+ if(canvas.width!==Math.round(d*w))canvas.width=Math.round(d*w);
+ if(canvas.height!==Math.round(d*h))canvas.height=Math.round(d*h);
+ const c=canvas.getContext("2d");
+ c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+ return [c,w,h];
+}
+function line(c,x1,y1,x2,y2,color,thick=1){
+ c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=thick;c.stroke();
+}
+function dot(c,x,y,r,color){
+ c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+}
+function bg(c,w,h){
+ let g=c.createRadialGradient(w*.44,h*.45,2,w*.48,h*.45,w*.72);
+ g.addColorStop(0,"#1a3545");g.addColorStop(1,"#0b1b26");c.fillStyle=g;c.fillRect(0,0,w,h);
+}
+const measures={
+ pos:"位置误差 ↓",vel:"速度误差 ↓",p95:"位置 P95 ↓",window:"自主窗口误差 ↓",stop:"停测时误差 ↓",overlap:"重叠量",onset:"接触时差 ↓",j_err:"冲量误差 ↓",
+ f1:"断裂 F1 ↑",future_f1:"停测后 F1 ↑",precision:"精确率 ↑",recall:"召回率 ↑",kin_abs:"动能误差 ↓",lost255:"存活支撑损失 ↓",drag255:"已断键残余力 ↓",
+ earlier:"停测前漏断的力 ↓",later:"停测后漏断的力 ↓",early_survivor:"提前误断 ↓",coverage:"像素接受比例",gain:"平均测量权重",pixel_error:"定位误差 ↓",
+ joint:"结构组合准确率 ↑",material:"内核 Brier ↓",link:"缺键 Brier ↓",material_acc:"内核准确率 ↑",link_acc:"缺键准确率 ↑",nll:"负对数似然 ↓"
+};
+const labelFailures={interval:"区间与种子",noninferior:"位置非劣",benefit:"降幅",vel:"速度",accuracy:"结构准确率",clean:"同分布准确率",reliable:"统计要求",force:"残余力降幅",hr:"相对 HR 的力",support:"存活支撑",position:"位置",kinetic:"动能",f1:"断裂 F1",low:"低载误断",recovery:"位置改善",precision:"相对降幅",velocity:"速度",miss:"分离场景",brier:"概率误差",acc:"准确率",pos:"位置",neutral:"无信息先验"};
+function number(k,x){
+ if(x==null)return "—";
+ if(["joint","coverage","link_acc","material_acc","gain"].includes(k))return pct(x);
+ if(x>0&&x<.00001)return x.toExponential(2);
+ return fmt(x,["f1","future_f1","precision","recall"].includes(k)?4:x>=10?2:6);
+}
+let lastPanel="";
+const isRecheck=()=>$("round").value==="again";
+const currentData=()=>isRecheck()?data.recheck:data;
+function results(){
+ const g=$("group").value,feed=$("feed").value,field=$("metric").value,main=g==="main";
+ const round=isRecheck(),bare=stage>=13||(round&&stage===12);
+ const keep=k=>bare||k.startsWith(feed+"_"),short=k=>bare?k:k.split("_")[1];
+ const list=currentData().summary[stage][g],ids=Object.keys(list).filter(keep);
+ const gates=currentData().gates.filter(r=>+r.stage===stage&&keep(r.left)&&(r.group||"main")===g);
+ const cols=[field,...(stage===14?["joint","pos","material","link","f1"]:stage===11?["drag255","lost255","pos","f1","kin_abs"]:["pos","f1","vel","window","recall"]).filter(k=>k!==field)].slice(0,4);
+ const ship=round?({11:feed+"_force",12:"velocity",13:"contact",14:"blend"})[stage]:stage===13?"multi":stage===14?"learned":stage===11?feed+"_dense":feed+"_gate";
+ const opponent=round?({11:feed+"_LATCH",12:"clear",13:"multi",14:"joint"})[stage]:stage===13?"single":stage===14?"prior":stage===11?feed+"_LATCH":feed+"_jpeg";
+ const neg=g==="low"||g==="miss";
+ $("take").textContent=main?({11:"同时检查残余力、存活支撑和动能。把所有键都削弱会降低传力，却也可能严重损害存活连接。",12:"压缩输入的改善和恢复无损模型的水平分别判断。光学匹配、神经网络和可靠度降权的贡献可逐项比较。",13:"三视角的主比较是无更新和固定相机 1。要判断学习方法自身的贡献，还应对照读取相同三路图像的固定增益。",14:"运动已知时学习后验与显式残差可共享候选轨迹。有偏速度下请比较 biased 和 joint，检验 FT13 是否帮助辨认结构。"}[stage]):neg?(stage>=13?"分离对照检查无外力碰撞及无证据时的先验。":"低载对照检查误断。没有断裂正例时，未定义的 F1 记为横线。"):"压力条件单独列出，未用来选择权重和参数。";
+ if(round&&!neg)$("take").textContent=({11:"加强高受力连接的优先级。先看末次残余力是否下降，再看保留下来的有效支撑。",12:"仅复核纯 RGB 速度校正。clear 为无损旧模型，jpeg 为有损旧模型。非劣区间上界允许增加至无损均值的 5%。",13:"混合方案采用 40% 学习校正和 60% 固定增益。drop 每次轮流屏蔽一台相机，所有方案均继续运行同一物理主干。",14:"原三维运动联合推断为 joint，结构后验混合为 blend。压力组检验概率可信度，同分布组检验两种混合同时开启时的位置代价。"})[stage];
+ $("decisions").hidden=!gates.length;
+ const problem=k=>k.split("|").map(a=>labelFailures[a]||a).join("、");
+ $("decisions").innerHTML=gates.map(g=>{
+  const pass=g.passed==="True",change=+g.change;
+  return '<div class="decision"><div class="line"><b>'+short(g.left)+' 对 '+short(g.right)+'</b><mark class="'+(pass?'':'bad')+'">'+(pass?'通过':'未通过')+'</mark></div><div class="line"><span>'+measures[g.metric].slice(0,-2)+'</span><span class="big '+(change>0?'loss':'')+'">'+(change>0?'+':'')+pct(change).replace("-","−")+'</span></div><p>'+(stage===11&&!round?'98.75':'97.5')+'% 差值区间 ['+fmt(g.lo,6)+', '+fmt(g.hi,6)+']<br>'+g.wins+'/8 个种子改善 · '+g.better+'/'+(g.group==='stress'?128:256)+' 个'+(stage===14?'家族':'场景')+'改善'+(g.failed?'<br>未满足 '+problem(g.failed):'')+(stage===12&&!round?'<br>无损非劣检验 '+(g.clean==="True"?'通过':'未通过 · '+problem(g.clean_fail)):'')+'</p></div>';
+ }).join("");
+ $("comparison").textContent=$("group").selectedOptions[0].text+" · 8 个种子";
+ const max=Math.max(...ids.map(k=>list[k][field]||0));
+ $("head").innerHTML="<th>方法</th>"+cols.map(k=>"<th>"+measures[k]+"</th>").join("");
+ $("rows").innerHTML=ids.map(k=>{
+  const r=list[k],key=short(k);
+  return '<tr data-arm="'+k+'" class="'+(k===ship?'focus':'')+'"><td>'+key+'<small>'+names[key]+'</small></td>'+cols.map((c,i)=>i?'<td>'+number(c,r[c])+'</td>':'<td class="bar"><i style="width:'+(max&&r[c]!=null?100*r[c]/max:0)+'%"></i>'+number(c,r[c])+'</td>').join("")+'</tr>';
+ }).join("");
+ $("units").textContent=(stage<13?"二维 F1 只计停测后新增断裂。":"三维 F1 计终点新增断裂，预存缺键不计。")+(stage===14?"Brier 是预测概率与真实 0/1 结果的均方误差，越小越好。":"位置误差单位为初始格距。")+"横条从零起，长度表示数值。";
+ const id=[stage,g,feed,round].join("/");
+ if(id!==lastPanel){
+  const opts=Object.fromEntries(ids.map(k=>[k,names[short(k)]]));
+  options("modelA",opts,ship);options("modelB",opts,opponent);
+  $("at").min=stage<13?32:0;$("at").max=stage<13?64:40;
+  $("at").value=$("at").max;lastPanel=id;
+ }
+ compareGraph();
+}
+function trace(canvas,series,chosen,start,cutoff,tiny=false){
+ const [c,w,h]=fit(canvas),N=series[0].length-1,top=Math.max(1e-10,...series.flat());
+ const gap=tiny?6:61,right=tiny?6:17,px=i=>gap+i*(w-gap-right)/N,py=y=>h-22-y*(h-36)/top;
+ c.fillStyle="#e9f4ef";c.fillRect(gap,6,px(cutoff)-gap,h-28);
+ c.font=tiny?"11px system-ui":"12px system-ui";
+ for(const y of [0,.5,1]){
+  line(c,gap,py(y*top),w-right,py(y*top),"#cbdad7");
+  if(!tiny){c.fillStyle="#405f6b";c.textAlign="right";c.fillText(y?fmt(y*top,5):"0",gap-7,py(y*top)+3)}
+ }
+ const marks=start===0?[2,5,8,11,14,17,20,24]:[4,8,12,16];
+ for(const i of marks)if(i<=cutoff)line(c,px(i),5,px(i),h-22,"#bad2cb",.85);
+ c.fillStyle="#506878";c.textAlign="center";
+ for(const i of (tiny?[cutoff]:start===0?[0,8,16,24,32,40]:[0,8,16,24,32]))c.fillText(tiny?"停止观测":String(start+i),px(i),h-5);
+ const colors=["#007c65","#bf5c2f"];
+ for(let j=series.length-1;j>=0;j--){
+  const a=series[j];c.beginPath();a.forEach((y,i)=>c.lineTo(px(i),py(y)));c.lineWidth=2.1;c.strokeStyle=colors[j];c.stroke();
+  dot(c,px(chosen),py(a[chosen]),3.9,colors[j]);
+ }
+ line(c,px(chosen),4,px(chosen),h-22,"#1d394559",1.2);
+}
+function compareGraph(){
+ const x=$("modelA").value,y=$("modelB").value,d=currentData().summary[stage][$("group").value],base=stage<13?32:0;
+ const t=+$("at").value,ix=t-base;
+ trace($("graph"),[d[x].curve,d[y].curve],ix,base,stage<13?16:24);
+ $("time").textContent="记录帧 "+t;
+ $("outA").textContent=x+"  "+fmt(d[x].curve[ix]);$("outB").textContent=y+"  "+fmt(d[y].curve[ix]);
+ $("units2").textContent=stage===14?"结构曲线按各方法最终选择的分支回看。上方独立演示按当时已有的像素在线选支。":stage===13?"记录帧 24 对应第 96 子步。浅色区域为持续观测的正常时段。early 在记录帧 8 提前停测，open 全程无更新。":"浅色区域内可以接收测量，第 48 帧末后完全自主。";
+}
+function select(stageId,again=false){
+ $("round").value=again?"again":"main";
+ stage=stageId;
+ for(const b of document.querySelectorAll("[data-stage]"))b.setAttribute("aria-pressed",String(+b.dataset.stage===stage));
+ $("title").textContent=descriptions[stage][0];$("lead").textContent=descriptions[stage][1];
+ $("feedLabel").hidden=stage>=13||(again&&stage===12);
+ options("feed",stage===11?{X:"位置 X",XB:"位置和连接 XB"}:stage===12?{V:"RGB",VD:"RGB-D"}:{all:"全部"},stage===12?"VD":"X");
+ const group=stage===14?"家族":"例";
+ const choices={main:"同分布 256 "+group,stress:"压力 128 "+group};
+ choices[stage<13?"low":"miss"]=(stage<13?"低载":"分离")+" 64 "+group;
+ options("group",choices);
+ const row=Object.values(currentData().summary[stage].main)[0];
+ options("metric",Object.fromEntries(Object.entries(measures).filter(([k])=>Object.hasOwn(row,k))),stage===14?"joint":stage===11?"drag255":"pos");
+ results();if(film)demoStart();
+}
+function bytes(s){
+ const bin=atob(s),r=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)r[i]=bin.charCodeAt(i);
+ return r;
+}
+function expand(r){
+ if(typeof r.x==="string"){
+  r.x=new Int16Array(bytes(r.x).buffer);r.first=new Int16Array(bytes(r.first).buffer);
+ }
+ return r;
+}
+
+function volume(c,w,h,record,index,yaw,tip,magnify,overlay,wire,lab,reference,cat,core){
+ const t=Math.floor(index),frac=index-t,ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(tip),sb=Math.sin(tip);
+ const scale=Math.min(w/13.4,h/10.3)*magnify;
+ function project(x,y,z){
+  x-=core?0:1.12;
+  const u=x*ca-y*sa,v=x*sa+y*ca,Y=v*cb-z*sb,Z=v*sb+z*cb;
+  const size=scale*34/(34-Z);
+  return [w*.5+u*size,h*.50-Y*size,Z,size];
+ }
+ function vertices(a){
+  let k=t*558;
+  const next=t<40?558:0,arr=a.x;
+  function value(k){return (arr[k]*(1-frac)+arr[k+next]*frac)/3900}
+  return cat.map((_,i)=>{let p=k+i*3;return project(value(p),value(p+1),value(p+2))});
+ }
+ bg(c,w,h);
+ const pt=vertices(record),pool=[],fractures=[];
+ c.lineCap="round";
+ for(let i=-9;i<=9;i++){
+  const u=project(-9,i,-4.1),v=project(9,i,-4.1),a=project(i,-9,-4.1),b=project(i,9,-4.1);
+  line(c,u[0],u[1],v[0],v[1],"#aec9d316",.8);line(c,a[0],a[1],b[0],b[1],"#aec9d316",.8);
+ }
+ const grad=[["#cffff5","#4fe3ba","#14886f","#064338"],["#fff7ca","#ffbf59","#ce6b1b","#663019"],["#f6faff","#a2c7ff","#477fc8","#233d71"]];
+ const shade=i=>i>=lab.boundary?2:cat[i];
+ const show=i=>!core||lab.mask[i]<0;
+ for(let i=0;i<pt.length;i++)if(show(i))pool.push([pt[i][2],0,i]);
+ for(let i=0;i<lab.a.length;i++){
+  const a=pt[lab.a[i]],b=pt[lab.b[i]];
+  if(!show(lab.a[i])||!show(lab.b[i])||record.first[i]===0)continue;
+  if(record.first[i]<=4*index){fractures.push(i);continue}
+  if(wire||axial[i])pool.push([.5*(a[2]+b[2])-.16,1,i]);
+ }
+ pool.sort((a,b)=>a[0]-b[0]);
+ for(const [z,kind,i] of pool){
+  if(kind){
+   const a=pt[lab.a[i]],b=pt[lab.b[i]],near=axial[i];
+   line(c,a[0],a[1],b[0],b[1],near?"#a8d1d68c":"#b7d3db2e",near?Math.max(.9,a[3]*.054):.65);
+  }else{
+   const [x,y,depth,size]=pt[i],r=size*(core ? .30:.218),pal=grad[shade(i)];
+   const g=c.createRadialGradient(x-r*.35,y-r*.45,r*.01,x,y,r);
+   g.addColorStop(0,pal[0]);g.addColorStop(.32,pal[1]);g.addColorStop(.8,pal[2]);g.addColorStop(1,pal[3]);
+   dot(c,x+1.2,y+1.6,r*1.02,"#07172180");dot(c,x,y,r,g);
+  }
+ }
+ if(overlay)for(const [x,y,,sc] of vertices(reference).filter((p,i)=>show(i))){
+  c.beginPath();c.arc(x,y,sc*.261,0,Math.PI*2);c.strokeStyle="#ffffffa5";c.lineWidth=.96;c.stroke();
+ }
+ for(const i of fractures){
+  const a=pt[lab.a[i]],b=pt[lab.b[i]],x=(a[0]+b[0])*.5,y=(a[1]+b[1])*.5;
+  line(c,a[0],a[1],b[0],b[1],"#ff684c",2.4);
+  dot(c,x,y,3.2,"#ff593f");dot(c,x,y,1.55,"#fff0e3");
+ }
+ const base=project(0,0,0);
+ for(let [xyz,k,color] of [[[1,0,0],"X","#ff8c7a"],[[0,1,0],"Y","#8cdfba"],[[0,0,1],"Z","#a7c3ff"]]){
+  let end=project(...xyz),x=36,y=h-36,dx=21*(end[0]-base[0])/scale,dy=21*(end[1]-base[1])/scale;
+  line(c,x,y,x+dx,y+dy,color,1.6);c.fillStyle=color;c.font="11px monospace";c.textAlign="center";c.fillText(k,x+dx*1.4,y+dy*1.4+3);
+ }
+ return fractures.length;
+}
+
+let frame=0,last=40,active=false,handle=0,lastTime=0,clock=0,yaw=-.57,pitch=.37,scale=1,drag=null,axial,from,to;
+const shots=Array.from(document.querySelectorAll(".shot"));
+let lastKey="",cycle=0;
+const labels14=["材料 0 · 完整","材料 0 · 缺键","材料 1 · 完整","材料 1 · 缺键"];
+function currentCase(){return stage===13?"ft13":$("caseKey").value}
+function paper(c,w,h,r,ref,t){
+ bg(c,w,h);
+ const stride=2*1600*t,size=Math.min(w,h)/45;
+ function points(x){
+  return Array.from({length:1600},(_,i)=>[w/2+size*(Math.floor(i/40)-19.5+x[stride+i*2]/8192),h/2+size*(i%40-19.5+x[stride+i*2+1]/8192)]);
+ }
+ let pts=points(r.x),step=(32+t)*4,hit=0,fp=0,fn=0;
+ if($("reference").checked)for(const [x,y] of points(ref.x))dot(c,x,y,1.9,"#ffffffb8");
+ c.beginPath();
+ for(let i=0;i<from.length;i++){
+  if(r.first[i]<=step)continue;
+  const a=from[i],b=to[i];
+  if(b-a!==1&&b-a!==40)continue;
+  c.moveTo(...pts[a]);c.lineTo(...pts[b]);
+ }
+ c.strokeStyle="#a2c9ce5a";c.lineWidth=.75;c.stroke();
+ for(const [x,y] of pts)dot(c,x,y,size*.145,"#7bb7d0");
+ for(let i=0;i<from.length;i++){
+  const pred=r.first[i]<=step&&r.first[i]>128,truth=ref.first[i]<=step&&ref.first[i]>128;
+  if(!truth&&!pred)continue;
+  if(truth&&pred)hit++;else if(truth)fn++;else fp++;
+  line(c,...pts[from[i]],...pts[to[i]],truth?(pred?"#56d8aca0":"#d5a7f489"):"#ff6d55",pred&&!truth?1.7:1.0);
+ }
+ return {hit,fp,fn};
+}
+function showCameras(key,r,ix){
+ const mode=$("models").value;
+ const chosen=stage===13?({single:0,second:1,third:2})[mode]:undefined;
+ const none=stage===13&&mode==="open";
+ const j=none?-1:stage===13&&mode==="early"?Math.min(ix,2):ix;
+ const channel=$("channel").value,black=stage===13&&mode==="rgb"&&channel==="depth";
+ $("status").textContent=none?"无观测":j<0?"等待首个时点":(frame*4>(mode==="early"?32:96)?"已停测 · ":"最近观测 · ")+"子步 "+film.dates[j];
+ const id=[key,mode,j,channel].join("-");
+ if(id===lastKey)return;lastKey=id;
+ const turn=++cycle;
+ shots.forEach((btn,i)=>{
+  const node=btn.querySelector("canvas"),c=node.getContext("2d"),label=btn.querySelector("span");
+  const silent=j<0||black||(chosen!=null&&chosen!==i)||(mode.startsWith("drop")&&j%3===i);
+  label.textContent="0"+(i+1);btn.disabled=silent;
+  c.fillStyle="#101d2a";c.fillRect(0,0,192,192);
+  if(silent){
+   c.fillStyle="#9cafbd";c.font="19px system-ui";c.textAlign="center";c.fillText(j<0&&!none?"尚未到达":"未使用",96,103);return;
+  }
+  const a=r.camera[j][i];
+  if(channel==="depth"){
+   const vals=new Uint16Array(bytes(a[1]).buffer),image=c.createImageData(192,192);
+   for(let q=0;q<vals.length;q++){
+    const d=vals[q]/2048,t=Math.max(0,Math.min(1,(19-d)/14)),off=q*4;
+    image.data[off]=!d?10:30+t*116;image.data[off+1]=!d?25:80+t*174;image.data[off+2]=!d?37:147+t*94;image.data[off+3]=255;
+   }
+   c.putImageData(image,0,0);
+  }else{
+   const im=new Image();im.onload=()=>{if(turn===cycle)c.drawImage(im,0,0)};
+   im.src="data:image/png;base64,"+a[0];
+  }
+ });
+}
+function stats(a){
+ $("stats").innerHTML=a.map(([k,v])=>"<div><small>"+k+"</small><b>"+v+"</b></div>").join("");
+}
+function paint(){
+ if(!film)return;
+ const m=$("models").value,solid=stage>=13,at=solid?frame:frame+32,step=4*at;
+ const [c,w,h]=fit($("scene"));
+ $("slider").value=at;$("prev").disabled=frame===0;$("next").disabled=frame===last;
+ $("number").textContent="第 "+at+" 帧";$("ticker").textContent=solid?"STEP "+String(step).padStart(3,"0")+" / 160":"FRAME "+at+" / 64";
+ let a,ref;
+ if(solid){
+  const key=currentCase(),world=film.cases[key];
+  ref=expand(world.ref);a=expand(world.paths[m]);
+  const ix=film.dates.filter(t=>t<=step).length-1,core=$("core").checked&&stage===14;
+  showCameras(key,world,ix);
+  let branch=0,cat=film.cat,visible=a;
+  if(stage===14){
+   const p=ix<0?[.25,.25,.25,.25]:a.posterior[ix];
+   branch=ix<0?0:a.online[ix];
+   visible=expand(a.branches[branch]);
+   cat=film.mask.map(v=>v<0?Math.floor(branch/2):v);
+   $("posterior").innerHTML="<b>当前四种结构的概率</b>"+p.map((v,i)=>'<div class="belief '+(i===branch&&p[i]>.25?"ready":"")+'"><span>'+labels14[i]+'</span><div><i style="width:'+v*100+'%"></i></div><span>'+fmt(100*v,1)+'%</span></div>').join("");
+  }
+  const count=r=>r.first.reduce((v,t)=>v+(t>0&&t<=step?1:0),0);
+  volume(c,w,h,visible,frame,yaw,pitch,scale*(core?1.83:1),$("reference").checked,false,film,ref,cat,core);
+  stats([["平均位置误差",fmt(visible.error[frame])],["新增断键 / 参考",count(visible)+" / "+count(ref)],...(stage===13?[["当前接触力",fmt(a.contact[frame][1],2)],["首次受力子步",step>=a.hit?a.hit:"—"]]:[])]);
+  if(stage===14){
+   $("details").textContent=(ix<0||Math.max(...a.posterior[ix])<=.25001?"证据不足，显示先验第一条分支。":"在线选支为 "+labels14[branch]+"。")+"切换分支会改变显示的轨迹。"+(step>=96?"示例真实结构为 "+labels14[({alt0:0,alt1:1,alt2:2,ft14:3})[key]]+"。":"尚未显示真实内部类别。");
+  }else{
+   const j=m==="early"?Math.min(ix,2):ix;
+   const mix=a.mix?.[j]?.[1];
+   $("details").textContent=m==="log"?"相机读取后只记录，不改变状态。":m==="open"?"从初始发射估计直接推演，无相机修正。":mix?"最近一次撞击体的视角权重为 "+mix.map(q=>fmt(q*100,1)+"%").join(" / ")+"。"+(step>96?"目前完全自主推演。":"点击相机查看输入。"):"尚未收到测量，按初始速度估计推进。";
+  }
+ }else{
+  const code="ft"+stage+"_"+m;
+  a=expand(film.sheet[code]);ref=expand(film.sheet.ref);
+  const e=paper(c,w,h,a,ref,frame);
+  stats([["平均位置误差",fmt(a.error[frame])],["新增断键",e.hit+e.fp],["当前误断",e.fp],["当前漏断",e.fn]]);
+  $("details").textContent=stage===11?(at<=48?"所有停测后策略等待第 48 帧最后一次观测。":a.dynamic?"已完成 "+(Math.min(8,Math.ceil((at-48)/2)))+" 次自主材料更新。":"此路径未使用自主材料更新。"):(at<36?"等待首个动态测量。":"最近一次更新接受 "+a.seen[Math.min(3,Math.floor((at-36)/4))]+" 个位置。")+(m.includes("clear")?"输入为无损帧。":"RGB 采用逐帧 JPEG 质量 65。");
+ }
+ if(stage!==14){
+  const key=$("curve").value;
+  const vector=r=>key==="force"?r.contact.map(p=>p[1]):key==="cuts"?r.error.map((_,t)=>r.first.reduce((n,v)=>n+(v>(solid?0:128)&&v<=4*(t+(solid?0:32))?1:0),0)):r[key];
+  const y=vector(a);trace($("plot"),[y,vector(ref)],frame,solid?0:32,solid?(m==="early"?8:24):16,true);
+  $("smallValue").textContent=fmt(y[frame],key==="cuts"?0:key==="force"?2:6);
+ }
+}
+
+function reset(){
+ yaw=-.38;pitch=.52;scale=1;$("zoom").value=100;$("orbit").checked=false;
+}
+function run(play){
+ active=play;lastTime=0;clock=0;$("play").textContent=play?"暂停":"播放";
+ if((play||$("orbit").checked)&&!handle)handle=requestAnimationFrame(loop);
+}
+function loop(now){
+ handle=0;
+ const dt=lastTime?Math.min(100,now-lastTime):0;
+ lastTime=now;let changed=false;
+ if($("orbit").checked&&stage>=13){yaw+=.0003*dt;changed=true}
+ if(active){
+  clock+=dt/1000*(+$("speed").value);
+  if(clock>=1){frame=Math.min(last,frame+Math.floor(clock));clock%=1;changed=true}
+  if(frame===last)run(false);
+ }
+ if(changed)paint();
+ if(!handle&&(active||$("orbit").checked))handle=requestAnimationFrame(loop);
+}
+function seek(n){
+ run(false);frame=Math.min(last,Math.max(0,n));paint();
+}
+function demoStart(){
+ reset();run(false);lastKey="";cycle++;
+ $("demo").hidden=false;
+ const solid=stage>=13,hidden=stage===14,first=solid?0:32;
+ $("caseKey").hidden=$("slicing").hidden=$("posterior").hidden=!hidden;
+ $("curvePanel").hidden=hidden;$("caseKey").value="ft14";
+ for(const id of ["zoomLabel","cameraBox","turn","reset"])$(id).hidden=!solid;
+ $("core").checked=false;$("reference").checked=false;$("channel").value="rgb";
+ $("scene").classList.toggle("flat",!solid);
+ last=solid?40:32;frame=solid?(hidden?14:22):16;
+ $("slider").min=first;$("slider").max=first+last;
+ if(!from){
+   from=new Int16Array(bytes(film.src).buffer);to=new Int16Array(bytes(film.dst).buffer);
+   const x=expand(film.cases.ft13.ref).x;
+   axial=film.a.map((i,k)=>{const j=film.b[k];return Math.hypot(x[i*3]-x[j*3],x[i*3+1]-x[j*3+1],x[i*3+2]-x[j*3+2])<4100});
+ }
+ if(solid){
+  const opts=hidden?{joint:names.joint,known:names.known,blend:names.blend,contact_blend:names.contact_blend}:Object.fromEntries(["multi","single","second","third","early","fixed","memoryless","rgb","open","log","contact","drop","drop_contact"].map(k=>[k,names[k]]));
+  options("models",opts);
+ }else{
+  const raw=stage===11?["LATCH","HR","dense","selective","force"]:["VD_gate","VD_clear","VD_jpeg","V_gate","V_clear","V_jpeg","V_velocity"];
+  options("models",Object.fromEntries(raw.map(k=>[k,stage===11?names[k]:k.split("_")[0]+" · "+names[k.split("_")[1]]])));
+ }
+ options("curve",solid?{error:"位置误差",force:"接触力",cuts:"新增断键"}:{error:"位置误差",kin:"动能",cuts:"新增断键"});
+ $("sceneName").textContent=solid?(hidden?"四个物理假设 · 在线选支":"三维多材料碰撞 · 186 点"):"二维片材 · 1,600 点";
+ $("legend").innerHTML=(solid?[["#4fe3ba","材料 0"],["#ffbf59","材料 1"],["#a2c7ff","撞击体"],["#ff684c","已断"]]:[["#56d8ac","命中"],["#ff765d","误断"],["#d5a7f4","漏断"]]).map(([a,b])=>'<span><i style="background:'+a+'"></i>'+b+'</span>').join("");
+ $("gesture").textContent=solid?"拖动旋转 · 滚轮缩放":"第 32 帧后新增事件";
+ $("caption").textContent=solid?(hidden?"仅内核未公开。四条物理分支始终独立推进。":"相机图使用最近到达的像素，深度色彩越亮距离越近。"):"停测帧为第 48 帧，绿色曲线为模型，橙色为数值参考。";
+ paint();
+}
+document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>select(+b.dataset.stage));
+$("round").onchange=()=>select(stage,isRecheck());
+for(const id of ["group","feed","metric"])$(id).onchange=results;
+for(const id of ["modelA","modelB"])$(id).onchange=compareGraph;
+$("at").oninput=compareGraph;
+if(film){
+ $("slider").oninput=()=>seek(+$("slider").value-(stage<13?32:0));
+ $("prev").onclick=()=>seek(frame-1);$("next").onclick=()=>seek(frame+1);
+ $("play").onclick=()=>{if(!active&&frame===last){frame=0;paint()}run(!active)};
+ $("cutoff").onclick=()=>seek(stage>=13?($("models").value==="early"?8:24):16);
+ for(const id of ["models","channel","core","reference","caseKey"])$(id).onchange=paint;
+ $("zoom").oninput=()=>{scale=+$("zoom").value/100;paint()};
+ $("orbit").onchange=()=>run(active);$("reset").onclick=()=>{reset();paint()};
+ const cv=$("scene");
+ cv.onpointerdown=e=>{if(stage>=13){drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)}};
+ cv.onpointermove=e=>{
+   if(stage<13||!drag)return;
+   yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*.01));
+   drag=[e.clientX,e.clientY];paint();
+ };
+ cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>drag=null;
+ cv.onwheel=e=>{if(stage>=13){e.preventDefault();scale=Math.max(.7,Math.min(1.8,scale*Math.exp(-.001*e.deltaY)));$("zoom").value=Math.round(scale*100);paint()}};
+ shots.forEach((btn,i)=>btn.onclick=()=>{
+   run(false);$("orbit").checked=false;
+   $("zoomed").getContext("2d").drawImage(btn.querySelector("canvas"),0,0);
+   $("zoomTitle").textContent="相机 "+(i+1)+" · "+$("status").textContent;
+   $("picture").showModal();
+ });
+ $("close").onclick=()=>$("picture").close();
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){$("orbit").checked=false;run(false)}});
+}
+window.addEventListener("resize",()=>{compareGraph();paint()});
+select(13);
+</script></body></html>

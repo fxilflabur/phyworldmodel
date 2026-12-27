@@ -1,0 +1,72 @@
+{
+  "job": "release14_101",
+  "worker": "qa-w3",
+  "slot": 3,
+  "elapsed": 16.243579507805407,
+  "peak_MiB": 939.01171875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "stage": 14,
+    "source": "dev",
+    "status": "PASS",
+    "package": "6a5aec1b9504144115bd1785ebf7a00fd29a0224ebc361dde586f32b6448c1cd",
+    "reference": "e2f25c0aa75f98fe594e4c0192bbea75f0b71dbe59ff5a19b0e3d91f7d8cc971",
+    "runner": "626223d8efc4170dabfe71e4c0218d213746522c0268740277c025e402d33a12",
+    "isolated": true,
+    "seed": 101,
+    "work_units": 64,
+    "fields": {
+      "blend": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "hit": true,
+        "energy": true,
+        "contact": true,
+        "overlap": true,
+        "impulse": true,
+        "correction": true,
+        "work": true,
+        "jumps": true,
+        "branch_x": true,
+        "branch_first": true,
+        "probabilities": true,
+        "hypothesis": true,
+        "residual": true,
+        "violations": true
+      },
+      "contact_blend": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "hit": true,
+        "energy": true,
+        "contact": true,
+        "overlap": true,
+        "impulse": true,
+        "correction": true,
+        "work": true,
+        "jumps": true,
+        "branch_x": true,
+        "branch_first": true,
+        "probabilities": true,
+        "hypothesis": true,
+        "residual": true,
+        "violations": true
+      }
+    },
+    "n": 16,
+    "examples": {
+      "ft14_alt0_blend.npz": "40c440ebf06d6e95c6747e5fd4bf12c933ee627110d2962f033f9e6e9b54af45",
+      "ft14_alt0_contact_blend.npz": "0a24d8b07f98799ba590d3a2c4055355ec62b56e0b94dd2a91e2f55bff7256a9",
+      "ft14_alt1_blend.npz": "d814cac1bcc93850534b0e0569fca2ea0d004850e3f2ff527dc6a599e5a0e0dd",
+      "ft14_alt1_contact_blend.npz": "485c1c2efa3d4516007282b465ee8380417446a2ec2bd5ec74a6449b130bc261",
+      "ft14_alt2_blend.npz": "39a21b78e0ef5db50ff8237c9412be67707f046949ae3cbd4787b9c7b5c71687",
+      "ft14_alt2_contact_blend.npz": "4f5aba6f5879c457f486c3f799ff4504ccb0af8c5e7fd292379adb19ed906219",
+      "ft14_ft14_blend.npz": "f87826b66a4313bc1a14f9d780e9b7e0c1df27ca52cfbba26cbc95ffaf41ea13",
+      "ft14_ft14_contact_blend.npz": "62b7d1a7922d2cb22dbafa3214ac54535f3e070f1adae0b35974b599780be2c2"
+    }
+  }
+}

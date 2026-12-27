@@ -1,0 +1,74 @@
+{
+  "job": "release11_101",
+  "worker": "qa-r1-w1",
+  "slot": 7,
+  "elapsed": 28.490712583996356,
+  "peak_MiB": 3593.080078125,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "stage": 11,
+    "source": "dev",
+    "status": "PASS",
+    "package": "8559326516ac003e97a8303516831bbae5a0339204a4b0e100b239388d3e32d4",
+    "reference": "744c697419c994fd1daf260c7887e9b6fc4fbb07371a25953b3432420d4bfeb1",
+    "runner": "bf9af9a3151af5f72ea718419a836cd478de2c3e7d90a2fa3297a788999fc093",
+    "isolated": true,
+    "seed": 101,
+    "work_units": 512,
+    "fields": {
+      "dense": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "risk": true,
+        "residual": true,
+        "violations": true,
+        "dynamic": true,
+        "work": true
+      },
+      "selective": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "risk": true,
+        "residual": true,
+        "violations": true,
+        "dynamic": true,
+        "work": true
+      },
+      "current": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "risk": true,
+        "residual": true,
+        "violations": true,
+        "dynamic": true,
+        "work": true
+      },
+      "rule": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "risk": true,
+        "residual": true,
+        "violations": true,
+        "dynamic": true,
+        "work": true
+      }
+    },
+    "n": 64,
+    "examples": {
+      "ft11_HR.npz": "de2d3c310a328ae8739ca14693ad60c355f74d46dece153e5779d2594c159855",
+      "ft11_LATCH.npz": "05b4d76f3f5851c6ded27a72212b59fe7df41ef46cb200cb7b492d89c5292b89",
+      "ft11_dense.npz": "fe8c2349f875ec1347536b183fa9bec316039b0c6fcff796e12256eb6286f1fb",
+      "ft11_selective.npz": "81863dd10a0b68154a09f835d2370e2a185e1879782c27530b36aef41abab227"
+    }
+  }
+}

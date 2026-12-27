@@ -22,6 +22,7 @@ from rig13 import Rig,take_images,ImageSet
 from volume13 import hypotheses
 from belief14 import pick,evidence
 FUS,SFU=Path(os.environ["FUS"]),Path(os.environ["SFU"])
+SEAL="e19295862d82ff3edf1fa86cbd97c5e421fc46c469d9ec3bd3b44122156e62ba"
 
 
 def signature(t):

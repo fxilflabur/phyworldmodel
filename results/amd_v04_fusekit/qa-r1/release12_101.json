@@ -1,0 +1,80 @@
+{
+  "job": "release12_101",
+  "worker": "qa-r1-w0",
+  "slot": 6,
+  "elapsed": 31.938520262017846,
+  "peak_MiB": 5043.49755859375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "stage": 12,
+    "source": "dev",
+    "status": "PASS",
+    "package": "8559326516ac003e97a8303516831bbae5a0339204a4b0e100b239388d3e32d4",
+    "reference": "744c697419c994fd1daf260c7887e9b6fc4fbb07371a25953b3432420d4bfeb1",
+    "runner": "bf9af9a3151af5f72ea718419a836cd478de2c3e7d90a2fa3297a788999fc093",
+    "isolated": true,
+    "seed": 101,
+    "work_units": 512,
+    "fields": {
+      "V_gate": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "risk": true,
+        "residual": true,
+        "violations": true,
+        "confidence": true,
+        "tracked": true,
+        "seen": true
+      },
+      "VD_gate": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "risk": true,
+        "residual": true,
+        "violations": true,
+        "confidence": true,
+        "tracked": true,
+        "seen": true
+      },
+      "VD_net": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "risk": true,
+        "residual": true,
+        "violations": true,
+        "confidence": true,
+        "tracked": true,
+        "seen": true
+      },
+      "VD_gauss": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "risk": true,
+        "residual": true,
+        "violations": true,
+        "confidence": true,
+        "tracked": true,
+        "seen": true
+      }
+    },
+    "n": 64,
+    "examples": {
+      "ft12_V_clear.npz": "fee183142ad814e4276081058f91aeb17def490fc8da830415564c2d39837e9f",
+      "ft12_V_jpeg.npz": "3e9ab5c638ac10c08bd5b404488785913f416fa32d682e57fa0d3280dd4b216a",
+      "ft12_V_gate.npz": "b9cbadd3e1321cde4d6ea72e988c17615897e1d681e428357ec2897fd4f97761",
+      "ft12_VD_clear.npz": "5217b978c00532eb4b3d38d9943d8844ce3a9480510734d0ee9a1ca1b8efd661",
+      "ft12_VD_jpeg.npz": "73cbb873d0edf0756d54a58bb1bb36585365c0bfa3e45f0270c247708c73d94e",
+      "ft12_VD_gate.npz": "abbe066d7fb6f61b88f4e2aae858904ae9bcc115f66869b73abf754c36aceb29"
+    }
+  }
+}
