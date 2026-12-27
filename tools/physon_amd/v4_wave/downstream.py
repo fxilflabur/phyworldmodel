@@ -24,7 +24,7 @@ def execute(arm,seed,graph):
         return evaluate(arm,seed)
     if arm in ("score8","score9","score10","scene10"):
         if arm=="scene10":
-            from train10 import scenes as run
+            from volume_data import scenes as run
         elif arm=="score10":
             from evaluate10 import run
         else:

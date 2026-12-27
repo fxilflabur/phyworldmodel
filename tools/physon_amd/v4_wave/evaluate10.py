@@ -60,7 +60,7 @@ def run(job):
     warmup=0.
     for pos,b in enumerate(batches):
         tick=C.now()
-        d,t,g=volume_data(b)
+        d,t,fine,g=volume_data(b)
         state=model_inputs(d)
         read_s=C.now()-tick
         if not pos:
@@ -68,14 +68,15 @@ def run(job):
             tmp=evolve(m,state,net)
             del tmp
             warmup=C.now()-a
-        rows=dict(layout=d["layout"].cpu().numpy())
+        rows=dict(layout=d["layout"].cpu().numpy(),reference_fine=metrics(m,state,t,fine))
         times={}
         shift=(seed-101+b)%len(ARMS)
         order=ARMS[shift:]+ARMS[:shift]
         for k in order:
             y,v=elapsed(lambda:evolve(m,state,net,k))
             t0=C.now()
-            rows[k]=metrics(m,d,y,t)
+            rows[k]=metrics(m,state,y,t)
+            rows[k+"_fine"]=metrics(m,state,y,fine)
             rows[k+"_curve"]=(y["x"]-t["x"]).norm(dim=-1).mean(-1).cpu().numpy()
             times[k]=dict(**v,post_s=C.now()-t0)
             del y
