@@ -14,6 +14,9 @@ def execute(arm,seed,graph):
     if arm.startswith("fit"):
         from train17 import fit
         return fit(arm,seed)
+    if arm=="price17":
+        from budget17 import tune
+        return tune(seed)
     if arm.startswith("tune"):
         from select17 import evaluate
         return evaluate(stage,seed)
