@@ -1,0 +1,174 @@
+{
+  "phase": "j-price",
+  "registered": "2026-12-27T15:25:51.093505+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "price_101",
+      "arm": "price",
+      "seed": 101,
+      "est": 5,
+      "status": "failed",
+      "worker": "j-price-w0",
+      "slot": 1,
+      "started": "2026-12-27T15:26:08.277024+00:00",
+      "seconds": 4.155285495100543,
+      "error": "AttributeError",
+      "finished": "2026-12-27T15:26:12.432684+00:00"
+    },
+    {
+      "name": "price_102",
+      "arm": "price",
+      "seed": 102,
+      "est": 5,
+      "status": "failed",
+      "worker": "j-price-w1",
+      "slot": 0,
+      "started": "2026-12-27T15:26:09.505931+00:00",
+      "seconds": 2.9263871980365366,
+      "error": "AttributeError",
+      "finished": "2026-12-27T15:26:12.433073+00:00"
+    },
+    {
+      "name": "price_103",
+      "arm": "price",
+      "seed": 103,
+      "est": 5,
+      "status": "pending"
+    },
+    {
+      "name": "price_104",
+      "arm": "price",
+      "seed": 104,
+      "est": 5,
+      "status": "pending"
+    },
+    {
+      "name": "price_105",
+      "arm": "price",
+      "seed": 105,
+      "est": 5,
+      "status": "pending"
+    },
+    {
+      "name": "price_106",
+      "arm": "price",
+      "seed": 106,
+      "est": 5,
+      "status": "pending"
+    },
+    {
+      "name": "price_107",
+      "arm": "price",
+      "seed": 107,
+      "est": 5,
+      "status": "pending"
+    },
+    {
+      "name": "price_108",
+      "arm": "price",
+      "seed": 108,
+      "est": 5,
+      "status": "pending"
+    }
+  ],
+  "workers": 2,
+  "sources": {
+    "analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "apparatus.py": "0ac70ad55e0d44d3766cafb990abdd2a4d35f2925369ff1b6705405d33134efa",
+    "atlas.py": "e24023bd8ce87513c7d3616d27bfcbf15b2cec8b9bd0933ac03d49e5198e89c2",
+    "bank.py": "0c040440dcc9a3d82ce0a8f6679e1189bc365415e243a470ca756f96a9b9ca14",
+    "belief.py": "9da59f0b7aab89d3c4185d2a70d8ca003842a9f3e87c64ce34d11c453b07d48e",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "4c6feb84611b7a7a4315daf7501f1b400404bd71e0255ab2b6919952fb2a9090",
+    "grip.py": "9045ea7855462be2644a80aa9d782f27f4b419bd08cbb5f2fcdc13f2555e18ea",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "mission.py": "e23ea5e7d920c9d80ffa47de3728a1f667d88f76a3e61261888e28c446638cf1",
+    "parent.py": "532a8828532d22a448bb435999e5a726f76b62f6ff46157f142c60eeef56e85b",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "perception.py": "dd2ac9648a414739ddd4b65aa1428b1512643a0dbccb2d83dafad7ffd29a93f9",
+    "planning.py": "a1c061bc1a2cb6971732214a74629fe004b587f064ec99185f9ead9f45643aaa",
+    "plate.py": "e276d7a69660e3b2f0610f770d9056948d99c97731416a561ad3ad981fcfa873",
+    "trial.py": "a58ed4ee8bbacea16ed2578f5c3bc86e951ac19ea27b3d5e77eb1159dc0a969a",
+    "ABC-AC4-protocol.md": "080351a6f1f1c6fb451f0edc1e4e705d43733ed683af1cba5337333db325affe"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "j-price-w0": 1,
+    "j-price-w1": 1
+  },
+  "finished": "2026-12-27T15:26:19.226512+00:00",
+  "wall_s": 15.507083499105647,
+  "leases": [
+    {
+      "worker": "j-price-w0",
+      "kind": "lock",
+      "at": "2026-12-27T15:26:08.248373+00:00",
+      "gpu": 1,
+      "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+      "before": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "j-price-w0",
+      "kind": "release",
+      "at": "2026-12-27T15:26:19.221636+00:00",
+      "gpu": 1,
+      "code": 1,
+      "seconds": 10.9733,
+      "peak_MiB": 1213
+    },
+    {
+      "worker": "j-price-w1",
+      "kind": "lock",
+      "at": "2026-12-27T15:26:09.476868+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 3,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "j-price-w1",
+      "kind": "release",
+      "at": "2026-12-27T15:26:12.966018+00:00",
+      "gpu": 0,
+      "code": 1,
+      "seconds": 3.4892,
+      "peak_MiB": 1213
+    }
+  ]
+}

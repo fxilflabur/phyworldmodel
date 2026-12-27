@@ -1,5 +1,13 @@
 # phyworldmodel
 
+## Physon A4 · 连续参数候选、主动探测与停止决策
+
+**A4 × C4 联合闭环通过，A4 大板扩展有效但完整主验收未过。** 联合策略同分布与联合留出的成本相对不测分别降低 15.38% 和 10.27%，相对校准锁定的强对照分别降低 0.51% 和 0.92%。大板总损失相对上一轮下降 31.30%，收益主要来自新增可行序列。见 [联合验收](docs/ABC-AC4-results.md) · [联合协议](docs/ABC-AC4-protocol.md) · [配对精度复核](docs/ABC-AC4-precision.md)。
+
+[验收报告](docs/ABC-A4-results.md) · [交互结果](docs/ABC-A4-review.html) · [实验协议](docs/ABC-A4-protocol.md) · [复验与恢复](docs/ABC-A4-reproduction.md) · [独立裁决](results/abc_a4/decision.json)
+
+下方保留本分支起点的共享研究记录。
+
 ## Physon A3 · 目标排序与 A3 × C3 联合闭环
 
 **大板规划通过，联合主动探测未通过。** A3 的四选一后悔值相对 FT2 下降 43.52%，总损失下降 1.46%，主要减少附带断键。联合试验同分布有测量收益，跨结构与退化律的迁移仍有损失。详见 [联合验收](docs/ABC-AC3-results.md) · [联合协议](docs/ABC-AC3-protocol.md) · [联合评分](results/abc_ac3/decision.json)。

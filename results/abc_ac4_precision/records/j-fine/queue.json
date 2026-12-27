@@ -1,0 +1,91 @@
+{
+  "phase": "j-fine",
+  "registered": "2026-12-27T15:44:27.892625+00:00",
+  "eligible": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "fine_0",
+      "arm": "fine",
+      "seed": 0,
+      "est": 18,
+      "status": "done",
+      "worker": "j-fine-w0",
+      "slot": 2,
+      "started": "2026-12-27T15:44:34.938621+00:00",
+      "seconds": 8.907201536931098,
+      "peak_MiB": 286.7509765625,
+      "finished": "2026-12-27T15:44:43.846389+00:00"
+    },
+    {
+      "name": "fine_1",
+      "arm": "fine",
+      "seed": 1,
+      "est": 18,
+      "status": "done",
+      "worker": "j-fine-w0",
+      "slot": 2,
+      "started": "2026-12-27T15:44:44.232202+00:00",
+      "seconds": 8.996018630918115,
+      "peak_MiB": 397.03759765625,
+      "finished": "2026-12-27T15:44:53.228974+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "apparatus.py": "0ac70ad55e0d44d3766cafb990abdd2a4d35f2925369ff1b6705405d33134efa",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "7dc5dcb25ce126bd8485d76d27b70080dfeb8d426dd298eeef8f1d7eb2e232ca",
+    "grip.py": "9045ea7855462be2644a80aa9d782f27f4b419bd08cbb5f2fcdc13f2555e18ea",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "plate.py": "e276d7a69660e3b2f0610f770d9056948d99c97731416a561ad3ad981fcfa873",
+    "trial.py": "a58ed4ee8bbacea16ed2578f5c3bc86e951ac19ea27b3d5e77eb1159dc0a969a",
+    "ABC-AC4-precision.md": "ea1d6f21e58c70d28613fbeb1f3210790a5a81ba11ec5a040e9e18b3bdb13e56"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "j-fine-w0": 0
+  },
+  "finished": "2026-12-27T15:44:53.829953+00:00",
+  "wall_s": 20.10846951487474,
+  "leases": [
+    {
+      "worker": "j-fine-w0",
+      "kind": "lock",
+      "at": "2026-12-27T15:44:34.910119+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "j-fine-w0",
+      "kind": "release",
+      "at": "2026-12-27T15:44:53.825179+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 18.9151,
+      "peak_MiB": 1155
+    }
+  ]
+}

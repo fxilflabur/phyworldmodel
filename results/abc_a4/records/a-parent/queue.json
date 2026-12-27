@@ -1,0 +1,176 @@
+{
+  "phase": "a-parent",
+  "registered": "2026-12-27T15:15:57.141402+00:00",
+  "eligible": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "basecal_0",
+      "arm": "basecal",
+      "seed": 0,
+      "est": 49,
+      "status": "done",
+      "worker": "a-parent-w0",
+      "slot": 4,
+      "started": "2026-12-27T15:16:01.724877+00:00",
+      "seconds": 50.644150503212586,
+      "peak_MiB": 4272.84619140625,
+      "finished": "2026-12-27T15:16:52.369699+00:00"
+    },
+    {
+      "name": "basecal_1",
+      "arm": "basecal",
+      "seed": 1,
+      "est": 49,
+      "status": "done",
+      "worker": "a-parent-w1",
+      "slot": 5,
+      "started": "2026-12-27T15:16:01.865308+00:00",
+      "seconds": 50.63703283807263,
+      "peak_MiB": 4309.607421875,
+      "finished": "2026-12-27T15:16:52.503084+00:00"
+    },
+    {
+      "name": "basecal_2",
+      "arm": "basecal",
+      "seed": 2,
+      "est": 49,
+      "status": "done",
+      "worker": "a-parent-w0",
+      "slot": 4,
+      "started": "2026-12-27T15:16:52.495609+00:00",
+      "seconds": 45.823627908015624,
+      "peak_MiB": 4272.84619140625,
+      "finished": "2026-12-27T15:17:38.319935+00:00"
+    },
+    {
+      "name": "basecal_3",
+      "arm": "basecal",
+      "seed": 3,
+      "est": 49,
+      "status": "done",
+      "worker": "a-parent-w1",
+      "slot": 5,
+      "started": "2026-12-27T15:16:52.627881+00:00",
+      "seconds": 45.91993975802325,
+      "peak_MiB": 4309.607421875,
+      "finished": "2026-12-27T15:17:38.548460+00:00"
+    },
+    {
+      "name": "basedev_0",
+      "arm": "basedev",
+      "seed": 0,
+      "est": 48,
+      "status": "done",
+      "worker": "a-parent-w0",
+      "slot": 4,
+      "started": "2026-12-27T15:17:38.443146+00:00",
+      "seconds": 45.818713017040864,
+      "peak_MiB": 4272.84619140625,
+      "finished": "2026-12-27T15:18:24.262520+00:00"
+    },
+    {
+      "name": "basedev_1",
+      "arm": "basedev",
+      "seed": 1,
+      "est": 48,
+      "status": "done",
+      "worker": "a-parent-w1",
+      "slot": 5,
+      "started": "2026-12-27T15:17:38.689844+00:00",
+      "seconds": 45.942916695959866,
+      "peak_MiB": 4309.607421875,
+      "finished": "2026-12-27T15:18:24.633452+00:00"
+    }
+  ],
+  "workers": 2,
+  "sources": {
+    "analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "base3.py": "77e46a07a2ea194bbcd7e6054a602acc7ae7664fec4c007f859e9e1575b757bb",
+    "commands.py": "77dd178f78872cc5d4de8a0e8439039b4ec7faa5fd9cad840e58dce274cd3560",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "6d6992b44b0bfb4e6e3a727d5e20164fee456e0268550cfd69b1f4a0aa3e5c7c",
+    "experiment.py": "25af24b5632ab97147b262c98c9791f52232f45229687152fa4f2e4e675e5ad8",
+    "fast.py": "c0abdc05be92b997d0922852f9e2ede65c5a403a69b780aa6d1c4e24025e8b31",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "mechanics.py": "bf63646d8b0e26634fba4640f42163b08067afda57a3656a381b942817cf00b8",
+    "parent.py": "4fcf9e592f06518badebb3f9096f487a95adfebdf57f3a808fda6db4c6cd3000",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "trial.py": "455cffde4bff6b4751c00531a73cec7fda4d58abd15beba158b648c0c0c511f5",
+    "ABC-A4-protocol.md": "ac5f92bfaafa66df73d3e49b96705ef9009ecd503f7ef3a957bcb86f84290674"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "a-parent-w0": 0,
+    "a-parent-w1": 0
+  },
+  "finished": "2026-12-27T15:18:25.516012+00:00",
+  "wall_s": 144.3470411391463,
+  "leases": [
+    {
+      "worker": "a-parent-w0",
+      "kind": "lock",
+      "at": "2026-12-27T15:16:01.694577+00:00",
+      "gpu": 4,
+      "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+      "before": {
+        "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "a-parent-w0",
+      "kind": "release",
+      "at": "2026-12-27T15:18:25.072845+00:00",
+      "gpu": 4,
+      "code": 0,
+      "seconds": 143.3783,
+      "peak_MiB": 6377
+    },
+    {
+      "worker": "a-parent-w1",
+      "kind": "lock",
+      "at": "2026-12-27T15:16:01.835981+00:00",
+      "gpu": 5,
+      "uuid": "GPU-e8c498dc-2732-4e83-dcbf-d7a3712ff68d",
+      "before": {
+        "uuid": "GPU-e8c498dc-2732-4e83-dcbf-d7a3712ff68d",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-e8c498dc-2732-4e83-dcbf-d7a3712ff68d",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "a-parent-w1",
+      "kind": "release",
+      "at": "2026-12-27T15:18:25.510470+00:00",
+      "gpu": 5,
+      "code": 0,
+      "seconds": 143.6745,
+      "peak_MiB": 5951
+    }
+  ]
+}
