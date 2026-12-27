@@ -47,9 +47,10 @@ def probe15(a,d,images,opt):
     original=Chamber(m,public,net).finish()
     assert torch.equal(empty["x"],original["x"]) and torch.equal(empty["first"],original["first"])
     ref=d["truth"]["x"][:,:,:150]
-    _,distance,_=aligned(ref*ref.new_tensor([-1.,1.,-1.]),ref)
-    assert distance.mean()>.05
-    return dict(duplicate=True,causal=True,unmeasured=True,proper_rotation=True,
+    _,rotation,_=aligned(ref*ref.new_tensor([-1.,1.,-1.]),ref)
+    _,distance,_=aligned(ref*ref.new_tensor([-1.,1.,1.]),ref)
+    assert rotation.mean()<1.e-8 and distance.mean()>.05
+    return dict(duplicate=True,causal=True,unmeasured=True,proper_rotation=True,rotation=float(rotation.mean()),reflection=float(distance.mean()),
           max_force_gap=float(changed.max()),motion=float(correction.abs().mean()),steps=4*160+90)
 
 

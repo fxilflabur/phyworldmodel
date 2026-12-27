@@ -20,15 +20,18 @@ from rig13 import Rig,ImageSet
 def lock():
     check(True)
     for phase,n in (("base",3),("init",3),("cache",98),("pilot",3),("fit",24),("tune0",3),
-                    ("tune",46),("budget",16),("test",6)):
+                    ("tune",46),("budget",16),("test-r1",2)):
         success(phase,n)
+    prev=read(R/"test/queue.json")
+    assert {v["name"] for v in prev["jobs"] if v["status"]=="failed"}=={"test15_101","test15_102"}
     assert not any((S/"data").iterdir()) and not any((S/"stats").iterdir())
     old=read(R/"strategy.json")
     new=read(R/"price.json")
     assert new["split"]=="cal" and new["reference"]==digest(R/"strategy.json")
     for stage in (15,16,17):
         for seed in (101,102):
-            row=read(R/f"test/test{stage}_{seed}.json")["result"]
+            phase="test-r1" if stage==15 else "test"
+            row=read(R/phase/f"test{stage}_{seed}.json")["result"]
             assert row["status"]=="PASS" and row["source"]=="dev" and row["price"]==digest(R/"price.json")
     assert len(old["weights"])==48 and len(old["features"])==101
     for source,items in (("models",old["weights"]),("work",old["features"])):

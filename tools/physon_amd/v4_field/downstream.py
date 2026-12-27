@@ -20,6 +20,9 @@ def execute(arm,seed,graph):
     if arm.startswith("tune"):
         from select17 import evaluate
         return evaluate(stage,seed)
+    if arm.startswith("speed"):
+        from fork17 import proof
+        return proof(stage)
     if arm.startswith("test"):
         from guards17 import guard
         return guard(stage,seed)
