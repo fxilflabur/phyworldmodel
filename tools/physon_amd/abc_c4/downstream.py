@@ -9,4 +9,7 @@ def execute(arm,seed,graph):
     if arm in ("speed","atlas"):
         from atlas import benchmark,build
         return benchmark(seed) if arm=="speed" else build(seed)
+    if arm in ("pilot","fit"):
+        from learning import train
+        return train(seed,arm=="pilot")
     raise ValueError(arm)
