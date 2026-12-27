@@ -20,7 +20,7 @@ from rig13 import Rig,ImageSet
 def lock():
     check(True)
     for phase,n in (("base",3),("init",3),("cache",98),("pilot",3),("fit",24),("tune0",3),
-                    ("tune",46),("budget",16),("test-r1",2)):
+                    ("tune",46),("budget",16),("test-r1",2),("speed",2)):
         success(phase,n)
     prev=read(R/"test/queue.json")
     assert {v["name"] for v in prev["jobs"] if v["status"]=="failed"}=={"test15_101","test15_102"}
@@ -40,6 +40,11 @@ def lock():
     programs={str(p.relative_to(W)):digest(p) for k in ("src","protocol") for p in (W/k).glob("*") if p.is_file()}
     policy=dict(old["settings"],coarse=old["settings"]["17"])
     policy["17"]=new["settings"]
+    for stage in (16,17):
+        result=read(R/f"speed/speed{stage}_101.json")["result"]
+        if result["enable"]:
+            assert all(v.get("equal",all(v.get("matched",{}).values())) for v in result["rows"])
+        policy[f"share{stage}"]=result["enable"]
     persist("lock",dict(parents=[PARENT,RETEST,KIT],programs=programs,weights=old["weights"],
           strategy=digest(R/"strategy.json"),price=digest(R/"price.json"),policy=policy,arms=ARMS,steps=STEPS,
           seeds=SEEDS,material=[IDS,DATA2],simulation=NAMESPACE,random=RNG,counts=SIZES,sources=SOURCES,draws=50000))

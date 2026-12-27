@@ -1,0 +1,295 @@
+{
+  "job": "speed17_101",
+  "worker": "speed-w0",
+  "slot": 0,
+  "elapsed": 38.51314125000499,
+  "peak_MiB": 4131.9326171875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "source": "dev",
+    "stage": 17,
+    "rows": [
+      {
+        "key": "LATCH",
+        "full": {
+          "seconds": 1.568973866989836,
+          "gpu_ms": 1568.9266357421875,
+          "peak": 4451.923828125,
+          "n": 64,
+          "rate": 40.79099170898721
+        },
+        "reuse": {
+          "seconds": 0.6964373318478465,
+          "gpu_ms": 696.4096069335938,
+          "peak": 3644.73486328125,
+          "n": 64,
+          "rate": 91.89627992828842
+        },
+        "matched": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true,
+          "cause": true,
+          "violations": true,
+          "residual": true,
+          "work": true,
+          "post_loss": true,
+          "post_force": true
+        }
+      },
+      {
+        "key": "dense",
+        "full": {
+          "seconds": 1.6662173559889197,
+          "gpu_ms": 1666.1759033203125,
+          "peak": 4452.416015625,
+          "n": 64,
+          "rate": 38.41035490955815
+        },
+        "reuse": {
+          "seconds": 0.7946199590805918,
+          "gpu_ms": 794.5919799804688,
+          "peak": 3961.98876953125,
+          "n": 64,
+          "rate": 80.54164669366051
+        },
+        "matched": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true,
+          "cause": true,
+          "violations": true,
+          "residual": true,
+          "work": true,
+          "post_loss": true,
+          "post_force": true
+        }
+      },
+      {
+        "key": "force",
+        "full": {
+          "seconds": 1.6690515079535544,
+          "gpu_ms": 1669.010009765625,
+          "peak": 4452.416015625,
+          "n": 64,
+          "rate": 38.345131767965164
+        },
+        "reuse": {
+          "seconds": 0.795783851062879,
+          "gpu_ms": 795.7567749023438,
+          "peak": 3963.62451171875,
+          "n": 64,
+          "rate": 80.42384865503263
+        },
+        "matched": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true,
+          "cause": true,
+          "violations": true,
+          "residual": true,
+          "work": true,
+          "post_loss": true,
+          "post_force": true
+        }
+      },
+      {
+        "key": "coarse",
+        "full": {
+          "seconds": 1.9502865171525627,
+          "gpu_ms": 1950.218505859375,
+          "peak": 4586.255859375,
+          "n": 64,
+          "rate": 32.81569114954485
+        },
+        "reuse": {
+          "seconds": 1.078145022969693,
+          "gpu_ms": 1078.0987548828125,
+          "peak": 4126.0712890625,
+          "n": 64,
+          "rate": 59.361216382296526
+        },
+        "matched": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true,
+          "cause": true,
+          "violations": true,
+          "residual": true,
+          "work": true,
+          "post_loss": true,
+          "post_force": true,
+          "budget": true
+        }
+      },
+      {
+        "key": "self",
+        "full": {
+          "seconds": 1.9540893111843616,
+          "gpu_ms": 1954.026123046875,
+          "peak": 4586.255859375,
+          "n": 64,
+          "rate": 32.751829526773264
+        },
+        "reuse": {
+          "seconds": 1.0795833989977837,
+          "gpu_ms": 1079.5357666015625,
+          "peak": 4130.0703125,
+          "n": 64,
+          "rate": 59.282126845793954
+        },
+        "matched": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true,
+          "cause": true,
+          "violations": true,
+          "residual": true,
+          "work": true,
+          "post_loss": true,
+          "post_force": true,
+          "budget": true
+        }
+      },
+      {
+        "key": "bias",
+        "full": {
+          "seconds": 1.9520351239480078,
+          "gpu_ms": 1951.973876953125,
+          "peak": 4586.255859375,
+          "n": 64,
+          "rate": 32.786295295014696
+        },
+        "reuse": {
+          "seconds": 1.0779138270299882,
+          "gpu_ms": 1077.859619140625,
+          "peak": 4130.0703125,
+          "n": 64,
+          "rate": 59.373948450351854
+        },
+        "matched": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true,
+          "cause": true,
+          "violations": true,
+          "residual": true,
+          "work": true,
+          "post_loss": true,
+          "post_force": true,
+          "budget": true
+        }
+      },
+      {
+        "key": "blind",
+        "full": {
+          "seconds": 1.9614657801575959,
+          "gpu_ms": 1961.386474609375,
+          "peak": 4586.255859375,
+          "n": 64,
+          "rate": 32.62865997838507
+        },
+        "reuse": {
+          "seconds": 1.0873921001330018,
+          "gpu_ms": 1087.3450927734375,
+          "peak": 4130.0703125,
+          "n": 64,
+          "rate": 58.856414344165266
+        },
+        "matched": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true,
+          "cause": true,
+          "violations": true,
+          "residual": true,
+          "work": true,
+          "post_loss": true,
+          "post_force": true,
+          "budget": true
+        }
+      },
+      {
+        "key": "kv",
+        "full": {
+          "seconds": 1.9535345311742276,
+          "gpu_ms": 1953.461669921875,
+          "peak": 4586.255859375,
+          "n": 64,
+          "rate": 32.76113064739684
+        },
+        "reuse": {
+          "seconds": 1.0782310569193214,
+          "gpu_ms": 1078.185302734375,
+          "peak": 4130.0703125,
+          "n": 64,
+          "rate": 59.3564798465908
+        },
+        "matched": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true,
+          "cause": true,
+          "violations": true,
+          "residual": true,
+          "work": true,
+          "post_loss": true,
+          "post_force": true,
+          "budget": true
+        }
+      },
+      {
+        "key": "swapped",
+        "full": {
+          "seconds": 1.972230311948806,
+          "gpu_ms": 1972.163330078125,
+          "peak": 4586.255859375,
+          "n": 64,
+          "rate": 32.45057111852222
+        },
+        "reuse": {
+          "seconds": 1.095934459939599,
+          "gpu_ms": 1095.88671875,
+          "peak": 4131.9326171875,
+          "n": 64,
+          "rate": 58.397652724166804
+        },
+        "matched": {
+          "x": true,
+          "v": true,
+          "first": true,
+          "cum": true,
+          "cause": true,
+          "violations": true,
+          "residual": true,
+          "work": true,
+          "post_loss": true,
+          "post_force": true,
+          "budget": true
+        }
+      }
+    ],
+    "first": {
+      "seconds": 0.8742555640637875,
+      "gpu_ms": 874.1776733398438,
+      "peak": 3718.55615234375,
+      "n": 64,
+      "rate": 73.20513889841304
+    },
+    "slow": 16.647884306497872,
+    "fast": 9.658296572044492,
+    "enable": true,
+    "work_units": 1152,
+    "wall": 31.281114062992856
+  }
+}

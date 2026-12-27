@@ -18,6 +18,7 @@ from support17 import run17,MODES
 from probe16 import observe16,assay
 from lock17 import inputs,fetch,sealed
 from plan17 import ARMS,STEPS,SOURCES,assignment
+from fork17 import stop,resume,unique
 from metrics17 import stat15,stat16,force17,means,vdist
 
 
@@ -128,7 +129,8 @@ def evaluate16(model,d,images,opt,seed,no):
     probe,frames=images
     public=d["prior"]
     # All inversion outputs are fixed before the very first impact is advanced.
-    (signals,estimate),initial=timed(lambda:infer(model,public,probe,opt),64)
+    method=unique if opt.get("share16",False) else infer
+    (signals,estimate),initial=timed(lambda:method(model,public,probe,opt),64)
     choices={k:select16(model,public,signals,estimate,opt,k) for k in ARMS[16] if k!="oracle"}
     truth=d["truth"]
     choices["oracle"]=dict(material=d["material"],absent=d["gap"],prob=d["gap"].float(),
@@ -174,9 +176,17 @@ def evaluate17(model,d,opt,seed,no):
     extra={}
     anchors={}
     budget={}
+    shared=opt.get("share17",False)
+    checkpoints={}
+    if shared:
+        for mode,seq in series.items():
+            checkpoints[mode],budget["prefix_"+mode]=timed(lambda:stop(model,view,seq),64)
     for key in order(17,seed,no):
         mode,k=key.split("_")
-        y,a=timed(lambda:call17(model,view,series[mode],k,opt),64)
+        if shared and k!="HR":
+            y,a=timed(lambda:resume(model,checkpoints[mode],k,opt),64)
+        else:
+            y,a=timed(lambda:call17(model,view,series[mode],k,opt),64)
         start=C.now()
         log=record(y,a)
         if k!="HR":
@@ -256,6 +266,8 @@ def evaluate(stage,index):
     with dest.open("xb") as f:
         np.savez_compressed(f,**payload)
     n=len(batches)*64*len(ARMS[stage])
-    return dict(stage=stage,index=index,seed=seed,blocks=batches,logs=reports,work_units=n,scored_steps=n*STEPS[stage],
-                nominal_probes=(len(batches)*192 if stage==16 else 0),setup=init,warmup=warm,
+    skipped=64*64*16*len(batches) if stage==17 and config["share17"] else 0
+    return dict(stage=stage,index=index,seed=seed,blocks=batches,logs=reports,work_units=n,
+                saved_steps=skipped,scored_steps=n*STEPS[stage]-skipped,
+                nominal_probes=(len(batches)*(96 if config["share16"] else 192) if stage==16 else 0),setup=init,warmup=warm,
                 seconds=C.now()-tick,name=dest.name,sha=digest(dest),panel=digest(R/"panel.json"))
