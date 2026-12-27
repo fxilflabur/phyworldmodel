@@ -1,0 +1,207 @@
+{
+  "phase": "base",
+  "registered": "2026-12-27T15:39:39.576784+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "baseP_101",
+      "arm": "baseP",
+      "seed": 101,
+      "est": 13,
+      "status": "done",
+      "worker": "base-w1",
+      "slot": 3,
+      "started": "2026-12-27T15:39:50.479664+00:00",
+      "seconds": 18.84881664207205,
+      "peak_MiB": 3715.2021484375,
+      "finished": "2026-12-27T15:40:09.329356+00:00"
+    },
+    {
+      "name": "baseA_101",
+      "arm": "baseA",
+      "seed": 101,
+      "est": 12,
+      "status": "done",
+      "worker": "base-w3",
+      "slot": 6,
+      "started": "2026-12-27T15:39:50.514932+00:00",
+      "seconds": 18.69667529501021,
+      "peak_MiB": 1968.64111328125,
+      "finished": "2026-12-27T15:40:09.213018+00:00"
+    },
+    {
+      "name": "baseB_101",
+      "arm": "baseB",
+      "seed": 101,
+      "est": 9,
+      "status": "done",
+      "worker": "base-w0",
+      "slot": 2,
+      "started": "2026-12-27T15:39:50.517275+00:00",
+      "seconds": 14.131360159954056,
+      "peak_MiB": 2212.57763671875,
+      "finished": "2026-12-27T15:40:04.650686+00:00"
+    },
+    {
+      "name": "baseV_101",
+      "arm": "baseV",
+      "seed": 101,
+      "est": 6,
+      "status": "done",
+      "worker": "base-w2",
+      "slot": 4,
+      "started": "2026-12-27T15:39:50.523981+00:00",
+      "seconds": 13.75356125109829,
+      "peak_MiB": 796.86181640625,
+      "finished": "2026-12-27T15:40:04.279050+00:00"
+    }
+  ],
+  "workers": 4,
+  "sources": {
+    "downstream.py": "fb55ddc1c673242a4fb1d6f8d33292b248df9974d84eb7178d5eff1fdef20aca",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "parents20.py": "eeb178284437996d5def353372bb35425494c311f15360a4bb73fedf0266f3e5",
+    "FT18-20-protocol.md": "602b98fdb6fa7dbaa59d69d466abf47ce08c789b9a5ca024016736078ac242b2"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "base-w0": 0,
+    "base-w1": 0,
+    "base-w2": 0,
+    "base-w3": 0
+  },
+  "finished": "2026-12-27T15:40:11.595809+00:00",
+  "wall_s": 23.333880397025496,
+  "leases": [
+    {
+      "worker": "base-w0",
+      "kind": "lock",
+      "at": "2026-12-27T15:39:50.479608+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "base-w0",
+      "kind": "release",
+      "at": "2026-12-27T15:40:05.534281+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 15.0547,
+      "peak_MiB": 3851
+    },
+    {
+      "worker": "base-w1",
+      "kind": "lock",
+      "at": "2026-12-27T15:39:50.440959+00:00",
+      "gpu": 3,
+      "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+      "before": {
+        "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "base-w1",
+      "kind": "release",
+      "at": "2026-12-27T15:40:11.590911+00:00",
+      "gpu": 3,
+      "code": 0,
+      "seconds": 21.15,
+      "peak_MiB": 5321
+    },
+    {
+      "worker": "base-w2",
+      "kind": "lock",
+      "at": "2026-12-27T15:39:50.486031+00:00",
+      "gpu": 4,
+      "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+      "before": {
+        "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "base-w2",
+      "kind": "release",
+      "at": "2026-12-27T15:40:05.129478+00:00",
+      "gpu": 4,
+      "code": 0,
+      "seconds": 14.6435,
+      "peak_MiB": 3851
+    },
+    {
+      "worker": "base-w3",
+      "kind": "lock",
+      "at": "2026-12-27T15:39:50.477165+00:00",
+      "gpu": 6,
+      "uuid": "GPU-a9d2ded0-cd95-857b-0862-6bf1f82d96fd",
+      "before": {
+        "uuid": "GPU-a9d2ded0-cd95-857b-0862-6bf1f82d96fd",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-a9d2ded0-cd95-857b-0862-6bf1f82d96fd",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "base-w3",
+      "kind": "release",
+      "at": "2026-12-27T15:40:10.044521+00:00",
+      "gpu": 6,
+      "code": 0,
+      "seconds": 19.5674,
+      "peak_MiB": 5075
+    }
+  ]
+}
