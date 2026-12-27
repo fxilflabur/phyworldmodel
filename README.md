@@ -1,5 +1,22 @@
 # phyworldmodel
 
+## Physon FT8–10 · 连接纠错、视觉观测和三维碰撞
+
+**三个方向已并行完成，两轮共有 1,344 个独立合成构型、114,688 条正式推演。** 学习主干保持全 Transformer。二维视觉和连接策略已在同一推演中运行，三维模型独立接收给定初态与材料描述符。
+
+|方向|验收结果|推荐用法|
+|---|---|---|
+|FT8 连接与能量|首轮 ENERGY 在位置加连接组未通过。独立复核 LATCH 将末帧动能误差降低 10.27%–10.51%，提前误断减少 24.33%–25.72%|位置优先用原 HR。LATCH 的末帧位置代价为 1.53%–1.61%，晚期错误传力仍有风险|
+|FT9 视觉 Observer|无损 RGB-D 比无新增观测的末帧位置误差低 35.52%，比 RGB 视频低 4.33%。逐帧 JPEG 复核未通过|使用已标定的带标记薄片和无损图像。任意真实视频及未知三维几何未验证|
+|FT10 体积碰撞|多材料组末帧位置误差 0.001173 格，终点断裂 F1 为 0.9853。细步长参考下为 0.001794 和 0.9706|两物体无摩擦软接触，给定内部材料。没有从图像重建三维体积|
+
+- [三方向验收报告](docs/FT8-10-results.md) · [FT8R 和 FT9R 复核](docs/FT8R-9R-results.md) · [离线交互对照](docs/FT8-10-review.html) · [复现说明](docs/FT8-10-reproduction.md)
+- [首轮协议](docs/FT8-10-protocol.md) · [训练设计](docs/FT8-10-design.md) · [计分矩阵](docs/FT8-10-scoring.md) · [复核协议](docs/FT8R-9R-protocol.md)
+- [首轮判据](results/amd_v04_wave/tables/gates.csv) · [复核判据](results/amd_v04_revision/tables/gates.csv) · [停测诊断](results/amd_v04_delivery/tables/horizon.csv) · [GPU 及并发记录](results/amd_v04_delivery/ledger.json)
+- [能量与连接](tools/physon_amd/v4_wave/state8.py) · [反证策略](tools/physon_amd/v4_revision/revision8.py) · [视频跟踪](tools/physon_amd/v4_wave/tracker9.py) · [三维材料](tools/physon_amd/v4_wave/material10.py) · [三维传力与碰撞](tools/physon_amd/v4_wave/dynamics10.py)
+
+仓库根目录运行 `python -B -X utf8 tools/physon_amd/v4_delivery/verify_all.py` 可离线复核。独立模型、带轨迹的交互页、碰撞短片和原始分片单独保管。下方为此前各阶段的历史结论。
+
 ## Physon FT7 · 用新观测更新物元运动和材料估计
 
 **当前缺测研究入口为 FT2 + HR。** 不提供连续损伤读数。从第 32 帧精确的运动和已断连接起算，在第 36、40、44、48 帧接收带噪的部分位置，还可读取局部连接状态。Observer Transformer 校正运动，并用逐键显式历史和同一物体的共享观测更新材料后验。临界伸长率和漏断估计参与风险、有效支撑及断裂提交。此后 16 帧不再获得任何新测量。

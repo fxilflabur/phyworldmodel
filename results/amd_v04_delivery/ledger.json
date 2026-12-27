@@ -1,0 +1,114 @@
+{
+  "astra_calls": 0,
+  "cases": 1344,
+  "cloud": {
+    "bytes": 3515451744,
+    "files": 216
+  },
+  "hours": 1.005686638888889,
+  "leases": 51,
+  "maximum_mib": 11460,
+  "nonzero": 1,
+  "overlap": false,
+  "parallel": {
+    "revision/score": {
+      "jobs": 16,
+      "peak_concurrent_jobs": 8,
+      "requested_workers": 8,
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "wall_s": 171.30228142696433
+    },
+    "wave/fit": {
+      "jobs": 24,
+      "peak_concurrent_jobs": 6,
+      "requested_workers": 8,
+      "slots": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "wall_s": 61.32202603504993
+    },
+    "wave/pilot": {
+      "jobs": 3,
+      "peak_concurrent_jobs": 3,
+      "requested_workers": 3,
+      "slots": [
+        0,
+        1,
+        2
+      ],
+      "wall_s": 28.815261356066912
+    },
+    "wave/score": {
+      "jobs": 48,
+      "peak_concurrent_jobs": 4,
+      "requested_workers": 4,
+      "slots": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wall_s": 554.2530020468403
+    }
+  },
+  "prior": "b1c9bdb70b4f6edee4af08bde7754b693bf8f086",
+  "scored_violations": 0,
+  "stages": [
+    {
+      "astra_calls": 0,
+      "gpu_hours": 0.5576244444444445,
+      "leases": 25,
+      "nonzero": 1,
+      "peak_mib": 6853,
+      "scored_rollouts": 68096,
+      "scored_substeps": 9175040,
+      "stage": "wave"
+    },
+    {
+      "astra_calls": 0,
+      "gpu_hours": 0.023226638888888887,
+      "leases": 2,
+      "nonzero": 0,
+      "peak_mib": 6088,
+      "scored_rollouts": 0,
+      "scored_substeps": 0,
+      "stage": "wavekit"
+    },
+    {
+      "astra_calls": 0,
+      "gpu_hours": 0.4132330833333333,
+      "leases": 22,
+      "nonzero": 0,
+      "peak_mib": 6537,
+      "scored_rollouts": 46592,
+      "scored_substeps": 5963776,
+      "stage": "revision"
+    },
+    {
+      "astra_calls": 0,
+      "gpu_hours": 0.011602472222222222,
+      "leases": 2,
+      "nonzero": 0,
+      "peak_mib": 11460,
+      "scored_rollouts": 0,
+      "scored_substeps": 0,
+      "stage": "delivery"
+    }
+  ],
+  "steps": 15138816,
+  "trajectories": 114688
+}
