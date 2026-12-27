@@ -1,0 +1,22 @@
+Physon · FT8R 补充策略与 FT9 合成相机
+
+此版本保持套件 suite.py 和 40 个原始网络文件不变，新增 revised.py。先在包内运行校验。
+
+python -B suite.py --check
+python -B revised.py --check
+python -B revised.py --stage ft8 --policy LATCH --output energy.npz
+python -B revised.py --stage ft8 --policy SHARP --output no_latch.npz
+python -B revised.py --stage ft9 --policy LATCH --video sample/camera.mkv --output observed.npz
+
+如果更重视末帧位置误差，可选择原 HR。希望降低动能误差和提前误断时，选择 LATCH。它不会修复已经真正断开的物理连接，只在明确反证到达时解除未经证实的怀疑。受力仍为非负刚度的成对中心力。原 ENERGY 的首轮两项要求只通过一项，保留为研究对照。不要用疑似状态替代已切断图。项目报告说明了各自的代价和适用条件。
+
+用于 FT9 时，按 README.txt 的格式提供标定位置前缀、对应的五帧 RGB 图像或无损视频及 16 位深度图。带标记的可控拍摄通过了原试验，JPEG 质量 65 的压缩复核未通过。不要假设任意 MP4、真实拍摄或未知网格有等价精度。
+
+脚本接口
+from revised import RevisedSuite
+model = RevisedSuite(seed=101)
+prefix, packets = model.stream.read_stream("sample/observed.npz")
+result = model.observe(prefix, packets, policy="LATCH")
+print(result["work_labels"], result["work"])
+
+FT10 使用 suite.py --stage ft10，三维排列在 sample/volume.npz，保持公开类别描述输入。三维结果来自独立训练的两物体碰撞系统，不具备由上述二维片材视频重建三维物体材质与几何的能力。

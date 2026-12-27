@@ -1,0 +1,70 @@
+{
+  "job": "createR_0",
+  "worker": "new-w1",
+  "slot": 1,
+  "elapsed": 8.813939725980163,
+  "peak_MiB": 440.33740234375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "group": "main",
+    "offset": 0,
+    "seed": 3300000,
+    "schedule": 2026128201,
+    "noise": 2026128211,
+    "sigma": 0.25,
+    "counts": [
+      17,
+      10,
+      17,
+      20
+    ],
+    "files": [
+      {
+        "name": "main_0000.pt",
+        "sha": "ad790d7fa58fd6721f7fbb365c01ddccaee586a202749d521ba0ec36eee2a343",
+        "size": 29207042
+      },
+      {
+        "name": "main_0016.pt",
+        "sha": "8b4d1a53ef252da78291ae3736dce45df01232ccc50a53d1d85486af8ef1fe4e",
+        "size": 29207042
+      },
+      {
+        "name": "main_0032.pt",
+        "sha": "e9ca75922a2097d86c31b1b1c89a2424c8dbadbaadbb572b843a85929173a27d",
+        "size": 29207042
+      },
+      {
+        "name": "main_0048.pt",
+        "sha": "1258375b2d2b945622f507ab0eca327e10374512d1ec540d98885478c44c22f1",
+        "size": 29207042
+      }
+    ],
+    "timing": [
+      {
+        "physical": 0.48870493611320853,
+        "validate_and_transfer": 0.0640802017878741
+      },
+      {
+        "physical": 0.19857177883386612,
+        "validate_and_transfer": 0.029408956179395318
+      },
+      {
+        "physical": 0.19889190699905157,
+        "validate_and_transfer": 0.032764901872724295
+      },
+      {
+        "physical": 0.19729366386309266,
+        "validate_and_transfer": 0.030237043043598533
+      }
+    ],
+    "warm": 8.516013622283936e-06,
+    "seconds": 1.3651139040011913,
+    "peak_mib": 440.33740234375,
+    "rate": 46.8825347192011,
+    "batch": 16,
+    "work_units": 64
+  }
+}

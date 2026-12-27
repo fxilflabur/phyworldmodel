@@ -1,0 +1,47 @@
+{
+  "job": "fix8_101",
+  "worker": "qa-w0",
+  "slot": 0,
+  "elapsed": 20.27659569005482,
+  "peak_MiB": 3581.83984375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "status": "PASS",
+    "source": "dev",
+    "work_units": 256,
+    "reference": "d62a75481d54a55a7cca1f59065efdc0721ec1d0b8b30aef95a21039c39bcae4",
+    "checker": "987a1e6006cacba6739f7e4d9aa7b184f072e6da1727ef4b247e73a0a8dce460",
+    "package": "4905e9e6ece97238a1bb882129b290dbf1585613dfbc3a3c25b610a0d8415fc3",
+    "checks": {
+      "LATCH": {
+        "x": true,
+        "v": true,
+        "work": true,
+        "cause": true,
+        "first": true,
+        "residual": true,
+        "violations": true,
+        "risk": true,
+        "released": true
+      },
+      "SHARP": {
+        "x": true,
+        "v": true,
+        "work": true,
+        "cause": true,
+        "first": true,
+        "residual": true,
+        "violations": true,
+        "risk": true,
+        "released": true
+      }
+    },
+    "examples": {
+      "LATCH": "8f8e59a7d1eff2829c2fe28bbd3b3c5922c77cc47f30b015c5e7d2dbcf777302",
+      "SHARP": "02200acc76f0bf9e5cb0f00eb6312b27021850f18cb4c5926b2a78472f6db6f6"
+    },
+    "peak": 3387.2685546875
+  }
+}
