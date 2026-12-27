@@ -1,0 +1,44 @@
+{
+  "job": "new16_9",
+  "worker": "new-w4",
+  "slot": 6,
+  "elapsed": 2.9388029400724918,
+  "peak_MiB": 2092.59521484375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "stage": 16,
+    "group": "miss",
+    "start": 32,
+    "count": 32,
+    "file": {
+      "name": "repeat16_9.pt",
+      "sha": "c5e169153f91743ed562738c77f764ebca015409e482d7b31c58df69bb744844",
+      "bytes": 26620434
+    },
+    "work_units": 64,
+    "source": "b9ef5bd7bd4c8d59dcc0cb8113a8e5bd6a393f98a5f748b3c8091574c49c98e6",
+    "layout": [
+      8,
+      8,
+      8,
+      8,
+      0,
+      0
+    ],
+    "prepare": 1.2657960830256343,
+    "sensor_s": 1.4978813719935715,
+    "write_s": 0.17306167795322835,
+    "nondestructive": true,
+    "probe_worlds": 192,
+    "probe_residual": 6.764467030961896e-08,
+    "twins": true,
+    "mean_gaps": 45.78125,
+    "kick": 0.0,
+    "hit": [
+      0,
+      0
+    ]
+  }
+}
