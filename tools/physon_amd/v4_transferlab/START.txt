@@ -1,0 +1,40 @@
+Physon · FT18–20 独立推演
+==========================
+
+默认 CPU，依赖 Python、NumPy、PyTorch 和前版离线运行包的依赖。推荐 Python 3.11 以上。
+进入解压后的 physon-transfer 目录，保留断言，以下每条命令使用全新输出文件名。
+先从可信的归档清单核对 ZIP 哈希，再核对包内文件。运行不需要网络、相机驱动或研究目录。
+
+  python -B transfer20.py --check
+  python -B transfer20.py --task kick --out monitored.npz
+  python -B transfer20.py --task still --out quiet.npz
+  python -B transfer20.py --task infer --sample long --out state.npz
+  python -B transfer20.py --task side --state state.npz --out side.npz
+  python -B transfer20.py --task notch --state state.npz --forces --out cut.npz
+  python -B transfer20.py --task X --out plate.npz
+  python -B transfer20.py --task XB --out partial.npz
+
+监测器逐次接收 8、20、32、44、56、68、80、96 子步的三个视角，只看已到达的图像。
+monitor 的末维依次为是否更新、检测概率、当前光滑位移的 RMS。无测量时不写入。
+无扰与受扰演示共用公开初态和相同的相机噪声。演示不参加统计。
+
+同一份内部估计可执行 strike 正撞、side 横向撞击、twist 扭转、cycle 正反加载和 notch 切除公开表面后撞击。
+每次均从同一时刻独立分叉。state.npz 的 digest 和输出中的 parent_digest 可以核对。
+只有原内核实体和连接身份保留时才允许移植。在输出中 first=0 表示初始缺键，1–160 为新断裂。
+--plain 采用对应的未更新或未额外保护的基线。--forces 会导出全部结构力幅值与每个子步的支撑折损。
+X 只看稀疏位置，XB 还看部分键。二维验证的连接数、力学定律和时钟与三维不同。
+通过 --seed 101 到 108 选择八组权重。state 文件需要由相同种子读取。
+
+示例代码
+
+  from transfer20 import Transfer, arrays
+  api = Transfer(seed=101)
+  p = arrays("sample20/long/public.npz")
+  state = api.infer(p, (8, 5, 5), "sample20/long/survey")
+  for task in ("strike", "side", "twist", "cycle", "notch"):
+      result = api.fork(state, task)
+      print(task, result["parent_digest"], result["x"].shape)
+
+几何与相机均需预先标定。探测假定每向加载后可复位，传感包为固定 192×192 标记点 RGB-D。
+试验识别候选内连接和材料混合，在已知外形下推进。未验证从任意照片直接重建真实世界。
+原始 FT15–17 接口与更早的模型保留在 earlier 目录。演示参考答案在另一个压缩包中。
