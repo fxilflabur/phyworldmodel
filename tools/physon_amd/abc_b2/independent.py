@@ -51,6 +51,16 @@ def cross_check(x,decision,seed,level,den=None):
 
 
 def check(p,settings,rows):
+    # Post-hoc direction/size diagnostics, distinct from the primary gate.
+    def raw_values(name,key):
+        return array(rows,256,key,rep=2,method=name,split="test").mean(1)
+    def ratio(key):return raw_values("joint",key)/raw_values("ft2",key)-1
+    speed,energy=ratio("vel"),ratio("ke")
+    for bound in (0.,.02):
+        print("post-hoc minimum change",bound,"speed better and energy worse",
+              int(((speed < -bound)&(energy>bound)).sum()),"both better",
+              int(((speed < -bound)&(energy < -bound)).sum()))
+    print("sampled force improves, integrated impulse worsens",int(((ratio("force")<0)&(ratio("internal_impulse")>0)).sum()))
     for origin in ("all","19","32"):
         selected=[r for r in rows if r["split"]=="test" and (origin=="all" or r["origin"]==origin)]
         def mat(arm):

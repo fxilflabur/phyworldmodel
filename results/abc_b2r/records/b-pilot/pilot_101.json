@@ -1,0 +1,49 @@
+{
+  "job": "pilot_101",
+  "worker": "b-pilot-w0",
+  "slot": 2,
+  "elapsed": 25.369080938166007,
+  "peak_MiB": 2418.7763671875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "trials": [
+      {
+        "at": 76,
+        "arm": "v00",
+        "batch": 64,
+        "original": 1.3620845389086753,
+        "dual": 2.5256332070566714,
+        "exact": true
+      },
+      {
+        "at": 76,
+        "arm": "v11",
+        "batch": 64,
+        "original": 1.3626931798644364,
+        "dual": 2.3851690420415252,
+        "exact": true
+      },
+      {
+        "at": 128,
+        "arm": "v00",
+        "batch": 64,
+        "original": 1.3653833859134465,
+        "dual": 2.38511113403365,
+        "exact": true
+      },
+      {
+        "at": 128,
+        "arm": "v11",
+        "batch": 64,
+        "original": 1.365791181102395,
+        "dual": 2.3884358850773424,
+        "exact": true
+      }
+    ],
+    "work_units": 768,
+    "verified": true,
+    "violations": 0
+  }
+}

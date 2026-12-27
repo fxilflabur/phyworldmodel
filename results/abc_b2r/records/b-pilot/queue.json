@@ -1,0 +1,76 @@
+{
+  "phase": "b-pilot",
+  "registered": "2026-12-27T13:00:12.187957+00:00",
+  "eligible": [
+    4,
+    5
+  ],
+  "jobs": [
+    {
+      "name": "pilot_101",
+      "arm": "pilot",
+      "seed": 101,
+      "est": 42,
+      "status": "done",
+      "worker": "b-pilot-w0",
+      "slot": 2,
+      "started": "2026-12-27T13:02:56.418639+00:00",
+      "seconds": 25.369080938166007,
+      "peak_MiB": 2418.7763671875,
+      "finished": "2026-12-27T13:03:21.788511+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "decision.py": "fefc04d06d35f28871c2c3e8dae86e36a5d7bec4cd9dc5efc5c8ed288d433d8f",
+    "downstream.py": "eff2b228a940b26dff8ef4ebf03b50ee58aff0e983389de1f89f903bbe121ac8",
+    "fast.py": "c0abdc05be92b997d0922852f9e2ede65c5a403a69b780aa6d1c4e24025e8b31",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "mechanics.py": "0d7be25180c87ca33f0b585018f962f4d5b91c7792a28894bd6fd949a78abae5",
+    "parent.py": "28cf42bab0a867f5d1f305975d5d2da08d4cedf9384bbe368d116a85811f15de",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "trial.py": "9099545a528041a4b4fdeae62aee856165792991ad98715c55b31d3ca7831392",
+    "ABC-B2R-protocol.md": "f0dfcb1eee777d556a0ed590229b4603643eb72278497dd23bf3c508987b43ce"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "b-pilot-w0": 0
+  },
+  "finished": "2026-12-27T13:03:25.607001+00:00",
+  "wall_s": 32.620663753012195,
+  "leases": [
+    {
+      "worker": "b-pilot-w0",
+      "kind": "lock",
+      "at": "2026-12-27T13:02:53.424423+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "b-pilot-w0",
+      "kind": "release",
+      "at": "2026-12-27T13:03:25.601945+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 32.1775,
+      "peak_MiB": 3761
+    }
+  ]
+}
