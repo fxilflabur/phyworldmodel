@@ -6,4 +6,7 @@ def execute(arm,seed,graph):
     if arm.startswith("gen"):
         from bank import generate
         return generate(arm[3:],seed,read(RECORD/(LINE+"-bench")/"bench_101.json")["result"]["batch"])
+    if arm in ("speed","atlas"):
+        from atlas import benchmark,build
+        return benchmark(seed) if arm=="speed" else build(seed)
     raise ValueError(arm)
