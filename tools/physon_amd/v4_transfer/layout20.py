@@ -5,7 +5,7 @@ ACTIONS=("strike","side","twist","cycle","notch")
 A_ARMS=("off","fixed","always","threshold","change","coherent","instant","online")
 B_ARMS=("prior","paired","field","oracle")
 P_ARMS=("LATCH","prev","prior","fixed","new")
-V_ARMS=("direct","initial","joint")
+V_ARMS=("direct","initial","joint","native")
 PARTS=("A","B","P","V")
 METHODS={
  "A":tuple(q+"_"+k for q in ("still","kick") for k in A_ARMS),

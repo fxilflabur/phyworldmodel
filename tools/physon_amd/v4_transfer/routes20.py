@@ -133,9 +133,8 @@ def internal(a,geom,d,sensor,opt):
         x=observe(m,rig,p,a["net"],sensor,True)
         return x,estimate(m,a["field"],x,p,opt["prior"],opt["decode"])
     (x,est),time=timed(encode,64)
-    if opt["volume"][0]=="residual":
-        check,extra_time=timed(lambda:supplemental(m,p,a["net"],x,est,a["evidence"]),64)
-        est["uncertain"]=check
+    check,extra_time=timed(lambda:supplemental(m,p,a["net"],x,est,a["evidence"]),64)
+    est["uncertain"]=check
     snap={k:v.clone() for k,v in est.items()}
     probes=hypotheses(m,p,{k:est[k] for k in ("material","sd","absent","prob")},opt)
     logs=dict(sensor=time)
@@ -145,6 +144,7 @@ def internal(a,geom,d,sensor,opt):
     post={}
     inv,phys={},{}
     extra={}
+    extra["post"],_=fields(d,dict(est,prob=check,absent=check>=opt["decode"][1]))
     n=0
     for name,v in probes.items():
         inv[name],tn=fields(d,v)
@@ -178,9 +178,13 @@ def internal(a,geom,d,sensor,opt):
             code=key+"_direct"
             values[code],vn,series[code]=volume(g,branch_set["field"],d[key])
             del branch_set,y
-            for version,mode,params in (("initial","initial",opt["first_volume"]),("joint",*opt["volume"])):
+            config=opt["volume"][1] if opt["volume"][0]=="residual" else opt["residual"]
+            for version,mode,params in (("initial","initial",opt["first_volume"]),("joint",*opt["volume"]),
+                                        ("native","residual",config)):
                 code=key+"_"+version
-                y,cost=timed(lambda:delayed(mode,g,initial,est,a["net"],key,a["hazard"],params),64)
+                # Same priority, activation and spending formula, with original probabilities.
+                view=dict(est,uncertain=est["prob"]) if version=="native" else est
+                y,cost=timed(lambda:delayed(mode,g,initial,view,a["net"],key,a["hazard"],params),64)
                 logs[code]=receipt(y,cost)
                 values[code],vn,series[code]=volume(g,y,d[key])
                 spent=y["budget"]
@@ -210,7 +214,7 @@ def internal(a,geom,d,sensor,opt):
     assert len(names)==len(set(names))
     assert all(torch.equal(v,snap[k]) for k,v in est.items())
     return dict(values=values,columns=names,vnames=vn,series=series,logs=logs,forward=n,steps=160*n,
-             extra=extra,saved=(24-n)*160,code=np.full(32,len(m.core),dtype=int))
+             extra=extra,saved=(26-n)*160,code=np.full(32,len(m.core),dtype=int))
 
 
 def plane_control(query,setting):
