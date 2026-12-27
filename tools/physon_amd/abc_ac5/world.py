@@ -16,7 +16,7 @@ REQUEST=("strike","oblique","bend","twist","cycle","shear")
 SECOND=("coast","brake","augment")
 
 
-@lru_cache(2)
+@lru_cache(8)
 def runtime(seed):
     assert seed in SEEDS
     import transfer20
