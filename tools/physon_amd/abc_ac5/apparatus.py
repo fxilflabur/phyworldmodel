@@ -23,7 +23,7 @@ def specimen_group(api,split,offset,n=32,amp=None):
     p,d=specimens(m,split,offset,n)
     snapshots=survey(m,rig,p,d,split,offset)
     if amp is not None:d["height"]=torch.full_like(d["height"],float(amp))
-    if split=="low":d["height"]=torch.full_like(d["height"],.035)
+    if split in ("low","twins"):d["height"]=torch.full_like(d["height"],.035)
     if split=="notch":
         # The subsequent action sees the milled shell, not new observations of the interior.
         from grid19 import ArrayRig
