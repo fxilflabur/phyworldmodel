@@ -325,6 +325,12 @@ def main():
         assert max(float(q["ulps"]) for q in rounding)==max_ulp
     verify_package(E,CODE["fieldkit"],False,args.archive)
     verify_package(Q,CODE["final17"],True,args.archive)
+    cpu=read(Q/"portable.json")
+    assert cpu["source"]=="demo" and cpu["device"]=="cpu" and cpu["script"]==sha(SRC/"portable17.py")
+    assert cpu["package"]==read(Q/"package.json")["sha"]
+    assert [x["seed"] for x in cpu["rows"]]==list(design17.SEEDS)
+    assert all(x["new_heads"]==8 and not x["violations"] and x["elapsed_s"]>0 and x["nodes"]==36 and
+               x["links"]==227 and x["quiet"]<.5<=x["flex"] for x in cpu["rows"])
     print("Verified",files,"manifest entries",usage["leases"],"leases",round(usage["hours"],6),"GPU hours",
           "executed rollouts, steps, saved steps",tuple(a+b for a,b in zip(first,second)))
 

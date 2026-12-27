@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physon · 局部形变、隐结构与断裂传力</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#142b36;font:15px/1.6 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;--sea:#056852;--quiet:#536e72;--line:#d7e1df;--sky:#75e8c7}
+h1,h2,h3,p{margin:0}main{width:min(94%,1220px);margin:auto;padding:25px 0 42px}
+header,.line,.choices,.modes,nav,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:9px 15px}
+header,.line{justify-content:space-between}header{margin-bottom:19px}.eyebrow{color:var(--sea);font-size:12px;font-weight:750;letter-spacing:.17em}
+h1{font-size:clamp(23px,2.25vw,34px);letter-spacing:-.018em}h2{font-size:20px}h3{font-size:16px}.small,small,footer{font-size:13px;color:var(--quiet)}
+button,select,input{font:inherit;color:inherit;accent-color:#008a76;cursor:pointer;min-width:0;max-width:100%}
+button,select{border:1px solid #c2cfcc;background:#fff;min-height:38px;padding:6px 12px;border-radius:8px}
+button:hover,select:hover,button:focus-visible,select:focus-visible{border-color:#1d937e}
+button[aria-pressed="true"],button.primary{background:#105d50;border-color:#105d50;color:white}
+nav{gap:6px;border-bottom:1px solid #bcccc7;padding-bottom:14px}
+nav button{padding:10px 18px;flex:1;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:650;white-space:nowrap}
+nav button b{color:#287d6a;letter-spacing:.06em;font:700 13px ui-monospace,monospace}nav button[aria-pressed=true] b{color:var(--sky)}
+mark{background:#e1f5eb;color:var(--sea);padding:4px 9px;border-radius:6px;font-size:13px;font-weight:660}.warn{background:#ffeadc;color:#954429}
+#explain{margin:17px 0 14px;max-width:1050px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:13px 0 17px}
+.card,section{background:white;border:1px solid var(--line);border-radius:14px}
+.card{padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.card span{font-weight:650}.card strong{color:var(--sea);line-height:1.34;font-size:clamp(1.35rem,2.3vw,2rem);letter-spacing:-.015em}.card.caution strong{color:#ac5127}
+section{padding:20px 23px;margin-top:13px}#stage{background:#0b2030;color:#e6f3f4;border:0;padding:19px 22px}
+#stage .small{color:#b1c6ce}#stage .eyebrow{color:var(--sky);font-size:11px}#stage .choices{gap:7px 13px}
+#stage label{display:flex;align-items:center;gap:6px;font-size:14px}#stage button,#stage select{background:#173646;color:#e6f6fc;border-color:#365263;padding:5px 12px;min-height:34px}
+#stage button:hover{background:#284c5b}#stage .primary{background:var(--sky);color:#09362f;font-weight:650;border-color:transparent}
+#view{display:block;margin:9px 0 4px;width:100%;height:410px;touch-action:none;cursor:grab;border-radius:10px}
+#view:active{cursor:grabbing}#stage .legend{gap:6px 18px;font-size:13px;color:#b8ccd4;margin:9px 0 5px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#guide{color:#b6d0d6;font-size:13px}#ticker{display:flex;align-items:center;gap:10px;margin-top:10px}#slider{flex:1;width:100%;min-width:20px;accent-color:#79edd0}#time{white-space:nowrap;color:#dcfffc;min-width:103px;text-align:right}
+#plot{display:block;width:100%;height:87px;margin:3px 0 8px;cursor:crosshair}
+#numbers{margin:10px 0 2px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:11px 2px 0;border-top:1px solid #294150}
+#numbers span{font-size:12px;color:#aed1dc}#numbers b{display:block;font-size:18px;color:white}
+#controls{margin-top:12px}.modes{gap:5px}.modes button{padding:5px 11px}#label{margin:11px 0}
+#headline{font-weight:650;margin-bottom:9px;color:#0f5347}
+.pan{overflow-x:auto;max-width:100%}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}th,td{padding:9px 12px;font-size:14px;border-bottom:1px solid #e6edec}th{font-size:13px;color:var(--quiet);background:#f5f8f7}
+th:first-child,td:first-child{text-align:left;min-width:132px}td:first-child{font-weight:580}
+tr.pick td{color:#075e4d;font-weight:660;background:#e7f6ef}tr:last-child td{border-bottom:0}
+td.bar{min-width:135px;position:relative}td.bar span{display:block;position:relative}td.bar i{position:absolute;height:8px;bottom:5px;left:10px;border-radius:3px;background:#c9e0df}tr.pick .bar i{background:#79d8b7}
+#notes{background:#f6f9f8;border-radius:10px;padding:12px 15px;color:#274b53;margin-top:13px;font-size:14px}
+#diag{padding-top:14px;border-top:1px solid var(--line);margin-top:18px}#checks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+#checks article{border-left:3px solid #37a88a;padding-left:13px}#checks article.fail{border-color:#c06131}
+#checks p{font-size:14px}.float{font-size:13px;padding:3px 0;margin-top:10px}.float b{color:var(--sea)}
+footer{margin-top:18px;max-width:1100px}summary{cursor:pointer;font-weight:650}details p{margin:8px 0 3px}
+#stage:fullscreen{overflow:auto;border-radius:0}#stage:fullscreen #view{height:clamp(325px,calc(100vh - 368px),840px)}
+[hidden]{display:none!important}
+@media(max-width:860px){nav button{padding:10px 6px;display:block;font-size:14px}nav button b{display:block;font-size:11px}#view{height:320px}#stage,section{padding:16px}.card{padding:12px}.kpis{gap:8px}.card span,.card small{font-size:12px}}
+@media(max-width:640px){main{width:94%;padding-top:14px}h2{font-size:17px}header{gap:4px}#stamp{font-size:12px}
+nav{gap:4px}nav button{white-space:normal;font-size:13px;padding:8px 3px}#explain{font-size:14px}#view{height:550px}
+.kpis{display:flex;flex-direction:column}.card{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 14px}.card strong{grid-row:1/3;grid-column:2/3;font-size:1.34rem}.card small{grid-column:1;padding-right:8px}
+#checks,#numbers{grid-template-columns:repeat(2,1fr)}#checks{grid-template-columns:1fr}#numbers{gap:6px}
+#stage,section{padding:12px}#titleBox .choices{width:100%;justify-content:space-between}
+#stage label{font-size:13px;max-width:100%;flex-wrap:wrap}#stage select{max-width:100%;padding:5px 8px}
+#stage button{padding:5px 9px}#time{min-width:auto;font-size:13px}.modes button{font-size:13px;padding:6px 8px}#numbers b{font-size:16px}td,th{font-size:13px}#ticker{gap:6px}}
+</style></head><body>
+<main>
+<header><div><div class="eyebrow">PHYSON &nbsp; / &nbsp; WORLD MODEL &nbsp; 0.4</div><h1>从局部形变到断裂传力</h1></div><div id="stamp" class="small"></div></header>
+<nav aria-label="研究方向"><button data-step="15"><b>FT 15</b> 逐物元形变</button><button data-step="16"><b>FT 16</b> 未知内核</button><button data-step="17"><b>FT 17</b> 传力与支撑</button></nav>
+<p id="explain"></p><div class="kpis" id="kpis"></div>
+<section id="stage" hidden>
+<div class="line" id="titleBox"><div><div class="eyebrow">SINGLE CASE &nbsp; / &nbsp; 独立演示</div><h2 id="caseName"></h2></div><div class="choices"><button id="reset">还原视角</button><button id="expand">全屏</button></div></div>
+<div id="controls" class="choices">
+<label><span id="whichLabel">试件</span><select id="which"></select></label>
+<label><span id="methodLabel">预测方法</span><select id="method"></select></label>
+<label id="optLabel"><input type="checkbox" id="opt"><span id="optText"></span></label></div>
+<canvas id="view" aria-label="真实记录和模型预测的同步投影"></canvas>
+<div class="line"><div class="legend" id="legend"></div><div id="guide"></div></div>
+<canvas id="plot" aria-label="随时间和物元编号的误差曲线"></canvas>
+<div id="ticker"><button class="primary" id="play">播放</button><button id="back" aria-label="前一帧">−</button><input id="slider" type="range" min="0" max="40" value="34" aria-label="时刻或物元编号"><button id="next" aria-label="后一帧">+</button><span id="time"></span></div>
+<div id="numbers"></div></section>
+<section id="report">
+<div class="line"><h2>独立面板的完整统计</h2><div id="phase" class="modes"><button data-phase="FT">首轮</button><button data-phase="R">复核</button></div></div>
+<div class="line" id="controls2"><div class="modes" id="pop"><button data-pop="main">同分布</button><button data-pop="stress">压力组</button><button data-pop="miss" id="negative">阴性对照</button></div><div id="label" class="small"></div></div>
+<div id="headline"></div><div class="pan"><table id="data"></table></div><div id="notes"></div>
+<div id="diag"><h3 id="gateTitle"></h3><div id="checks"></div></div>
+</section>
+<section><details><summary>如何阅读这些对照</summary>
+<p>所有推演使用合成数据、已标定的三维几何或固定二维网格。试件在第 96 子步停止运动观测，之后自主运行至 160。二维板从第 32 帧起步，最后一次观测在 48 帧，随后 64 个子步独立推演。位置、力、冲量均按仿真单位。</p>
+<p>内核反演使用三次低幅加载，试件每次恢复原状。真实材料和连接只用于仿真器及评分。复核中的一对内核共享公开几何与初态，每种内核都有无扰及受扰的两份独立后续。先在家族内部平均，再以家族和种子为独立抽样维度，双向配对重采样 50,000 次。每个方向两项主比较展示 97.5% 差值区间。</p>
+<p>标记通过表示比较达到独立方案的共同门槛。绿色行标明关注的策略，个别指标仍可能较差。第一列带横条的数值用于同列比较。数值越小越好，断键 F1 越大越好，材料区间覆盖率目标为 90%。门控开启比例依条件解读。</p></details></section>
+<footer>Physon-AMD · 2026-12-27 UTC &nbsp; / &nbsp; 八个种子 101–108。两轮使用不同面板。演示样本不参与统计。模型没有接触真实摄影环境，结果不能外推到任意拓扑和载荷。</footer>
+</main>
+<script>
+"use strict";
+const source=__EMBED_HERE__;
+const S=source.stat,D=source.demo,$=k=>document.getElementById(k),all=q=>Array.from(document.querySelectorAll(q));
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),fix=(v,n=4)=>v==null?"—":Number(v).toFixed(n),pct=v=>fix(v*100,2)+"%";
+const colors=["#74edc7","#ffbf65","#a8caff","#ff746c","#effafa","#97b7c4"];const [mint,gold,ice,red,ink,fog]=colors;
+const title={15:"逐物元局部形变",16:"未知结构反演",17:"错误传力与有效支撑"};
+let step=15,phase="R",pop="main",yaw=-.23,tip=.60,cursor=34,run=false,started=0,task=0;
+const summary={
+15:["门控只读取已到达的四次观测，在第 44 子步决定是否写入局部校正。已知速度可靠时，保持原推演能减少误差。",["受扰形变误差","−47.84%","相对不更新，停测后 16 个记录帧"],["无扰末帧位置误差","−57.48%","相对原无条件更新"],["压力组无扰误开","95.80%","同分布误开 0.46%，外推受限",1]],
+16:["同一外观下，三向小激励产生不同的表面形变。从 114 个表面点反推 36 个内部材料比例与 227 条可能缺失的连接。",["压力组材料均方误差","−29.69%","增强训练相对原 FT16"],["压力组缺键概率误差","−50.54%","Brier 分数，越低越好"],["同分布材料均方误差","+28.34%","超过替换上限，保留原模型",1]],
+17:["对仍可能传力的活键重新分配软衰减。已提交的硬断键不恢复。X 只观测位置，XB 额外观测部分键状态。",["X 末次错误传力","−5.63%","相对 LATCH，末次支撑损失 +2.83%"],["XB 末次错误传力","−5.32%","相对 LATCH，末次支撑损失 +2.38%"],["压力组末次支撑损失","+5.84%","X 超过上限，XB 也超限",1]]
+};
+const fields={15:[["shape","对齐形变"],["hidden","隐藏区形变"],["pos","末帧位置"],["vel","末帧速度"],["j_err","冲量误差"],["f1","断键 F1"],["future_f1","停测后 F1"],["active","门控开启"]],
+16:[["mse","材料 MSE"],["missing_mse","缺键 Brier"],["missing_f1","缺键 F1"],["covered","区间覆盖率"],["pos","撞击后位置"],["j_err","冲量误差"],["f1","断键 F1"]],
+17:[["drag255","末次错误力"],["lost255","末次支撑损失"],["leakage","错误力积分"],["support_cost","平均支撑损失"],["pos","末帧位置"],["kin_abs","动能误差"],["f1","断键 F1"]]};
+const names={
+ body:"整物体平移",contact:"接触增益",rigid:"局部刚体",smooth:"显式平滑",blocks:"分块更新",log:"只记录",point:"仅自身",memoryless:"无时间历史",visible:"只更新可见点",local:"逐物元更新",
+ raw:"原无条件更新",always:"总是写局部",rms:"显式阈值",trust:"Transformer 门控",known:"已知扰动诊断",off:"不做运动更新",aug_off:"增强反演 · 不更新",aug_trust:"增强反演 · 门控",
+ prior:"训练先验",paired:"配对交换",field:"原反演",aug:"增强反演",intact:"内部全连接",uniform:"均匀材料",template:"模板估计",material:"只反演材料",links:"只反演连接",single:"单向探测",oracle:"真实内核诊断",prior_live:"先验 + 更新",joint:"原反演 + 更新",
+ HR:"HR",LATCH:"LATCH",force:"力优先",dense:"密集预测",blind:"隐藏材料",self:"仅自身材料",bias:"邻居偏置",swapped:"材料置换",recheck:"复核预算"
+};
+function methodName(k){
+ let h=k.split("_")[0];if(["X","XB","quiet","flex"].includes(h)){
+  let m=k.slice(h.length+1);return (h==="quiet"?"无扰":h==="flex"?"受扰":h)+" · "+(m==="kv"?(phase==="R"?"复核预算":"首轮预算"):m==="coarse"?(phase==="R"?"首轮预算":"粗网格"):names[m]||m);
+ }
+ return names[k]||k;
+}
+function pressed(selector,key,value){for(let b of all(selector))b.setAttribute("aria-pressed",String(String(value)===b.dataset[key]));}
+function report(){
+ let rev=phase==="R",g=pop==="miss"&&step===17?"low":pop,records=S[phase+step][g];
+ pressed("[data-step]","step",step);pressed("[data-phase]","phase",phase);pressed("[data-pop]","pop",pop);
+ $("negative").textContent=step===17?"低载":step===16||rev?"无探测 / 远离":"远离对照";
+ const units=step===16||(step===15&&rev)?"家族":"构型";
+ $("label").textContent=Object.values(records)[0].n+" 个"+units+" × 8 个种子";
+ const cols=fields[step].filter(([m])=>Object.values(records).some(z=>z[m]!=null));
+ const metric=cols[0][0],max=Math.max(.00000001,...Object.values(records).map(r=>r[metric]));
+ const focus=step===15?(rev?["quiet_trust","flex_trust"]:["local"]):step===16?[rev?"aug":"field"]:["X_kv","XB_kv"];
+ $("data").innerHTML="<thead><tr><th>方法</th>"+cols.map(z=>"<th>"+z[1]+"</th>").join("")+"</tr></thead><tbody>"+
+ Object.entries(records).map(([k,r])=>'<tr class="'+(focus.includes(k)?"pick":"")+'"><td>'+methodName(k)+"</td>"+cols.map(([m],i)=>{
+ let val=r[m],txt=val==null?"—":m==="active"||m==="covered"?pct(val):fix(val,Math.abs(val)>10?3:m==="kin_abs"?7:5);
+ return i===0?'<td class="bar"><i style="width:'+fix(84*val/max,2)+'%"></i><span>'+txt+"</span></td>":"<td>"+txt+"</td>";
+ }).join("")+"</tr>").join("")+"</tbody>";
+ const desc={15:rev?["在未知内核上分别检验有扰动和无扰动的后续","比较 trust 与显式阈值时，受扰形变差值区间的上界为零，未证明学习门控更优。压力组无扰时，残差也会被当作运动扰动。"]:
+ ["已知内核下，比较整物体与局部更新","形变先去掉平移和刚体旋转。只记录校正没有改变轨迹。移除历史、邻接或对隐藏点的写入，形变误差都上升。"],
+ 16:rev?["压力组是本项复核主比较，同分布另作替换判断","增强模型在压力组优于原模型。但同分布材料 MSE 增长 28.34%，缺键 Brier 增长 12.14%。不能假定部署时能知道输入所属的分布。"]:
+ ["未知内核的独立推断与新撞击","paired 交换相同外观的两份后验。位置、冲量与断裂为冻结内核后的新动作指标。先验相同不代表真实内核相同。"],
+ 17:rev?["512 个新同分布构型，旧预算与新预算同场比较","末次支撑损失最多允许比 LATCH 增加 5%。复核在同分布守住限制，压力组的 X 和 XB 都超限。表中错误力积分跨越最后 64 个子步。"]:
+ ["首轮保留全部材料证据与支撑对照","X 组末次支撑损失增加 5.16%，未通过 5% 限制。XB 组通过。两组都保留原始判定。"]};
+ $("headline").textContent=desc[step][0];$("notes").textContent=desc[step][1];
+ $("gateTitle").textContent=(rev?"独立复核":"首轮")+" · 固定主比较（"+(rev&&step===16?"压力组":"同分布")+"）";
+ $("checks").innerHTML=S[phase+"checks"].filter(z=>+z.stage===step).map(z=>{
+  let ok=z.passed==="True",v=fields[step].find(q=>q[0]===z.metric);
+  return '<article class="'+(ok?"":"fail")+'"><div class="line"><b>'+(v?v[1]:z.metric)+" "+pct(+z.change)+'</b><mark class="'+(ok?"":"warn")+'">'+(ok?"通过":"支撑超限")+"</mark></div><p>"+methodName(z.left)+" 对 "+methodName(z.right)+'</p><div class="small">差值区间 ['+fix(z.lo,5)+", "+fix(z.hi,5)+"] · "+z.wins+"/8 种子改善</div></article>";
+ }).join("");
+}
+function show(top){
+ step=top;phase="R";pop=step===16?"stress":"main";
+ let data=summary[step];$("explain").textContent=data[0];$("kpis").innerHTML=data.slice(1).map(a=>'<div class="card '+(a[3]?"caution":"")+'"><span>'+a[0]+"</span><strong>"+a[1]+"</strong><small>"+a[2]+"</small></div>").join("");
+ report();if(D)prepare();
+}
+for(let a of all("[data-step]"))a.onclick=()=>show(+a.dataset.step);
+for(let a of all("[data-pop]"))a.onclick=()=>{pop=a.dataset.pop;report()};
+for(let a of all("[data-phase]"))a.onclick=()=>{phase=a.dataset.phase;report()};
+function unpack(s){
+ const b=atob(s),v=new Uint8Array(b.length);
+ for(let i=0;i<v.length;i++)v[i]=b.charCodeAt(i);
+ return new Int16Array(v.buffer);
+}
+function prepareRaw(){
+ for(let item of Object.values(D.cases))for(let y of [item.ref,...Object.values(item.runs)]){
+  y.x=unpack(y.x);y.point=unpack(y.point);
+ }
+ for(let panel of Object.values(D.sheet))for(let y of Object.values(panel))y.x=unpack(y.x);
+}
+function size(canvas){
+ let r=canvas.getBoundingClientRect(),k=Math.min(2,window.devicePixelRatio||1),w=Math.round(r.width),h=Math.round(r.height);
+ if(canvas.width!==Math.round(k*w)||canvas.height!==Math.round(k*h)){canvas.width=Math.round(k*w);canvas.height=Math.round(k*h)}
+ let c=canvas.getContext("2d");c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h);return [c,w,h];
+}
+function txt(c,x,y,s,n=14,color=ink,bold=500,align="left"){
+ c.fillStyle=color;c.font=bold+" "+n+'px system-ui,"Microsoft YaHei",sans-serif';c.textAlign=align;c.fillText(s,x,y);
+}
+function line(c,x,y,u,v,color,width=1){c.beginPath();c.strokeStyle=color;c.lineWidth=width;c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function dot(c,x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()}
+function blend(a,b,t){return "rgb("+a.map((v,i)=>Math.round(v*(1-t)+t*b[i])).join(",")+")"}
+function paint(c,x,y,r,color){
+ let g=c.createRadialGradient(x-r*.35,y-r*.48,r*.01,x,y,r);
+ g.addColorStop(0,"#f9ffff");g.addColorStop(.37,color);g.addColorStop(.69,color);g.addColorStop(1,"#122b3f");
+ dot(c,x+1,y+1,r+1,"#04141f96");dot(c,x,y,r,g)
+}
+function bg(c,w,h){let g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,"#142e40");g.addColorStop(1,"#0b1b29");c.fillStyle=g;c.fillRect(0,0,w,h)}
+function perspective(w,h,angle,tilt,inner=false){
+ const ca=Math.cos(angle),sa=Math.sin(angle),cb=Math.cos(tilt),sb=Math.sin(tilt);
+ const scale=Math.min(w/(inner?6.6:12.45),h/(inner?5.5:9.6));
+ return (x,y,z)=>{
+  x-=inner?0:1.08;
+  let a=x*ca-y*sa,b=x*sa+y*ca,k=b*cb-z*sb,dep=b*sb+z*cb,sz=scale*36/(36-dep);
+  return [w*.5+a*sz,h*.53-k*sz,dep,sz];
+ }
+}
+function plane(c,w,h,project,inner=false){
+ bg(c,w,h);let e=inner?4:8,t=inner?-1.85:-4.15;
+ for(let i=-e;i<=e;i++){
+  let p=project(-e,i,t),q=project(e,i,t),r=project(i,-e,t),s=project(i,e,t);
+  line(c,p[0],p[1],q[0],q[1],"#9acdd91c");line(c,r[0],r[1],s[0],s[1],"#9acdd91c")
+ }
+}
+function fitCamera(w,h,scene,angle,tilt){
+ const proj=perspective(w,h,angle,tilt);
+ let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+ const x=scene.ref.x;
+ for(let i=0;i<x.length;i+=3){
+  let [a,b,,scale]=proj(x[i]/4000,x[i+1]/4000,x[i+2]/4000);
+  x0=Math.min(x0,a-.39*scale);x1=Math.max(x1,a+.39*scale);
+  y0=Math.min(y0,b-.39*scale);y1=Math.max(y1,b+.39*scale);
+ }
+ let r=Math.min((w-25)/(x1-x0),(h-63)/(y1-y0)),mx=(x1+x0)*.5,my=(y1+y0)*.5;
+ return (x,y,z)=>{let [a,b,d,s]=proj(x,y,z);return [(a-mx)*r+w*.5,(b-my)*r+h*.5+4,d,s*r]}
+}
+function volume(c,w,h,scene,rec,t,ang,tilt,heat){
+ const proj=fitCamera(w,h,scene,ang,tilt),idx=Math.floor(t),frac=t-idx;
+ plane(c,w,h,proj);
+ const get=n=>((1-frac)*rec.x[idx*558+n]+frac*rec.x[Math.min(40,idx+1)*558+n])/4000;
+ const pos=Array.from({length:186},(_,i)=>proj(get(3*i),get(3*i+1),get(3*i+2)));
+ let order=pos.map((p,i)=>[p[2],0,i]),breaks=[],recorded=0;
+ for(let i=0;i<D.a.length;i++){
+  if(rec.first[i]===0)continue;
+  let a=pos[D.a[i]],b=pos[D.b[i]];
+  if(rec.first[i]<=t*4){recorded++;if(D.axis[i]||t*4-rec.first[i]<7)breaks.push(i);continue}
+  if(D.axis[i])order.push([(a[2]+b[2])*.5-.2,1,i])
+ }
+ order.sort((a,b)=>a[0]-b[0]);
+ for(let [,link,i] of order){
+  if(link){
+   let a=pos[D.a[i]],b=pos[D.b[i]];
+   line(c,a[0],a[1],b[0],b[1],"#bfdbed8a",Math.max(1,a[3]*.052))
+  }else{
+   const [x,y,,unit]=pos[i],v=(rec.material||scene.material)[i],g=rec.point[idx*150+i]/25000;
+   let color=i>=150?ice:heat?blend([72,213,187],[255,102,82],cl(g/.035,0,1)):blend([69,225,190],[255,187,83],v);
+   paint(c,x,y,Math.max(2.3,unit*.24),color)
+  }
+ }
+ for(let i of breaks){
+  let a=pos[D.a[i]],b=pos[D.b[i]],x=(a[0]+b[0])*.5,y=(a[1]+b[1])*.5;
+  line(c,x-3,y-3,x+3,y+3,red,1.8);line(c,x-3,y+3,x+3,y-3,red,1.8)
+ }
+ return recorded
+}
+function material(c,w,h,record,est,id,ang,tilt,show){
+ const project=perspective(w,h,ang,tilt,true);
+ plane(c,w,h,project,true);
+ const pos=D.core.map(i=>project(Math.floor(i/25)-2.5,Math.floor(i/5)%5-2,i%5-2));
+ const field=est?record.observed:record.real,gap=est?record.absent:record.missing;
+ let objects=pos.map((p,i)=>[p[2],i,false]),marked=[];
+ for(let i=0;i<gap.length;i++){
+  let a=pos[D.src[i]],b=pos[D.dst[i]],near=D.src[i]===id||D.dst[i]===id;
+  if(gap[i]){if(show||near)marked.push(i);continue}
+  if(near||show)objects.push([.5*(a[2]+b[2])-.25,i,true]);
+ }
+ objects.sort((a,b)=>a[0]-b[0]);
+ for(let [,i,bond] of objects){
+  if(bond){
+   let a=pos[D.src[i]],b=pos[D.dst[i]],near=D.src[i]===id||D.dst[i]===id;
+   line(c,a[0],a[1],b[0],b[1],near?"#b9f7feaf":"#bbe0eb3b",near?2.25:1.15);
+  }else{
+   let [x,y,,u]=pos[i];paint(c,x,y,u*.275,blend([44,223,188],[255,169,65],field[i]));
+  }
+ }
+ for(let i of marked){
+  let a=pos[D.src[i]],b=pos[D.dst[i]],near=D.src[i]===id||D.dst[i]===id;
+  let x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
+  line(c,x-3,y-3,x+3,y+3,near?"#ffeff1":red,2);line(c,x-3,y+3,x+3,y-3,red,2)
+ }
+ const [x,y,,u]=pos[id];
+ c.beginPath();c.arc(x,y,u*.355,0,Math.PI*2);c.strokeStyle="#ffffff";c.lineWidth=2.2;c.stroke();
+ let label="#"+(id+1)+"    "+fix(field[id],3);
+ txt(c,14,h-14,label,w>400?16:13,ink,600);
+ return gap.reduce((a,b)=>a+b,0)
+}
+function plate(c,w,h,y,t,loss){
+ bg(c,w,h);let j=t/4,lo=Math.floor(j),f=j-lo,unit=Math.min((w-32)/46,(h-52)/43);
+ const a=y.x,p=[];
+ const val=n=>((1-f)*a[lo*3200+n]+f*a[(lo+1)*3200+n])/1200;
+ for(let i=0;i<1600;i++){
+  let x=w*.5+val(i*2)*unit,v=h*.514-val(i*2+1)*unit;
+  p.push([x,v]);dot(c,x,v,Math.max(1.2,unit*.25),"#87c8d999")
+ }
+ for(let i of (loss?y.weak:y.bad)[Math.floor(t)]){
+  let u=p[D.left[i]],v=p[D.right[i]],col=loss?gold:red;
+  line(c,u[0],u[1],v[0],v[1],col,Math.max(1.9,unit*.45));dot(c,u[0],u[1],2,col);dot(c,v[0],v[1],2,col)
+ }
+ return (loss?y.loss:y.drag)[Math.floor(t)];
+}
+function plot(c,w,h,items,t,end,cut=null,label=""){
+ const height=h-25,left=8,dx=(w-19)/end,max=Math.max(.00001,...items.flatMap(x=>x[0]))*1.06;
+ for(let i=0;i<3;i++)line(c,left,17+i*height/2,w-10,17+i*height/2,"#46607170");
+ if(cut!=null){
+  let x=left+cut*dx;c.fillStyle="#57b0a71c";c.fillRect(x,15,w-10-x,height);
+  txt(c,x-4,11,label,11,mint,600,"right");
+ }
+ for(let [list,color] of items){
+  c.beginPath();c.strokeStyle=color;c.lineWidth=2.1;
+  list.forEach((v,i)=>{let x=left+dx*i,y=17+height*(1-v/max);i?c.lineTo(x,y):c.moveTo(x,y)});
+  c.stroke();
+ }
+ let x=left+t*dx;line(c,x,13,x,h-5,"#f1f9fd9f",1.1);
+ for(let [z,col] of items){let j=Math.floor(t);dot(c,x,17+height*(1-z[j]/max),3.5,col)}
+}
+function option(k,values,defaultValue){
+ $(k).innerHTML=values.map(([x,n])=>'<option value="'+x+'">'+n+"</option>").join("");
+ if(defaultValue!=null)$(k).value=defaultValue;
+}
+function prepare(){
+ stop();$("stage").hidden=false;$("whichLabel").textContent=step===15?"撞击":step===16?"内核":"观测";
+ option("which",step===15?[["flex","受扰 · 未知内核"],["quiet","无扰 · 未知内核"],["known","首轮 · 已知内核"]]:
+ step===16?[["A","试件 A"],["B","试件 B"]]:[["X","X · 仅位置"],["XB","XB · 位置与键"]]);
+ modes();reset()
+}
+function modes(){
+ let k=$("which").value;
+ $("methodLabel").textContent=step===16?"查看":"右侧方法";
+ if(step===15){
+  const choices=Object.keys(D.cases[k].runs);
+  option("method",choices.map(v=>[v,k!=="known"&&v==="local"?"原无条件更新":names[v]]),k==="known"?"local":"trust")
+ }else if(step===16)option("method",[["inside","内部材料和连接"],["field","冻结反演后撞击"],["prior","先验撞击对照"],["raw","反演 + 原运动更新"]]);
+ else option("method",[["recheck","复核预算"],["kv","首轮预算"],["HR","HR"]])
+ changeMode()
+}
+function interior(){return step===16&&$("method").value==="inside"}
+function changeMode(){
+ stop();$("opt").checked=interior();
+ $("optText").textContent=interior()?"显示所有内键":step===17?"看支撑损失":"按对齐形变误差着色";
+ $("reset").hidden=step===17;
+ $("caseName").textContent=step===17?"真断裂处的残余传力与真存活处的支撑损失":interior()?"相同外壳下的 36 个隐藏物元":"三维撞击与逐物元状态更新";
+ $("slider").max=step===17?63:interior()?35:40;
+ cursor=step===17?63:interior()?16:34;
+ $("guide").textContent=step===17?"高亮贡献最大的 100 条键 · 数值汇总全部键":"拖动双图同步旋转 · 点击曲线定位";
+ draw()
+}
+function reset(){yaw=interior()?.64:-.25;tip=interior()?.56:.82;draw()}
+function legend(items){$("legend").innerHTML=items.map(([v,col])=>'<span><i style="background:'+col+'"></i>'+v+"</span>").join("")}
+function digits(rows){$("numbers").innerHTML=rows.map(([k,v])=>"<div><span>"+k+"</span><b>"+v+"</b></div>").join("")}
+function draw(){
+ if(!D)return;
+ const k=$("which").value,m=$("method").value,flag=$("opt").checked;
+ let [c,w,h]=size($("view")),vertical=w<=570,gap=7,ww=vertical?w:(w-gap)/2,hh=vertical?(h-gap)/2:h;
+ let scene=D.cases[k],pair=step===17?[D.sheet[k].LATCH,D.sheet[k][m]]:interior()?[D.materials[k],D.materials[k]]:[scene.ref,scene.runs[m]];
+ let i=Math.floor(cursor),end=+$("slider").max;
+ $("slider").value=i;
+ const left=step===17?"LATCH":interior()?"真实内核":"参考轨迹";
+ const right=interior()?"反演内核":$("method").selectedOptions[0].textContent;
+ let amount=[];
+ pair.forEach((v,q)=>{
+  c.save();c.translate(vertical?0:q*(ww+gap),vertical?q*(hh+gap):0);
+  c.beginPath();c.rect(0,0,ww,hh);c.clip();
+  const num=step===17?plate(c,ww,hh,v,cursor,flag):interior()?material(c,ww,hh,v,q===1,i,yaw,tip,flag):volume(c,ww,hh,scene,v,cursor,yaw,tip,flag);
+  amount.push(num);
+  let text=step===17?fix(num,2):interior()?num+" 条缺键":num+" 条新断键";
+  txt(c,13,25,q?right:left,ww>360?15:13,q?mint:ink,680);txt(c,ww-13,25,text,ww>360?14:12,fog,550,"right");
+  if(step===17)txt(c,ww-12,hh-12,flag?"真存活 · 支撑损失":"已断裂 · 错误传力",12,flag?gold:red,500,"right");
+  if(!interior()&&step!==17&&q&&v.gate!=null&&m==="trust"){
+   let tag=cursor<11?"尚未决策":v.gate>=.5?"已开启 · "+pct(v.gate):"保持关闭 · "+pct(v.gate);
+   txt(c,ww-12,hh-12,tag,13,ice,600,"right")
+  }
+  c.restore();
+ });
+ let [p,pw,ph]=size($("plot"));
+ if(step===17){
+  let tag=flag?"loss":"drag",a=pair[0],b=pair[1];
+  plot(p,pw,ph,[[a[tag],gold],[b[tag],mint]],cursor,end);
+  legend([["LATCH",gold],["右侧方法",mint],[flag?"真存活键的支撑损失":"真断键的错误力",flag?gold:red]]);
+  $("time").textContent="子步 "+(192+i)+" / 255";
+  digits([["左侧错误力",fix(a.drag[i],2)],["右侧错误力",fix(b.drag[i],2)],["右侧支撑损失",fix(b.loss[i],2)],["右侧累计错误力积分",fix(.03*b.drag.slice(0,i+1).reduce((x,y)=>x+y,0),2)]])
+ }else if(interior()){
+  let z=D.materials[k];plot(p,pw,ph,[[z.real,gold],[z.observed,mint]],i,end);
+  legend([["曲线 · 真实比例",gold],["曲线 · 推断比例",mint],["缺键标记",red],["白圈 · 所选物元",ink]]);
+  $("time").textContent="物元 "+(i+1)+" / 36";
+  const hits=z.absent.reduce((sum,v,j)=>sum+v*z.missing[j],0);
+  digits([["真实材料比例",fix(z.real[i],4)],["估计材料比例",fix(z.observed[i],4)],["估计标准差",fix(z.spread[i],4)],["缺键 F1",fix(2*hits/Math.max(1,amount[0]+amount[1]),4)]])
+ }else{
+  const v=pair[1],a=pair[0];plot(p,pw,ph,[[v.pos,gold],[v.shape,mint]],cursor,end,24,"停测");
+  legend([["全体位置误差",gold],["目标对齐形变误差",mint],["撞击体",ice],[flag?"高误差或断键":"新断键",red]]);
+  $("time").textContent="子步 "+4*i+" / 160";
+  digits([["当前平均位置误差",fix(v.pos[i],5)],["当前对齐形变误差",fix(v.shape[i],5)],["真实／预测新增断键",amount.join(" / ")],["状态",i<=24?"观测窗口":"自主推演"]])
+ }
+}
+function stop(){cancelAnimationFrame(task);run=false;$("play").textContent="播放"}
+function seek(x){stop();cursor=cl(Math.round(x),0,+$("slider").max);draw()}
+function loop(now){
+ if(!run)return;
+ let length=+$("slider").max;cursor=Math.min(length,(now-started)/1000*(interior()?3:step===17?7:5));
+ draw();if(cursor>=length)stop();else task=requestAnimationFrame(loop)
+}
+$("play").onclick=()=>{
+ if(run){stop();return}if(cursor>=+$("slider").max)cursor=0;
+ run=true;started=performance.now()-1000*cursor/(interior()?3:step===17?7:5);
+ $("play").textContent="暂停";task=requestAnimationFrame(loop)
+};
+$("slider").oninput=e=>seek(e.target.value);$("next").onclick=()=>seek(cursor+1);$("back").onclick=()=>seek(cursor-1);
+$("plot").onclick=e=>{const b=e.currentTarget.getBoundingClientRect();seek((e.clientX-b.left-8)/(b.width-19)*+$("slider").max)};
+$("which").onchange=()=>{modes();reset()};$("method").onchange=()=>{changeMode();reset()};
+$("opt").onchange=draw;$("reset").onclick=reset;
+let drag=null,view=$("view");
+view.onpointerdown=e=>{if(step===17)return;view.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tip]};
+view.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.011;tip=cl(drag[3]+(e.clientY-drag[1])*.011,-1.55,1.55);draw()};
+view.onlostpointercapture=()=>drag=null;
+$("expand").hidden=!document.fullscreenEnabled;
+$("expand").onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await $("stage").requestFullscreen()};
+document.addEventListener("fullscreenchange",()=>{$("expand").textContent=document.fullscreenElement?"退出全屏":"全屏";draw()});
+window.addEventListener("resize",draw);
+$("stamp").textContent=D?"本地实验室   /   单例回放和独立统计":"统计复核版   /   318,464 条实际推演";
+if(D)prepareRaw();show(15);
+</script></body></html>
