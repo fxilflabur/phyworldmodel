@@ -20,6 +20,9 @@ def execute(arm,seed,graph):
     if arm.startswith("guard"):
         from audit14 import guard
         return guard(stage,seed)
+    if arm=="challenge11":
+        from tune11 import check
+        return check(seed)
     if arm.startswith("source"):
         from confirm14 import source
         return source(stage,seed)
