@@ -49,7 +49,7 @@ def layout(m,split,start,n):
             a=g.uniform(-math.pi/2,math.pi/2) if mode==2 else th+math.pi/2+g.uniform(-.25,.25)
         notch.append((u,v,g.uniform(.2,.4),a))
         k0,c0=g.uniform(.9,1.1),.095*g.uniform(.66,.85)
-        sigma=.35 if split=="place" and True else .25
+        sigma=.35 if split=="place" else .25
         ks.append(2*k0*(1.+sigma*g.uniform(-1,1,m.e)))
         cs.append(c0*(1.+sigma*g.uniform(-1,1,m.e)))
         # Two mirror patches. Offset and width extrapolations have separate streams.
