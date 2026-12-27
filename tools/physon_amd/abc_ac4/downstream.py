@@ -9,4 +9,7 @@ def execute(arm,seed,graph):
     if arm=="price":
         from planning import calibration
         return calibration(seed)
+    if arm in ("pilot","fit"):
+        from stopper import fit
+        return fit(seed,arm=="pilot")
     raise ValueError(arm)
