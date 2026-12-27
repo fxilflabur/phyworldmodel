@@ -10,6 +10,10 @@ def build(out):
     inputs["src/pd_reference_v4.py"]=d.parent/"v3_p0"/"pd_reference_v4.py"
     inputs["src/env.sh"]=d/"env.sh"
     inputs.update({"protocol/"+p.name:p for p in (root/"docs").glob("ABC-C-protocol*.md")})
+    if out.name.startswith("supp"):
+        inputs["src/downstream.py"]=d/"supplement"/"downstream.py"
+        inputs["protocol/ABC-C-matched.md"]=root/"docs"/"ABC-C-matched.md"
+        inputs["src/secondary.py"]=d/"supplement"/"secondary.py"
     assert any(k.startswith("protocol/") for k in inputs)
     assert hashlib.sha256(inputs["src/pd_reference_v4.py"].read_bytes()).hexdigest()=="9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec"
     with tarfile.open(out,"x:gz") as arch:
