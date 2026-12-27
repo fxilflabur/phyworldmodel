@@ -72,7 +72,7 @@ def execute(arm,idx,graph):
     launch=now()
     # Distinct warm-up examples. They are not included in the comparison.
     if idx==0:
-        w,t=experiment(m,300,12)
+        w,t,_=experiment(m,300,12)
         P.probe(m,w,t,256)
     tic=now()
     x,z,err=experiment(m,idx*64,64)
