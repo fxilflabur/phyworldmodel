@@ -1,0 +1,95 @@
+{
+  "job": "bench_101",
+  "worker": "b-bench-w0",
+  "slot": 0,
+  "elapsed": 47.90176768694073,
+  "peak_MiB": 2118.19580078125,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "trials": [
+      {
+        "label": "native",
+        "batch": 16,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 48,
+        "wall_s": 2.5729807678144425,
+        "rate": 18.65540566817857,
+        "median_s": 0.8583641990553588,
+        "p95_s": 0.8584063225192949,
+        "peak_mib": 820.7529296875,
+        "seconds": [
+          0.8561712361406535,
+          0.8584110029041767,
+          0.8583641990553588
+        ]
+      },
+      {
+        "label": "native",
+        "batch": 32,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 96,
+        "wall_s": 4.792338388040662,
+        "rate": 20.03197441974656,
+        "median_s": 1.597568169934675,
+        "p95_s": 1.5982892005238682,
+        "peak_mib": 1603.39990234375,
+        "seconds": [
+          1.5983693150337785,
+          1.596366162179038,
+          1.597568169934675
+        ]
+      },
+      {
+        "label": "native",
+        "batch": 64,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 192,
+        "wall_s": 9.860080956015736,
+        "rate": 19.47245675329459,
+        "median_s": 3.287028901046142,
+        "p95_s": 3.2870860455092044,
+        "peak_mib": 3175.45703125,
+        "seconds": [
+          3.287028901046142,
+          3.285923625808209,
+          3.287092394893989
+        ]
+      },
+      {
+        "label": "fast",
+        "batch": 64,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 192,
+        "wall_s": 5.997667497955263,
+        "rate": 32.012444848844495,
+        "median_s": 1.9996127299964428,
+        "p95_s": 1.9997039892245083,
+        "peak_mib": 2118.19580078125,
+        "seconds": [
+          1.999714129138738,
+          1.9983065240085125,
+          1.9996127299964428
+        ]
+      }
+    ],
+    "verified": true,
+    "accelerator": {
+      "archive": "9c59dc671b437b5a7ee80d9144c7f747ab1a4542b01a0aa295e3bc94a54875db",
+      "chunked.py": "5c70be408bfb5cb087853e8845a4cbd05fd875145f09c1047aeda475b85a3e12",
+      "compare_fast.py": "ecf71b7fd015b032223e36583037ca650affd6c5781dc8c90e4970d5b6da7c9e",
+      "core32.py": "bba995b75937769c0130a1418bca8692ea8330431dfe08fe8cb96ba4572cbc59",
+      "fast_impl.py": "5a77f62753e70c74ed3aebe8ffdf58f6612b6d81e55ae210ede1fafe71cc6d91",
+      "fused4.py": "5a660e46e4e3d79b72488b4be9b2b0b81c13f3a48d0b5b400363679044c99472",
+      "physics4.py": "a850a958fd9a2371ff4a62e812b12e446ebef4bc28b55d660839f1d3976c871c",
+      "transformer4.py": "7c7cca4bcfed4e647ea0910897d548715a4c7d8ad84a9296abae35caa649306a",
+      "world4.py": "d7415844132d23ee581fb474cec53b9380305287d5e756f770d019f410c6d26f"
+    },
+    "work_units": 528
+  }
+}
