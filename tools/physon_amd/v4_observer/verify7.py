@@ -240,16 +240,16 @@ def physical(root,summary,check,parents,tags,splits,variant):
     for r in perf:
         v=[j for j in t if j["tag"]==r["tag"] and r["prior"]==j["prior"] and j["group"]=="main"]
         dt=[float(x["seconds"]) for x in v]
-        assert len(dt)==32
+        assert len(dt)==(64 if variant=="FT7D" else 32)
         m,high=median(dt),max(float(x["peak"]) for x in v)
         matched[r["prior"],r["tag"]]=m,high
         close(r["median"],m)
         close(r["peak"],high)
         close(r["p95"],np.quantile(dt,.95))
-        close(r["throughput"],2048/sum(dt))
-        ref="OPEN" if variant=="FT7" else r["tag"].split("_")[0]+"_K"
+        close(r["throughput"],64*len(dt)/sum(dt))
+        ref="OPEN" if variant in ("FT7","FT7D") else r["tag"].split("_")[0]+"_K"
         s,b=matched[r["prior"],ref]
-        close(r["time_ratio"] if variant=="FT7" else r["vs_k"],m/s)
+        close(r["time_ratio"] if variant in ("FT7","FT7D") else r["vs_k"],m/s)
         close(r["memory_ratio"],high/b)
         if "passed" in r:
             close(r["passed"],m<=2*s and high<=2*b)

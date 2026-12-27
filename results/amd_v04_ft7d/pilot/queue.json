@@ -1,0 +1,77 @@
+{
+  "phase": "pilot",
+  "registered": "2026-12-27T09:46:08.404174+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "dryD_101",
+      "arm": "dryD",
+      "seed": 101,
+      "est": 28,
+      "status": "done",
+      "worker": "pilot-w0",
+      "slot": 0,
+      "started": "2026-12-27T09:46:30.716703+00:00",
+      "seconds": 15.21107468008995,
+      "peak_MiB": 3739.4052734375,
+      "finished": "2026-12-27T09:46:45.928525+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "cases7d.py": "d3827b1971b8705fbd2c93fba8f7c067f98b14e0894b6c0de5bb0e5450d14d6d",
+    "contrast7d.py": "353ee46dedf647ac5ea3485036d091d7817f229f79f72285a7aa8837322bf4bd",
+    "downstream.py": "bf520987d6618f0f2a62056d9de6cb54b1cc220e48587d63dcf2832754e001a9",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "trial7d.py": "02ecbdfed57135ad4fa82bf4e9e111b3ea0238782ed8660775bbcd187192b983",
+    "FT7D-protocol.md": "63e6a1bafa7f0cfa181acbec9757faad505a2b55f637423e56af4488e9ec0dc7"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "pilot-w0": 0
+  },
+  "finished": "2026-12-27T09:46:51.791610+00:00",
+  "wall_s": 29.27778253587894,
+  "leases": [
+    {
+      "worker": "pilot-w0",
+      "kind": "lock",
+      "at": "2026-12-27T09:46:30.680961+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "pilot-w0",
+      "kind": "release",
+      "at": "2026-12-27T09:46:51.786496+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 21.1056,
+      "peak_MiB": 5313
+    }
+  ]
+}

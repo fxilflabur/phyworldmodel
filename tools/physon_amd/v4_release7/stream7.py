@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parent
 FIELDS={"x","first","rate","ramp","A"}
 EXTRA={"times","xy","seen","known","broken"}
 DATES=(36,40,44,48)
-MODES=("OPEN","K","N","I","M","R","R-I","Z","C","Q","LAST","L","T","G","H")
+MODES=("OPEN","K","N","I","M","R","IR","Z","C","Q","LAST","L","T","G","H","HR","GR","LAST-HR")
 
 
 def checksum(p):
@@ -75,32 +75,37 @@ def read_stream(path):
 def route(name,policy):
     if name not in MODES:
         raise ValueError("Invalid path")
-    if name in ("R","C","Q"):
+    if name=="LAST-HR":
+        return "LAST",replace(policy,stiffness=0.)
+    if name in ("R","C","Q","GR","HR"):
         if name=="C":
             policy=replace(policy,cut=2.,missed=0.)
         if name=="Q":
             policy=replace(policy,failure=0.)
         return "RISK",policy
-    if name in ("R-I","Z"):
-        return ("I" if name=="R-I" else "RESET"),replace(policy,stiffness=0.)
+    if name in ("IR","Z"):
+        return ("I" if name=="IR" else "RESET"),replace(policy,stiffness=0.)
     return ("M" if name in ("L","T","G","H") else name),policy
 
 
 class Predictor:
-    def __init__(self,root=ROOT,parent="FT2",seed=101,mode="R",device="cpu",fast=False):
+    def __init__(self,root=ROOT,parent="FT2",seed=101,mode=None,device="cpu",fast=False):
         if not __debug__:
             raise RuntimeError("Do not disable physical checks with -O")
         if parent not in ("FT2","FT6") or seed not in range(101,109):
             raise ValueError("Select an archived prior and seed 101..108")
-        if mode not in MODES or (mode in ("L","T","G","H") and parent!="FT2"):
+        self.root=Path(root).resolve()
+        self.index=verify(self.root)
+        if mode is None:
+            mode=self.index["default"] if parent=="FT2" else "R"
+        extra=mode in ("L","T","G","H","GR","HR","LAST-HR")
+        if mode not in MODES or (extra and parent!="FT2"):
             raise ValueError("Unknown or unavailable observer")
         if device not in ("cpu","cuda") or (fast and device!="cuda"):
             raise ValueError("Use cpu, cuda or cuda with fast=True")
         if device=="cuda" and not torch.cuda.is_available():
             raise RuntimeError("CUDA is unavailable")
         self.device=torch.device(device)
-        self.root=Path(root).resolve()
-        self.index=verify(self.root)
         lib=self.root/"engine"
         if str(lib) not in sys.path:
             sys.path.insert(0,str(lib))
@@ -130,9 +135,10 @@ class Predictor:
                 raise RuntimeError("Unexpected external kernel library")
             self.core=chunked.chunked(self.core,config["configuration"],config["batch64"])
         self.obs=load(observer7.Observer(),f"observer_{parent}_{seed}.pt")
-        if mode in ("L","T","G","H"):
+        if extra:
+            branch={"GR":"G","HR":"H","LAST-HR":"H"}.get(mode,mode)
             heads=load(history7.Heads(),f"Heads_{seed}.pt")
-            self.obs=history7.Enhanced(self.obs,heads.heads[mode],mode).eval()
+            self.obs=history7.Enhanced(self.obs,heads.heads[branch],branch).eval()
         self.path,self.config=route(mode,engine7.Policy(**self.index["policies"][parent]))
         self.parent,self.seed,self.mode=parent,seed,mode
         self.world=None
@@ -205,7 +211,7 @@ class Predictor:
             if f not in DATES or f<=prev:
                 raise ValueError("Invalid observation order")
             prev=f
-            if self.mode=="OPEN" or (self.mode=="LAST" and f!=48):
+            if self.mode=="OPEN" or (self.mode in ("LAST","LAST-HR") and f!=48):
                 continue
             self.advance(f)
             self.observe(**packet)
@@ -217,7 +223,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check",action="store_true")
     parser.add_argument("--input",type=Path,default=ROOT/"sample.npz")
-    parser.add_argument("--mode",choices=MODES,default="R")
+    parser.add_argument("--mode",choices=MODES)
     parser.add_argument("--parent",choices=["FT2","FT6"],default="FT2")
     parser.add_argument("--seed",type=int,choices=range(101,109),default=101)
     parser.add_argument("--device",choices=["cpu","cuda"],default="cpu")
@@ -234,7 +240,8 @@ def main():
         for p in samples:
             p.pop("known")
             p.pop("broken")
-    dest=args.output or Path(f"FT7_{args.parent}_{args.seed}_{args.mode}"+("_X" if args.positions_only else "_XB")+".npz")
+    chosen=args.mode or (verify()["default"] if args.parent=="FT2" else "R")
+    dest=args.output or Path(f"FT7_{args.parent}_{args.seed}_{chosen}"+("_X" if args.positions_only else "_XB")+".npz")
     if dest.exists():
         raise FileExistsError(dest)
     model=Predictor(ROOT,args.parent,args.seed,args.mode,args.device,args.fast)

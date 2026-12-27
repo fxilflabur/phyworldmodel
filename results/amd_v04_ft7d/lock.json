@@ -1,0 +1,88 @@
+{
+  "stage": "FT7D",
+  "parent": "068b2d6f343a2e3dc420833555bbeb0c646e46f654accbd8b60f929c4597c325",
+  "bridge": "f7afe9687334784ca49f6997a13116ab092dedec6dd1d4472e4d967b3e3d5f6d",
+  "combined": "1be7f69c633d21e1829d4f613ce329c316241c26747ce3cd7f56298e5d7c4b93",
+  "programs": {
+    "src/cases7d.py": "d3827b1971b8705fbd2c93fba8f7c067f98b14e0894b6c0de5bb0e5450d14d6d",
+    "src/contrast7d.py": "353ee46dedf647ac5ea3485036d091d7817f229f79f72285a7aa8837322bf4bd",
+    "src/trial7d.py": "02ecbdfed57135ad4fa82bf4e9e111b3ea0238782ed8660775bbcd187192b983",
+    "src/summary7d.py": "5942833331110c599ee026e9c4914134d26f04c664ddcc0d287b7a5f25e5dfd8",
+    "src/launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "src/downstream.py": "bf520987d6618f0f2a62056d9de6cb54b1cc220e48587d63dcf2832754e001a9",
+    "protocol/FT7D-protocol.md": "63e6a1bafa7f0cfa181acbec9757faad505a2b55f637423e56af4488e9ec0dc7"
+  },
+  "pilot": "7ff56a30fbd49c2896918f897c040881561a31c1e55e6418c6088cea56ce0f08",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "weights": {
+    "Heads_101.pt": "d4b8c4b7afca216195590b93fed4df06b94d99c32983c5c886ee0e05afa58e26",
+    "Heads_102.pt": "d9700ca50649b750b53874a3944afc0d3944f978421d9960b8a355c5ff2cdea5",
+    "Heads_103.pt": "b81b0edc7a744ab1fce238d6a4a57510eed119eda6ec34c718f1072294f250bc",
+    "Heads_104.pt": "6360ecc8b48c97b19040ca84d59a5a311e4590f693e870531a5a7aa6c13f4bf8",
+    "Heads_105.pt": "57bc8dba9c749f199a8aa3f59d9adcdbd7bd118ee57274113605e61cc17d7788",
+    "Heads_106.pt": "1ee199758778dc1b58272bc41de572cf9d7514fe4abd67668df3b6aa87a356fd",
+    "Heads_107.pt": "dcbfb8c8dc948621f9fa3331f3b0ab93c1ba9e8103527d23e315915628890b06",
+    "Heads_108.pt": "9d59d073a312e7c27bb621f5ad1b4d192de5e0475769c629f53ba674f8a52423"
+  },
+  "policy": {
+    "alpha": 1.0,
+    "beta": 1.5,
+    "stiffness": 0.65,
+    "failure": 0.2,
+    "missed": 0.7,
+    "cut": 0.75
+  },
+  "times": [
+    36,
+    40,
+    44,
+    48
+  ],
+  "starts": [
+    2800000,
+    2810000,
+    2820000
+  ],
+  "configs": [
+    2026127401,
+    2026127402,
+    2026127403
+  ],
+  "sensor": [
+    2026127411,
+    2026127412,
+    2026127413
+  ],
+  "low": 2026127404,
+  "paths": [
+    "OPEN",
+    "X_K",
+    "X_N",
+    "X_R",
+    "X_IR",
+    "X_H",
+    "X_GR",
+    "X_HR",
+    "X_LAST",
+    "XB_K",
+    "XB_N",
+    "XB_R",
+    "XB_IR",
+    "XB_H",
+    "XB_GR",
+    "XB_HR",
+    "XB_LAST"
+  ],
+  "bootstrap": 50000,
+  "rng": 2026127450,
+  "at": "2026-12-27T09:47:22.371421+00:00"
+}
