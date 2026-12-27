@@ -1,0 +1,83 @@
+{
+  "phase": "a-demo",
+  "registered": "2026-12-27T12:59:53.833843+00:00",
+  "eligible": [
+    4,
+    5
+  ],
+  "jobs": [
+    {
+      "name": "demo_101",
+      "arm": "demo",
+      "seed": 101,
+      "est": 24,
+      "status": "done",
+      "worker": "a-demo-w0",
+      "slot": 4,
+      "started": "2026-12-27T13:02:53.906182+00:00",
+      "seconds": 23.359146625036374,
+      "peak_MiB": 4669.8583984375,
+      "finished": "2026-12-27T13:03:17.266040+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "commands.py": "77dd178f78872cc5d4de8a0e8439039b4ec7faa5fd9cad840e58dce274cd3560",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "compat.py": "24591f771668f2d500233c7e51bbfb88f0c09f5ab211e2d62148d9249295fcbe",
+    "decision.py": "3543fa7e8ff0dee4ceac3c5bbb6fa0ee10fc75730f0e9a1a577c7ae00a94f49b",
+    "downstream.py": "ce03ae3239eeee90f5562e65a90dd836a27817bd012f15a8698d47aa27ec45a6",
+    "fast.py": "c0abdc05be92b997d0922852f9e2ede65c5a403a69b780aa6d1c4e24025e8b31",
+    "graph_step.py": "012267326d83b161dcebd892bfa5a46d7ac80cc543ae9669a3005eb952b68ca3",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "learn2.py": "f44ae090401aa796b3ab4b889278ecab1520dc172d952f694c3cdc520882122d",
+    "mechanics.py": "bf63646d8b0e26634fba4640f42163b08067afda57a3656a381b942817cf00b8",
+    "parent.py": "05fe315f98dadbe07829964f23968ed1555a923db688cbf38f87dcf6b511bbb0",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "probe.py": "b1d8824371851a5943b7f58c9420522302a6ba3722917eb6972ed0624ff63456",
+    "scoring.py": "59dfdfa21cb37525ee81bb0385ba3c25213163f3330abeed0dd22cafdb2ef648",
+    "trial.py": "ba43a2c1672f0eaa760f85fe9aa78a8e040dda8502c666c704d79172adffad1a",
+    "ABC-A2-protocol.md": "3b4153047e8e80b40af00c4daed7b1f3999eef621b3ca7a2817fc4a9fdcfc2e6",
+    "ABC-A2-protocol2.md": "a7a382ccd272a5e2f841030ca248e987854d395b7b9d90fc99b84be645a1bf7f"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "a-demo-w0": 0
+  },
+  "finished": "2026-12-27T13:03:18.084856+00:00",
+  "wall_s": 24.632681275019422,
+  "leases": [
+    {
+      "worker": "a-demo-w0",
+      "kind": "lock",
+      "at": "2026-12-27T13:02:53.877521+00:00",
+      "gpu": 4,
+      "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+      "before": {
+        "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "a-demo-w0",
+      "kind": "release",
+      "at": "2026-12-27T13:03:18.079871+00:00",
+      "gpu": 4,
+      "code": 0,
+      "seconds": 24.2024,
+      "peak_MiB": 6205
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "phase": "a-dev2",
+  "registered": "2026-12-27T12:39:59.620623+00:00",
+  "eligible": [
+    1,
+    5
+  ],
+  "jobs": [
+    {
+      "name": "dev_0",
+      "arm": "dev",
+      "seed": 0,
+      "est": 65,
+      "status": "done",
+      "worker": "a-dev2-w0",
+      "slot": 1,
+      "started": "2026-12-27T12:40:34.689412+00:00",
+      "seconds": 50.31186745199375,
+      "peak_MiB": 4610.58935546875,
+      "finished": "2026-12-27T12:41:25.002594+00:00"
+    },
+    {
+      "name": "dev_1",
+      "arm": "dev",
+      "seed": 1,
+      "est": 65,
+      "status": "done",
+      "worker": "a-dev2-w1",
+      "slot": 5,
+      "started": "2026-12-27T12:40:34.830862+00:00",
+      "seconds": 50.57198320701718,
+      "peak_MiB": 4646.7060546875,
+      "finished": "2026-12-27T12:41:25.404246+00:00"
+    }
+  ],
+  "workers": 2,
+  "sources": {
+    "analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "commands.py": "77dd178f78872cc5d4de8a0e8439039b4ec7faa5fd9cad840e58dce274cd3560",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "compat.py": "24591f771668f2d500233c7e51bbfb88f0c09f5ab211e2d62148d9249295fcbe",
+    "decision.py": "3543fa7e8ff0dee4ceac3c5bbb6fa0ee10fc75730f0e9a1a577c7ae00a94f49b",
+    "downstream.py": "ce03ae3239eeee90f5562e65a90dd836a27817bd012f15a8698d47aa27ec45a6",
+    "fast.py": "c0abdc05be92b997d0922852f9e2ede65c5a403a69b780aa6d1c4e24025e8b31",
+    "graph_step.py": "012267326d83b161dcebd892bfa5a46d7ac80cc543ae9669a3005eb952b68ca3",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "learn2.py": "f44ae090401aa796b3ab4b889278ecab1520dc172d952f694c3cdc520882122d",
+    "mechanics.py": "bf63646d8b0e26634fba4640f42163b08067afda57a3656a381b942817cf00b8",
+    "parent.py": "05fe315f98dadbe07829964f23968ed1555a923db688cbf38f87dcf6b511bbb0",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "probe.py": "b1d8824371851a5943b7f58c9420522302a6ba3722917eb6972ed0624ff63456",
+    "scoring.py": "59dfdfa21cb37525ee81bb0385ba3c25213163f3330abeed0dd22cafdb2ef648",
+    "trial.py": "ba43a2c1672f0eaa760f85fe9aa78a8e040dda8502c666c704d79172adffad1a",
+    "ABC-A2-protocol.md": "3b4153047e8e80b40af00c4daed7b1f3999eef621b3ca7a2817fc4a9fdcfc2e6",
+    "ABC-A2-protocol2.md": "a7a382ccd272a5e2f841030ca248e987854d395b7b9d90fc99b84be645a1bf7f"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "a-dev2-w0": 0,
+    "a-dev2-w1": 0
+  },
+  "finished": "2026-12-27T12:41:26.247780+00:00",
+  "wall_s": 52.299390631960705,
+  "leases": [
+    {
+      "worker": "a-dev2-w0",
+      "kind": "lock",
+      "at": "2026-12-27T12:40:34.660072+00:00",
+      "gpu": 1,
+      "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+      "before": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "a-dev2-w0",
+      "kind": "release",
+      "at": "2026-12-27T12:41:25.924650+00:00",
+      "gpu": 1,
+      "code": 0,
+      "seconds": 51.2646,
+      "peak_MiB": 5829
+    },
+    {
+      "worker": "a-dev2-w1",
+      "kind": "lock",
+      "at": "2026-12-27T12:40:34.801455+00:00",
+      "gpu": 5,
+      "uuid": "GPU-e8c498dc-2732-4e83-dcbf-d7a3712ff68d",
+      "before": {
+        "uuid": "GPU-e8c498dc-2732-4e83-dcbf-d7a3712ff68d",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-e8c498dc-2732-4e83-dcbf-d7a3712ff68d",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "a-dev2-w1",
+      "kind": "release",
+      "at": "2026-12-27T12:41:26.242811+00:00",
+      "gpu": 5,
+      "code": 0,
+      "seconds": 51.4414,
+      "peak_MiB": 5855
+    }
+  ]
+}
