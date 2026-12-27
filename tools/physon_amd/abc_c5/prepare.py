@@ -10,7 +10,7 @@ def cache(split,index):
     return S/"cache"/f"{split}_{index:04}.pt"
 
 
-def hidden(api,opened,active,pair):
+def hidden(api,opened,active):
     m,rig,cut,p,im=opened
     geo,sensor,public,amp,images=active
     field,x=frozen(api,m,rig,p,im)
@@ -46,7 +46,7 @@ def create(split,index,benchmark=False):
     t=now();api=runtime(seed)
     opened,active,private=specimen_group(api,split,index*BATCH)
     mid=now()
-    data,z=hidden(api,opened,active,private)
+    data,z=hidden(api,opened,active)
     target=grade(private,z)
     assert all(v.isfinite().all() for v in (*data.values(),*target.values()))
     stop=now()
@@ -67,7 +67,7 @@ def trial(seed):
     api=runtime(seed);results=[]
     for i,height in enumerate((.24,.46,.70,.92)):
         opened,active,private=specimen_group(api,"probe",i*BATCH,amp=height)
-        data,z=hidden(api,opened,active,private);y=grade(private,z)
+        data,z=hidden(api,opened,active);y=grade(private,z)
         pred=analytic(data,4)
         row=dict(height=height,broken=float(y["damage"].mean()),visible=float(data["context"][:,2].mean()),
                  agreement=float(((pred>.5)==(y["label"]>.5)).float().mean()),
