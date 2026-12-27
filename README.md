@@ -1,5 +1,23 @@
 # phyworldmodel
 
+## Physon v0.4 · 全 Transformer 物理推演
+
+**当前研究主干为 FT2。** 物元和键的时间序列、局部连通区域、物元邻域与无向键解码全部使用 Transformer。粗区域表示在生成局部 Q、K、V 前参与计算。预测断键在当前子步末写入连接图，下一子步立即停止传力。保留显式的几何、中心力、阻尼和数值积分。
+
+|观测截止|旧增强版 → FT2 的末帧位置误差|相对变化|末帧断键 F1|改善的训练种子|
+|---|---|---:|---|---:|
+|第 19 帧|0.020755 → 0.019408|−6.49%|0.3835 → 0.3997|16/16|
+|第 32 帧|0.012055 → 0.010966|−9.04%|0.7913 → 0.8072|16/16|
+
+同分布组含 512 个独立模拟构型，终点均为第 64 帧。两个起点通过联合质量要求。晚起点标准实现未通过时间要求，后续独立分块加速通过逐值一致及成本复核。准确预测仍依赖可观察的连续损伤，缺测适配未通过全部要求。当前没有三维与真实影像的验收结论。
+
+- [研究总览与数据流](docs/FT-status.md) · [离线切换 29 组对照](docs/FT-review.html) · [推演包与复验步骤](docs/FT-reproduction.md)
+- [FT1 架构](docs/FT1-design.md) · [FT1 训练](docs/FT1-results.md) · [FT2 自主窗口](docs/FT2-results.md) · [FT3 主验收与消融](docs/FT3-results.md)
+- [FT4 与 FT4M 加速](docs/FT4-results.md) · [FT5 损伤缺测](docs/FT5-results.md) · [FT6 全参数适配](docs/FT6-results.md) · [资源与回执](results/amd_v04_runtime/ledger.json)
+- [模型实现](tools/physon_amd/v4_ft/transformer4.py) · [推演循环](tools/physon_amd/v4_ft/world4.py) · [发布代码](tools/physon_amd/v4_runtime/) · [旧架构快照](docs/FT0-snapshot.md)
+
+在仓库根目录运行 `python -B -X utf8 tools/physon_amd/v4_runtime/verify_all.py` 可离线核对本轮协议、归档和统计。权重与原始数据独立保管。下方为 v0.3 及之前的历史实验，保留当时的研究决定。
+
 ## Physon-AMD · 断裂反馈与新种子复验 · 2026-12-26
 
 **P3.2 至 P3.3R 的六轮实验已完成。** 将预测断键从传力图中实际移除，能稳定改善断后中短程位置。16 个全新训练种子中，早期风险精算 256 条和已有可观测损伤时的混合材料判决，分别有 14 组和 13 组降低末帧位置误差。两条路径的额外收益均小于 1%，适用条件不同。末帧速度和双轴加载还需继续研究。

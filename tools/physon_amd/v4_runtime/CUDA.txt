@@ -1,0 +1,15 @@
+Physon v0.4 · FT2 加速版
+通用运行方式、输入字段、网格与适用范围见 README.txt。加速入口是可选项。
+
+python -B predict_cuda.py --check
+python -B predict_cuda.py --demo 19 --seed 101 --output cuda19.npz
+python -B predict_cuda.py --demo 32 --seed 101 --output cuda32.npz
+python -B predict_cuda.py --input observed.npz --output forecast.npz
+
+--check 核对文件并列出依赖。开始推理时才检查实际设备和环境。
+已验证环境为 Linux、NVIDIA GeForce RTX 5090、PyTorch 2.14.1+cu130、CUDA 13.0、Triton 3.8.0。
+只支持 FT2、FP32、实际断键回写，批量为 1 或 64 个独立构型。B1 使用 FT4 的融合实现。
+B64 使用 FT4M 的融合实现，键的历史与解码在网络内部每次处理 16 例，时间步保持串行。
+初次编译内核有额外开销，计时表反映预热后的推演。共享设备必须从有授权的租用环境运行。
+如需其他批量、只记事件、FT1、CPU 或不同的 GPU 环境，请使用 predict_ft.py。
+两条入口共用同一份权重、网格和门槛。适用材料与场景范围没有因加速扩大。

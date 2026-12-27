@@ -1,0 +1,80 @@
+{
+  "phase": "release-check",
+  "registered": "2026-12-26T07:43:34.380894+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "verifyPackage_101",
+      "arm": "verifyPackage",
+      "seed": 101,
+      "est": 25,
+      "status": "done",
+      "worker": "release-check-w0",
+      "slot": 0,
+      "started": "2026-12-26T07:44:58.280387+00:00",
+      "seconds": 21.411256781080738,
+      "peak_MiB": 0.0,
+      "finished": "2026-12-26T07:45:19.692268+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "audit_cloud.py": "d51539c1d8f953829ce79a846e8edb46ee43aa2443fe1619ec2f799f95a9cdd9",
+    "build4.py": "db836713e00126cea9f5e660fc6995f7e37714edb326f8c7c983bfb46b7b9a3d",
+    "build_cuda.py": "368fa3dda8e05981c4206303862d2d14178b72cada79eae1aa26bfe6287b8593",
+    "cuda_qa.py": "fcf2618e8c563f34956deb4507c68f3a8ffd6ca23f0fb747e38ed838d24624ff",
+    "demo_outputs.py": "fc4cdc34329af994ec3f0cbb2dbf950bcbcd0a0580d76e250c98b0fd137f7a47",
+    "downstream.py": "bf3f50a0a8b4de5c3afa66c52ca0e2d6e3dd387a942f1a5a31131e472f4a723a",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "predict_cuda.py": "7588f601858742b4dd00563be45f6deb98dd07fc623d23b21920c2ec2ac84cd0",
+    "predict_ft.py": "144e248a154e7a6c970f2b95153c9e996ab37658ed92430e98a01d55a42f2584"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "release-check-w0": 0
+  },
+  "finished": "2026-12-26T07:45:26.528091+00:00",
+  "wall_s": 35.796185148181394,
+  "leases": [
+    {
+      "worker": "release-check-w0",
+      "kind": "lock",
+      "at": "2026-12-26T07:44:58.247876+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "release-check-w0",
+      "kind": "release",
+      "at": "2026-12-26T07:45:26.523303+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 28.2754,
+      "peak_MiB": 5238
+    }
+  ]
+}

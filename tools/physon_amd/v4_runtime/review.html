@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全 Transformer 物理推演 · Physon 0.4</title>
+<style>
+:root{--paper:#f4f4ef;--panel:#fff;--ink:#172f37;--sub:#50676c;--line:#dce4e1;--deep:#103b43;--brand:#00776a;--tint:#e1f4ed;--dim:#728794;--loss:#aa452e;--rose:#faeae7;--track:#ecf0ef;--blue:#386286;--hint:#f0f5f3;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.62 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(1100px,94vw);margin:24px auto 32px}
+header{background:var(--deep);color:#fff;border-radius:16px 16px 0 0;position:relative;padding:27px 34px 25px;overflow:hidden}
+header b{font-weight:600;letter-spacing:.15em;color:#9fdfd4;font-size:12px}
+header p{color:#cee0e3;margin-top:5px;font-size:14px}
+header svg{position:absolute;width:203px;right:23px;top:-12px;opacity:.86}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,35px);letter-spacing:.02em;line-height:1.3;margin-top:7px;font-weight:650}
+h2{font-size:21px;line-height:1.4;margin-bottom:6px}h3{font-size:16px;font-weight:650}
+a{color:var(--brand);text-decoration:underline;text-underline-offset:4px}a:hover{color:var(--blue)}
+button,select{color:var(--ink);font:inherit;cursor:pointer;max-width:100%}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e9a345;outline-offset:2px}
+button{background:none;border:none}button:hover,select:hover{background:var(--hint)}
+nav{display:flex;align-items:stretch;background:var(--panel);border-bottom:1px solid var(--line);padding:0 32px;gap:25px}
+nav button{padding:14px 2px 12px;border-bottom:3px solid transparent;font-weight:600;color:var(--sub)}
+nav button[aria-pressed=true]{border-color:var(--brand);color:var(--brand)}
+nav button span,.serial{font:600 11px/1.5 "Consolas",monospace;letter-spacing:.04em}
+nav button span{margin-right:7px;opacity:.88}
+section{background:var(--panel);padding:25px 34px 28px;border-radius:0 0 16px 16px}
+[hidden]{display:none!important}
+.control{display:flex;gap:13px;align-items:end;padding-bottom:21px;border-bottom:1px solid var(--line);margin-bottom:21px}
+.control label,.control .field{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1.25}
+.control .field{flex:0 0 174px}
+.control label>span,.control .field>span{font-weight:600;font-size:13px;color:var(--sub)}
+select{border:1px solid #c4d0ce;border-radius:8px;padding:7px 9px;height:42px;background:var(--panel);width:100%}
+.switch{display:flex;background:var(--track);border-radius:8px;padding:3px;gap:2px}
+.switch button{flex:1 1 auto;border-radius:6px;padding:4px 7px;min-height:36px;font-size:14px}
+.switch button[aria-pressed=true]{background:var(--deep);color:#fff;font-weight:600}
+.lineup{display:grid;grid-template-columns:1fr 1.38fr;gap:36px;align-items:center}
+.sub{color:var(--sub);font-size:13px}
+.kpi{font:600 clamp(40px,5.2vw,62px)/1.2 "Segoe UI",sans-serif;letter-spacing:-.04em;margin:7px 0}
+.good{color:var(--brand)}.bad{color:var(--loss)}.neutral{color:var(--sub)}
+.lede{margin-bottom:4px;font-weight:600;font-size:15px}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:20px;padding:3px 10px;background:var(--tint);color:var(--brand)}
+.pill.warn{background:var(--rose);color:var(--loss)}
+.pill.alt{background:var(--track);color:var(--sub)}
+.compare{display:grid;gap:14px;margin-bottom:18px}
+.barname{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.barname strong{font-size:18px}
+.track{height:12px;background:var(--track);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--brand);border-radius:4px}
+.ref .track i{background:var(--dim)}
+.note{background:var(--hint);padding:13px 16px;margin:18px 0 0;border-radius:8px;font-size:14px;color:var(--ink)}
+.under{margin:22px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:7px;flex-wrap:wrap}
+table{border-spacing:0;width:100%;font-size:14px;line-height:1.5;text-align:right}
+th,td{padding:8px;border-bottom:1px solid var(--line);font-weight:400;vertical-align:middle}
+th{color:var(--sub);font-size:13px}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+td.active{font-weight:650}
+.seedgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 10px}
+.seedgrid button{display:grid;grid-template-columns:31px auto;gap:3px 8px;position:relative;background:var(--track);border-radius:5px;padding:8px 9px;align-items:center;font-size:13px;text-align:left;min-height:43px}
+.seedgrid button b{text-align:right;font-weight:600}.seedgrid button i{grid-column:1/-1;display:block;height:4px;border-radius:1px;background:currentColor}
+.seedgrid button[aria-pressed=true]{outline:2px solid var(--deep);outline-offset:0}
+.seedgrid button:hover{filter:brightness(.96)}
+#seedDetail{margin:12px 0 3px;color:var(--sub);font-size:14px;min-height:23px}
+#quality .control label:last-child{flex:1.7}
+#measures td:first-child strong,#measures td:first-child small{display:block}
+#measures small{color:var(--sub);font-size:12px}
+#measures td:nth-child(4){min-width:104px}
+.fbar{display:flex;gap:9px;align-items:center;justify-content:end}
+.fbar .track{flex:1 1 48px;max-width:110px;height:7px}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.tiles>div{background:var(--hint);border-radius:8px;padding:16px}
+.tiles b{display:block;font-size:20px;font-weight:600;margin:2px 0}
+.tiles p{font-size:14px}
+.stages{margin:22px 0 6px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;list-style:none}
+.stages li{position:relative;min-width:0}
+.stages li:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:calc(50% - 13px);color:var(--sub)}
+.stages button{text-align:left;padding:12px 10px 13px;width:100%;height:100%;background:var(--hint);border-radius:8px}
+.stages button strong,.stages button span{display:block}.stages button span{font-size:12px;margin-top:3px}
+.stages button[aria-pressed=true]{color:#fff;background:var(--deep)}
+.stages button small{font:600 12px/2 "Consolas",monospace}
+.callout{background:var(--hint);border-radius:10px;padding:19px 20px;margin:13px 0}
+.callout p{margin:6px 0}.callout p:last-child{font-size:14px;color:var(--sub);margin:0}
+footer{display:flex;gap:12px 22px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;font-size:13px;padding:16px 7px;color:var(--sub)}
+footer div{display:flex;gap:8px 16px;flex-wrap:wrap}
+@media(prefers-color-scheme:dark){
+:root{--paper:#112328;--panel:#1b3036;--ink:#e4f0ee;--sub:#b1c2c8;--line:#3a5156;--deep:#13464b;--brand:#75ddc9;--tint:#1c4d46;--dim:#8caabb;--loss:#f4ad96;--rose:#562f29;--track:#30464b;--blue:#a9ceff;--hint:#233d40;color-scheme:dark}
+.seedgrid button[aria-pressed=true]{outline-color:var(--brand)}
+}
+@media(max-width:760px){
+main{margin-top:12px;width:96vw}header,section{padding:21px}header svg{display:none}nav{gap:14px;padding:0 20px}
+.control{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.control .field{width:100%}#quality .control label:last-child{grid-column:1/-1}
+.lineup{gap:16px;grid-template-columns:1fr 1.18fr} .stages{grid-template-columns:1fr;gap:10px}
+.stages button{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px}
+.stages button span{margin:0 0 0 auto}.stages li:not(:last-child)::after{display:none}
+}
+@media(max-width:600px){
+main{width:100%;margin:0}header,section{border-radius:0;padding:18px 15px}header p{font-size:13px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 9px;gap:3px}nav button{font-size:13px;padding:12px 0 10px}nav button span{display:none}
+.lineup{grid-template-columns:1fr;gap:12px}.kpi{font-size:43px;margin:2px 0}
+.seedgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:1fr}.compare{margin-bottom:0}
+.control{grid-template-columns:1fr;padding-bottom:16px;margin-bottom:17px}select{height:45px;font-size:15px}
+.switch button{min-height:39px}.switch{gap:4px}h2{font-size:19px}
+td,th{padding:8px 3px;font-size:12px}
+#measures small,.xsOff,.fbar .track{display:none!important}#measures td:nth-child(4){min-width:0}
+.under{margin-top:17px}.note{font-size:13px;padding:11px 12px}.barname{font-size:14px}
+.barname strong{font-size:16px}.track{height:9px}footer{padding:15px}
+}
+@media(max-width:355px){.stages button{gap:8px;padding:8px}.stages button span{font-size:11px}section{padding:15px 10px}nav{padding:0 5px}.tinyOff{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b>PHYSON &nbsp; / &nbsp; 0.4 &nbsp; · &nbsp; 研究档案</b>
+<h1>全 Transformer 物理推演</h1>
+<p>二维断裂实验 · 1,600 个物元 · 15,130 条候选键 · 推演至第 64 帧</p>
+<svg aria-hidden="true" viewBox="0 0 200 180"><defs><pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0H16V16M0 0V16H16M0 0L16 16" stroke="#68b2ac" stroke-width=".6" fill="none"/><circle cx="0" cy="0" r="2.2" fill="#9ae3cf"/></pattern></defs><g transform="rotate(-10 100 80)"><path d="M0 0H96L112 16L96 32V48L80 64V80L112 112L80 144L96 160V176H0Z" fill="url(#mesh)"/><g transform="translate(14 -3)"><path d="M96 0H192V176H96V160L80 144L112 112L80 80V64L96 48V32L112 16Z" fill="url(#mesh)" opacity=".62"/></g><path d="M80 64V80L112 112L80 144" fill="none" stroke="#f3ae70" stroke-width="2"/><circle cx="112" cy="112" r="4" fill="#ffd29f"/></g></svg>
+</header>
+<nav aria-label="查看角度">
+<button data-view="quality" aria-pressed="true"><span>01</span>推演质量</button>
+<button data-view="evidence" aria-pressed="false"><span>02</span>缺测对照</button>
+<button data-view="speed" aria-pressed="false"><span>03</span>时间显存</button>
+<button data-view="process" aria-pressed="false"><span>04</span>模型结构</button>
+</nav>
+<section id="quality">
+<div class="control">
+<div class="field"><span>观测截止</span><div class="switch" role="group" aria-label="推演起点"><button data-at="19" aria-pressed="true">第 19 帧</button><button data-at="32" aria-pressed="false">第 32 帧</button></div></div>
+<label><span>材料异质性</span><select id="panel"><option value="nominal">±25% · 同分布 512 例</option><option value="stress">±35% · 压力组 128 例</option></select></label>
+<label><span>FT2 实际断键与哪一组比较</span><select id="other"></select></label>
+</div>
+<div class="lineup">
+<div aria-live="polite">
+<span class="pill" id="verdict"></span>
+<div class="kpi" id="relative"></div>
+<p class="lede" id="change"></p>
+<p class="sub" id="interval"></p>
+</div>
+<div><div id="bars" class="compare"></div><p class="sub" id="samples"></p></div>
+</div>
+<div class="note" id="note"></div>
+<div class="under"><h3>运动与断裂</h3><span class="sub">误差越低越好，F1 越高越好</span></div>
+<table id="mainTable"><thead><tr><th>测量项</th><th>对照</th><th>FT2</th><th>变化</th></tr></thead><tbody id="trace"></tbody></table>
+<div class="under"><h3>逐训练种子的末帧位置变化</h3><span class="sub">点选编号查看原值 · 横条长度表示变化幅度</span></div>
+<div id="seeds" class="seedgrid"></div>
+<p id="seedDetail" aria-live="polite"></p>
+<p class="sub" id="foot"></p>
+</section>
+<section id="evidence" hidden>
+<div class="control"><label><span>独立实验 · 第 32 帧起算</span><select id="hiddenStage"><option value="motion">FT6 · 全参数与自主训练</option><option value="sensor">FT5 · 局部适配与标记</option></select></label></div>
+<div class="headrow"><h2>缺少连续损伤读数时</h2><span class="pill warn">未通过联合要求</span></div>
+<p id="sensorCap" class="sub"></p>
+<table id="measures"><thead><tr><th>输入 / 模型</th><th>位置 ↓</th><th>速度 ↓</th><th>断键 F1 ↑</th><th class="xsOff">召回率 ↑</th><th class="xsOff">平均误断 ↓</th></tr></thead><tbody id="hiddenRows"></tbody></table>
+<div id="checks" class="tiles"></div>
+<p class="note" id="finding"></p>
+</section>
+<section id="speed" hidden>
+<div class="control"><label><span>性能面板</span><select id="version"><option value="memory/64">FT4M · 64 例分块</option><option value="fast/64">FT4 · 64 例融合</option><option value="fast/1">FT4 · 单例融合</option></select></label><label><span>观测截止</span><select id="speedAt"><option>32</option><option>19</option></select></label></div>
+<div class="lineup"><div><span id="cost" class="pill"></span><div id="timeSave" class="kpi good"></div><h3>优化版相对标准版的耗时变化</h3><p class="sub" id="speedCompare"></p></div><div id="speedBars" class="compare"></div></div>
+<div class="under"><h3>完整推演计时</h3><span class="sub">同步计时 · 预热后统计 · FP32</span></div>
+<table><thead><tr><th>实现</th><th>中位秒</th><th>P95 秒</th><th>MiB</th><th class="tinyOff">例/秒</th></tr></thead><tbody id="perf"></tbody></table>
+<p class="note" id="speedNote"></p>
+<p class="sub" style="margin-top:14px">计时不含首次编译、装载、评分和存盘。峰值为 PyTorch 分配量。FT3 标准版正式判定固定保留，性能面板只检查工程等价性及成本。</p>
+</section>
+<section id="process" hidden>
+<div class="headrow"><h2>一次断裂怎样改变下一步传力</h2><span class="pill">43,060 个可训练参数</span></div>
+<p class="sub">点选流程中的任意一步查看它能读取的状态、更新频率和约束。</p>
+<ol class="stages" id="stages"></ol>
+<div class="callout" aria-live="polite" id="stageInfo"></div>
+<div class="tiles">
+<div><h3>只记事件</h3><p>保存预测断裂时刻，计算下一步受力和注意力时仍保留起点连接。事件可以增加，连接数量保持不变。</p></div>
+<div><h3>实际断键</h3><p>本子步末提交失效，下一子步屏蔽对应连接，重算连通分量。移除的键不会再传力，后续风险与运动一起改变。</p></div>
+</div>
+<p class="note">学习部分由 Transformer 承担。几何、成对中心力、阻尼和数值积分保留显式物理约束。旧 AP、D、Tiny 和 A3 只用于历史对照。这里观察到的是模拟网格的精确状态，尚未接入真实影像。</p>
+</section>
+<footer><span>2026-12-26 实验 · 2026-12-27 复核</span><div>
+<a href="FT-status.md">研究总览</a><a href="FT3-results.md">主验收</a><a href="FT4-results.md">加速复核</a><a href="FT5-results.md">局部适配</a><a href="FT6-results.md">全参数适配</a><a href="FT-reproduction.md">运行与复验</a>
+</div></footer>
+</main>
+<script id="source" type="application/json">__REVIEW_DATA__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), report=JSON.parse(el("source").textContent);
+let at="19",pick=101;
+const sign=(v,n=2)=>(v<0?"−":v>0?"+":"")+Math.abs(v).toFixed(n);
+const pct=v=>sign(100*v)+"%";
+const cls=(v,up=false)=>v===0?"neutral":(v>0)===up?"good":"bad";
+const optionNames={
+ risk:"旧 D + A3 风险精算 256",hybrid:"旧 D + 材料判决",ft_record:"同权重 FT2 · 只记事件",
+ A0:"旧 D + 全域 Tiny",base:"FT1 · 单步训练",one:"FT2 · 统一风险门槛 1",
+ now:"重训 NOW · 限制历史",self:"重训 SELF · 限制空间",
+ node_drop:"关闭物元历史",bond_drop:"关闭键历史",region_drop:"关闭区域混合",
+ neighbor_drop:"关闭邻域读取",damage_frozen:"冻结 19 帧后的损伤读数"
+};
+const short={full:"完整参照",raw:"直接填值",fill:"局部",all:"全参数",fill_ste:"局部 + STE",all_ste:"全网 + STE",
+ gap_raw:"间断 · 原版",gap_fill:"间断 · 填值",gap_mark:"间断 · 标记",none_raw:"无 · 原版",none_fill:"无 · 填值",none_mark:"无 · 标记"};
+const explain={full:"FT2 看到真实损伤",raw:"从未测得连续损伤",fill:"只调整键历史及输入",all:"全网单步适配",fill_ste:"局部适配后全网自主训练",all_ste:"全网适配后全网自主训练"};
+const strip=x=>x.slice(0,-2), title=x=>optionNames[strip(x)];
+function nav(){
+ for(const b of document.querySelectorAll("nav button")){
+  b.onclick=()=>{
+   for(const other of document.querySelectorAll("nav button")){
+    other.setAttribute("aria-pressed",String(b===other));el(other.dataset.view).hidden=b!==other;
+   }
+  };
+ }
+}
+function track(name,x,upper,unit="",d=6,ref=false){
+ return '<div class="'+(ref?"ref":"")+'"><div class="barname"><span>'+name+'</span><strong>'+x.toFixed(d)+unit+'</strong></div><div class="track"><i style="width:'+100*x/upper+'%"></i></div></div>';
+}
+function choices(){
+ const list=el("other"),selected=strip(list.value);
+ const start=el("panel").value+"/"+at+"/";
+ let items=Object.keys(report.cuts).filter(k=>k.startsWith(start)).map(k=>k.split("/")[2]);
+ list.replaceChildren(...items.map(k=>new Option(title(k),k)));
+ const next=items.find(k=>strip(k)===selected);
+ if(next)list.value=next;
+ for(const b of document.querySelectorAll("[data-at]"))b.setAttribute("aria-pressed",String(b.dataset.at===at));
+ quality();
+}
+function decision(q,type,group){
+ if(q.primary)return at==="19"?"标准 FT2 的位置与速度误差都降低，B64 时间为旧版的 1.90 倍。早期 F1 仍只有约 0.40，主要短板是漏断。":"标准 FT2 通过联合质量要求。原始推演时间为旧版的 2.22 倍，未过成本要求。独立的 FT4M 工程复核另列。";
+ if(type==="ft_record")return "两条路径权重与门槛相同。记录组只更新事件清单，回写组从下一子步切断对应传力和邻域消息。两组后续状态不同，最终事件数量也可能不同。";
+ if(type==="now"||type==="self")return "使用相同的 8 个训练种子。NOW 只让历史注意力读当前项，SELF 限制区域与邻域混合。两组都重新训练和标定。末帧位置差值区间跨零，无法单独确认该模块的净收益。";
+ if(type==="damage_frozen")return "仍可看到第 32 帧的运动和已断连接，但存活键的连续损伤读数停在 19 帧。此处没有重新训练，缺测后适配的证据见第二页。";
+ if(type.includes("_drop"))return "在同一批 8 份权重上关闭一路读取，其他输入和门槛不变。该干预会改变输入分布，应该同时查看事件与轨迹，也可选择重训对照。";
+ if(type==="base")return "FT1 在真实物理快照上训练。FT2 增加自主预测状态上的四子步训练。两者分别在校准集确定门槛，比较包括训练和标定的共同作用。";
+ if(type==="one")return "保持模型权重不变。对照把累计风险门槛固定为 1，FT2 使用独立校准集选定的设定。";
+ if(group==="stress")return "压力组只把逐键材料异质性从 ±25% 扩到 ±35%。使用独立新构型，不重新训练或标定。";
+ return "相同起点的旧 D 与全域 Tiny 都实际断键。当前选择与旧版的增强配置分开比较。";
+}
+function quality(){
+ const group=el("panel").value,other=el("other").value,type=strip(other),q=report.cuts[group+"/"+at+"/"+other];
+ const name=title(other),x=q.ft.values,y=q.other.values;
+ el("verdict").textContent=q.primary?"FT3 · 联合质量通过":(group==="stress"?"异质性压力测试":"辅助对照")+" · "+(q.lo<=0&&q.hi>=0?"区间跨零":"探索性结果");
+ el("verdict").className="pill"+(q.primary?"":" alt");
+ el("relative").textContent=pct(q.change);el("relative").className="kpi "+cls(q.change);
+ el("change").textContent="末帧位置误差相对变化";
+ el("interval").textContent="绝对差的 "+(q.primary?"97.5":"95")+"% 区间 ["+sign(q.lo,6)+", "+sign(q.hi,6)+"]";
+ const max=Math.max(x[0],y[0]);
+ el("bars").innerHTML=track(name,y[0],max,"",6,true)+track("FT2 · 实际断键",x[0],max);
+ el("samples").textContent=q.wins+" / "+q.s+" 个种子改善，"+q.cases+" / "+q.n+" 个构型的平均位置误差降低。";
+ el("note").textContent=decision(q,type,group);
+ el("trace").innerHTML=["末帧位置","末帧速度","断键 F1","全窗位置","跨区 F1"].map((label,i)=>{
+  const f1=i===2||i===4,diff=f1?x[i]-y[i]:x[i]/y[i]-1,n=f1?4:6;
+  return "<tr><td>"+label+"</td><td>"+y[i].toFixed(n)+"</td><td class='active'>"+x[i].toFixed(n)+"</td><td class='"+cls(diff,f1)+"'>"+(f1?sign(diff,4):pct(diff))+"</td></tr>";
+ }).join("");
+ el("foot").textContent="首次真实新断裂后 16 帧，位置误差变化 "+pct(q.after)+"，可评分 "+q.valid+" 例。位置单位为格距，F1 显示绝对增量。";
+ const ds=q.ft.pos.map((v,i)=>v/q.other.pos[i]-1),top=Math.max(...ds.map(Math.abs),1e-12);
+ const buttons=ds.map((v,i)=>{
+  const b=document.createElement("button");b.className=cls(v);
+  b.innerHTML="<span>"+(i+101)+"</span><b>"+pct(v)+"</b><i style='width:"+Math.abs(v)/top*100+"%'></i>";
+  b.setAttribute("aria-label","训练种子 "+(i+101)+"，末帧位置误差变化 "+pct(v));b.onclick=()=>show(i);return b;
+ });
+ function show(i){
+  pick=101+i;buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
+  el("seedDetail").textContent="种子 "+pick+"　对照 "+q.other.pos[i].toFixed(6)+" → FT2 "+q.ft.pos[i].toFixed(6)+"　("+pct(ds[i])+")";
+ }
+ el("seeds").replaceChildren(...buttons);show(pick<101+q.s?pick-101:0);
+}
+function observations(){
+ const name=el("hiddenStage").value, motion=name==="motion";
+ el("sensorCap").textContent="独立的 256 个同分布构型与 8 个训练种子，门槛统一为 1。"+(motion?"除完整参照外，各组看不到连续损伤，仍有精确位置与已断连接。":"间断指损伤读数停在第 19 帧，无指从未测量。各组可见运动和连接到第 32 帧。");
+ el("hiddenRows").innerHTML=Object.entries(report.hidden[name]).map(([k,r])=>{
+  return "<tr><td><strong>"+short[k]+"</strong><small>"+(explain[k]||k.toUpperCase())+"</small></td><td>"+r.pos.toFixed(6)+"</td><td>"+r.vel.toFixed(6)+"</td><td><div class='fbar'><div class='track'><i style='width:"+100*r.f1+"%'></i></div>"+r.f1.toFixed(4)+"</div></td><td class='xsOff'>"+r.recall.toFixed(4)+"</td><td class='xsOff'>"+r.fp.toFixed(1)+"</td></tr>";
+ }).join("");
+ el("checks").innerHTML=report.controls[name].map(r=>"<div><span class='pill "+(r.accepted?"":"warn")+"'>"+(r.accepted?"通过":motion?"速度超限":"区间跨零")+"</span>　"+short[r.arm]+" 对 "+short[r.ref]+"<b class='"+cls(r.relative)+"'>"+pct(r.relative)+"</b><p>末帧位置误差变化 · "+r.wins+"/8 个种子改善</p><p>"+(motion?"速度误差 "+pct(r.velocity)+"，":"")+"F1 "+sign(r.f1_delta,4)+"</p></div>").join("");
+ el("finding").textContent=motion?"两项主比较须同时通过。全参数适配后自主训练，相对直接填值的速度误差增加 3.21%，超过 2% 上限。两条自主训练路径的末帧位置差异很小，不能凭均值另挑胜者。":"相对直接填值的 FT2，局部适配提高了断键 F1，但末帧位置误差增加约 6%。附加缺测标记的两项位置差区间都跨零。";
+}
+function speed(){
+ const v=el("version").value,o=el("speedAt").value,group=report.perf[v+"/"+o],solo=v.endsWith("/1"),mem=v.startsWith("memory");
+ const r=group.fast,ok=Math.max(r.vs_old,r.memory_ratio)<=2;
+ el("cost").textContent=solo?"单例 · 补充测量":ok?"时间和显存均达标":"双起点成本未达标";
+ el("cost").className="pill"+(solo?" alt":ok?"":" warn");
+ el("timeSave").textContent=pct(r.median/group.standard.median-1);
+ el("speedCompare").textContent="相对旧版，时间 "+r.vs_old.toFixed(2)+" 倍，峰值显存 "+r.memory_ratio.toFixed(2)+" 倍。";
+ const upper=Math.max(...Object.values(group).map(q=>q.median));
+ const labels={old:"旧增强",standard:"标准 FT2",fast:mem?"分块 FT2":"融合 FT2"};
+ el("speedBars").innerHTML=Object.entries(group).map(([k,r])=>track(labels[k],r.median,upper," 秒",3,k!=="fast")).join("");
+ el("perf").innerHTML=Object.entries(group).map(([k,r])=>"<tr><td>"+labels[k]+"</td><td>"+r.median.toFixed(3)+"</td><td>"+r.p95.toFixed(3)+"</td><td>"+Math.round(r.peak)+"</td><td class='tinyOff'>"+r.throughput.toFixed(2)+"</td></tr>").join("");
+ el("speedNote").textContent=(mem?"第二批 128 个前缀，64/64 组完整轨迹逐值一致。键的历史和解码每次处理 16 个场景，保留 64 例独立推演和全部物理子步。":"第一批 128 个前缀，单例与整批合计 96/96 组逐值一致。融合实现的晚起点整批显存仍超出上限。")+" 实测环境为 RTX 5090、PyTorch 2.14.1+cu130、Triton 3.8.0。";
+}
+const steps=[
+ ["历史编码","每帧 / 起点","每个物元查询近 16 帧的位置、差分和载荷条件。每条键在起点额外查询 8 个已观测时点，之后不再加入实测损伤。","预测得到的新帧会更新物元的滚动窗口，并有标记区分观测和预测。"],
+ ["区域注意力","每子步","在 100 个 4×4 父区域内，按当前仍在传力的键重算连通分量。区域中的每个物元只读取和自己相连的局部片段。","同一个格块里如果出现分离的裂片，注意力掩码会阻止它们继续直接混合。"],
+ ["物元注意力","每子步","时间、当前状态和区域上下文先融合，再生成查询 Q、键 K、值 V。每个物元只从自己及最多 20 个仍相连的邻居聚合信息。","模型既用到了粗尺度上下文，也用到了局部 QKV。没有单独的风险选区旁路。"],
+ ["无向键解码","每子步","每条候选键读取自身与两个端点的表示。网络输出正刚度、阈值分布参数和损伤相关参数，用当前几何计算风险与新增损伤。","两个端点交换时输出保持一致。真实材料阈值不会作为输入。"],
+ ["传力与回写","每子步","只对当前仍存活的键施加等大反向中心力，加上给定外力及阻尼完成速度和位置积分。累计风险或损伤到达门槛时，在步末提交断键。","下一子步从新的运动状态与连接图开始。每帧包含 4 个 0.03 子步，不回灌未来位置、速度或断裂。"]
+];
+const bullets=steps.map(([name,rate],j)=>{
+ const li=document.createElement("li"),b=document.createElement("button");
+ b.innerHTML="<small>0"+(j+1)+"</small><strong>"+name+"</strong><span>"+rate+"</span>";b.onclick=()=>detail(j);li.append(b);return li;
+});
+function detail(i){
+ bullets.forEach((v,j)=>v.firstChild.setAttribute("aria-pressed",String(i===j)));
+ const r=steps[i];el("stageInfo").innerHTML="<h3>"+r[0]+"</h3><p>"+r[2]+"</p><p>"+r[3]+"</p>";
+}
+el("stages").replaceChildren(...bullets);
+for(const b of document.querySelectorAll("[data-at]"))b.onclick=()=>{at=b.dataset.at;choices()};
+el("other").onchange=quality;el("panel").onchange=choices;
+el("hiddenStage").onchange=observations;el("version").onchange=speed;el("speedAt").onchange=speed;
+nav();choices();observations();speed();detail(2);
+</script>
+</body></html>

@@ -1,0 +1,108 @@
+{
+  "job": "verifyPackage_101",
+  "worker": "release-check-w0",
+  "slot": 0,
+  "elapsed": 21.411256781080738,
+  "peak_MiB": 0.0,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "package": "9c59dc671b437b5a7ee80d9144c7f747ab1a4542b01a0aa295e3bc94a54875db",
+    "qa": "fcf2618e8c563f34956deb4507c68f3a8ffd6ca23f0fb747e38ed838d24624ff",
+    "checks": [
+      {
+        "batch": 1,
+        "origin": 19,
+        "equal": {
+          "x": true,
+          "v": true,
+          "frames": true,
+          "first": true,
+          "live_end": true,
+          "probability": true,
+          "residuals": true,
+          "violations": true,
+          "stage": true,
+          "seed": true,
+          "origin": true,
+          "record_only": true,
+          "limit": true,
+          "scale": true
+        },
+        "finite": true,
+        "events": 2957
+      },
+      {
+        "batch": 1,
+        "origin": 32,
+        "equal": {
+          "x": true,
+          "v": true,
+          "frames": true,
+          "first": true,
+          "live_end": true,
+          "probability": true,
+          "residuals": true,
+          "violations": true,
+          "stage": true,
+          "seed": true,
+          "origin": true,
+          "record_only": true,
+          "limit": true,
+          "scale": true
+        },
+        "finite": true,
+        "events": 2200
+      },
+      {
+        "batch": 64,
+        "origin": 19,
+        "equal": {
+          "x": true,
+          "v": true,
+          "frames": true,
+          "first": true,
+          "live_end": true,
+          "probability": true,
+          "residuals": true,
+          "violations": true,
+          "stage": true,
+          "seed": true,
+          "origin": true,
+          "record_only": true,
+          "limit": true,
+          "scale": true
+        },
+        "finite": true,
+        "events": 56298
+      },
+      {
+        "batch": 64,
+        "origin": 32,
+        "equal": {
+          "x": true,
+          "v": true,
+          "frames": true,
+          "first": true,
+          "live_end": true,
+          "probability": true,
+          "residuals": true,
+          "violations": true,
+          "stage": true,
+          "seed": true,
+          "origin": true,
+          "record_only": true,
+          "limit": true,
+          "scale": true
+        },
+        "finite": true,
+        "events": 104101
+      }
+    ],
+    "stage": "cuda-qa",
+    "work_units": 260,
+    "peak_mib": 3110.74560546875,
+    "clean": true
+  }
+}
