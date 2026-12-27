@@ -7,8 +7,9 @@ from routes_y20 import system,motion,volume,plate,variants,integrate
 from families20 import family,geometry,frames,probe_images
 from rig13 import ImageSet
 from parents20 import prior_view,packets
-from fork17 import stop
+from fork17 import stop,resume
 from safe20 import run,fork
+from matched20 import adjusted
 from actions19 import action,mount
 from design_y20 import METHODS
 
@@ -72,8 +73,16 @@ def guard(part,seed):
             for col in ("x","v","first","work","allowance","post_force","post_loss"):
                 assert torch.equal(y[col],full[col])
             assert not y["violations"].any() and not checkpoint.record
-            n+=2
-        checks.extend(("native","budget","irreversible"))
+            reference=resume(a,checkpoint,"LATCH",cfg["old"])
+            control={name:reference[name].clone() for name in ("post_force","post_loss")}
+            for val in control.values():
+                val[:,32:]*=.7
+            v1=adjusted(checkpoint,a[-1],cfg["paired"],reference)
+            v2=adjusted(checkpoint,a[-1],cfg["paired"],control)
+            assert torch.equal(v1["x"][:,:25],v2["x"][:,:25])
+            assert torch.equal(v1["post_force"][:,:32],v2["post_force"][:,:32])
+            n+=5
+        checks.extend(("native","budget","irreversible","current_clock_only"))
     assert set(z["values"])==set(METHODS[part])
     assert all(np.isfinite(v).all() for v in z["values"].values())
     return dict(source="dev",part=part,seed=seed,status="PASS",strategy=digest(R/"strategy.json"),

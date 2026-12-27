@@ -8,6 +8,9 @@ from import20 import strict
 def dispatch(part,task,index):
     strict()
     assert not (R/"lock.json").exists()
+    if task=="matched":
+        from couplegrid20 import evaluate
+        return evaluate(index)
     if task=="check":
         from check_y20 import guard
         return guard(part,index)

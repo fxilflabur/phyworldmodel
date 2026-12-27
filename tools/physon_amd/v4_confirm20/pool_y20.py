@@ -9,6 +9,8 @@ def jobs(phase):
         return [("data"+part,i,w) for part,w in (("A",23),("B",17)) for i in range(1,DEV[part]+TRAIN[part])]
     if phase=="fit":
         return [("fit"+part,i,w) for part,w in (("A",60),("B",24)) for i in range(101,109)]
+    if phase=="matched":
+        return [("matchedP",i,85) for i in range(16)]
     if phase=="margin":
         return [("gridP",i,115) for i in range(16)]
     if phase=="finalp":

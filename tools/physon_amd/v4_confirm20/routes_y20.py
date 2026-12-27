@@ -14,6 +14,7 @@ from interior19 import default
 from actions19 import mount,action
 from policy20 import branch
 from safe20 import fork
+from matched20 import adjusted
 from reductions20 import physical,fields,planar,motion_metrics
 from design_y20 import ACTIONS,METHODS
 
@@ -138,22 +139,28 @@ def plate(mdl,d,opt):
         seq=packets(m,d,mode=="XB")
         anchor,cost=timed(lambda:stop(mdl,view,seq),64)
         logs[mode+"_prefix"]=cost
-        for name in ("LATCH","prev","first","protected"):
+        reference=None
+        for name in ("LATCH","prev","first","protected","alternate"):
             key=mode+"_"+name
             def predict():
-                if name=="protected":
+                if name in ("protected","alternate"):
+                    paired=(name=="protected")==(opt["chosen"]=="paired")
+                    if paired:
+                        return adjusted(anchor,mdl[-1],opt["paired"],reference)
                     return fork(anchor,mdl[-1],opt["dynamic"])
                 if name=="first":
                     return branch(anchor,mdl[-1],opt["plane"])
                 return resume(mdl,anchor,name if name=="LATCH" else "kv",opt["old"])
             y,t=timed(predict,64)
             logs[key]=receipt(y,t)
-            if name=="protected":
+            if name=="LATCH":
+                reference={u:y[u] for u in ("post_loss","post_force")}
+            if name in ("protected","alternate"):
                 spent=y["allowance"]
                 logs[key].update(max_gap=float((spent[...,0]-spent[...,1]).max()),issued=spent.mean((0,1)).tolist(),
                     final=spent[:,-1].mean(0).tolist())
             values[key],cols,series[key]=planar(m,y,d)
             del y
         assert anchor.frame==48 and not anchor.record and not anchor.updates
-    return dict(values=values,series=series,columns=cols,logs=logs,paths=8,steps=640,saved=384,
+    return dict(values=values,series=series,columns=cols,logs=logs,paths=10,steps=768,saved=512,
                 layout=d["mode"].cpu().numpy())

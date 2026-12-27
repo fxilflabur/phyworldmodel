@@ -3,7 +3,7 @@ SEEDS=tuple(range(101,109))
 ACTIONS=("strike","side","twist","cycle","notch")
 METHODS={"A":tuple(mode+"_"+k for mode in ("still","kick") for k in ("off","online","terminal")),
          "B":("prior","original","material","links","joint"),
-         "P":tuple(mode+"_"+k for mode in ("X","XB") for k in ("LATCH","prev","first","protected"))}
+         "P":tuple(mode+"_"+k for mode in ("X","XB") for k in ("LATCH","prev","first","protected","alternate"))}
 GROUPS={"A":dict(late=256,quiet=128,harsh=128,missing=64),
         "B":dict(joint=256,main=128,wide=128,shift=128,blank=64),
         "P":dict(main=1024,low=64,stress=256)}
