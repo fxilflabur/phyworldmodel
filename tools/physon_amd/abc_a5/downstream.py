@@ -2,7 +2,7 @@ def execute(arm,seed,graph):
     if arm=="bench":
         from validate import benchmark
         return benchmark(seed)
-    if arm=="slate":
+    if arm in ("slate","precision"):
         from branches import benchmark
         return benchmark(seed)
     if arm.startswith("sim"):

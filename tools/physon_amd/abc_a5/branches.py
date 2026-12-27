@@ -49,6 +49,15 @@ def plan(m,p,keys):
     return base
 
 
+def precise(w):
+    # Keep FT19 and the preloaded 44-step state intact. At the fork a large velocity jump
+    # can dwarf the initial momentum scale. Accumulate positions and velocities in FP64.
+    assert w.step==44
+    for name in ("x","v","mass","neighbors","gap","impulse"):
+        setattr(w,name,getattr(w,name).double())
+    return w
+
+
 def share(w,p,keys=KEYS,group=2,inspect=None):
     """All calls start at t=44, first actions fork at 44 and legal continuations only at 80."""
     n=len(w.x)
@@ -58,7 +67,7 @@ def share(w,p,keys=KEYS,group=2,inspect=None):
         subset=keys[j:j+group];g=len(subset)
         p1=repeat(p,g)
         drive=plan(w.m,p,subset)
-        u=fork(w,g)
+        u=precise(fork(w,g))
         impulse(u,drive.flatten(0,1))
         u.advance(80)
         pre.append(response(u,p1).view(n,g,-1))
@@ -82,7 +91,7 @@ def share(w,p,keys=KEYS,group=2,inspect=None):
         broken.append(v.first.view(n,g*3,-1))
         if inspect is not None:inspect(v,pv,j,subset)
         del u,v,pv
-    return dict(y=torch.cat(outputs,1),pre=torch.cat(pre,1),signal=torch.cat(visible,1),
+    return dict(y=torch.cat(outputs,1).float(),pre=torch.cat(pre,1).float(),signal=torch.cat(visible,1).float(),
                 x=torch.cat(positions,1),v=torch.cat(velocities,1),first=torch.cat(broken,1),res=max(tests))
 
 
@@ -99,8 +108,8 @@ def temporal_check(w,p):
     start_blob=state_bytes(w)
     prior=restore(w,start_blob)
     k="twist"
-    ref=commit(fork(w),p,k,"brake")
-    replica=restore(w,start_blob)
+    ref=commit(precise(fork(w)),p,k,"brake")
+    replica=precise(restore(w,start_blob))
     inc=forcing(w.m,p,k)
     impulse(replica,inc);replica.advance(80)
     mid=state_bytes(replica)
