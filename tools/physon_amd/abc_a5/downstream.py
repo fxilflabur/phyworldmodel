@@ -14,4 +14,7 @@ def execute(arm,seed,graph):
     if arm=="cal":
         from choice import calibrate
         return calibrate(seed)
+    if arm in ("dry","confirm"):
+        from measures import run
+        return run(seed,arm=="dry")
     raise ValueError(arm)
