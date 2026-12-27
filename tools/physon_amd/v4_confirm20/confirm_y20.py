@@ -11,7 +11,7 @@ from generate_r20 import record,DEV,TRAIN
 from design_y20 import METHODS,GROUPS,SHARDS,SEEDS,RNG,ACTIONS
 from stats_y20 import PRIMARY as HYPOTHESES
 
-PHASES=dict(probe=1,prices=3,init=2,cache=226,pilot=2,fit=16,margin=16,finalp=24,tuneab=32,paired0=1,paired1=15)
+PHASES=dict(probe=1,prices=3,init=2,cache=226,pilot=2,fit=16,margin=16,finalp=24,tuneab=32,paired0=1,paired1=15,ceiling=32)
 
 
 def selection():
@@ -36,11 +36,11 @@ def selection():
     price=read(R/"costs.json")
     assert price["choices"]==digest(R/"choice.json") and optics["source"]==price["source"]=="cal"
     comparison=read(R/"feedback.json")
-    chosen=comparison["best"]
-    best=max((t for t in comparison["candidates"] if t["choice"][0]=="paired"),key=lambda t:t["score"])
-    policy=dict(old["policy"],paired=best["choice"][1],chosen=chosen[0],field=optics["field"],terminal=optics["terminal"],dynamic=price["params"])
+    assert comparison["best"][0]=="paired"
+    chosen=["paired",read(R/"ceiling-choice.json")["settings"]]
+    policy=dict(old["policy"],paired=chosen[1],chosen=chosen[0],field=optics["field"],terminal=optics["terminal"],dynamic=price["params"])
     persist("strategy",dict(policy=policy,weights=models,features=features,parent=PRIMARY,
-            choices={k:digest(R/(k+".json")) for k in ("optical","choice","costs","feedback")}))
+            choices={k:digest(R/(k+".json")) for k in ("optical","choice","costs","feedback","ceiling-choice")}))
     print("STRATEGY",policy["field"],policy["terminal"],policy["dynamic"],chosen,policy["paired"],flush=True)
 
 

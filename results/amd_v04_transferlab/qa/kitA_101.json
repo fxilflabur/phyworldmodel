@@ -1,0 +1,69 @@
+{
+  "job": "kitA_101",
+  "worker": "qa-w0",
+  "slot": 1,
+  "elapsed": 26.476831428008154,
+  "peak_MiB": 2239.86083984375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "part": "A",
+    "seed": 101,
+    "source": "dev",
+    "isolated": true,
+    "package": "93289983aad181287f8d3e9afdb659eb9c20910917c25f93406df12f5a83a038",
+    "script": "40537d9d3d4b94f1e1a26461c0540710650df835870cc0be9c556faf9c497bdc",
+    "runner": "5d135cdfa5ec2deae06c2a2f73694d16ec2f542db218468c3de4aa53a0faf102",
+    "work_units": 384,
+    "fields": {
+      "infer": {
+        "material": true,
+        "sd": true,
+        "prob": true,
+        "absent": true
+      },
+      "still": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "contact": true,
+        "work": true,
+        "energy": true,
+        "impulse": true,
+        "residual": true,
+        "violations": true,
+        "jumps": true,
+        "local": true,
+        "monitor": true,
+        "quality": true
+      },
+      "kick": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "contact": true,
+        "work": true,
+        "energy": true,
+        "impulse": true,
+        "residual": true,
+        "violations": true,
+        "jumps": true,
+        "local": true,
+        "monitor": true,
+        "quality": true
+      }
+    },
+    "examples": {
+      "motion_still_off.npz": "b7c0e57035dbe8e12995c072dcfa905a69962e603fa2c5dfcc18a98a2017a86a",
+      "motion_still_fixed.npz": "424f3ad4187e0623836a8abc98680ddec7a7cd5c4473d31e6d8d7b711cc413c8",
+      "motion_still_always.npz": "30a3d3838fdadbf9e68f6ca15795a00e1f0cd7eda3b2ddf604e96b8470f6aa0c",
+      "motion_still_online.npz": "0f642916d4794626eaaeacc967034b87a1b11848245f2908620606e8f25dd272",
+      "motion_kick_off.npz": "b7c0e57035dbe8e12995c072dcfa905a69962e603fa2c5dfcc18a98a2017a86a",
+      "motion_kick_fixed.npz": "bea79d78bf905067f576bfe56c5ca6b0fc2046360dfc4bc1e200421a2ca92b74",
+      "motion_kick_always.npz": "a537528b121b9464f0f12020017e812a960bc5e12a76db7c126af26bf3b6bceb",
+      "motion_kick_online.npz": "fa2f53c6b9ea0b249c21953c026b390454e5ca4614817d4772ea2cf9d5188344"
+    },
+    "n": 64
+  }
+}

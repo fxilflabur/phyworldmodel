@@ -8,7 +8,7 @@ def execute(arm,seed,graph):
     if task in ("pilot","fit"):
         from train_y20 import pilot,fit
         return pilot(stage) if task=="pilot" else fit(stage,seed)
-    if task in ("probe","grid","check","tune","compare","matched"):
+    if task in ("probe","grid","check","tune","compare","matched","extra"):
         from tune_y20 import dispatch
         return dispatch(stage,task,seed)
     if task=="new":
