@@ -1,0 +1,42 @@
+{
+  "job": "dry_101",
+  "worker": "a-dry2-w0",
+  "slot": 4,
+  "elapsed": 2.404348640004173,
+  "peak_MiB": 62.2978515625,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "table": "dry_101.csv.gz",
+    "sha": "7710851b69c8b0427952d4615f0e37e2ab16ed49b387ddde4c46a41bfce6bbea",
+    "rows": 640,
+    "fork": {
+      "table": "world_dry_101.csv.gz",
+      "sha": "5acf33848a2e2943e058605f54aeed95b85b4b0b7b16cdec110af3bb688f3a0d",
+      "rows": 1536
+    },
+    "demo": {},
+    "statistics": {
+      "sweep": {
+        "wall_s": 0.4256702389102429,
+        "cost": {
+          "direct": 0.27923163771629333,
+          "open": 0.2744460105895996,
+          "roll": 0.27168312668800354,
+          "muted": 0.2764427661895752,
+          "wrong": 0.2772657871246338,
+          "fixed": 0.29354482889175415,
+          "prior": 0.280874639749527,
+          "swap": 0.2810274362564087,
+          "reset": 0.3561323285102844,
+          "random": 0.91086745262146
+        },
+        "rows": 640
+      }
+    },
+    "wall_s": 0.49969727802090347,
+    "work_units": 1280,
+    "checked": true
+  }
+}

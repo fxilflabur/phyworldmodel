@@ -32,7 +32,9 @@ def script():
         if phase=="j-cal":result.append("# Install A5 planning weights and the verified a-receipt.json.")
         if phase in ("a-dry2","c-sample"):result.append("# Complete the read-only handoff step before sealing the test set.")
         jobs=",".join(f"{j['arm']}:{j['seed']}:{j['est']}" for j in q["jobs"])
-        runner="src/scale.py" if phase in ("a-holdout","j-holdout") else "src/launch.py"
+        # The dynamic launcher records 'added' even when no extra slot opens.
+        runner="src/scale.py" if "added" in q else "src/launch.py"
+        if runner.endswith("scale.py"):assert "scale.py" in q["sources"]
         tokens=["python","-Bu",runner,"--phase",phase,"--jobs",jobs,"--slots",str(q["workers"])]
         assert not q["graph"]
         result.append("# "+version+"    "+phase+"    "+str(len(q["jobs"]))+" jobs")

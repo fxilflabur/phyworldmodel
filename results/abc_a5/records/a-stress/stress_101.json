@@ -1,0 +1,48 @@
+{
+  "job": "stress_101",
+  "worker": "a-stress-w0",
+  "slot": 0,
+  "elapsed": 26.74900875799358,
+  "peak_MiB": 4241.7138671875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "tests": [
+      {
+        "level": 0.035,
+        "shape": [
+          8,
+          6,
+          5
+        ],
+        "max_error": 3.65480978814503e-08,
+        "resume": {
+          "root_bytes": 32566743,
+          "middle_bytes": 53198509,
+          "exact": true
+        },
+        "same_material": true
+      },
+      {
+        "level": 0.92,
+        "shape": [
+          8,
+          6,
+          5
+        ],
+        "max_error": 1.41534073350158e-07,
+        "resume": {
+          "root_bytes": 32566743,
+          "middle_bytes": 53198509,
+          "exact": true
+        },
+        "same_material": true
+      }
+    ],
+    "verified": true,
+    "physics": 1.41534073350158e-07,
+    "wall_s": 20.654070609016344,
+    "work_units": 4608
+  }
+}

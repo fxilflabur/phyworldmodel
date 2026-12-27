@@ -1,5 +1,13 @@
 # phyworldmodel
 
+## Physon A5 · 共享三维物理状态与连续行动
+
+A5 和 [A5 × C5 联合研究](docs/ABC-AC5-results.md) 分别在各自面板上通过 4/4 项物理位置复用检查。行动收益均为 2/4，同分布改善，联合留出未通过。联合研究从 C5 的已加载状态交接并继续前推，另附 [时序与网格复核](docs/ABC-AC5-checks.md) 和可拖动的双视图轨迹。
+
+[验收报告](docs/ABC-A5-results.md) · [交互结果](docs/ABC-A5-review.html) · [实验协议](docs/ABC-A5-protocol.md) · [复验与恢复](docs/ABC-A5-reproduction.md) · [独立裁决](results/abc_a5/decision.json)
+
+下方保留本分支起点的共享研究记录。
+
 ## Physon A4 · 连续参数候选、主动探测与停止决策
 
 **A4 × C4 联合闭环通过，A4 大板扩展有效但完整主验收未过。** 联合策略同分布与联合留出的成本相对不测分别降低 15.38% 和 10.27%，相对校准锁定的强对照分别降低 0.51% 和 0.92%。大板总损失相对上一轮下降 31.30%，收益主要来自新增可行序列。见 [联合验收](docs/ABC-AC4-results.md) · [联合协议](docs/ABC-AC4-protocol.md) · [配对精度复核](docs/ABC-AC4-precision.md)。

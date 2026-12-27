@@ -18,60 +18,73 @@ def raw(path):
 
 
 def summary(archive=None):
-    lock=load(R/"lock.json")
-    assert lock["settings"]["parent"]==digest(MAIN/"lock.json")
-    assert all(digest(R/f"{k}-receipt.json")==digest(MAIN/f"{k}-receipt.json") for k in "ac")
-    for src,h in lock["program"].items():
-        f=Path(src).name
-        if f=="downstream.py":p=DIR/f
-        elif src.startswith("protocol/"):p=ROOT/"docs"/f
-        elif f in ("launch.py","common.py"):p=DIR.parent/"v3_p2"/f
-        else:p=SRC/f
-        assert digest(p)==h,p
-    if archive is not None:
+    # Two immutable source versions. Preserve the failed assertion on the original mesh.
+    check=load(HERE/"supp05/records/lock.json")["settings"]
+    assert check["parent"]==digest(MAIN/"lock.json")
+    if archive:
         assert digest(archive)==(HERE/"archive.sha256").read_text(encoding="ascii").strip()
         contents={}
         with tarfile.open(archive) as tar:
             for item in tar:
-                if item.isfile():
-                    contents[item.name]=hashlib.sha256(tar.extractfile(item).read()).hexdigest()
-        for sub in ("records","state"):
-            for p in (HERE/sub).rglob("*"):
-                if p.is_file():
-                    k=p.relative_to(HERE).as_posix()
-                    if k.endswith(".json.gz"):
-                        assert contents[k[:-3]]==hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest()
-                    else:assert contents[k]==digest(p)
+                if item.isfile():contents[item.name]=hashlib.sha256(tar.extractfile(item).read()).hexdigest()
     by={"mesh":[],"novel":[]}
-    tests={};leases=[]
-    for f in sorted(R.glob("*/queue.json")):
-        q=load(f)
-        assert q["registered"]>lock["at"] and q["finished"]>q["registered"] and q["astra_calls"]==0
-        for k,h in q["sources"].items():
-            assert lock["program"][("protocol/" if k.endswith(".md") else "src/")+k]==h
-        for worker,val in q["codes"].items():
-            root=HERE/"state"/worker
-            held,release=load(root/"lock.json"),load(root/"release.json")
-            assert held["gpu"]==release["gpu"] and val==release["code"]==0
-            for before in ("before","after"):
-                row=held[before]
-                assert row["load"]<=10 and row["memory"]<512 and not row["reserved"] and not row["process"]
-            leases.append(release["seconds"])
-        for job in q["jobs"]:
-            assert job["status"]=="done"
-            outcome=json.loads(raw(f.parent/(job["name"]+".json")))["result"]
-            name=outcome["test"]
-            assert name in by and outcome["physics"]<2.e-5
-            table=R/"tables"/outcome["table"]
-            assert digest(table)==outcome["sha"]
-            with gzip.open(table,"rt",encoding="utf8") as stream:
-                rows=list(csv.DictReader(stream))
-            assert len(rows)==outcome["rows"]==128
-            if name=="novel":
-                tests[job["name"]]=dict(physics=outcome["physics"],gap=max(c["delta"] for c in outcome["checks"]),
-                      serial=sum(c["serial"] for c in outcome["checks"]))
-                assert tests[job["name"]]["gap"]<1.e-5
-            by[name].extend(rows)
+    tests={};leases=[];stopped=[]
+    for name in ("supp05","supp06"):
+        sub=HERE/name;stats=sub/"records"; lock=load(stats/"lock.json")
+        assert lock["settings"]==check
+        assert all(digest(stats/f"{k}-receipt.json")==digest(MAIN/f"{k}-receipt.json") for k in "ac")
+        for src,h in lock["program"].items():
+            f=Path(src).name
+            if f=="downstream.py":
+                p=DIR/("first.py" if name=="supp05" else "downstream.py")
+            elif src.startswith("protocol/"):p=ROOT/"docs"/f
+            elif f in ("launch.py","common.py"):p=DIR.parent/"v3_p2"/f
+            else:p=SRC/f
+            assert digest(p)==h,p
+        if archive:
+            for folder in ("records","state"):
+                for p in (sub/folder).rglob("*"):
+                    if p.is_file():
+                        k=p.relative_to(HERE).as_posix()
+                        if k.endswith(".json.gz"):
+                            assert contents[k[:-3]]==hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest()
+                        else:assert contents[k]==digest(p)
+            with tarfile.open(archive) as tar:
+                stream=tar.extractfile("source/"+name+".tgz")
+                with tarfile.open(fileobj=io.BytesIO(stream.read()),mode="r:gz") as snap:
+                    assert all(hashlib.sha256(snap.extractfile(k).read()).hexdigest()==h for k,h in lock["program"].items())
+        for f in sorted(stats.glob("*/queue.json")):
+            q=load(f)
+            assert q["registered"]>lock["at"] and q["finished"]>q["registered"] and q["astra_calls"]==0
+            for k,h in q["sources"].items():
+                assert lock["program"][("protocol/" if k.endswith(".md") else "src/")+k]==h
+            for worker,val in q["codes"].items():
+                root=sub/"state"/worker
+                held,release=load(root/"lock.json"),load(root/"release.json")
+                assert held["gpu"]==release["gpu"] and val==release["code"]
+                assert bool(val)==(q["phase"]=="j-probeqa")
+                for before in ("before","after"):
+                    row=held[before]
+                    assert row["load"]<=10 and row["memory"]<512 and not row["reserved"] and not row["process"]
+                leases.append(release["seconds"])
+            for job in q["jobs"]:
+                if job["status"]!="done":
+                    assert name=="supp05" and job["name"]=="mesh_101" and job["error"]=="AssertionError"
+                    stopped.append(job["name"]);continue
+                outcome=json.loads(raw(f.parent/(job["name"]+".json")))["result"]
+                arm=outcome["test"]
+                assert arm in by and outcome["physics"]<2.e-5 and (arm=="mesh")==bool(name=="supp06")
+                table=stats/"tables"/outcome["table"]
+                assert digest(table)==outcome["sha"]
+                with gzip.open(table,"rt",encoding="utf8") as stream:
+                    rows=list(csv.DictReader(stream))
+                assert len(rows)==outcome["rows"]==128
+                if arm=="novel":
+                    tests[job["name"]]=dict(physics=outcome["physics"],gap=max(c["delta"] for c in outcome["checks"]),
+                          serial=sum(c["serial"] for c in outcome["checks"]))
+                    assert tests[job["name"]]["gap"]<1.e-5
+                by[arm].extend(rows)
+    assert stopped==["mesh_101"]
     result={}
     for name,rows in by.items():
         assert len(rows)==1024 and len({(v["case"],v["seed"],v["variant"]) for v in rows})==1024
