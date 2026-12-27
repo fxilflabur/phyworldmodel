@@ -17,4 +17,7 @@ def execute(arm,seed,graph):
     if arm in ("dry","confirm"):
         from measures import run
         return run(seed,arm=="dry")
+    if arm=="stress":
+        from inspect5 import exercise
+        return exercise(seed)
     raise ValueError(arm)
