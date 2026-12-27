@@ -11,4 +11,7 @@ def execute(arm,seed,graph):
     if arm=="parity":
         from compat import test
         return test(seed)
+    if arm in ("dev","demo","confirm","audit"):
+        from scoring import execute as score,audit
+        return audit(seed) if arm=="audit" else score(seed,dev=arm=="dev",demo=arm=="demo")
     raise ValueError(arm)
