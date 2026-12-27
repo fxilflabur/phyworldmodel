@@ -33,4 +33,7 @@ def baseline(seed):
 
 def execute(arm,seed,graph):
     if arm=="profile":return baseline(seed)
+    if arm in ("fit","speed"):
+        from learn import fit,speed
+        return (speed if arm=="speed" else fit)(seed)
     raise ValueError(arm)
