@@ -41,6 +41,27 @@ def pilot(seed):
     return dict(trials=timings,summary=dist,work_units=sum(t["batch"]*6*37*16 for t in timings))
 
 
+@torch.no_grad()
+def larger(seed):
+    results=[]
+    for width in (8,12):
+        rig=R.Rig(width)
+        split="bench" if width==8 else "widebench"
+        reference={}
+        for batch in (16,32,64):
+            def f(i):
+                return R.bank(rig,*R.specimens(rig,split,256+i*batch,batch))
+            timing=profile(f,batch,batch,1,4)
+            z=f(0)
+            check(z)
+            if not reference:reference={k:v[:16].clone() for k,v in z.items()}
+            delta=max(float((v[:16]-reference[k]).abs().max()) for k,v in z.items())
+            assert delta==0.,delta
+            results.append(dict(width=width,programs=batch*37*16,delta=delta,**timing))
+            print(results[-1],flush=True)
+    return dict(trials=results,work_units=sum(t["batch"]*6*37*16 for t in results))
+
+
 def path(split,start):
     return S/"cache"/f"{split}_{start:04}.pt"
 

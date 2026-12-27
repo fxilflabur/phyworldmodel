@@ -2,7 +2,10 @@ def execute(arm,seed,graph):
     if arm=="probe":
         from bank import pilot
         return pilot(seed)
+    if arm=="larger":
+        from bank import larger
+        return larger(seed)
     if arm.startswith("gen"):
         from bank import generate
-        return generate(arm[3:],seed,8)
+        return generate(arm[3:],seed,32)
     raise ValueError(arm)
