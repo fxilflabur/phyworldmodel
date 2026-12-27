@@ -1,0 +1,127 @@
+{
+  "job": "profile_101",
+  "worker": "c-probe-w0",
+  "slot": 0,
+  "elapsed": 14.841645256150514,
+  "peak_MiB": 192.55078125,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "reference": {
+      "coarse": {
+        "mean": 0.005584716796875,
+        "count": 384,
+        "flips": 0,
+        "local_change": 6,
+        "local_comparable": 36
+      },
+      "fine": {
+        "mean": 0.0028940837364643812,
+        "count": 384,
+        "flips": 0,
+        "local_change": 9,
+        "local_comparable": 42
+      },
+      "max_res": 1.9851286481298303e-07
+    },
+    "trials": [
+      {
+        "batch": 96,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 288,
+        "wall_s": 1.4597924000117928,
+        "rate": 197.28832674952508,
+        "median_s": 0.48622155003249645,
+        "p95_s": 0.4883106759050861,
+        "peak_mib": 81.06396484375,
+        "seconds": [
+          0.48499437188729644,
+          0.4885428010020405,
+          0.48622155003249645
+        ]
+      },
+      {
+        "batch": 192,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 576,
+        "wall_s": 1.465188989881426,
+        "rate": 393.12334721175745,
+        "median_s": 0.4878188499715179,
+        "p95_s": 0.4896986656822264,
+        "peak_mib": 97.5478515625,
+        "seconds": [
+          0.4878188499715179,
+          0.4874303569085896,
+          0.48990753409452736
+        ]
+      },
+      {
+        "batch": 384,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 1152,
+        "wall_s": 1.4666768410243094,
+        "rate": 785.4490967454406,
+        "median_s": 0.48777585406787694,
+        "p95_s": 0.49113040885422377,
+        "peak_mib": 128.55224609375,
+        "seconds": [
+          0.4915031371638179,
+          0.48777585406787694,
+          0.48736508190631866
+        ]
+      },
+      {
+        "batch": 768,
+        "warm": 1,
+        "reps": 3,
+        "valid_cases": 2304,
+        "wall_s": 1.4930534828454256,
+        "rate": 1543.1463282943434,
+        "median_s": 0.49769887095317245,
+        "p95_s": 0.4979099760996178,
+        "peak_mib": 192.55078125,
+        "seconds": [
+          0.49738747300580144,
+          0.4979334322270006,
+          0.49769887095317245
+        ]
+      }
+    ],
+    "work_units": 6912,
+    "base": {
+      "inherited": {
+        "accum_101.pt": "d5ea98c549211a9294a366bfdfabd9f9a31578a3a8d0188a63a646b3ef496f07",
+        "accum_102.pt": "5ebca937e00a0bd7514e50023db381ebebca5acf687900eafc8efcf5b277d911",
+        "accum_103.pt": "b7b9560e4c48ba48b0a51dab6a9b732c48a1ad2259d84fb5105ae06b7e2b1da7",
+        "accum_104.pt": "4b1152db4506cf8cbe61492c75d7499fb63d91d048d49a1939bfc89458368106",
+        "accum_105.pt": "ea4c46bf614489a4b71fbaee9469497c14d5eaa708e0135e7c7200eb178853b0",
+        "accum_106.pt": "e3c2c0abf368e042f48833fa6f5ba56f290c7aa28c4debc8ac1fbd0e38c19632",
+        "accum_107.pt": "a76feed6a078942e5fc85e4d4ee74e1d8f41b1ca2f33a669acc9a34d0db15cfa",
+        "accum_108.pt": "c11353beda726b026b8204be63ea9a32fa0bdcaf9167563ea1d1e4ef740fb63c"
+      },
+      "archive": "d76e7b652dc3c1380a0983e7dad19e8fb37413111c17cce7986a31aaaf80f461",
+      "mesh": "cca6b64345e3036e80087a0411aa2260067bb88587a31318ce23d3e646d0f03f",
+      "engine": {
+        "core32.py": "bba995b75937769c0130a1418bca8692ea8330431dfe08fe8cb96ba4572cbc59",
+        "physics4.py": "a850a958fd9a2371ff4a62e812b12e446ebef4bc28b55d660839f1d3976c871c",
+        "transformer4.py": "7c7cca4bcfed4e647ea0910897d548715a4c7d8ad84a9296abae35caa649306a",
+        "world4.py": "d7415844132d23ee581fb474cec53b9380305287d5e756f770d019f410c6d26f"
+      },
+      "weights": {
+        "101": "76d797790d891c29ecb875face852a35b12ec620b3ae0aaca058a317127f9405",
+        "102": "7fa38b9318e7c774f512add2006e581fd4dde5e7d48c8a93f5272e1455522dc4",
+        "103": "bbe5b2baadc4b172c35291bf0ea1d3529ab0672f0b4868e633826afefa02ca6d",
+        "104": "8afaa7cafb45a408ea4d88a44d86ad05241bae83d1dd6ead964021e4270b6a8c",
+        "105": "c83ecbffbe32f91ba7ae493954a06a34307135e2468694cde3a796bf1b02dca6",
+        "106": "93104e7ae8166c0e482ed7315a4c158e3f65baadec44e857f681ffa810e31f24",
+        "107": "50f84900124a5844134e869893c052535961b5c961ea61c3015dd68057df0b5f",
+        "108": "2255867cd2e4911b1d68449d2db823b51ee9bc6b550511a6715a2670dd9e84ac"
+      },
+      "manifest": "826b097062f0b0414db9beb36d639d3a46a556f20ff3f2af06e041c8a09f1123"
+    }
+  }
+}
