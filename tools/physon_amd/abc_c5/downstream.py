@@ -8,4 +8,7 @@ def execute(arm,seed,graph):
     if arm in ("speed","fit"):
         from learn import train
         return train(seed,arm=="speed")
+    if arm in ("cal","confirm","sample"):
+        from scoring import calibrate,confirm,sample
+        return {"cal":calibrate,"confirm":confirm,"sample":sample}[arm](seed)
     raise ValueError(arm)
