@@ -33,7 +33,14 @@ def prepare_cache(m):
             z=dict(category=pairs,materials=d["materials"],target=table,seq=hist,live=live)
             t=C.now()
             f=S/f"work/cube_{group}_{i}.pt"
-            C.store(f,{k:v.cpu() for k,v in z.items()})
+            if f.exists():
+                # The initial capture test finished writing the teacher cache first.
+                # Confirm all consumed tensors exactly, never replace a preexisting shard.
+                stored=C.pack(f)
+                assert set(stored)==set(z) and all(torch.equal(stored[k],v.cpu()) for k,v in z.items())
+                del stored
+            else:
+                C.store(f,{k:v.cpu() for k,v in z.items()})
             logs.append(dict(group=group,start=i,n=64,name=f.name,size=f.stat().st_size,sha=digest(f),copy_write=C.now()-t,
                              events=int((y["first"]<=STEPS).sum()),perf=stats))
             del d,y,z,hist,live
@@ -96,7 +103,7 @@ def benchmark10(dataset):
 def train(seed):
     assert not (R/"lock.json").exists()
     start=C.now()
-    info=read(R/"pilot/probe10_101.json")["result"]
+    info=read(R/"pilot-r1/probe10_101.json" if (R/"pilot-r1/probe10_101.json").is_file() else R/"pilot/probe10_101.json")["result"]
     cfg=info["train"]
     b=cfg["batch"]
     tr=cache(info["cache"],"fit")

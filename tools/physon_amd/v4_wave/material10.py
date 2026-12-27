@@ -17,7 +17,8 @@ class PairAttention(nn.Module):
         self.read=nn.Sequential(nn.LayerNorm(32),nn.Linear(32,5))
 
     def forward(self,materials):
-        a,b=materials[:,(0,0,1)],materials[:,(0,1,1)]
+        left,right=materials.unbind(1)
+        a,b=torch.stack((left,left,right),1),torch.stack((left,right,right),1)
         t=self.pair(torch.cat(((a+b)*.5,(a-b).abs()),-1))
         endpoints=self.endpoint(torch.stack((a,b),2))
         tokens=torch.cat((endpoints,t[:,:,None]),2)
