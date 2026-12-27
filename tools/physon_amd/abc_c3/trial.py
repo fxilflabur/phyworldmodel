@@ -13,7 +13,7 @@ ARCHIVE_HASH = "d76e7b652dc3c1380a0983e7dad19e8fb37413111c17cce7986a31aaaf80f461
 STEPS = (76,128)
 SEEDS = tuple(range(101,109))
 PREFIX = 63100000
-SPLIT = {"fit":0, "dev":100000, "cal":200000, "test":300000, "low":400000,
+SPLIT = {"fit":0, "dev":100000, "cal":200000, "test":300000, "low":400000,"widebench":1400000,
          "place":500000, "width":600000, "bench":700000, "sweep":800000,"policy":1000000,"policydev":1100000,"check":1200000,"twins":1300000, "both":900000}
 
 
