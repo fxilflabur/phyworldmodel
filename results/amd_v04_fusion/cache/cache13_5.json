@@ -1,0 +1,47 @@
+{
+  "job": "cache13_5",
+  "worker": "cache-w1",
+  "slot": 7,
+  "elapsed": 2.914095640182495,
+  "peak_MiB": 1010.32177734375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "stage": 13,
+    "group": "fit",
+    "shard": 4,
+    "teacher": 105,
+    "work_units": 64,
+    "name": "cache13_5.pt",
+    "sha": "80dd3423ddcb0fa7aedf07721d6e77b5ed6a6c8cd54ba512750a1a4185934747",
+    "rows": 256,
+    "size": 1083173,
+    "stats": {
+      "batch": 64,
+      "passes": 4,
+      "views": 3,
+      "dates": [
+        8,
+        20,
+        32,
+        44,
+        56,
+        68,
+        80,
+        96
+      ],
+      "hit_min": 60.0,
+      "hit_max": 106.0
+    },
+    "timing": {
+      "seconds": 2.881621344946325,
+      "gpu_ms": 2881.537109375,
+      "peak": 1010.32177734375,
+      "n": 64,
+      "rate": 22.209718883516985
+    },
+    "write_s": 0.030921896919608116,
+    "wall_s": 2.913440094096586
+  }
+}

@@ -149,16 +149,17 @@ def build_cache(stage,j):
     fn={11:bond,12:image,13:motion,14:hidden}[stage]
     start=C.now()
     (z,extra),timer=timed(lambda:fn(group,i,seed),64)
+    n=len(next(iter(z.values())))
     for v in z.values():
-        assert len(v)==len(z["x"]) and torch.isfinite(v).all()
+        assert len(v)==n and torch.isfinite(v).all()
     blob=cpu(z)
     sync=C.now()
     dst=S/f"work/cache{stage}_{j}.pt"
     C.store(dst,blob)
     h=digest(dst)
     end=C.now()
-    print("CACHE",stage,j,len(z["x"]),round(end-start,3),flush=True)
-    return dict(stage=stage,group=group,shard=i,teacher=seed,work_units=64,name=dst.name,sha=h,rows=len(z["x"]),
+    print("CACHE",stage,j,n,round(end-start,3),flush=True)
+    return dict(stage=stage,group=group,shard=i,teacher=seed,work_units=64,name=dst.name,sha=h,rows=n,
                 size=dst.stat().st_size,stats=extra,timing=timer,write_s=end-sync,wall_s=end-start)
 
 
@@ -169,7 +170,7 @@ def build(stage,j):
 
 
 def receipt(stage,j):
-    phase="devcache" if j==0 else "cache"
+    phase=("devcache" if stage==11 else "devcache-r1") if j==0 else "cache"
     return read(R/phase/f"cache{stage}_{j}.json")["result"]
 
 

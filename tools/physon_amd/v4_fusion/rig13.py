@@ -40,7 +40,7 @@ class ImageSet:
 class Rig:
     """Public calibration. Camera bases map world displacements to u, v and optical range."""
     def __init__(self,m):
-        self.device=m.device
+        self.device=m.ref.device
         self.mesh=m
         unit=lambda a:a/a.norm(dim=-1,keepdim=True)
         axis=unit(m.ref.new_tensor(AXES))

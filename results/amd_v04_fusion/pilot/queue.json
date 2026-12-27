@@ -1,0 +1,216 @@
+{
+  "phase": "pilot",
+  "registered": "2026-12-27T12:33:31.152213+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "pilot11_101",
+      "arm": "pilot11",
+      "seed": 101,
+      "est": 32,
+      "status": "done",
+      "worker": "pilot-w2",
+      "slot": 2,
+      "started": "2026-12-27T12:33:48.155303+00:00",
+      "seconds": 8.953811120940372,
+      "peak_MiB": 1704.1953125,
+      "finished": "2026-12-27T12:33:57.110403+00:00"
+    },
+    {
+      "name": "pilot12_101",
+      "arm": "pilot12",
+      "seed": 101,
+      "est": 30,
+      "status": "done",
+      "worker": "pilot-w1",
+      "slot": 0,
+      "started": "2026-12-27T12:33:48.158192+00:00",
+      "seconds": 10.701142339035869,
+      "peak_MiB": 1956.0849609375,
+      "finished": "2026-12-27T12:33:58.861058+00:00"
+    },
+    {
+      "name": "pilot13_101",
+      "arm": "pilot13",
+      "seed": 101,
+      "est": 28,
+      "status": "done",
+      "worker": "pilot-w3",
+      "slot": 3,
+      "started": "2026-12-27T12:33:48.170949+00:00",
+      "seconds": 7.537489276845008,
+      "peak_MiB": 329.24658203125,
+      "finished": "2026-12-27T12:33:55.709419+00:00"
+    },
+    {
+      "name": "pilot14_101",
+      "arm": "pilot14",
+      "seed": 101,
+      "est": 27,
+      "status": "done",
+      "worker": "pilot-w0",
+      "slot": 1,
+      "started": "2026-12-27T12:33:52.011190+00:00",
+      "seconds": 3.8625690590124577,
+      "peak_MiB": 328.17919921875,
+      "finished": "2026-12-27T12:33:55.874717+00:00"
+    }
+  ],
+  "workers": 4,
+  "sources": {
+    "base14.py": "1878e904507251a5e1080901a9c75ad63ddfad83f4808b77e19477fa5aec8bcc",
+    "belief14.py": "1574913cccb5e76b9d0831f9c4efedb076b9b0224098f1753c95999319be34df",
+    "cache14.py": "e08ef569050d3efbb31b3f896cc39bfd4d2a4b16c3d78c36fa6615636920257c",
+    "downstream.py": "828de2f6cc8ce242af448e4aa7298f8c9b7545b60162cc1e9d6f7b3dcd64d27f",
+    "fit14.py": "1030e63d38534f67e9aae976903545e1cd6b7a4298484b7e118cdb8aa0cc92c2",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "memory11.py": "611da66c9c0c2841a5372c8cd46f9afdf1b1adab8859654c1dbc95ccfcc1d0ad",
+    "observer13.py": "24ede7d046c9cd9b1ea18c11a6ce72bb3cb60dce478fc4ad2fb2953af4aed9a9",
+    "restore12.py": "b14b1b539d169db9d70efa6bbabe2979681f8389bf9bc75e70a1641d392b7db6",
+    "rig13.py": "816c8b82d1343495fe16d689cf8d0dba19fb0d88976b5bf49be1ad90facef406",
+    "scenes13.py": "3a2c8cb5fa328fbc505f9c39614e6558e062505ff7f83287e3f8c57144254f3f",
+    "volume13.py": "f5cf388d0df5910ffa07803873ef2c897514a368688ca00bac9fc38aab1a460c",
+    "FT11-14-protocol.md": "720300a2b9f6ead6bf1701ae194d03a435b5e4020225e35280b5490bc4b4c291"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "pilot-w0": 0,
+    "pilot-w1": 0,
+    "pilot-w2": 0,
+    "pilot-w3": 0
+  },
+  "finished": "2026-12-27T12:34:05.986422+00:00",
+  "wall_s": 21.186152539914474,
+  "leases": [
+    {
+      "worker": "pilot-w0",
+      "kind": "lock",
+      "at": "2026-12-27T12:33:51.972845+00:00",
+      "gpu": 1,
+      "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+      "before": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-8078290f-b86a-a5a3-9814-987b3ed6bca7",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "pilot-w0",
+      "kind": "release",
+      "at": "2026-12-27T12:33:56.686088+00:00",
+      "gpu": 1,
+      "code": 0,
+      "seconds": 4.7133,
+      "peak_MiB": 745
+    },
+    {
+      "worker": "pilot-w1",
+      "kind": "lock",
+      "at": "2026-12-27T12:33:48.121563+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 3,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "pilot-w1",
+      "kind": "release",
+      "at": "2026-12-27T12:34:05.981155+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 17.8596,
+      "peak_MiB": 2951
+    },
+    {
+      "worker": "pilot-w2",
+      "kind": "lock",
+      "at": "2026-12-27T12:33:48.118775+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "pilot-w2",
+      "kind": "release",
+      "at": "2026-12-27T12:33:57.923448+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 9.8047,
+      "peak_MiB": 1787
+    },
+    {
+      "worker": "pilot-w3",
+      "kind": "lock",
+      "at": "2026-12-27T12:33:48.134649+00:00",
+      "gpu": 3,
+      "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+      "before": {
+        "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-ee60f0e7-ce84-46d7-51a5-55c90302d771",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "pilot-w3",
+      "kind": "release",
+      "at": "2026-12-27T12:33:56.536769+00:00",
+      "gpu": 3,
+      "code": 0,
+      "seconds": 8.4021,
+      "peak_MiB": 983
+    }
+  ]
+}
