@@ -163,7 +163,7 @@ def groups(m,c,state,t,plans,initial,onset,count):
         def cat(x):return torch.cat([x]*width)
         full={k:(cat(v) if torch.is_tensor(v) else v) for k,v in state.items()}
         controls=[continuation(h,onset) for j,h in block]
-        pack=dict(mask=controls[0]["mask"])
+        pack=dict(mask=cat(controls[0]["mask"].expand(n,-1,-1)))
         for name in ("push","patch","pulse2","second","eps"):
             pack[name]=torch.cat([op[name] for op in controls])
         res=M.advance_ref(m,dict(axis=cat(c["axis"])),full,dict(k=cat(t["k"]),crit=cat(t["crit"])),128-onset,pack)
@@ -235,7 +235,7 @@ def simulate(split,idx,verify=False):
     at=STEPS[idx%2];start=idx//2*BATCH
     o,u,c,f,ctx,h,on,pool,act,t,r,pub,spring=source(m,split,start,at)
     prep=now()-tic
-    size=1 if verify else read(RECORD/"a-size/size_101.json")["result"]["group"]
+    size=1 if verify else read(RECORD/"a-size2/size_101.json")["result"]["group"]
     ref,meas,audit=fork_table(m,c,r,t,f,pool,at,on,verify,size)
     cost=now()-tic-prep
     elastic,expected,_=fork_table(m,c,pub,spring,f,pool,at,on,count=size)
