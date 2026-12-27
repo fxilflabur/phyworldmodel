@@ -1,5 +1,22 @@
 # phyworldmodel
 
+## Physon FT7 · 用新观测更新物元运动和材料估计
+
+**当前缺测研究入口为 FT2 + HR。** 不提供连续损伤读数。从第 32 帧精确的运动和已断连接起算，在第 36、40、44、48 帧接收带噪的部分位置，还可读取局部连接状态。Observer Transformer 校正运动，并用逐键显式历史和同一物体的共享观测更新材料后验。临界伸长率和漏断估计参与风险、有效支撑及断裂提交。此后 16 帧不再获得任何新测量。
+
+|FT7D · 512 个新构型，8 个种子|固定增益 K → HR 末帧位置误差|相对变化|停测后新增断裂 F1|
+|---|---|---:|---|
+|仅位置|0.017158 → 0.014422|−15.95%|0.1360 → 0.2241|
+|位置与局部连接|0.016000 → 0.014067|−12.08%|0.1996 → 0.2450|
+
+六项主要质量比较及成本要求均通过。连续观测改善了轨迹，显式历史对材料辨识有小幅收益。与同样使用共享上下文的 GR 比较，额外逐键历史尚未带来独立的轨迹优势。未来断键召回率、提前误断、动能与压力组外推仍有明显局限。此处的观测是二维模拟传感器数据。已有完整损伤读数时保留此前的 FT2 入口。
+
+- [FT7 最终验收](docs/FT7-results.md) · [逐帧交互结果](docs/FT7-review.html) · [四轮证据与局限](docs/FT7-evidence.md) · [运行、恢复和复核](docs/FT7-reproduction.md)
+- [运动与材料 Observer](tools/physon_amd/v4_observer/observer7.py) · [显式历史与共享上下文](tools/physon_amd/v4_ft7c/history7.py) · [物理推演主干](tools/physon_amd/v4_observer/engine7.py) · [独立发布接口](tools/physon_amd/v4_release7/stream7.py)
+- [最终统计判据](results/amd_v04_ft7d/tables/gates.csv) · [GPU 总账](results/amd_v04_release7/ledger.json) · [交付文件清单](results/amd_v04_release7/SHA256SUMS)
+
+在根目录运行 `python -B -X utf8 tools/physon_amd/v4_release7/verify_all7.py` 可离线重算 FT7 各轮验收。训练权重和原始实验分片单独保管。下方保留切换前各阶段的结论。
+
 ## Physon v0.4 · 全 Transformer 物理推演
 
 **当前研究主干为 FT2。** 物元和键的时间序列、局部连通区域、物元邻域与无向键解码全部使用 Transformer。粗区域表示在生成局部 Q、K、V 前参与计算。预测断键在当前子步末写入连接图，下一子步立即停止传力。保留显式的几何、中心力、阻尼和数值积分。
