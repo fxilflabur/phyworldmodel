@@ -1,8 +1,8 @@
 """Calibration and disjoint material-transfer scoring. All transient reference fields remain local."""
 import numpy as np
 import torch
-import math
-from trial import now,dump,save_rows,RECORD,read,digest,lock,locked,SEEDS,utc
+import fcntl
+from trial import now,dump,save_rows,RECORD,read,digest,lock,locked,SEEDS,utc,S
 from plate import Plate
 from solver import probe
 from learn import start
@@ -97,6 +97,25 @@ def sweep(seed):
     return dict(chosen=name,grid=scores,params=GRID[name],elapsed=now()-ti,work_units=len(GRID)*384,reference_units=384)
 
 
+def refine_once(m,v,r,t,split,offset):
+    """Independent scoring cache. Never used by the predictor."""
+    fname=S/"stats"/f"resolution_{split}_{offset}.npz"
+    counted=0
+    with fname.with_suffix(".lock").open("a") as f:
+        fcntl.flock(f,fcntl.LOCK_EX)
+        if not fname.is_file():
+            steps=(256,512,1024) if split in ("test","place") else (256,512)
+            items={"t256":t["hit"].cpu().numpy()}
+            for n in steps[1:]:
+                items["t"+str(n)]=probe(m,v,r,n,reference=True)["hit"].cpu().numpy()
+                counted+=384
+            with fname.open("xb") as out:np.savez_compressed(out,**items)
+        with np.load(fname,allow_pickle=False) as data:
+            cache={k:{"hit":torch.as_tensor(data[k],device=m.device)} for k in data.files}
+        assert torch.equal(cache["t256"]["hit"],t["hit"])
+    return cache["t512"],cache.get("t1024"),counted,digest(fname)
+
+
 @torch.no_grad()
 def run(job,cal=False):
     start()
@@ -117,11 +136,10 @@ def run(job,cal=False):
     t=probe(m,v,r,reference=True)
     half=deep=None
     methods=list(PRIMARY)
-    if seed==101:
-        methods+=list(FIXED)
-        if not cal:
-            half=probe(m,v,r,512,reference=True)
-            if split in ("test","place"):deep=probe(m,v,r,1024,reference=True)
+    recomputed=0
+    ref_digest=None
+    if seed==101:methods+=list(FIXED)
+    if not cal:half,deep,recomputed,ref_digest=refine_once(m,v,r,t,split,offset)
     times=[]; rows=[]
     path=RECORD/f"cal_{seed}.json"
     rates={}
@@ -142,6 +160,10 @@ def run(job,cal=False):
         # Refinement flags are properties of the independent reference, saved once per source.
         extra=method=="norm" and seed==101
         out=outcome(v,t,y,prob,half if extra else None,deep if extra else None)
+        if not cal:
+            for steps,fine in ((512,half),(1024,deep)):
+                out["restricted"+str(steps)]=((timing(y)-timing(fine,steps)).abs().reshape(-1,6).mean(1)
+                     if fine is not None else torch.zeros_like(out["life"]))
         assert torch.isfinite(out["life"]).all()
         rows+=flatten(out,method,seed,split,offset)
         times.append(dict(arm=method,n=384,load_encode=b-a,probe=c-b,score=now()-c))
@@ -154,7 +176,7 @@ def run(job,cal=False):
             for item in ("change","flips","resolution"):row.setdefault(item+step,0)
     result=save_rows(("cal" if cal else "confirm")+"_"+str(job),rows)
     if cal:result["cal"]=dump(path,rates)
-    return dict(**result,work_units=384*len(methods),reference_units=384*(1+(half is not None)+(deep is not None)),
+    return dict(**result,work_units=384*len(methods),reference_units=384+recomputed,sensitivity_hash=ref_digest,
                 seed=seed,split=split,offset=offset,physics=max(peak),violations=0,timing=times,prepare=prepare,
                 nodes=m.n,edges=m.e,wall_s=now()-t0)
 

@@ -68,7 +68,16 @@ def evaluate(path):
             assert len(v)==n
             numeric[label]=dict(n=n,flips=int(sum(float(r["flips"+label]) for r in v)),orders=int(sum(float(r["change"+label]) for r in v)),
                                 time=fmean(float(r["resolution"+label]) for r in v))
-        results[split]=dict(table=table,main=d,controls=comp,family=family,refinement=numeric)
+        secondary={}
+        for step in ([512,1024] if split in ("test","place") else [512]):
+            k="restricted"+str(step)
+            x=vector(groups["norm"],k,n,"norm")
+            comparisons={}
+            for arm in ("raw","variation"):
+                y=vector(groups[arm],k,n,arm)
+                comparisons[arm]=dict(**crossed(x-y,2,cfg["rng"]),candidate=float(x.mean()),reference=float(y.mean()))
+            secondary[str(step)]=comparisons
+        results[split]=dict(table=table,main=d,controls=comp,family=family,refinement=numeric,paired_resolution=secondary)
     checks={}
     for s in ("test","place"):
         t=results[s]["main"]
