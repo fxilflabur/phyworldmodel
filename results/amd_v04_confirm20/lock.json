@@ -1,0 +1,564 @@
+{
+  "parent": "61cd96812e07ff77bb7abdf729083ee6d5e35325c57161eef88970f5611c84f5",
+  "package": "93289983aad181287f8d3e9afdb659eb9c20910917c25f93406df12f5a83a038",
+  "programs": {
+    "src/generate_r20.py": "0e9ee93411c92de1f03ac1070107d1166890f0eb2e4919ddccdead361b191a12",
+    "src/tune_y20.py": "93320da48eeead2e17c759e712beb7b6218b26cf39e462d933c06234abacab4e",
+    "src/refine19.py": "7f6d4bae8f89075c9d7f665f8011414f348ab12f32a1d7343472ca2054974a2c",
+    "src/import20.py": "f3fab0f70c847b47ed4bdf6f9f26b54137d30b028143a0914303b3155e9a178c",
+    "src/pool_y20.py": "972ee4217d5de601730d3af62ff9bd76da7e2de78b2f937c83cca69af6cd2ff6",
+    "src/additional20.py": "916d0adb35984dd5c3349bc7b6d8c54f744a90a16d797ad9507601646dcf676e",
+    "src/safe20.py": "254868920803e1fa0b8a3915279b4b0d7ffbff0494379800b0967157ad251c14",
+    "src/select_y20.py": "0cd5b9484d35b523960cc32edd377bcc34ca008f5a41cc151ee90b77f26e8834",
+    "src/routes_y20.py": "68bb750d9d328110f451bb46651f07efce39aa8f41926e114cb13b12db92e51b",
+    "src/stats_y20.py": "e81a965c9f7fe0e7413fd01eed85d2f697e7c2e542ee04787b96a1be317dae21",
+    "src/constrained20.py": "abf3dd79807a741acf4b9269d1f6f8ee1e8d8186ee397e4165fd9536c1ee0d50",
+    "src/confirm_y20.py": "77dbab7a11a86a205d6a289e02ab38bc7ef869dc3b448dede1ac754b163236c4",
+    "src/check_y20.py": "b29cec5ff238111ebce221a613f55de489fc62bc138ac32cd3c85a9021cd2409",
+    "src/execute_y20.py": "1f0e9fa37218459aa505380d6d9e50e91993e3c09a884ec57dc86d12739088fa",
+    "src/matched20.py": "d2eaf25c407c19491a039c6ec19e5e814c40610ac9f4f442540175371aafb5aa",
+    "src/margin20.py": "655eee2fb432e4dd6d2df96652f54069fed6d930dee8cb3d68c48413acff7247",
+    "src/launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "src/compare_y20.py": "8d7c0e9e1c37f9709dc680b2481a7a4431df4757843c90912f90b0ab97640305",
+    "src/deadline18.py": "56b45218182b1c5d47a0ba59bc1ce3f8486c2a0085ca3da22a64a7bdc4997cf3",
+    "src/train_y20.py": "39fbcb822b59c50b15fa0cdb1555135b8e60f0dd650931af9d0355bc7ad321ef",
+    "src/downstream.py": "6fd39ed2632ea76b7d388b10ffaee765dbda4eabed21372d0e9f2f88f1743e62",
+    "src/design_y20.py": "9972e42ea7c0d6dc816971e1965d9efd06e390195ec9578153f6c3c3eff49b52",
+    "src/couplegrid20.py": "cd6c5f4baf459f28cb600a5523bd2604d2e4ef6ba3e208c760401c38a4a5fad4",
+    "protocol/FT18-20-recheck.md": "af7482e63d8b2388706823a47afbfcc74a75e3073b75decaa276173098c24fff",
+    "protocol/FT18-20-recheck-design.md": "73b0d0094a73b2f31f511bf8bc0435a18409ebb1e24df376ad83ecda38ad2bba",
+    "protocol/FT20-recheck-budget.md": "016c095b3f629657736de9014c405bf85705f0551dc34f8597f1861327093f71"
+  },
+  "weights": {
+    "finalA_101.pt": "d2c9f9c88b7bf1866ce1b0591cc4d7087d5d8388bb44b11185f8543945a9bf32",
+    "finalA_102.pt": "42cebbba206e96b2cef25b9e273bc675ef83b36015b8a8b35192d6ffc9ffb673",
+    "finalA_103.pt": "41dd299bb679fcd0097c71ef509959ead4060c2c1364d0011c7f3d27e44a892b",
+    "finalA_104.pt": "a24b05e93ed6aa0d01b987801ed94cb611db14fe5c67b19c4504929e4f0c6627",
+    "finalA_105.pt": "15be1d695e01aecf84ffe3d8c69facbd0177fff95f3b754f5f2281fe325ef918",
+    "finalA_106.pt": "dc6fb2f0bc29d0ef8c35e2cb0bbbb863ee779507c334004c76193eb2a7325590",
+    "finalA_107.pt": "06fdd034a546158e44a6c94cc491fa759fc975c07195ea88b015ff1ffd438d8d",
+    "finalA_108.pt": "6c2014b0a7430ddb18a83a3677147547f7cc177fdfee101a7a6adb763a3e6e84",
+    "finalB_101.pt": "3e972781c392c126e00f2b270a122383615622d464ca87a7eb227791504b7307",
+    "finalB_102.pt": "ab5e767a3dd4f954577e100ca6f4724e0dfb2415397d63d135536e2bbd67ca2c",
+    "finalB_103.pt": "2976ec70fffb3533919f22e1b16e5d7e75859efe41c9e21fec17ee5edb777f51",
+    "finalB_104.pt": "4d2d9f966e0c4ea1788b227b09529584b5bef84f631ddc755378a4d94d3a6f8f",
+    "finalB_105.pt": "bf9e9d3dceeb8f47831e254759e3c8470b3d107df9d5be747e24de8d314ddb53",
+    "finalB_106.pt": "5373122924e003aed507863288b9066ac5a541b5648d0576a14d22af65a090e7",
+    "finalB_107.pt": "a667e9f2a4dbf8b30b7c3d078f58736cf7f67c536b4ee9f5794a80ade54e9483",
+    "finalB_108.pt": "6cea54b822b24bdd5452c5b65deca15e791fb55772b907ab0a3904bf6ec27450"
+  },
+  "policy": {
+    "alarm": {
+      "prob": 0.75,
+      "threshold": 0.055,
+      "change": 0.03,
+      "gain": [
+        0.8,
+        0.6
+      ],
+      "coherent": 0.022
+    },
+    "decode": [
+      1.2,
+      0.4
+    ],
+    "prior": {
+      "mean": 0.5016473556567269,
+      "sd": 0.35394848156319747,
+      "directions": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1016704852764423,
+        0.18361409505208334,
+        0.08146610966435185,
+        0.18501790364583334,
+        0.28774233217592593,
+        0.16195264274691357,
+        0.2871636284722222,
+        0.18486453325320512,
+        0.08041199252136752,
+        0.18451397235576922,
+        0.28766999421296297,
+        0.16201292438271606,
+        0.2884476273148148
+      ],
+      "evidence": 319488,
+      "edges": 2062336
+    },
+    "old": {
+      "rms": 0.013,
+      "prob": 0.5,
+      "enhanced": [
+        1.0,
+        0.4
+      ],
+      "coarse": [
+        3.0,
+        0.7,
+        1.0,
+        0.0
+      ],
+      "15": [
+        0.95,
+        0.75
+      ],
+      "16": [
+        1.2,
+        0.4
+      ],
+      "17": [
+        2.0,
+        0.71,
+        1.0,
+        0.0
+      ]
+    },
+    "plane": [
+      "student",
+      2.5,
+      0.55,
+      0.6,
+      0.15,
+      4,
+      0.0
+    ],
+    "first_volume": [
+      0.02,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "volume": [
+      "residual",
+      [
+        0.25,
+        2.4,
+        9.0,
+        1.0,
+        96
+      ]
+    ],
+    "residual": [
+      0.095,
+      2.4,
+      9.0,
+      1.0,
+      96
+    ],
+    "merge": true,
+    "paired": [
+      2.4,
+      0.72,
+      0.105,
+      0.65,
+      0.15,
+      4
+    ],
+    "chosen": "paired",
+    "field": [
+      1.0,
+      0.45
+    ],
+    "terminal": [
+      0.95,
+      1.0,
+      1.2
+    ],
+    "dynamic": [
+      1.45,
+      0.36,
+      0.62,
+      0.07,
+      0.15,
+      4
+    ]
+  },
+  "strategy": "e530d142cce09e7b42e89dcde9d7aba48932b3370aef4dc6ca573d1644666bbf",
+  "primary": {
+    "A": [
+      [
+        "late",
+        "kick_terminal",
+        "kick_online",
+        "found"
+      ],
+      [
+        "late",
+        "kick_terminal",
+        "kick_online",
+        "shape"
+      ]
+    ],
+    "B": [
+      [
+        "joint",
+        "joint",
+        "original",
+        "mse"
+      ],
+      [
+        "joint",
+        "joint",
+        "original",
+        "pos"
+      ]
+    ],
+    "P": [
+      [
+        "main",
+        "X_protected",
+        "X_prev",
+        "joint_rate"
+      ],
+      [
+        "main",
+        "XB_protected",
+        "XB_prev",
+        "joint_rate"
+      ]
+    ]
+  },
+  "arms": {
+    "A": [
+      "still_off",
+      "still_online",
+      "still_terminal",
+      "kick_off",
+      "kick_online",
+      "kick_terminal"
+    ],
+    "B": [
+      "prior",
+      "original",
+      "material",
+      "links",
+      "joint"
+    ],
+    "P": [
+      "X_LATCH",
+      "X_prev",
+      "X_first",
+      "X_protected",
+      "X_alternate",
+      "XB_LATCH",
+      "XB_prev",
+      "XB_first",
+      "XB_protected",
+      "XB_alternate"
+    ]
+  },
+  "sizes": {
+    "A": {
+      "late": 256,
+      "quiet": 128,
+      "harsh": 128,
+      "missing": 64
+    },
+    "B": {
+      "joint": 256,
+      "main": 128,
+      "wide": 128,
+      "shift": 128,
+      "blank": 64
+    },
+    "P": {
+      "main": 1024,
+      "low": 64,
+      "stress": 256
+    }
+  },
+  "shards": {
+    "A": [
+      [
+        "late",
+        0
+      ],
+      [
+        "late",
+        1
+      ],
+      [
+        "late",
+        2
+      ],
+      [
+        "late",
+        3
+      ],
+      [
+        "late",
+        4
+      ],
+      [
+        "late",
+        5
+      ],
+      [
+        "late",
+        6
+      ],
+      [
+        "late",
+        7
+      ],
+      [
+        "quiet",
+        0
+      ],
+      [
+        "quiet",
+        1
+      ],
+      [
+        "quiet",
+        2
+      ],
+      [
+        "quiet",
+        3
+      ],
+      [
+        "harsh",
+        0
+      ],
+      [
+        "harsh",
+        1
+      ],
+      [
+        "harsh",
+        2
+      ],
+      [
+        "harsh",
+        3
+      ],
+      [
+        "missing",
+        0
+      ],
+      [
+        "missing",
+        1
+      ]
+    ],
+    "B": [
+      [
+        "joint",
+        0
+      ],
+      [
+        "joint",
+        1
+      ],
+      [
+        "joint",
+        2
+      ],
+      [
+        "joint",
+        3
+      ],
+      [
+        "joint",
+        4
+      ],
+      [
+        "joint",
+        5
+      ],
+      [
+        "joint",
+        6
+      ],
+      [
+        "joint",
+        7
+      ],
+      [
+        "main",
+        0
+      ],
+      [
+        "main",
+        1
+      ],
+      [
+        "main",
+        2
+      ],
+      [
+        "main",
+        3
+      ],
+      [
+        "wide",
+        0
+      ],
+      [
+        "wide",
+        1
+      ],
+      [
+        "wide",
+        2
+      ],
+      [
+        "wide",
+        3
+      ],
+      [
+        "shift",
+        0
+      ],
+      [
+        "shift",
+        1
+      ],
+      [
+        "shift",
+        2
+      ],
+      [
+        "shift",
+        3
+      ],
+      [
+        "blank",
+        0
+      ],
+      [
+        "blank",
+        1
+      ]
+    ],
+    "P": [
+      [
+        "main",
+        0
+      ],
+      [
+        "main",
+        1
+      ],
+      [
+        "main",
+        2
+      ],
+      [
+        "main",
+        3
+      ],
+      [
+        "main",
+        4
+      ],
+      [
+        "main",
+        5
+      ],
+      [
+        "main",
+        6
+      ],
+      [
+        "main",
+        7
+      ],
+      [
+        "main",
+        8
+      ],
+      [
+        "main",
+        9
+      ],
+      [
+        "main",
+        10
+      ],
+      [
+        "main",
+        11
+      ],
+      [
+        "main",
+        12
+      ],
+      [
+        "main",
+        13
+      ],
+      [
+        "main",
+        14
+      ],
+      [
+        "main",
+        15
+      ],
+      [
+        "low",
+        0
+      ],
+      [
+        "stress",
+        0
+      ],
+      [
+        "stress",
+        1
+      ],
+      [
+        "stress",
+        2
+      ],
+      [
+        "stress",
+        3
+      ]
+    ]
+  },
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "space": 2026232000,
+  "material": [
+    [
+      3910000,
+      3920000,
+      3930000,
+      3940000,
+      3950000,
+      3960000,
+      3970000
+    ],
+    2026234200
+  ],
+  "draws": 50000,
+  "random": {
+    "A": 2026238518,
+    "B": 2026238519,
+    "P": 2026238520
+  },
+  "at": "2026-12-27T17:25:40.843025+00:00"
+}

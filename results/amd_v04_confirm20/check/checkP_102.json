@@ -1,0 +1,36 @@
+{
+  "job": "checkP_102",
+  "worker": "check-w0",
+  "slot": 3,
+  "elapsed": 27.262082199100405,
+  "peak_MiB": 8086.013671875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "source": "dev",
+    "part": "P",
+    "seed": 102,
+    "status": "PASS",
+    "strategy": "e530d142cce09e7b42e89dcde9d7aba48932b3370aef4dc6ca573d1644666bbf",
+    "checks": [
+      "native",
+      "budget",
+      "irreversible",
+      "current_clock_only"
+    ],
+    "methods": [
+      "X_LATCH",
+      "X_prev",
+      "X_first",
+      "X_protected",
+      "X_alternate",
+      "XB_LATCH",
+      "XB_prev",
+      "XB_first",
+      "XB_protected",
+      "XB_alternate"
+    ],
+    "work_units": 1280
+  }
+}
