@@ -1,0 +1,9 @@
+def execute(arm,seed,graph):
+    from trial import LINE,RECORD,read
+    if arm=="bench":
+        from bank import trial
+        return trial(seed)
+    if arm.startswith("gen"):
+        from bank import generate
+        return generate(arm[3:],seed,read(RECORD/(LINE+"-bench")/"bench_101.json")["result"]["batch"])
+    raise ValueError(arm)
