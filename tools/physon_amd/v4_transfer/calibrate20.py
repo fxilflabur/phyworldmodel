@@ -14,6 +14,9 @@ def dispatch(task,part,index):
     if task=="select" and part=="A":
         from optics20 import gain
         return gain(index)
+    if task=="dev" and part=="A":
+        from agreement18 import score
+        return score(index)
     if task=="guard":
         from guards20 import verify
         return verify(part,index)
