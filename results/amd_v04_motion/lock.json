@@ -1,0 +1,76 @@
+{
+  "stage": "FT6",
+  "parent": "a471e573786758f9f1499c539a4d43293acb9c7c2ff24297b3ed059c1b3b4ed8",
+  "sensor": "374d141d16e53a928160d8c7a4907d5b36ca289b73934ef350f4f8ae388b8a23",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "methods": [
+    "full",
+    "raw",
+    "fill",
+    "all",
+    "fill_ste",
+    "all_ste"
+  ],
+  "starts": [
+    2400000,
+    2410000
+  ],
+  "configs": [
+    2026124301,
+    2026124302
+  ],
+  "sizes": [
+    256,
+    64
+  ],
+  "low": 2026124303,
+  "programs": {
+    "src/score_motion.py": "951fb7a9d40e3c5ab6b044cd5490e5a118240b6789c37bda433f0e8c3e109645",
+    "src/launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "src/summary_motion.py": "f9a642baf2eab9755c82517094e30469d0e6927ff0a6a1ea23b1abce444730b6",
+    "src/train_motion.py": "0fb6b4fac8ab6a6f00aa8f3322a99bcb2f4b92dd3c34b83ba0ee8e395d4545c4",
+    "src/source_motion.py": "6921f5ec5c55f92bf850d5a2765960118e1468544f6ee22efcce7b9ec3c7a05a",
+    "src/downstream.py": "d4cafed1ec528607b75da7c370000007c2129e39d1bc2cd22b0a7e502d027f4d",
+    "src/adapt_motion.py": "6d877ef8f3c90d0de86e7722fdbc9f5432e514a1c5ff4361e11353a92eb22758",
+    "protocol/FT6-protocol.md": "6e8e7009be14787b2983640e5c86278804b40602667ff935d6b24fca829eef4f"
+  },
+  "weights": {
+    "all_101.pt": "34f94d0258e7e1a7030e900bdbd81d7483ea835aaa504b2461f4c457d3355284",
+    "fill_ste_101.pt": "f16221aaa2f4d4553c3ec0cdf239c1fa4e006efb6f78f45239bd905721185fdc",
+    "all_ste_101.pt": "5d03bd88ba89424777d18b443cb37b05d51062e3fd2884da602cb73e9a2ee7cd",
+    "all_102.pt": "b8ed20cb98bffe0d329aa19d5bf185801d76a6f5075ef0cb516b62ea90275aca",
+    "fill_ste_102.pt": "5d76bbf9f1188870b3459e150ef4e97ad26ee57d38398c54681e1d8ba206e1a0",
+    "all_ste_102.pt": "4384c465e06e2df43b07d74cf1903b9df1e7980e6c601385951f6953fc8b0dbe",
+    "all_103.pt": "cc6b293cf90c7d5a721588a3b21161cd0f0ef1c1db3a8599b4eb1a1310822797",
+    "fill_ste_103.pt": "e453673f8a755a381831dcf56a4c425a0d9eaf97fec825cfb7a9091ccda63f06",
+    "all_ste_103.pt": "2407dc4247cbfc135ca0dc4945b21d2c85031d9b9f8316e9306caa7c5631b0ac",
+    "all_104.pt": "99d665a9c8aabcd1d50b3f1c7d2061b2194f02f4173cf0daaeb2f5493c41d0e9",
+    "fill_ste_104.pt": "808f6c54d35d10feb0e17b5767d126505df54dc5d8c14e4900abeaed2d50aab4",
+    "all_ste_104.pt": "3bba3f1170aa0f74d6a2140df20effc220c8db40a42b07fb8528e2c027fc4d21",
+    "all_105.pt": "77f71d74192c202aa2a51ab82587679bdd27457116c33e2012dea04d6168893f",
+    "fill_ste_105.pt": "f051c5a935d622074e131412e56fc2b51924bcf425ab50c71b1b227d4df2f94a",
+    "all_ste_105.pt": "330931d4f56595ce2e05b58860b222d0fb110a493bdf1d0ad44ecac306cb441b",
+    "all_106.pt": "bfe3a10d4fef555b702df3ac39d23ac52231ff8f5a227c6f643ad7fb3ea8d24e",
+    "fill_ste_106.pt": "e3e631c9474392f5682d48e03606700fcfdb9e5ea9d56f651499118efdca01d9",
+    "all_ste_106.pt": "a206d67126776605111c2f7fb580faa263c9b08c0409901095a2741f3cd86a6f",
+    "all_107.pt": "d0735e9be4738db49c860232e9a5f35ab771afbcb5de1e2098b9468ed8fce345",
+    "fill_ste_107.pt": "840e56b6f3df950c86729f59a95cf234861d82c04b7cb3c16a15b7b5b1bf5c69",
+    "all_ste_107.pt": "30ba3418c5914b83cb8d0ff8a188b3138ec7593147aba0924d7416b375be9605",
+    "all_108.pt": "34817ea5882ad6b551ef9e550f3d938658ecd18b829f5acbfd0c2c49c1dfa6f5",
+    "fill_ste_108.pt": "813327991dde09595b5e15c51cafc193b9eea212ae60c270b35b92c05e46899a",
+    "all_ste_108.pt": "65cec1290d4af72a3e9aacea7a878da2390e780771a6e014a29d7b19a7e66df2"
+  },
+  "bootstrap": 50000,
+  "rng": 2026124350,
+  "limit": 1.0,
+  "at": "2026-12-26T07:53:04.277742+00:00"
+}
