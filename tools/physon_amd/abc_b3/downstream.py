@@ -11,4 +11,7 @@ def execute(arm,seed,graph):
     if arm=="fit":
         from learn import fit
         return fit(seed)
+    if arm in ("cal","confirm"):
+        from scoring import run
+        return run(seed,arm=="cal")
     raise ValueError(arm)
