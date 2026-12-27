@@ -12,4 +12,7 @@ def execute(arm,seed,graph):
     if arm in ("pilot","fit"):
         from learning import train
         return train(seed,arm=="pilot")
+    if arm in ("cal","confirm","twins"):
+        from scoring import calibrate,confirm,twins
+        return dict(cal=calibrate,confirm=confirm,twins=twins)[arm](seed)
     raise ValueError(arm)
