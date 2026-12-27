@@ -119,9 +119,9 @@ def load(stage,panel):
                 np.testing.assert_allclose(z[:,:,-1],col("pos"),atol=1.e-9)
                 assert (col("etp")+col("efn")==col("missing")).all()
             if a==17:
-                old,new,lost=z.transpose(3,0,1,2)
+                prior_force,new,lost=z.transpose(3,0,1,2)
                 np.testing.assert_allclose(lost.mean(-1),col("support_cost"),atol=1.e-7)
-                np.testing.assert_allclose((old+new).sum(-1)*.03,col("leakage"),atol=2.e-4,rtol=2.e-6)
+                np.testing.assert_allclose((prior_force+new).sum(-1)*.03,col("leakage"),atol=2.e-4,rtol=2.e-6)
                 # Positive FP32 sums are reduced once as [B,T,E] and once as [B,E].
                 # Keep the original endpoint column for all decisions and preserve both values.
                 old=col("lost255")
@@ -133,7 +133,7 @@ def load(stage,panel):
                 ROUNDING.append(dict(path=k,n=int(old.size),outside_old=int((gap>1e-5+1e-7*abs(old)).sum()),
                         delta=float(gap.max()),relative=float((gap/np.maximum(1.,abs(old))).max()),
                         ulps=float(ulps.max()),above4=int((ulps>4).sum())))
-                np.testing.assert_allclose(old[...,-1]+new[...,-1],col("drag255"),rtol=1.e-5,atol=1.e-5)
+                np.testing.assert_allclose(prior_force[...,-1]+new[...,-1],col("drag255"),rtol=1.e-5,atol=1.e-5)
                 assert max(abs(col(q)).max() for q in ("closure","kin_closure"))<=2.e-6
     return {a:(vs[a],curves[a],names[a],layout) for a in stages},timing,receipts,dict(
            paths=count,steps=steps,saved=saved,max_residual=max(r["residual"] for r in timing if r["is_forward"]))

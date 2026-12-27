@@ -1,0 +1,36 @@
+Physon-AMD v0.4 · FT15–17 与 FT15R–17R 研究运行包
+================================================
+
+解压后在 physon-confirm 目录中启动。依赖 Python、numpy 和 PyTorch。
+建议 Python 3.11 或更高。无网络调用，无需远端模型。首次使用前请从独立归档核验压缩包 SHA-256。
+程序也校验内部文件。实验示例使用种子 101，可选 101 至 108。默认 CPU，选用云端 CUDA 时显式加 --device cuda。
+脚本不会覆盖已有的输出文件。
+
+  python -B confirm17.py --which flex  --out flex.npz
+  python -B confirm17.py --which quiet --out quiet.npz
+  python -B confirm17.py --which flex --enhanced --out augmented.npz
+  python -B confirm17.py --which X --out x.npz
+  python -B confirm17.py --which XB --out xb.npz
+
+file = "trial/public.npz" 提供初态，trial/survey 是低幅探测的三向 RGB-D 读数。
+trial/quiet 及 trial/flex 是相同试件两种撞击的外部观测。两者共用探测后冻结的估计。
+第 32 步后可能出现额外扰动，44 步由观测判断是否实施逐物元修正，96 步停测，160 步结束。
+只有前四个观测包才能决定门控。若提前停测，缺少第 44 步时不打开门控。
+输出中的 prob 是触发运动更新的概率。missing_probability 是 227 个候选连接的初始缺失概率。
+
+  from confirm17 import Confirmation, load, image, DATES
+  api = Confirmation()
+  public = load("trial/public.npz")
+  est = api.infer(public, "trial/survey")
+  stream = api.stream(public, "trust", est)
+  for t in DATES:
+      current = stream.frame(t, *image("trial/flex", t))
+  result = stream.finish()
+
+增强反演可在 infer 或 assay 调用中传 enhanced=True。默认原 FT16。
+门控可切换 trust、rms 或 always。原始 FT15 模式和原 FT16 的传感器约定详见 START.txt。
+二维示例 X 只给位置。XB 额外给部分键状态。api.bonds(prefix, packets, "recheck", links=True)
+才是复核策略。传 "kv" 使用首轮最终策略。两者都保留同一套时空和邻键 Transformer。
+这里的观测是合成标记点与量化深度，须使用匹配的固定拓扑、单位、相机标定和时序。
+模型输出包含不确定性和支撑损失，请先阅读验收报告，勿作为工程判定依据。
+本目录不含用于评分的真值。演示参考答案与正式逐例记录另存。

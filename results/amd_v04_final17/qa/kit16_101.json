@@ -1,0 +1,81 @@
+{
+  "job": "kit16_101",
+  "worker": "qa-w2",
+  "slot": 2,
+  "elapsed": 21.416125615825877,
+  "peak_MiB": 2997.251953125,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "stage": 16,
+    "seed": 101,
+    "source": "dev",
+    "isolated": true,
+    "package": "315a9d9198abc382e0667c4d1440a92e36a0405950de2209335c7792a5af8e1d",
+    "script": "6b0f765d49f24567ac2472924b17a3fc644dd1d785c648569d4de01004a7980a",
+    "runner": "3642443d8c16d372e916f529c0ab25b23b9b61677113f01ded1c634e24f100f0",
+    "work_units": 512,
+    "fields": {
+      "estimate": {
+        "material": true,
+        "sd": true,
+        "prob": true,
+        "absent": true
+      },
+      "off": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "energy": true,
+        "impulse": true,
+        "contact": true,
+        "work": true,
+        "jumps": true,
+        "residual": true,
+        "violations": true
+      },
+      "quiet_trust": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "energy": true,
+        "impulse": true,
+        "contact": true,
+        "work": true,
+        "jumps": true,
+        "residual": true,
+        "violations": true,
+        "local": true,
+        "quality": true,
+        "active": true,
+        "prob": true,
+        "rms": true
+      },
+      "flex_trust": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "energy": true,
+        "impulse": true,
+        "contact": true,
+        "work": true,
+        "jumps": true,
+        "residual": true,
+        "violations": true,
+        "local": true,
+        "quality": true,
+        "active": true,
+        "prob": true,
+        "rms": true
+      }
+    },
+    "examples": {
+      "trial16_estimate.npz": "7929ecb42d2f98d6f5c98290942f5926c272cdc248a086250267d0660b1ac0ee",
+      "trial16_off.npz": "09b1137a76037d97f5b41b9b3cf4fbb73bf34553879baf2bc0c3d275d1f10b86",
+      "trial16_quiet_trust.npz": "7e193961ebb7c22c095f6f663b313313e1c24cea820701682abe7583a21c0843",
+      "trial16_flex_trust.npz": "4c72af8129980ee8fee5cf9565a776a10c18c08c72d649f04d87a0542c380647"
+    },
+    "n": 64
+  }
+}
