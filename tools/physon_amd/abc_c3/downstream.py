@@ -8,4 +8,7 @@ def execute(arm,seed,graph):
     if arm.startswith("gen"):
         from bank import generate
         return generate(arm[3:],seed,32)
+    if arm in ("speed","fit"):
+        from training import fit
+        return fit(seed,arm=="speed")
     raise ValueError(arm)
