@@ -27,9 +27,9 @@ class Packet:
         if self.frame!=frame or frame not in DATES:
             raise ValueError("Unexpected or out-of-order observation")
         for x,n in ((self.seen,m.n),(self.known,m.e),(self.broken,m.e)):
-            if x.dtype!=torch.bool or x.shape!=(b,n) or x.device!=m.device:
+            if x.dtype!=torch.bool or x.shape!=(b,n) or x.device!=m.ref.device:
                 raise ValueError("Invalid observation mask")
-        if self.xy.shape!=(b,m.n,2) or self.xy.dtype!=torch.float32 or self.xy.device!=m.device:
+        if self.xy.shape!=(b,m.n,2) or self.xy.dtype!=torch.float32 or self.xy.device!=m.ref.device:
             raise ValueError("Invalid measured positions")
         valid=self.seen[:,m.s]&self.seen[:,m.d]
         if ((self.known&~valid)|(self.broken&~self.known)).any() or not torch.isfinite(self.xy).all():

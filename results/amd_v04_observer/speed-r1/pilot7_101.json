@@ -1,0 +1,339 @@
+{
+  "job": "pilot7_101",
+  "worker": "speed-r1-w0",
+  "slot": 0,
+  "elapsed": 26.577629850944504,
+  "peak_MiB": 2097.58984375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "use_fast": true,
+    "unique": 64,
+    "device": "NVIDIA GeForce RTX 5090",
+    "settings": {
+      "alpha": 0.95,
+      "beta": 1.0,
+      "stiffness": 0.65,
+      "failure": 0.35,
+      "missed": 0.55,
+      "cut": 0.75
+    },
+    "prior": true,
+    "models": {
+      "FT2": {
+        "101": "76d797790d891c29ecb875face852a35b12ec620b3ae0aaca058a317127f9405",
+        "102": "7fa38b9318e7c774f512add2006e581fd4dde5e7d48c8a93f5272e1455522dc4",
+        "103": "bbe5b2baadc4b172c35291bf0ea1d3529ab0672f0b4868e633826afefa02ca6d",
+        "104": "8afaa7cafb45a408ea4d88a44d86ad05241bae83d1dd6ead964021e4270b6a8c",
+        "105": "c83ecbffbe32f91ba7ae493954a06a34307135e2468694cde3a796bf1b02dca6",
+        "106": "93104e7ae8166c0e482ed7315a4c158e3f65baadec44e857f681ffa810e31f24",
+        "107": "50f84900124a5844134e869893c052535961b5c961ea61c3015dd68057df0b5f",
+        "108": "2255867cd2e4911b1d68449d2db823b51ee9bc6b550511a6715a2670dd9e84ac"
+      },
+      "FT6": {
+        "101": "5d03bd88ba89424777d18b443cb37b05d51062e3fd2884da602cb73e9a2ee7cd",
+        "102": "4384c465e06e2df43b07d74cf1903b9df1e7980e6c601385951f6953fc8b0dbe",
+        "103": "2407dc4247cbfc135ca0dc4945b21d2c85031d9b9f8316e9306caa7c5631b0ac",
+        "104": "3bba3f1170aa0f74d6a2140df20effc220c8db40a42b07fb8528e2c027fc4d21",
+        "105": "330931d4f56595ce2e05b58860b222d0fb110a493bdf1d0ad44ecac306cb441b",
+        "106": "a206d67126776605111c2f7fb580faa263c9b08c0409901095a2741f3cd86a6f",
+        "107": "30ba3418c5914b83cb8d0ff8a188b3138ec7593147aba0924d7416b375be9605",
+        "108": "65cec1290d4af72a3e9aacea7a878da2390e780771a6e014a29d7b19a7e66df2"
+      }
+    },
+    "bench": [
+      {
+        "parent": "FT2",
+        "path": "OPEN",
+        "standard": {
+          "seconds": 2.1155158430337906,
+          "gpu_ms": 2115.423095703125,
+          "peak": 3924.50732421875,
+          "n": 64,
+          "finite": true,
+          "residual": [
+            7.732008100447274e-08,
+            3.880070309492112e-08,
+            9.817181734206315e-09
+          ],
+          "violations": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rate": 30.252668733607656
+        },
+        "fast": {
+          "seconds": 1.364794566994533,
+          "gpu_ms": 1364.743896484375,
+          "peak": 1832.6572265625,
+          "n": 64,
+          "finite": true,
+          "residual": [
+            7.732008100447274e-08,
+            3.880070309492112e-08,
+            9.817181734206315e-09
+          ],
+          "violations": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rate": 46.893504376220434
+        },
+        "match": {
+          "equal": true,
+          "fields": {
+            "x": true,
+            "v": true,
+            "first": true,
+            "cause": true,
+            "cum": true,
+            "violations": true,
+            "residual": true,
+            "packet": true
+          },
+          "dx": 0.0,
+          "dv": 0.0,
+          "events": 0
+        },
+        "warm_s": [
+          0.7514679690357298,
+          1.9179205319378525
+        ]
+      },
+      {
+        "parent": "FT2",
+        "path": "M",
+        "standard": {
+          "seconds": 2.1913214998785406,
+          "gpu_ms": 2191.257568359375,
+          "peak": 3244.58984375,
+          "n": 64,
+          "finite": true,
+          "residual": [
+            7.259281886717872e-08,
+            3.7831153321121747e-08,
+            7.125642298433377e-09
+          ],
+          "violations": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rate": 29.206120600535957
+        },
+        "fast": {
+          "seconds": 1.4418000248260796,
+          "gpu_ms": 1441.7437744140625,
+          "peak": 2097.58984375,
+          "n": 64,
+          "finite": true,
+          "residual": [
+            7.259281886717872e-08,
+            3.7831153321121747e-08,
+            7.125642298433377e-09
+          ],
+          "violations": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rate": 44.38895748231114
+        },
+        "match": {
+          "equal": true,
+          "fields": {
+            "x": true,
+            "v": true,
+            "first": true,
+            "cause": true,
+            "cum": true,
+            "violations": true,
+            "residual": true,
+            "packet": true
+          },
+          "dx": 0.0,
+          "dv": 0.0,
+          "events": 0
+        },
+        "warm_s": [
+          0.7514679690357298,
+          1.9179205319378525
+        ]
+      },
+      {
+        "parent": "FT6",
+        "path": "OPEN",
+        "standard": {
+          "seconds": 2.1160578220151365,
+          "gpu_ms": 2115.98583984375,
+          "peak": 3924.50732421875,
+          "n": 64,
+          "finite": true,
+          "residual": [
+            7.740442242720746e-08,
+            3.4008504457005984e-08,
+            8.379086757770438e-09
+          ],
+          "violations": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rate": 30.244920216335277
+        },
+        "fast": {
+          "seconds": 1.362090814858675,
+          "gpu_ms": 1362.0335693359375,
+          "peak": 1831.921875,
+          "n": 64,
+          "finite": true,
+          "residual": [
+            7.740442242720746e-08,
+            3.4008504457005984e-08,
+            8.379086757770438e-09
+          ],
+          "violations": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rate": 46.98658804673048
+        },
+        "match": {
+          "equal": true,
+          "fields": {
+            "x": true,
+            "v": true,
+            "first": true,
+            "cause": true,
+            "cum": true,
+            "violations": true,
+            "residual": true,
+            "packet": true
+          },
+          "dx": 0.0,
+          "dv": 0.0,
+          "events": 0
+        },
+        "warm_s": [
+          0.39217862812802196,
+          0.2741378699429333
+        ]
+      },
+      {
+        "parent": "FT6",
+        "path": "M",
+        "standard": {
+          "seconds": 2.1939495929982513,
+          "gpu_ms": 2193.88134765625,
+          "peak": 3244.58984375,
+          "n": 64,
+          "finite": true,
+          "residual": [
+            7.009489166875937e-08,
+            3.448747420975451e-08,
+            7.187304529310268e-09
+          ],
+          "violations": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rate": 29.171135109142416
+        },
+        "fast": {
+          "seconds": 1.4424478318542242,
+          "gpu_ms": 1442.3804931640625,
+          "peak": 2097.58984375,
+          "n": 64,
+          "finite": true,
+          "residual": [
+            7.009489166875937e-08,
+            3.448747420975451e-08,
+            7.187304529310268e-09
+          ],
+          "violations": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rate": 44.36902228743336
+        },
+        "match": {
+          "equal": true,
+          "fields": {
+            "x": true,
+            "v": true,
+            "first": true,
+            "cause": true,
+            "cum": true,
+            "violations": true,
+            "residual": true,
+            "packet": true
+          },
+          "dx": 0.0,
+          "dv": 0.0,
+          "events": 0
+        },
+        "warm_s": [
+          0.39217862812802196,
+          0.2741378699429333
+        ]
+      }
+    ],
+    "load_s": 0.17977479682303965,
+    "work_units": 512,
+    "status": "PASS"
+  }
+}

@@ -44,7 +44,7 @@ def packets(m,d,links):
 
 
 def accelerated():
-    return read(R/"speed/pilot7_101.json")["result"]["use_fast"]
+    return read(R/"speed-r1/pilot7_101.json")["result"]["use_fast"]
 
 
 @torch.no_grad()

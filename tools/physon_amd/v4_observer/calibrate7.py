@@ -49,7 +49,7 @@ def basic(p):
 def run(p,i,material):
     assert p in PRIORS and not (R/"lock.json").exists()
     strict()
-    success("speed",1)
+    success("speed-r1",1)
     m=prepare_mesh(C.Mesh())
     d=data("cal")
     view=prior_view(d)
