@@ -1,0 +1,67 @@
+{
+  "job": "releaseA_101",
+  "worker": "qa-w0",
+  "slot": 1,
+  "elapsed": 24.828455317998305,
+  "peak_MiB": 2240.22412109375,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "part": "A",
+    "seed": 101,
+    "source": "dev",
+    "isolated": true,
+    "package": "4204827432adf19c781546da206250fb2611a7be0a4acb7a3c9a642868a82846",
+    "script": "7e870fa22c42da05ceccb2e062cfe377ce70ca7c07029f89c65dac71f66cbca5",
+    "runner": "31ae17ad3e8775d83bac3682d7687ca003d7ba9d089b9fd265a950a44af78e74",
+    "work_units": 384,
+    "fields": {
+      "infer": {
+        "material": true,
+        "sd": true,
+        "prob": true,
+        "absent": true
+      },
+      "still": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "contact": true,
+        "impulse": true,
+        "energy": true,
+        "correction": true,
+        "work": true,
+        "jumps": true,
+        "violations": true,
+        "residual": true,
+        "local": true,
+        "monitor": true,
+        "terminal": true
+      },
+      "kick": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "contact": true,
+        "impulse": true,
+        "energy": true,
+        "correction": true,
+        "work": true,
+        "jumps": true,
+        "violations": true,
+        "residual": true,
+        "local": true,
+        "monitor": true,
+        "terminal": true
+      }
+    },
+    "examples": {
+      "late_online.npz": "ef4746096bae998d9d01bdcea44220c7979de3a57537f9ace5352448a7d7583e",
+      "late_terminal.npz": "ee61b5b6cf6ca14692fc7d6a3685a157ee2ca86788d3d69d2607c30ee34ef5a4",
+      "still_online.npz": "d54acdc0052797eca26b04658236238fb522a187c3927aedbb55c22e05f368b1",
+      "still_terminal.npz": "2eb07fec999a49cd1206e062d0b1b656377fe7be1132e134f48f8f492b5c5f5f"
+    },
+    "n": 64
+  }
+}

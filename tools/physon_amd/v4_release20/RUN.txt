@@ -1,0 +1,31 @@
+Physon · FT18–20 两轮独立运行包
+====================================
+
+从解压后的 physon-followup 目录启动。旧接口完整保留在 first 目录。
+建议 Python 3.11、PyTorch 和 NumPy。先核对可信散列，保留断言。示例默认 CPU。
+
+  python -B revision20.py --check
+  python -B revision20.py --task late --out late.npz
+  python -B revision20.py --task still --out quiet.npz
+  python -B revision20.py --task infer --sample long --variant joint --out frozen.npz
+  python -B revision20.py --task side --state frozen.npz --out side.npz
+  python -B revision20.py --task notch --state frozen.npz --out notch.npz
+  python -B revision20.py --task X --out x.npz
+  python -B revision20.py --task XB --out xb.npz
+
+各命令需要新输出名。完整运行包的 240 份权重文件包括父版及本次扩展。编号 101–108。
+第一轮命令见 first/START.txt。复核接口的任务范围如下。
+
+1. 末次曝光判断。示例中第 89 子步后可能有额外运动，只有第 96 子步还可提供一次图像。
+   输出 terminal 的两列为最后一次判断概率和是否采用补充校正。此前已打开时，不覆盖历史。
+2. 内部物性。variant 可选 original、material、links、joint，对应原反演、只更新材料、
+   只更新连接或联合修正。将同一个 frozen.npz 用于多种动作，parent_digest 均应与所存 digest 一致。
+   切口仅删除外壳一条物元，不改变内部身份。每份假设只在初始化时决定二值拓扑。
+   此接口对反演后的独立动作使用原物理推进。三维受力保护的正式结果来自首轮的冻结假设，
+   请用 first/transfer20.py 重放，不能把两版反演混用后宣称是已验收的组合。
+3. 二维支撑分配。X 只看位置，XB 还看有限键状态。同步参考只允许利用同一子步的预测，
+   无真实材料和未来观测。Python 的 sheet 接口可选 selected、project、paired、LATCH、
+   recheck 或 guarded。具体判断及不满足条件的分组见正式报告。
+
+空间校准、低幅加载及复位条件都与实验保持一致。这里是受控的物理世界模型研究工具，
+没有承诺可用任意物体的普通视频替代探测。

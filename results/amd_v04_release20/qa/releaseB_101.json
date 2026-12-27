@@ -1,0 +1,110 @@
+{
+  "job": "releaseB_101",
+  "worker": "qa-w0",
+  "slot": 1,
+  "elapsed": 22.557232442079112,
+  "peak_MiB": 2258.39013671875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "part": "B",
+    "seed": 101,
+    "source": "dev",
+    "isolated": true,
+    "package": "4204827432adf19c781546da206250fb2611a7be0a4acb7a3c9a642868a82846",
+    "script": "7e870fa22c42da05ceccb2e062cfe377ce70ca7c07029f89c65dac71f66cbca5",
+    "runner": "31ae17ad3e8775d83bac3682d7687ca003d7ba9d089b9fd265a950a44af78e74",
+    "work_units": 768,
+    "fields": {
+      "infer": {
+        "material": true,
+        "sd": true,
+        "prob": true,
+        "absent": true,
+        "uncertain": true,
+        "gate": true
+      },
+      "strike": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "contact": true,
+        "impulse": true,
+        "energy": true,
+        "correction": true,
+        "work": true,
+        "jumps": true,
+        "violations": true,
+        "residual": true
+      },
+      "side": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "contact": true,
+        "impulse": true,
+        "energy": true,
+        "correction": true,
+        "work": true,
+        "jumps": true,
+        "violations": true,
+        "residual": true
+      },
+      "twist": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "contact": true,
+        "impulse": true,
+        "energy": true,
+        "correction": true,
+        "work": true,
+        "jumps": true,
+        "violations": true,
+        "residual": true
+      },
+      "cycle": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "contact": true,
+        "impulse": true,
+        "energy": true,
+        "correction": true,
+        "work": true,
+        "jumps": true,
+        "violations": true,
+        "residual": true
+      },
+      "notch": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "contact": true,
+        "impulse": true,
+        "energy": true,
+        "correction": true,
+        "work": true,
+        "jumps": true,
+        "violations": true,
+        "residual": true
+      }
+    },
+    "examples": {
+      "normal_state.npz": "8b9746eb47b8c463e5c29850a924724a0e4a34a3c8071fc2c605c51c256fdb09",
+      "normal_strike.npz": "e295c5f975baecdd451eb196babba284e10ad6c4abb3595b4c817255df0b1601",
+      "normal_side.npz": "21265358bf94f701eb02b909b4d2f183b661cc865e2600470293c7a589ec39a7",
+      "normal_twist.npz": "fa4dc5be749529da275ab39da1adcdb0140fe4b90a4f93bd6b1f53dfe601df37",
+      "normal_cycle.npz": "a1b2c39aa6547c4c9aa267f531946eb3f31193cf395973e9a9ad6408fd31313f",
+      "normal_notch.npz": "d6e9a38fe37c387fcae5c21cabdc509d494908b6e99fc6135fe83fc487f41c74",
+      "long_state.npz": "c2019bfcf0a275c0ed274ea2b04f8712d609041d4f4985443ab7155a058b24f3",
+      "long_strike.npz": "866059e803ae5b263a9421e23b2fb2d945bd285c63712bacf082de28ae932f5e",
+      "long_side.npz": "d2688fb9adfab5073d69d018c41ed8d4cabc747d3df6a91409f62529c43a7fe4",
+      "long_twist.npz": "3aae2b5ba5c02c9a3ee406539c00c14966a43d03cc42dc62dbd17760a1305342",
+      "long_cycle.npz": "0c4ec26241bec84f148ba70aa3d6811e90d311b00f6f38f2d195b4b29ff31208",
+      "long_notch.npz": "ba7305e5c8b6613b1fe60d80b5dae7c7024aa258e3d18dfb473cb6ec7ae43817"
+    },
+    "n": 64
+  }
+}

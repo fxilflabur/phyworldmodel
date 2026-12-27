@@ -1,0 +1,81 @@
+{
+  "job": "releaseP_101",
+  "worker": "qa-w0",
+  "slot": 1,
+  "elapsed": 46.045205880887806,
+  "peak_MiB": 5158.451171875,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5090",
+  "cuda": "13.0",
+  "result": {
+    "part": "P",
+    "seed": 101,
+    "source": "dev",
+    "isolated": true,
+    "package": "4204827432adf19c781546da206250fb2611a7be0a4acb7a3c9a642868a82846",
+    "script": "7e870fa22c42da05ceccb2e062cfe377ce70ca7c07029f89c65dac71f66cbca5",
+    "runner": "31ae17ad3e8775d83bac3682d7687ca003d7ba9d089b9fd265a950a44af78e74",
+    "work_units": 512,
+    "fields": {
+      "X_paired": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "cum": true,
+        "post_force": true,
+        "post_loss": true,
+        "work": true,
+        "allowance": true,
+        "residual": true,
+        "violations": true
+      },
+      "X_project": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "cum": true,
+        "post_force": true,
+        "post_loss": true,
+        "work": true,
+        "allowance": true,
+        "residual": true,
+        "violations": true
+      },
+      "XB_paired": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "cum": true,
+        "post_force": true,
+        "post_loss": true,
+        "work": true,
+        "allowance": true,
+        "residual": true,
+        "violations": true
+      },
+      "XB_project": {
+        "x": true,
+        "v": true,
+        "first": true,
+        "cause": true,
+        "cum": true,
+        "post_force": true,
+        "post_loss": true,
+        "work": true,
+        "allowance": true,
+        "residual": true,
+        "violations": true
+      }
+    },
+    "examples": {
+      "X_project.npz": "0afcdc0d9d9f2d8ba536c1d837f5fae5fc9fd513e0de340fcc1ce63dc1c0d41c",
+      "X_paired.npz": "f6c69af20f64665b5396b5dec7488fd67b90b63b9b17408681e68a30dacc3536",
+      "XB_project.npz": "65d45b18b1f8a2b9ede870ebf6eb17d0961cd594245b5e0289d4ab90e3cd1e50",
+      "XB_paired.npz": "e69f4c1f26c4a358c067bebf8dfa6a5b7e2e34f5dd0c1188eae63371426b18fa"
+    },
+    "n": 64
+  }
+}
