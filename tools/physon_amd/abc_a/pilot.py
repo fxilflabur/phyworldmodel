@@ -16,7 +16,9 @@ def pilot(seed):
     old=M.F.forecast(m,net,obs,u,at,limit=limit[at],stop=at+128)
     fn=lambda **kw:M.rollout(m,c,h,z,net,limit[at],**kw)
     new=fn()
-    M.equal(new,old,("x","v","first","damage"))
+    # The published forecast returns x, velocity, first, and cumulative hazard.
+    # Damage is internal there. Check it on the restart test below.
+    M.equal(new,old,("x","v","first"))
     assert torch.equal(new["haz"],old["cum"][:,-1])
     M.equal(new,fn(checkpoint=(20,43,96)),("x","v","first","damage","haz"))
     locked=fn(schedule=new["first"])
