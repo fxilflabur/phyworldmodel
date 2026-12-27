@@ -18,7 +18,7 @@ class Stopper(nn.Module):
         self.task=nn.Linear(6,D)
         self.observation=nn.Linear(49,D)
         self.probe=nn.Parameter(.20*torch.randn(7,D))
-        self.type=nn.Parameter(.20*torch.randn(3,D))
+        self.role=nn.Parameter(.20*torch.randn(3,D))
         self.first=nn.Linear(D,D)
         self.second=nn.Linear(D,D)
         self.net=nn.Sequential(Block(D),Block(D),Block(D),nn.LayerNorm(D))
@@ -29,16 +29,16 @@ class Stopper(nn.Module):
 
     def initial(self,g,goal,x):
         # x represents no readings at all.
-        h=torch.stack([self.geo(g),self.task(goal),self.observation(x)+self.type[0]],1)
+        h=torch.stack([self.geo(g),self.task(goal),self.observation(x)+self.role[0]],1)
         one,two=self.paths[1:].T
-        actions=self.first(self.probe[one])+self.second(self.probe[two])+self.type[1]
+        actions=self.first(self.probe[one])+self.second(self.probe[two])+self.role[1]
         inputs=torch.cat((h,actions[None].expand(len(h),-1,-1)),1)
         return self.gain(self.net(inputs)[:,3:]).squeeze(-1).float()*SCALE
 
     def conditional(self,g,goal,x,first):
         # x contains one previously observed gauge. Only the five remaining positions are exposed as queries.
         h=torch.stack([self.geo(g),self.task(goal),self.observation(x)+self.first(self.probe[first])],1)
-        actions=self.second(self.probe[self.seconds[first]])+self.type[2]
+        actions=self.second(self.probe[self.seconds[first]])+self.role[2]
         return self.gain(self.net(torch.cat((h,actions),1))[:,3:]).squeeze(-1).float()*SCALE
 
 
