@@ -17,6 +17,9 @@ OUT=R/"tables"
 SEAL="e3c39c575fa8527e48e970d8a21b93937c6a523b6f60d9b4a12fb7474d6b462f"
 
 
+ROUNDING=[]
+
+
 def read(f):
     return json.loads(f.read_text(encoding="utf8"))
 
@@ -139,7 +142,17 @@ def load(stage,panel,sharing):
             assert np.isfinite(detail[arm]).all()
             np.testing.assert_allclose(lost.mean(-1),field("support_cost"),atol=1e-7)
             np.testing.assert_allclose((older+newer).sum(-1)*.03,field("leakage"),atol=2.e-4,rtol=2e-6)
-            np.testing.assert_allclose(lost[...,-1],field("lost255"),atol=1e-5)
+            # Positive FP32 sums are reduced once as [B,T,E] and once as [B,E].
+            # Keep the original endpoint column for all decisions and preserve both values.
+            old=field("lost255")
+            endpoint=lost[...,-1]
+            gap=abs(endpoint-old)
+            ulps=gap/np.spacing(old.astype("float32")).astype(float)
+            np.testing.assert_allclose(endpoint,old,rtol=1.e-5,atol=1.e-5)  # same as locked metrics17.py
+            assert (ulps<=8).all() and not np.any((old==0.)!=(endpoint==0.))
+            ROUNDING.append(dict(path=arm,n=int(old.size),outside_old=int((gap>1e-5+1e-7*abs(old)).sum()),
+                    delta=float(gap.max()),relative=float((gap/np.maximum(1.,abs(old))).max()),
+                    ulps=float(ulps.max()),above4=int((ulps>4).sum())))
             for k in ("kin_closure","closure"):
                 assert abs(field(k)).max()<=2.e-6
     if stage==15:
@@ -224,7 +237,7 @@ def export():
             save_metrics(stage,k,v,names,ids)
         write(f"metrics_FT{stage}",rows)
         write(f"seeds_FT{stage}",by_seed)
-    for k,q in (("gates",checks),("paired",scores),("performance",costs),("timing",timing),("feedback",feedback),
+    for k,q in (("reduction",ROUNDING),("gates",checks),("paired",scores),("performance",costs),("timing",timing),("feedback",feedback),
                 ("trajectory",history),("shape",shape),("pulse_X",pulses["X"]),("pulse_XB",pulses["XB"])):
         write(k,q)
     for k,obj in (("summary",data),("inventory",inv)):
