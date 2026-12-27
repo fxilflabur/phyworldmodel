@@ -8,4 +8,7 @@ def execute(arm,seed,graph):
     if arm=="graph":
         from graph_step import compare
         return compare(seed)
+    if arm=="parity":
+        from compat import test
+        return test(seed)
     raise ValueError(arm)

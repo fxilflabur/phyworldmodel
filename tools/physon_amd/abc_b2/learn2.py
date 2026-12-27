@@ -239,13 +239,22 @@ def fit(seed,phase):
         net=model(base)
         opt=torch.optim.AdamW(net.parameters(),lr=LR,fused=True,weight_decay=.001)
         gen=torch.Generator(device="cuda").manual_seed(277000+seed)
+        bench=read(RECORD/f"{LINE}-graph/graph_101.json")["result"]["trials"]
+        use_graph=next(r["take"] for r in bench if r["arm"]==arm)
+        replay=None
         best=float("inf")
         for e in range(EPOCHS):
             opt.param_groups[0]["lr"]=LR*(1.-.8*e/(EPOCHS-1))
             net.train()
             tick=now()
             seq=permutation(len(train["x"]),bs,gen)
-            ls=torch.stack([train_step(m,net,opt,train,b,arm) for b in seq]).mean(0)
+            series=[]
+            for j,ids in enumerate(seq):
+                if use_graph and e==0 and j==3:
+                    from graph_step import Replay
+                    replay=Replay(m,net,opt,train,ids,arm)
+                series.append(replay(ids) if replay is not None else train_step(m,net,opt,train,ids,arm))
+            ls=torch.stack(series).mean(0)
             t=now()
             net.eval()
             with torch.no_grad():
@@ -253,14 +262,16 @@ def fit(seed,phase):
             assert torch.isfinite(score+ls).all()
             if score[1].item()<best:
                 choice=e+1;best=score[1].item();snapshot=copy.deepcopy(net.state_dict())
-            rows.append(dict(arm=arm,epoch=e+1,fit=ls.tolist(),dev=score.tolist(),train_s=t-tick,eval_s=now()-t))
+            rows.append(dict(arm=arm,epoch=e+1,fit=ls.tolist(),dev=score.tolist(),train_s=t-tick,eval_s=now()-t,
+                             graph=use_graph))
             print("epoch",arm,seed,e+1,round(best,6),round(now()-tick,2),flush=True)
         net.load_state_dict(snapshot)
         if ACTION:
-            act=float(net.now.weight[:,8:].norm())
+            act=float(net.now.weight[:,8:].detach().norm())
             assert (arm=="masked")==bool(act==0.)
             state_norm[arm]=act
         weights.update(saveweight(net,arm,seed,dict(epoch=choice,dev=best)))
-        del net,opt,snapshot
+        del replay,net,opt,snapshot
+        torch.cuda.empty_cache()
     return dict(weights=weights,activation=state_norm,batch=bs,train=tr,dev=ds,epochs=rows,
                 work_units=len(train["x"])*len(ARMS)*EPOCHS,wall_s=now()-start)
