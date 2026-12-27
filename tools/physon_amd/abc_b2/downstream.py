@@ -11,4 +11,10 @@ def execute(arm,seed,graph):
     if arm=="parity":
         from compat import test
         return test(seed)
+    if arm in ("dev","confirm"):
+        from scoring import run
+        return run(seed,dev=arm=="dev")
+    if arm in ("confirm","dev"):
+        from scoring import run
+        return run(seed,dev=arm=="dev")
     raise ValueError(arm)
