@@ -62,4 +62,7 @@ def bench(seed):
 
 def execute(arm,seed,graph):
     if arm=="bench":return bench(seed)
+    if arm in ("fit","speed"):
+        from learn import fit,pilot
+        return (fit if arm=="fit" else pilot)(seed)
     raise ValueError(arm)
