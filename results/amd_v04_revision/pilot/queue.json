@@ -1,0 +1,72 @@
+{
+  "phase": "pilot",
+  "registered": "2026-12-27T11:42:35.871136+00:00",
+  "eligible": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "pilotR_101",
+      "arm": "pilotR",
+      "seed": 101,
+      "est": 14,
+      "status": "done",
+      "worker": "pilot-w0",
+      "slot": 4,
+      "started": "2026-12-27T11:42:38.586979+00:00",
+      "seconds": 8.507045146077871,
+      "peak_MiB": 3796.33544921875,
+      "finished": "2026-12-27T11:42:47.096078+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "choose8r.py": "bb876d05fd2ab02c99b959982c7d02ce60a3970f6706567a512873fa58ab2e38",
+    "downstream.py": "fbf098bb789518c009efc8102e52b1713d5445dd86192e39a209695bfe203025",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "revision8.py": "0bd1ae279d07dcb61c947471525db2e6589e0b292d2bd09b33c7d17ff391160a",
+    "FT8R-9R-protocol.md": "0ecc7a2b49990530c6d559e3ac66a2554add5e5df5a48cbe0597c7e3e4384dfa"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "pilot-w0": 0
+  },
+  "finished": "2026-12-27T11:42:47.950487+00:00",
+  "wall_s": 10.122139065992087,
+  "leases": [
+    {
+      "worker": "pilot-w0",
+      "kind": "lock",
+      "at": "2026-12-27T11:42:38.550658+00:00",
+      "gpu": 4,
+      "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+      "before": {
+        "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-2cdf4b4b-ddda-5737-5207-94c059b4d31a",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "pilot-w0",
+      "kind": "release",
+      "at": "2026-12-27T11:42:47.945511+00:00",
+      "gpu": 4,
+      "code": 0,
+      "seconds": 9.3949,
+      "peak_MiB": 5329
+    }
+  ]
+}
