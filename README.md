@@ -1,5 +1,25 @@
 # phyworldmodel
 
+## Physon FT11–14 · 三视角 RGB-D 驱动三维推演
+
+**三台相机的观测已写回三维物理主干。** 根据当前预测几何读取像素，视角与时间 Transformer 校正两个物体的整体位置和速度。下一子步据此重算接触、结构力、积分和断裂。第 96 子步停测，继续自主推演 64 子步。学习模块保持 Transformer，复核另提供与显式增益或残差概率混合的可选方案。
+
+|方向|验收结果|
+|---|---|
+|FT13 三维运动|三视角相对无更新和预先指定单视角的末帧位置误差分别降低 89.90%、27.09%。在全新样本上，混合运动校正相对原三视角减小 26.76% 冲量误差，终点断裂 F1 为 0.9646。|
+|FT14 内部材料与连接|发射速度有偏时，先验相同的四模板辨认准确率因接入 FT13 从 82.40% 升至 99.99%。压力组为 95.36%。独立复核的运动及后验混合降低 24.33% 末帧位置误差。|
+|FT11 停测后更新|残余力和未来断裂 F1 改善，实际存活键的支撑损失仍超限。保留 HR 与 LATCH。|
+|FT12 压缩图像|压缩 RGB 和 RGB-D 分别改进 13.70% 和 11.22% 位置误差。只有 RGB-D 满足无损非劣条件。|
+
+两轮共 2,688 个独立合成构型或家族、5,376 个物理情形、379,904 条实际物理推演。验证范围为已标定的带标记模拟物体、既定网格和有限内部假设。真实拍摄、未知几何和任意内部反演尚未验证。
+
+- [主验收与三维数据流](docs/FT11-14-results.md) · [二维结果和 GPU 成本](docs/FT11-12-results.md) · [交互比较页](docs/FT11-14-review.html) · [离线运行与恢复](docs/FT11-14-reproduction.md)
+- [三相机像素接口](tools/physon_amd/v4_fusion/rig13.py) · [三维 Observer](tools/physon_amd/v4_fusion/observer13.py) · [物理推进](tools/physon_amd/v4_fusion/volume13.py) · [隐藏结构后验](tools/physon_amd/v4_fusion/belief14.py)
+- [首轮判据](results/amd_v04_fusion/tables/gates.csv) · [独立复核](results/amd_v04_refine/tables/gates.csv) · [完整资源账](results/amd_v04_close14/ledger.json) · [跨设备回放](results/amd_v04_close14/portable.json)
+- [流式推演入口](tools/physon_amd/v4_fusekit/suite14.py) · [附加控制器](tools/physon_amd/v4_close14/refined14.py) · [校验程序](tools/physon_amd/v4_close14/verify_all14.py)
+
+在仓库根目录执行 `python -B -X utf8 tools/physon_amd/v4_close14/verify_all14.py` 可从 Git 独立重算两轮验收。模型与演示单独保管。下方保留此前各轮历史结果。
+
 ## Physon FT8–10 · 连接纠错、视觉观测和三维碰撞
 
 **三个方向已并行完成，两轮共有 1,344 个独立合成构型、114,688 条正式推演。** 学习主干保持全 Transformer。二维视觉和连接策略已在同一推演中运行，三维模型独立接收给定初态与材料描述符。
