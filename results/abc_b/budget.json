@@ -1,0 +1,103 @@
+{
+  "all_released": true,
+  "attempts": 5,
+  "calls": 0,
+  "failures": [
+    "b-bench"
+  ],
+  "gpu_hours": 0.3720994722222222,
+  "peak_MiB": 3364.216796875,
+  "phases": [
+    {
+      "end": "2026-12-27T11:14:50.056090+00:00",
+      "errors": [
+        "KeyError"
+      ],
+      "extra_references": 0,
+      "gpu_s": 10.09,
+      "mean_load": 10.666666666666666,
+      "nonzero": 1,
+      "ok": 0,
+      "phase": "b-bench",
+      "registered": "2026-12-27T11:14:30.806984+00:00",
+      "samples": 3,
+      "scheduled": 1,
+      "table_rows": 0,
+      "wall_s": 10.483733606059104,
+      "work_units": 0,
+      "workers": 1
+    },
+    {
+      "end": "2026-12-27T11:17:09.825323+00:00",
+      "errors": [],
+      "extra_references": 0,
+      "gpu_s": 26.8681,
+      "mean_load": 55.4375,
+      "nonzero": 0,
+      "ok": 1,
+      "phase": "b-bench2",
+      "registered": "2026-12-27T11:16:29.940091+00:00",
+      "samples": 16,
+      "scheduled": 1,
+      "table_rows": 0,
+      "wall_s": 32.16517272195779,
+      "work_units": 448,
+      "workers": 1
+    },
+    {
+      "end": "2026-12-27T11:18:24.398162+00:00",
+      "errors": [],
+      "extra_references": 0,
+      "gpu_s": 73.0103,
+      "mean_load": 67.79545454545455,
+      "nonzero": 0,
+      "ok": 4,
+      "phase": "b-diag",
+      "registered": "2026-12-27T11:17:25.768660+00:00",
+      "samples": 44,
+      "scheduled": 4,
+      "table_rows": 2560,
+      "wall_s": 44.200575223891065,
+      "work_units": 2560,
+      "workers": 2
+    },
+    {
+      "end": "2026-12-27T11:22:28.915238+00:00",
+      "errors": [],
+      "extra_references": 0,
+      "gpu_s": 102.338,
+      "mean_load": 85.8103448275862,
+      "nonzero": 0,
+      "ok": 4,
+      "phase": "b-cal",
+      "registered": "2026-12-27T11:21:26.140238+00:00",
+      "samples": 58,
+      "scheduled": 4,
+      "table_rows": 2560,
+      "wall_s": 57.56772369495593,
+      "work_units": 2560,
+      "workers": 2
+    },
+    {
+      "end": "2026-12-27T11:30:27.052871+00:00",
+      "errors": [],
+      "extra_references": 0,
+      "gpu_s": 1127.2517,
+      "mean_load": 91.34850640113798,
+      "nonzero": 0,
+      "ok": 40,
+      "phase": "b-confirm",
+      "registered": "2026-12-27T11:24:04.013042+00:00",
+      "samples": 703,
+      "scheduled": 40,
+      "table_rows": 47104,
+      "wall_s": 381.14721728279255,
+      "work_units": 47104,
+      "workers": 3
+    }
+  ],
+  "physical_max": 1.0940269845605144e-07,
+  "protocol_sha": "ac3d99edc97f8d76e0223cebfbc85d233c5a3ad244298f86812643250619ffc2",
+  "trained_files": 0,
+  "workers": 9
+}

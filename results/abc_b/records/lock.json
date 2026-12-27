@@ -1,0 +1,112 @@
+{
+  "astra_calls": 0,
+  "at": "2026-12-27T11:24:03.644258+00:00",
+  "prefix": 42100000,
+  "prior": {
+    "archive": "d76e7b652dc3c1380a0983e7dad19e8fb37413111c17cce7986a31aaaf80f461",
+    "engine": {
+      "core32.py": "bba995b75937769c0130a1418bca8692ea8330431dfe08fe8cb96ba4572cbc59",
+      "physics4.py": "a850a958fd9a2371ff4a62e812b12e446ebef4bc28b55d660839f1d3976c871c",
+      "transformer4.py": "7c7cca4bcfed4e647ea0910897d548715a4c7d8ad84a9296abae35caa649306a",
+      "world4.py": "d7415844132d23ee581fb474cec53b9380305287d5e756f770d019f410c6d26f"
+    },
+    "manifest": "826b097062f0b0414db9beb36d639d3a46a556f20ff3f2af06e041c8a09f1123",
+    "mesh": "cca6b64345e3036e80087a0411aa2260067bb88587a31318ce23d3e646d0f03f",
+    "weights": {
+      "101": "76d797790d891c29ecb875face852a35b12ec620b3ae0aaca058a317127f9405",
+      "102": "7fa38b9318e7c774f512add2006e581fd4dde5e7d48c8a93f5272e1455522dc4",
+      "103": "bbe5b2baadc4b172c35291bf0ea1d3529ab0672f0b4868e633826afefa02ca6d",
+      "104": "8afaa7cafb45a408ea4d88a44d86ad05241bae83d1dd6ead964021e4270b6a8c",
+      "105": "c83ecbffbe32f91ba7ae493954a06a34307135e2468694cde3a796bf1b02dca6",
+      "106": "93104e7ae8166c0e482ed7315a4c158e3f65baadec44e857f681ffa810e31f24",
+      "107": "50f84900124a5844134e869893c052535961b5c961ea61c3015dd68057df0b5f",
+      "108": "2255867cd2e4911b1d68449d2db823b51ee9bc6b550511a6715a2670dd9e84ac"
+    }
+  },
+  "program": {
+    "protocol/ABC-B-protocol.md": "617f898247c91c364d10af032559e70309fe373a3a9187f1b2437a3b33aeef44",
+    "protocol/ABC-B-protocol2.md": "ab0af7486cbf9be3decdcae5c230cf6cf1101b99f2126f6b7e06ebdecae950c0",
+    "src/analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "src/candidate.py": "a575ef416579b62b401ff81077f1d6be4743f128681fba370d6ee7dea10c8cf2",
+    "src/common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "src/decision.py": "a9d6d75342cd32d995fe7045ce8fa228ecf9b609c07e9ed5c2b6933791bdf2da",
+    "src/diagnose.py": "f81f69b249f2fac51f1bf6e8c45fd36018409f35db1e0f352ae555349bb05c3c",
+    "src/downstream.py": "cdce143359809d59c36312c6c2a4a8bc03c24397b80a9bad57d769b6fd59ee12",
+    "src/env.sh": "78a5f28075b22439b9a18ce0942e3228882597f38b847a0a61632167071e74e1",
+    "src/launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "src/mechanics.py": "2999d0ae1c1e3d2a3c177a18b2d895d6f9a1d3e1d6d8d94c64a5cdf22c08e2cd",
+    "src/pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "src/pilot.py": "3656eb648d62a3e1531de34b08db85ea3080517cd687efc7b480d55ebd7f0be9",
+    "src/seal.py": "e509e2f98b0012b5d6c29a7ef024f86b2f55656f3bc38531c382815277506aab",
+    "src/trial.py": "62bc8e924f310cc6108f430a898c2ff979fe2f76d3260b405eb1f9ea6b1f18ff"
+  },
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "settings": {
+    "batch": 64,
+    "bootstrap": 50000,
+    "chosen": {
+      "19": "support",
+      "32": "fast"
+    },
+    "controls": 64,
+    "limits": {
+      "101": {
+        "128": 1.6,
+        "76": 1.0
+      },
+      "102": {
+        "128": 1.6,
+        "76": 1.0
+      },
+      "103": {
+        "128": 1.6,
+        "76": 1.0
+      },
+      "104": {
+        "128": 1.6,
+        "76": 1.0
+      },
+      "105": {
+        "128": 1.6,
+        "76": 1.0
+      },
+      "106": {
+        "128": 1.6,
+        "76": 1.0
+      },
+      "107": {
+        "128": 2.8,
+        "76": 1.6
+      },
+      "108": {
+        "128": 1.6,
+        "76": 1.6
+      }
+    },
+    "rng": 42190123,
+    "selection": "1724417bd3eb1d82fdd34d9a61f3fb64edc0c8e42f86626b9d76db615c3a2744",
+    "units": 256
+  },
+  "splits": {
+    "bench": 700000,
+    "cal": 200000,
+    "dev": 100000,
+    "fit": 0,
+    "low": 400000,
+    "place": 500000,
+    "sweep": 800000,
+    "test": 300000,
+    "width": 600000
+  },
+  "stage": "b",
+  "weights": {}
+}

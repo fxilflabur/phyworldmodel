@@ -1,0 +1,152 @@
+{
+  "phase": "b-cal",
+  "registered": "2026-12-27T11:21:26.140238+00:00",
+  "eligible": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "jobs": [
+    {
+      "name": "cal_0",
+      "arm": "cal",
+      "seed": 0,
+      "est": 34,
+      "status": "done",
+      "worker": "b-cal-w1",
+      "slot": 0,
+      "started": "2026-12-27T11:21:37.675883+00:00",
+      "seconds": 28.932674119016156,
+      "peak_MiB": 3208.1064453125,
+      "finished": "2026-12-27T11:22:06.609351+00:00"
+    },
+    {
+      "name": "cal_1",
+      "arm": "cal",
+      "seed": 1,
+      "est": 34,
+      "status": "done",
+      "worker": "b-cal-w0",
+      "slot": 2,
+      "started": "2026-12-27T11:21:37.703294+00:00",
+      "seconds": 29.04370648902841,
+      "peak_MiB": 3243.71044921875,
+      "finished": "2026-12-27T11:22:06.748034+00:00"
+    },
+    {
+      "name": "cal_2",
+      "arm": "cal",
+      "seed": 2,
+      "est": 34,
+      "status": "done",
+      "worker": "b-cal-w1",
+      "slot": 0,
+      "started": "2026-12-27T11:22:06.765433+00:00",
+      "seconds": 21.06182356295176,
+      "peak_MiB": 3208.1064453125,
+      "finished": "2026-12-27T11:22:27.828055+00:00"
+    },
+    {
+      "name": "cal_3",
+      "arm": "cal",
+      "seed": 3,
+      "est": 34,
+      "status": "done",
+      "worker": "b-cal-w0",
+      "slot": 2,
+      "started": "2026-12-27T11:22:06.873822+00:00",
+      "seconds": 21.19073139014654,
+      "peak_MiB": 3243.71044921875,
+      "finished": "2026-12-27T11:22:28.065325+00:00"
+    }
+  ],
+  "workers": 2,
+  "sources": {
+    "candidate.py": "a575ef416579b62b401ff81077f1d6be4743f128681fba370d6ee7dea10c8cf2",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "diagnose.py": "f81f69b249f2fac51f1bf6e8c45fd36018409f35db1e0f352ae555349bb05c3c",
+    "downstream.py": "cdce143359809d59c36312c6c2a4a8bc03c24397b80a9bad57d769b6fd59ee12",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "mechanics.py": "2999d0ae1c1e3d2a3c177a18b2d895d6f9a1d3e1d6d8d94c64a5cdf22c08e2cd",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "pilot.py": "3656eb648d62a3e1531de34b08db85ea3080517cd687efc7b480d55ebd7f0be9",
+    "trial.py": "62bc8e924f310cc6108f430a898c2ff979fe2f76d3260b405eb1f9ea6b1f18ff",
+    "ABC-B-protocol.md": "617f898247c91c364d10af032559e70309fe373a3a9187f1b2437a3b33aeef44",
+    "ABC-B-protocol2.md": "ab0af7486cbf9be3decdcae5c230cf6cf1101b99f2126f6b7e06ebdecae950c0"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "b-cal-w0": 0,
+    "b-cal-w1": 0
+  },
+  "finished": "2026-12-27T11:22:28.915238+00:00",
+  "wall_s": 57.56772369495593,
+  "leases": [
+    {
+      "worker": "b-cal-w0",
+      "kind": "lock",
+      "at": "2026-12-27T11:21:37.673328+00:00",
+      "gpu": 2,
+      "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+      "before": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-239afb5b-d968-2fcb-5c8e-2ab49cdc5faf",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "b-cal-w0",
+      "kind": "release",
+      "at": "2026-12-27T11:22:28.910043+00:00",
+      "gpu": 2,
+      "code": 0,
+      "seconds": 51.2367,
+      "peak_MiB": 4211
+    },
+    {
+      "worker": "b-cal-w1",
+      "kind": "lock",
+      "at": "2026-12-27T11:21:37.646552+00:00",
+      "gpu": 0,
+      "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+      "before": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-68114882-f10e-da9c-56c3-e8b343c32214",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "b-cal-w1",
+      "kind": "release",
+      "at": "2026-12-27T11:22:28.747849+00:00",
+      "gpu": 0,
+      "code": 0,
+      "seconds": 51.1013,
+      "peak_MiB": 4109
+    }
+  ]
+}
