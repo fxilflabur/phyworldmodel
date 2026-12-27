@@ -1,5 +1,13 @@
 # phyworldmodel
 
+## Physon B4 · 断裂时刻、漏断、误断和刚度的全因子归因
+
+**归因验收通过。** 原 B3 预测冻结，逐子步重放 16 种诊断组合。漏断的平均边际贡献最大。单独纠正刚度使末速误差增加 7.80%，先纠正事件表后再换刚度则能消除 99.07% 的残余误差。本轮不更换部署模型。
+
+[验收报告](docs/ABC-B4-results.md) · [交互结果](docs/ABC-B4-review.html) · [实验协议](docs/ABC-B4-protocol.md) · [复验与恢复](docs/ABC-B4-reproduction.md) · [独立裁决](results/abc_b4/decision.json)
+
+下方保留本分支起点的共享研究记录。
+
 ## Physon B3 · 传力与断裂双头 Transformer
 
 **未通过联合验收。** 八个种子末帧速度误差都低于 FT2，平均下降 2.38%。位置和断键 F1 守住了预设范围，但动能误差增加 4.85%。报告保留单换读出、匹配重训及 B2 对照。

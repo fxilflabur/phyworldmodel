@@ -1,0 +1,90 @@
+{
+  "phase": "b-bench",
+  "registered": "2026-12-27T15:10:59.715614+00:00",
+  "eligible": [
+    6
+  ],
+  "jobs": [
+    {
+      "name": "bench_101",
+      "arm": "bench",
+      "seed": 101,
+      "est": 58,
+      "status": "done",
+      "worker": "b-bench-w0",
+      "slot": 6,
+      "started": "2026-12-27T15:11:34.624284+00:00",
+      "seconds": 47.67815074301325,
+      "peak_MiB": 2118.19580078125,
+      "finished": "2026-12-27T15:12:22.303201+00:00"
+    },
+    {
+      "name": "pilot_101",
+      "arm": "pilot",
+      "seed": 101,
+      "est": 50,
+      "status": "done",
+      "worker": "b-bench-w0",
+      "slot": 6,
+      "started": "2026-12-27T15:12:22.426409+00:00",
+      "seconds": 44.214021536987275,
+      "peak_MiB": 2727.4716796875,
+      "finished": "2026-12-27T15:13:06.641398+00:00"
+    }
+  ],
+  "workers": 1,
+  "sources": {
+    "analysis_shared.py": "afa9403b46100b8c9b8f2c7350a12b49dec6119705b3594d7b93b2fe326a6c4e",
+    "base3.py": "77e46a07a2ea194bbcd7e6054a602acc7ae7664fec4c007f859e9e1575b757bb",
+    "common.py": "03b0e2baac6b3d5f5db7640c9ad6be785496bf1f2013aa86e5a08b703e446728",
+    "downstream.py": "5ca61e0f0cbc99ab858c1e885b6a5aa4b783f75adc7280eb009a83e90e3580fa",
+    "fast.py": "c0abdc05be92b997d0922852f9e2ede65c5a403a69b780aa6d1c4e24025e8b31",
+    "intervene.py": "e1e10aad663ec086d433991ffc3892ab444b457b88190280bdcdc339a82bc87b",
+    "launch.py": "6e9695ebf4238210d06785df9eca43043dd1472b261b0360bb661ad738ee57c1",
+    "ledger.py": "89ce10bf461426048b45733bff4eca6c96dba526832086808d89ebb79c06ff72",
+    "mechanics.py": "0d7be25180c87ca33f0b585018f962f4d5b91c7792a28894bd6fd949a78abae5",
+    "parent.py": "2a0f8403e6b9db268b9882e4523f2f052e552515a0aa2cd6255b102c2448d91d",
+    "pd_reference_v4.py": "9c4fa199e7d29336453d9071aaa3b7bfedfd64d2c5ff434830db28e3699adfec",
+    "trial.py": "38e6afb59e06acf8252a42f60f200809100c9273de14827378a5dae9c88c8ea0",
+    "ABC-B4-protocol.md": "98b721f84658fae39d5ed6ca454d4f3eea2ce85ed87ade0a93ac886843558267"
+  },
+  "graph": "",
+  "astra_calls": 0,
+  "codes": {
+    "b-bench-w0": 0
+  },
+  "finished": "2026-12-27T15:13:07.422483+00:00",
+  "wall_s": 93.58192296279594,
+  "leases": [
+    {
+      "worker": "b-bench-w0",
+      "kind": "lock",
+      "at": "2026-12-27T15:11:34.594400+00:00",
+      "gpu": 6,
+      "uuid": "GPU-a9d2ded0-cd95-857b-0862-6bf1f82d96fd",
+      "before": {
+        "uuid": "GPU-a9d2ded0-cd95-857b-0862-6bf1f82d96fd",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      },
+      "after": {
+        "uuid": "GPU-a9d2ded0-cd95-857b-0862-6bf1f82d96fd",
+        "memory": 0,
+        "load": 0,
+        "process": false,
+        "reserved": false
+      }
+    },
+    {
+      "worker": "b-bench-w0",
+      "kind": "release",
+      "at": "2026-12-27T15:13:07.415796+00:00",
+      "gpu": 6,
+      "code": 0,
+      "seconds": 92.8214,
+      "peak_MiB": 4413
+    }
+  ]
+}
