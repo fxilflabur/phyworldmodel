@@ -12,7 +12,7 @@ def sha(a):
     return hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
 
 
-def main(root,package):
+def main(root,package,label):
     assert not os.getenv("PYTHONPATH")
     with zipfile.ZipFile(package) as z:
         assert z.testzip() is None
@@ -34,8 +34,8 @@ def main(root,package):
         print("ISOLATED",mode,len(fields),flush=True)
         del model,output
     (root/"review.json").write_text(json.dumps(dict(checks=rows,peak_mib=torch.cuda.max_memory_allocated()/2**20,
-                                     n=64,seed=101,device=torch.cuda.get_device_name(),inputs="dev")),encoding="utf8")
+                                     n=64,seed=101,device=torch.cuda.get_device_name(),inputs=label)),encoding="utf8")
 
 
 if __name__=="__main__":
-    main(*map(Path,sys.argv[1:]))
+    main(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3])
