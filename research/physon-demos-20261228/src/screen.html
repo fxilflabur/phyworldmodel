@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physon · 物理实验室</title>
+<style><!--STYLES--></style></head><body>
+<header><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 2 32 10V26L18 34 4 26V10Z M4 10 18 18 32 10M18 18V34M18 2V12" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="4" fill="currentColor"/></svg> PHYSON <span>物理实验室</span></div><div class="headside">研究演示 <b> / </b> V0.4 <button id="notes">数据说明</button></div></header>
+<nav id="tabs" aria-label="试验切换"></nav>
+<main>
+<div class="intro"><div><div class="eyebrow" id="tag"></div><h1 id="title"></h1><p id="subtitle"></p></div><div id="stamp"></div></div>
+<div class="deck" id="physics">
+<section class="viz"><div class="onstage"><canvas id="scene" aria-label="物理轨迹回放，可拖动三维画面旋转视角"></canvas>
+<div class="caps"><strong id="sceneName"></strong><span id="step"></span></div>
+<div class="key" id="legend"></div><button id="view" title="恢复默认视角">重置视角</button></div>
+<div class="transport"><button id="play" class="primary">播放</button><input aria-label="选择记录时刻" id="time" type="range" min="0" max="40" step="1"><button id="prev" aria-label="上一帧">‹</button><button id="next" aria-label="下一帧">›</button></div>
+<div class="graph"><span id="measure"></span><canvas id="plot" aria-label="指标随时间变化"></canvas></div>
+</section>
+<aside><div id="params"></div><div id="facts"></div><div class="insight" id="insight"></div></aside>
+</div>
+<section id="choice" hidden></section>
+<section id="movies" hidden><div id="movieModes"></div><div class="cinema" id="cinema"></div><div class="filmbar"><button class="primary" id="filmPlay">同步播放</button><input type="range" min="0" max="1000" value="220" id="filmTime" aria-label="影片相对进度"><b id="pct">22%</b></div><div class="prose" id="filmNotes"></div></section>
+<footer><span id="source"></span><span>已记录的仿真与模型输出 · 无需联网</span></footer>
+</main>
+<dialog id="about"><button id="closeNotes">关闭</button><h2>这些画面从哪里来？</h2>
+<p>前四项来自我们的研究分支。最后一项放入 Gitee 上游的公开实验记录用于对照。两套研究的几何、引擎、输入与评分不同，不能用数值横排胜负。</p>
+<h3>你可以改变什么</h3><p>可以切换实际保存的试件、动作、算法与观测，也可以给已经执行过的 18 种程序换目标。回放直接读归档，程序不在本机训练或运行神经网络。没有相应记录的动作不会显示虚构轨迹。</p>
+<h3>图中的点和线</h3><p>一个点是物元，连接传递力。三维图默认只画最近邻骨架和已断连接，读数使用完整连接表。每 4 个物理步保留一份空间坐标，断裂发生时间按原始子步判断。显示坐标有量化，统计用原始数据计算。第二项显示的三张图是最后一次已到达的彩色观测，模型还使用深度。</p>
+<h3>来源</h3><p>主线 f6477af · FT18–20 首轮示例、FT7 观测示例。动作与隐藏材料联合试验 f2939a1 · 4 组同外观试件，每组 2 件、每件 20 个任务。示例与正式测试总体分开。Gitee 资料版本见对照页。所有画面为受控合成场景。</p>
+</dialog>
+<script>const DATA=/*LABDATA*/;</script><script>/*LOGIC*/</script></body></html>

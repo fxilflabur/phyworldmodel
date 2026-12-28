@@ -1,0 +1,3194 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Physon Branches</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Physon Branches" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Physon Branches&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header&#x27;s clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] &gt; body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role=&quot;tooltip&quot;], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection=&quot;available&quot;]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection=&quot;current&quot;],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  &gt; :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot&#x27;s outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend &gt; g &gt; [data-plot-highlight=&quot;guide&quot;] + circle[data-plot-highlight=&quot;point&quot;]:last-child,
+.viz-scatter-trend:not(:focus-visible) &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible &gt; g &gt; circle[data-plot-highlight=&quot;point&quot;]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout &gt; strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout &gt; span:has(&gt; b),
+:root .tooltip.viz-readout &gt; span:has(&gt; b) &gt; b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading=&quot;single&quot;] &gt; span &gt; .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout &gt; span &gt; i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host&#x27;s proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$=&quot;%&quot;])) {
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) &gt; body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  // The preview shell owns image writes. Match the Page host&#x27;s one trusted
+  // menu click, then pass only that PNG over a single-use reply port. Capture
+  // the browser methods before the authored fragment can replace them.
+  if (initialGlobals.copyCapability) {
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const path = Event.prototype.composedPath;
+    // oxlint-disable-next-line typescript/unbound-method -- called with captured Reflect.apply
+    const matches = Element.prototype.matches;
+    const label = getPrototypeGetter(Node.prototype, &quot;textContent&quot;);
+    const phase = getPrototypeGetter(Event.prototype, &quot;eventPhase&quot;);
+    const now = performance.now.bind(performance);
+    const send = parentWindow.postMessage.bind(parentWindow);
+    const Channel = MessageChannel;
+    let click;
+    globalThis.addEventListener(
+      &quot;click&quot;,
+      (event) =&gt; {
+        if (!event.isTrusted) return;
+        click = undefined;
+        const nodes = apply(path, event, []);
+        for (let i = 0; i &lt; nodes.length; i++) {
+          const node = nodes[i];
+          if (
+            node instanceof Element &amp;&amp;
+            apply(matches, node, [
+              &#x27;[role=&quot;menu&quot;]:popover-open &gt; button[role=&quot;menuitem&quot;][data-dashboard-action=&quot;copyImage&quot;]:enabled:not([aria-disabled=&quot;true&quot;])&#x27;,
+            ]) &amp;&amp;
+            apply(label, node, []) === &quot;Copy as image&quot;
+          ) {
+            click = { event, used: false, expires: now() + 5000 };
+            return;
+          }
+        }
+      },
+      true,
+    );
+    globalThis.addEventListener(
+      &quot;visualization-copy-image&quot;,
+      (event) =&gt; {
+        const current = click;
+        if (
+          !current ||
+          current.used ||
+          !current.event.isTrusted ||
+          !apply(phase, current.event, [])
+        )
+          return;
+        current.used = true;
+        const { port1, port2 } = new Channel();
+        const receipt = new Promise((resolve, reject) =&gt; {
+          const timer = globalThis.setTimeout(() =&gt; {
+            port1.close();
+            resolve(false);
+          }, 5500);
+          port1.onmessage = ({ data }) =&gt; {
+            globalThis.clearTimeout(timer);
+            port1.close();
+            if (data !== true &amp;&amp; current !== click)
+              reject(new Error(&quot;Copy superseded&quot;));
+            else resolve(data === true ? undefined : false);
+          };
+        });
+        // In WebKit only a window message sent during the click, before PNG
+        // encoding or a MessagePort hop, carries the browser&#x27;s user gesture.
+        send(
+          {
+            type: &quot;dashboard-copy-image&quot;,
+            capability: initialGlobals.copyCapability,
+          },
+          &quot;*&quot;,
+          [port2],
+        );
+        event.detail.respondWith(receipt);
+        Promise.resolve(event.detail.png).then(
+          (png) =&gt;
+            port1.postMessage(
+              current === click &amp;&amp; now() &lt;= current.expires ? png : null,
+            ),
+          () =&gt; port1.postMessage(null),
+        );
+      },
+      true,
+    );
+  }
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const bindingElement = document.getElementById(&quot;codex-visualization-bindings&quot;);
+  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const fileElement = document.getElementById(&quot;codex-preview-files&quot;);
+  const connectorGlobals = {};
+  if (bindingElement != null || mockElement != null || fileElement != null) {
+    const bindings = parse(bindingElement?.textContent ?? &quot;{}&quot;);
+    bindingElement?.remove();
+    const values = new Map();
+    for (const [name, binding] of Object.entries(bindings)) {
+      if (binding.type === &quot;json&quot;) values.set(name, structuredClone(binding.value));
+    }
+    const pending = [bindings];
+    while (pending.length) {
+      const object = pending.pop();
+      Object.freeze(object);
+      for (const child of Object.values(object)) {
+        if (child !== null &amp;&amp; typeof child === &quot;object&quot;) pending.push(child);
+      }
+    }
+    const updates = [];
+    if (mockElement != null) {
+      const mocks = Object.entries(parse(mockElement.textContent));
+      mockElement.remove();
+      for (const [name, value] of mocks) {
+        values.set(name, value);
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;json&quot;, value } });
+      }
+    }
+    if (fileElement != null) {
+      const files = parse(fileElement.textContent);
+      fileElement.remove();
+      const blobs = new Map();
+      const urls = [];
+      for (const [name, binding] of Object.entries(bindings)) {
+        if (binding.type !== &quot;file&quot; || !hasOwn(files, binding.path)) continue;
+        const file = files[binding.path];
+        let blob = blobs.get(binding.path);
+        if (blob == null) {
+          const bytes = Uint8Array.fromBase64?.(file.base64) ??
+            Uint8Array.from(atob(file.base64), (char) =&gt; char.charCodeAt(0));
+          blob = new Blob([bytes], { type: file.mimeType });
+          blobs.set(binding.path, blob);
+        }
+        const url = URL.createObjectURL(blob);
+        urls.push(url);
+        values.set(name, { name: file.name, blob, url });
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;file&quot;, ...file } });
+      }
+      globalThis.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        // A persisted pagehide can restore this same document and its subscriptions.
+        if (event.persisted) return;
+        for (const url of urls) URL.revokeObjectURL(url);
+        urls.length = 0;
+      });
+    }
+    if (mockElement != null || fileElement != null) connectorGlobals.visualizationData = { updates };
+    connectorGlobals.visualization = {
+      get bindings() {
+        return bindings;
+      },
+      /** @param {string} name @param {(value: unknown) =&gt; void} callback */
+      onData(name, callback) {
+        if (typeof callback !== &quot;function&quot;) {
+          throw new TypeError(&quot;onData requires a callback&quot;);
+        }
+        try {
+          callback(values.get(name));
+        } catch (error) {
+          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
+          console.error(&quot;Live visualization data callback failed&quot;, error);
+        }
+        // A static preview delivers the current value once per subscription.
+        return () =&gt; {};
+      },
+    };
+  }
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      ...connectorGlobals,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;div id=&quot;physon-44&quot;&gt;
+  &lt;h3&gt;同一件受过力的材料，三种后续动作&lt;/h3&gt;
+  &lt;div class=&quot;viz-controls&quot; style=&quot;margin:12px 0&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-mode=&quot;shear&quot; aria-pressed=&quot;false&quot;&gt;剪切后追加&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-mode=&quot;oblique&quot; aria-pressed=&quot;true&quot;&gt;斜撞后延续&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-mode=&quot;bend&quot; aria-pressed=&quot;false&quot;&gt;弯曲后制动&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;viz-row&quot; style=&quot;justify-content:space-between&quot;&gt;
+    &lt;div class=&quot;text-small&quot;&gt;第 &lt;span data-t&gt;&lt;/span&gt; 步 · 弱端试件 01&lt;/div&gt;
+    &lt;strong class=&quot;tabular-nums&quot; data-readout aria-live=&quot;polite&quot;&gt;&lt;/strong&gt;
+  &lt;/div&gt;
+  &lt;canvas aria-label=&quot;三维物元结构，红色表示目标块新断裂的连接&quot; style=&quot;display:block;width:100%;height:clamp(213px,38vw,322px)&quot;&gt;&lt;/canvas&gt;
+  &lt;div class=&quot;viz-controls&quot; style=&quot;margin-top:5px&quot;&gt;
+   &lt;label class=&quot;form-label&quot; style=&quot;flex:1;min-width:145px&quot;&gt;归档时刻
+    &lt;input aria-label=&quot;第44、80、112或160步&quot; type=&quot;range&quot; class=&quot;form-range&quot; min=&quot;0&quot; max=&quot;3&quot; value=&quot;3&quot; step=&quot;1&quot;&gt;
+   &lt;/label&gt;
+   &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-start&gt;回到第 44 步&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;viz-row text-small&quot; style=&quot;margin-top:8px&quot;&gt;&lt;span style=&quot;color:var(--viz-series-1)&quot;&gt;● 目标块&lt;/span&gt;&lt;span style=&quot;color:var(--viz-series-2)&quot;&gt;● 撞击体&lt;/span&gt;&lt;span style=&quot;color:var(--red)&quot;&gt;━ 新断键&lt;/span&gt;&lt;span&gt;单例仿真 · 四个存档时刻&lt;/span&gt;&lt;/div&gt;
+  &lt;script type=&quot;application/json&quot; data-traces&gt;{&quot;shear&quot;:{&quot;p&quot;:[[[-2.7543,-2.0013,-1.675],[-2.6468,-1.9903,-0.682],[-2.5475,-1.9749,0.3046],[-2.4391,-1.9635,1.2882],[-2.3426,-1.9524,2.2727],[-2.7501,-1.0003,-1.6914],[-2.6464,-0.9879,-0.6958],[-2.5376,-0.9751,0.2923],[-2.4288,-0.9626,1.2742],[-2.3304,-0.9522,2.2617],[-2.7363,-0.0073,-1.7071],[-2.6321,0.0058,-0.7097],[-2.5222,0.0188,0.2785],[-2.4139,0.0312,1.2595],[-2.3159,0.0421,2.2467],[-2.7257,0.9808,-1.724],[-2.6231,0.9952,-0.7251],[-2.5123,1.0072,0.2628],[-2.4048,1.0198,1.2456],[-2.3046,1.0318,2.2354],[-2.724,1.9756,-1.7357],[-2.6175,1.9943,-0.7399],[-2.517,1.998,0.2486],[-2.4095,2.0116,1.2331],[-2.3083,2.021,2.2222],[-1.7571,-2.0076,-1.7842],[-1.6458,-1.9961,-0.7914],[-1.5474,-1.9788,0.1962],[-1.4399,-1.9651,1.1833],[-1.3388,-1.9473,2.1728],[-1.7465,-1.0116,-1.8],[-1.643,-0.9986,-0.805],[-1.5326,-0.9853,0.1819],[-1.4225,-0.9724,1.1672],[-1.328,-0.9588,2.1555],[-1.7322,-0.0206,-1.8129],[-1.6289,-0.007,-0.8189],[-1.5178,0.007,0.1676],[-1.4086,0.0208,1.1529],[-1.3145,0.0338,2.1405],[-1.7233,0.9717,-1.828],[-1.6181,0.9858,-0.8341],[-1.5062,1.0008,0.1519],[-1.3996,1.0154,1.1382],[-1.3037,1.0287,2.1258],[-1.7239,1.9671,-1.8389],[-1.6132,1.9818,-0.8476],[-1.5138,1.9943,0.1384],[-1.4067,2.0079,1.1245],[-1.3036,2.022,2.1095],[-0.7445,-2.0032,-1.8872],[-0.6358,-1.9921,-0.9046],[-0.5312,-1.9787,0.0826],[-0.4234,-1.9646,1.0722],[-0.3164,-1.9514,2.0589],[-0.7344,-1.0164,-1.902],[-0.6303,-1.0044,-0.9172],[-0.5235,-0.9924,0.0685],[-0.4101,-0.9759,1.0554],[-0.3069,-0.9617,2.0408],[-0.7225,-0.0257,-1.915],[-0.6225,-0.0162,-0.9338],[-0.5082,0.0027,0.0563],[-0.3984,0.0151,1.0413],[-0.2968,0.0301,2.0248],[-0.7147,0.9656,-1.9288],[-0.6069,0.9796,-0.9442],[-0.4971,0.9942,0.0403],[-0.3905,1.0093,1.0273],[-0.2865,1.0238,2.0104],[-0.7132,1.9559,-1.9415],[-0.6035,1.9698,-0.9602],[-0.4963,1.9849,0.0253],[-0.3866,1.9988,1.013],[-0.277,2.015,1.9974],[0.2811,-2.0086,-1.9967],[0.3854,-1.9973,-1.0145],[0.495,-1.9858,-0.0287],[0.6041,-1.9727,0.9588],[0.7124,-1.9625,1.9428],[0.2835,-1.0198,-2.0117],[0.3922,-1.0079,-1.0267],[0.5018,-0.997,-0.0417],[0.6086,-0.9815,0.9445],[0.7207,-0.9704,1.9274],[0.2914,-0.0286,-2.0245],[0.4038,-0.0169,-1.0417],[0.5124,0.0018,-0.0514],[0.6174,0.0122,0.9332],[0.7307,0.0238,1.913],[0.3009,0.9617,-2.0394],[0.4091,0.9771,-1.0543],[0.5158,0.9913,-0.0681],[0.6264,1.0047,0.9181],[0.7413,1.0161,1.8997],[0.3099,1.9491,-2.0557],[0.4146,1.9654,-1.0713],[0.5284,1.9789,-0.0851],[0.6405,1.9921,0.9024],[0.7522,2.006,1.8876],[1.2909,-2.0199,-2.1115],[1.396,-2.0086,-1.1193],[1.5149,-1.9941,-0.1344],[1.6272,-1.9806,0.8498],[1.7382,-1.9698,1.8318],[1.2907,-1.0254,-2.1272],[1.4039,-1.0127,-1.1342],[1.5123,-1.0006,-0.1472],[1.6216,-0.988,0.8374],[1.7381,-0.9754,1.8225],[1.2987,-0.0332,-2.1409],[1.4117,-0.0201,-1.1482],[1.5181,-0.0076,-0.1612],[1.6282,0.0056,0.824],[1.7489,0.0196,1.8085],[1.3105,0.9575,-2.1565],[1.4195,0.9717,-1.1632],[1.5266,0.9861,-0.1757],[1.6392,0.9997,0.8092],[1.7619,1.0129,1.7942],[1.3206,1.9532,-2.1712],[1.4239,1.9701,-1.1775],[1.5447,1.9805,-0.1912],[1.6586,1.9929,0.7939],[1.7741,2.0031,1.7803],[2.2902,-2.0312,-2.2255],[2.3986,-2.0225,-1.2307],[2.5182,-1.9986,-0.2453],[2.6308,-1.984,0.7412],[2.7438,-1.9651,1.7327],[2.2924,-1.0353,-2.2427],[2.4063,-1.0223,-1.2452],[2.5159,-1.0069,-0.2585],[2.6263,-0.9922,0.7263],[2.7387,-0.9771,1.718],[2.3023,-0.0457,-2.255],[2.4143,-0.0321,-1.2587],[2.5233,-0.0173,-0.272],[2.6333,-0.0034,0.7109],[2.7488,0.0123,1.6994],[2.3148,0.9479,-2.2676],[2.4247,0.9618,-1.2736],[2.5338,0.9755,-0.2879],[2.6454,0.9891,0.6953],[2.7623,1.0052,1.6839],[2.3195,1.949,-2.2774],[2.4244,1.9646,-1.2859],[2.5443,1.9735,-0.3036],[2.6572,1.988,0.6811],[2.7756,2.0029,1.667],[3.9011,-1.1894,-1.1983],[4.0123,-1.1759,-0.2046],[4.1235,-1.1624,0.7891],[3.9149,-0.1896,-1.2134],[4.0261,-0.1761,-0.2197],[4.1373,-0.1627,0.774],[3.9288,0.8102,-1.2285],[4.0399,0.8237,-0.2348],[4.1511,0.8371,0.7589],[3.9426,1.81,-1.2436],[4.0538,1.8235,-0.2499],[4.1649,1.8369,0.7439],[4.8948,-1.2048,-1.3093],[5.006,-1.1913,-0.3156],[5.1172,-1.1779,0.6782],[4.9086,-0.205,-1.3244],[5.0198,-0.1915,-0.3306],[5.131,-0.1781,0.6631],[4.9225,0.7948,-1.3394],[5.0336,0.8083,-0.3457],[5.1448,0.8217,0.648],[4.9363,1.7946,-1.3545],[5.0475,1.8081,-0.3608],[5.1587,1.8215,0.6329],[5.8885,-1.2202,-1.4202],[5.9997,-1.2067,-0.4265],[6.1109,-1.1933,0.5672],[5.9024,-0.2204,-1.4353],[6.0135,-0.2069,-0.4416],[6.1247,-0.1935,0.5521],[5.9162,0.7794,-1.4504],[6.0274,0.7928,-0.4567],[6.1385,0.8063,0.537],[5.93,1.7792,-1.4655],[6.0412,1.7926,-0.4718],[6.1524,1.8061,0.5219]],[[-2.6334,-2.0067,-1.8751],[-2.6136,-2.0011,-0.8563],[-2.5199,-1.988,0.1354],[-2.4228,-1.9763,1.1053],[-2.3763,-1.9705,2.0639],[-2.6271,-1.0213,-1.8793],[-2.6053,-1.0056,-0.8606],[-2.5121,-0.9917,0.1359],[-2.4194,-0.979,1.1097],[-2.3815,-0.9668,2.0743],[-2.6361,-0.0275,-1.8902],[-2.6084,-0.0126,-0.8747],[-2.5119,-0.0003,0.1236],[-2.4202,0.0133,1.1024],[-2.3755,0.0275,2.073],[-2.6318,0.9703,-1.9008],[-2.6046,0.9825,-0.8855],[-2.5154,0.9954,0.1124],[-2.4221,1.0086,1.0887],[-2.3763,1.0229,2.0563],[-2.6257,1.9622,-1.9251],[-2.6027,1.9797,-0.9059],[-2.512,1.998,0.0846],[-2.417,2.01,1.0584],[-2.3697,2.0297,2.0173],[-1.6429,-2.0338,-1.8769],[-1.6053,-2.0042,-0.8875],[-1.5103,-1.9929,0.0953],[-1.4104,-1.9763,1.0933],[-1.351,-1.9466,2.0988],[-1.641,-1.0262,-1.9015],[-1.6005,-1.0107,-0.9064],[-1.514,-0.998,0.0783],[-1.4177,-0.9832,1.0747],[-1.3572,-0.9663,2.077],[-1.6505,-0.0282,-1.9174],[-1.6063,-0.0139,-0.9227],[-1.5104,-0.003,0.0581],[-1.4197,0.0102,1.0622],[-1.3529,0.0242,2.0669],[-1.6464,0.9704,-1.9331],[-1.6016,0.983,-0.9343],[-1.5152,0.9918,0.0543],[-1.4195,1.0033,1.0483],[-1.356,1.0132,2.0533],[-1.6441,1.9815,-1.9387],[-1.6023,1.9802,-0.9439],[-1.5104,1.9892,0.0449],[-1.4113,1.9977,1.044],[-1.3497,1.9924,2.0538],[-0.6591,-2.0309,-1.9087],[-0.5927,-2.0095,-0.9168],[-0.5004,-1.9958,0.0685],[-0.4054,-1.9802,1.0573],[-0.3151,-1.9569,2.0462],[-0.6576,-1.0223,-1.9267],[-0.5902,-1.0064,-0.935],[-0.5066,-0.9928,0.0513],[-0.4175,-0.9813,1.0419],[-0.3248,-0.9688,2.0372],[-0.6614,-0.027,-1.945],[-0.5984,-0.0039,-0.9434],[-0.5026,-0.0122,0.0172],[-0.42,0.0073,1.0194],[-0.3276,0.0227,2.0257],[-0.6616,0.9698,-1.9627],[-0.5918,0.984,-0.9721],[-0.5072,0.9875,0.012],[-0.4211,0.9988,1.0082],[-0.3269,1.014,2.0119],[-0.6642,1.9746,-1.974],[-0.5977,1.9838,-0.9773],[-0.5091,1.9912,0.0146],[-0.4156,1.9995,1.0067],[-0.3258,2.0055,1.9976],[0.3332,-2.0134,-1.9852],[0.4072,-2.004,-0.9843],[0.5012,-1.9895,0.008],[0.6,-1.9796,0.9813],[0.6919,-1.9649,1.9623],[0.3386,-1.019,-1.9931],[0.4056,-1.0012,-0.9941],[0.501,-0.9859,-0.0014],[0.5961,-0.9813,0.9787],[0.6804,-0.969,1.9664],[0.3422,-0.0278,-2.0124],[0.4044,-0.0021,-1.0045],[0.5097,-0.0137,-0.0248],[0.5893,0.0102,0.9661],[0.673,0.0265,1.9582],[0.3363,0.9663,-2.0266],[0.4046,0.9803,-1.0256],[0.4955,0.9893,-0.0325],[0.5836,1.0035,0.9499],[0.6743,1.0256,1.9391],[0.3293,1.9634,-2.0409],[0.4001,1.9808,-1.0408],[0.4869,1.9977,-0.0455],[0.584,2.012,0.9318],[0.6783,2.0242,1.913],[1.3384,-2.0088,-2.0281],[1.3929,-2.0068,-1.0229],[1.5032,-1.9921,-0.0353],[1.6182,-1.9741,0.9387],[1.6828,-1.9695,1.9095],[1.3486,-1.0208,-2.0335],[1.4007,-1.0059,-1.0366],[1.512,-0.9958,-0.0479],[1.6154,-0.9793,0.9332],[1.6716,-0.9661,1.9159],[1.3505,-0.0279,-2.0499],[1.4071,-0.0144,-1.0569],[1.5114,-0.0017,-0.0637],[1.6065,0.0132,0.9212],[1.6645,0.0295,1.906],[1.3432,0.9677,-2.062],[1.3981,0.9839,-1.0666],[1.4983,0.9975,-0.0757],[1.5934,1.0078,0.9007],[1.6659,1.026,1.8852],[1.3349,1.9567,-2.0817],[1.39,1.984,-1.0792],[1.4911,1.9971,-0.0913],[1.6057,2.0053,0.8841],[1.6776,2.0312,1.8492],[2.3364,-2.0487,-2.0557],[2.3835,-2.0196,-1.0767],[2.5072,-1.9977,-0.092],[2.6289,-1.9676,0.9154],[2.6912,-1.9356,1.9385],[2.3581,-1.034,-2.0881],[2.4005,-1.0155,-1.1028],[2.5164,-0.9993,-0.1245],[2.6219,-0.9753,0.886],[2.669,-0.9554,1.9138],[2.3542,-0.0262,-2.1064],[2.4041,-0.0133,-1.1219],[2.5128,0.0016,-0.1428],[2.6111,0.0165,0.8696],[2.6633,0.03,1.8957],[2.3479,0.9779,-2.1204],[2.3932,0.9875,-1.132],[2.501,0.9981,-0.1542],[2.6064,1.0023,0.8534],[2.6788,1.0108,1.8851],[2.3366,1.9876,-2.1165],[2.3836,1.9921,-1.1364],[2.5004,1.9898,-0.1497],[2.6215,1.9871,0.8518],[2.6918,1.9843,1.8727],[3.9011,-1.1894,-1.1983],[4.0123,-1.1759,-0.2046],[4.1235,-1.1624,0.7891],[3.9149,-0.1896,-1.2134],[4.0261,-0.1761,-0.2197],[4.1373,-0.1627,0.774],[3.9288,0.8102,-1.2285],[4.0399,0.8237,-0.2348],[4.1511,0.8371,0.7589],[3.9426,1.81,-1.2436],[4.0538,1.8235,-0.2499],[4.1649,1.8369,0.7439],[4.8948,-1.2048,-1.3093],[5.006,-1.1913,-0.3156],[5.1172,-1.1779,0.6782],[4.9086,-0.205,-1.3244],[5.0198,-0.1915,-0.3306],[5.131,-0.1781,0.6631],[4.9225,0.7948,-1.3394],[5.0337,0.8083,-0.3457],[5.1448,0.8217,0.648],[4.9363,1.7946,-1.3545],[5.0475,1.8081,-0.3608],[5.1587,1.8215,0.6329],[5.8885,-1.2202,-1.4202],[5.9997,-1.2067,-0.4265],[6.1109,-1.1933,0.5672],[5.9024,-0.2204,-1.4353],[6.0135,-0.2069,-0.4416],[6.1247,-0.1935,0.5521],[5.9162,0.7794,-1.4504],[6.0274,0.7928,-0.4567],[6.1385,0.8063,0.537],[5.93,1.7792,-1.4655],[6.0412,1.7926,-0.4718],[6.1524,1.8061,0.5219]],[[-2.4905,-2.0465,-2.0569],[-2.5001,-2.0182,-1.0485],[-2.4818,-2.016,-0.0363],[-2.4252,-2.0344,0.9528],[-2.4465,-2.0309,1.9231],[-2.4922,-1.0404,-2.0677],[-2.4888,-1.0237,-1.0558],[-2.4828,-1.016,-0.0474],[-2.4592,-1.0147,0.9525],[-2.4702,-1.0158,1.9405],[-2.4966,-0.0361,-2.0713],[-2.4848,-0.0258,-1.0619],[-2.4864,-0.015,-0.0569],[-2.4765,-0.0058,0.9458],[-2.4846,0.0051,1.9374],[-2.5101,0.9628,-2.0867],[-2.4991,0.9697,-1.0723],[-2.4942,0.9865,-0.0666],[-2.478,1.0086,0.9308],[-2.495,1.0332,1.9126],[-2.5315,1.9603,-2.098],[-2.5292,1.9606,-1.0913],[-2.5039,1.9874,-0.0804],[-2.4498,2.0347,0.9067],[-2.47,2.062,1.8737],[-1.4838,-2.0397,-2.032],[-1.5061,-2.0284,-1.0345],[-1.488,-2.0121,-0.023],[-1.446,-2.0081,0.98],[-1.4538,-1.9894,1.9858],[-1.4884,-1.0378,-2.0473],[-1.5017,-1.0254,-1.0444],[-1.4876,-1.0096,-0.0333],[-1.4687,-1.0011,0.9703],[-1.479,-0.9927,1.9736],[-1.4917,-0.0294,-2.0608],[-1.4994,-0.0193,-1.0557],[-1.4857,-0.0099,-0.0442],[-1.4814,0.0003,0.9587],[-1.4983,0.0124,1.9621],[-1.4997,0.975,-2.0687],[-1.5081,0.9827,-1.068],[-1.4995,0.9903,-0.0582],[-1.4891,1.0042,0.9466],[-1.5031,1.0181,1.9497],[-1.5133,1.9717,-2.0768],[-1.5277,1.9796,-1.0823],[-1.5102,1.9941,-0.073],[-1.4741,2.015,0.9344],[-1.4856,2.0155,1.9482],[-0.4844,-2.0449,-1.9986],[-0.5087,-2.0305,-0.9911],[-0.4955,-2.0134,0.0123],[-0.4644,-1.9969,1.0216],[-0.4643,-1.9815,2.0343],[-0.4916,-1.0415,-2.0174],[-0.5131,-1.0306,-1.012],[-0.4967,-1.0175,-0.0044],[-0.4735,-0.9971,1.006],[-0.4838,-0.9816,2.01],[-0.4961,-0.0267,-2.0328],[-0.524,-0.0285,-1.0357],[-0.4807,-0.0057,-0.015],[-0.4844,0.0068,0.9922],[-0.5045,0.0187,1.9931],[-0.5004,0.985,-2.0431],[-0.5131,0.9917,-1.0313],[-0.5037,0.9991,-0.0244],[-0.4971,1.0108,0.9828],[-0.5074,1.0182,1.9843],[-0.5081,1.9892,-2.0518],[-0.5263,1.9931,-1.0449],[-0.5211,2.0024,-0.0437],[-0.5009,2.0121,0.9696],[-0.5001,2.0141,1.9917],[0.4978,-2.0479,-1.9428],[0.4861,-2.0257,-0.9409],[0.5032,-2.0085,0.063],[0.5361,-1.991,1.0674],[0.5421,-1.9923,2.0623],[0.4965,-1.0353,-1.9602],[0.4812,-1.0169,-0.9603],[0.496,-1.0025,0.0411],[0.521,-0.9898,1.046],[0.5205,-0.9806,2.0499],[0.4905,-0.0248,-1.9747],[0.4683,-0.0071,-0.9735],[0.5088,0.0156,0.0262],[0.5107,0.0197,1.0311],[0.5012,0.0262,2.0348],[0.4876,0.9867,-1.9983],[0.4801,1.0041,-1.0038],[0.4921,1.0152,0.0068],[0.4992,1.0212,1.0163],[0.4949,1.0317,2.0229],[0.4752,2.0009,-2.0129],[0.4665,2.0071,-1.0074],[0.4742,2.0077,0.0009],[0.4943,2.0144,1.0078],[0.4992,2.0441,2.0022],[1.4719,-2.0497,-1.9218],[1.4735,-2.0205,-0.9138],[1.5017,-1.999,0.0904],[1.5499,-1.9738,1.0928],[1.557,-1.9747,2.0882],[1.4727,-1.0348,-1.941],[1.4748,-1.0129,-0.9378],[1.4954,-0.9937,0.0605],[1.5184,-0.9754,1.0682],[1.5236,-0.9649,2.0719],[1.4722,-0.0201,-1.9624],[1.4747,-0.0018,-0.9619],[1.4915,0.0134,0.0371],[1.504,0.0258,1.0485],[1.5068,0.0379,2.0541],[1.4677,0.9973,-1.9852],[1.4695,1.0095,-0.9791],[1.4854,1.0171,0.0243],[1.4965,1.0239,1.035],[1.4966,1.0368,2.0448],[1.4501,2.0161,-1.9971],[1.4508,2.0175,-0.9855],[1.4698,2.0168,0.0257],[1.507,2.0123,1.033],[1.5106,2.0414,2.0257],[2.4535,-2.0389,-1.9192],[2.4631,-2.0286,-0.9219],[2.495,-1.9951,0.0807],[2.5623,-1.9396,1.0941],[2.5515,-1.9176,2.1282],[2.449,-1.0325,-1.9328],[2.4695,-1.0152,-0.9469],[2.492,-0.987,0.0566],[2.5229,-0.9563,1.0682],[2.5246,-0.9334,2.0856],[2.4497,-0.0158,-1.9572],[2.4712,0.0039,-0.971],[2.4862,0.0205,0.0383],[2.5042,0.0372,1.0499],[2.5041,0.0499,2.0665],[2.444,1.0086,-1.973],[2.4637,1.0253,-0.9885],[2.4754,1.0263,0.0205],[2.4958,1.0217,1.0406],[2.5039,1.0259,2.0763],[2.4258,2.0254,-1.9899],[2.4342,2.0401,-0.9894],[2.4575,2.0332,0.0204],[2.5182,1.9948,1.0384],[2.5085,1.9984,2.0704],[3.9011,-1.1894,-1.1983],[4.0123,-1.1759,-0.2046],[4.1235,-1.1624,0.7891],[3.9149,-0.1896,-1.2134],[4.0261,-0.1761,-0.2197],[4.1373,-0.1627,0.774],[3.9288,0.8102,-1.2285],[4.0399,0.8237,-0.2348],[4.1511,0.8371,0.7589],[3.9426,1.81,-1.2436],[4.0538,1.8235,-0.2499],[4.1649,1.8369,0.7439],[4.8948,-1.2048,-1.3093],[5.006,-1.1913,-0.3156],[5.1172,-1.1779,0.6782],[4.9086,-0.205,-1.3244],[5.0198,-0.1915,-0.3306],[5.131,-0.1781,0.6631],[4.9225,0.7948,-1.3394],[5.0337,0.8083,-0.3457],[5.1448,0.8217,0.648],[4.9363,1.7946,-1.3545],[5.0475,1.8081,-0.3608],[5.1587,1.8215,0.6329],[5.8885,-1.2202,-1.4202],[5.9997,-1.2067,-0.4265],[6.1109,-1.1933,0.5672],[5.9024,-0.2204,-1.4353],[6.0135,-0.2069,-0.4416],[6.1247,-0.1935,0.5521],[5.9162,0.7794,-1.4504],[6.0274,0.7928,-0.4567],[6.1385,0.8063,0.537],[5.93,1.7792,-1.4655],[6.0412,1.7926,-0.4718],[6.1524,1.8061,0.5219]],[[-2.2042,-2.0452,-2.2477],[-2.2948,-2.0528,-1.2508],[-2.4286,-2.0495,-0.2582],[-2.5908,-2.0409,0.7547],[-2.6702,-2.0545,1.795],[-2.2075,-1.054,-2.2534],[-2.3162,-1.0522,-1.2536],[-2.4488,-1.0519,-0.2624],[-2.595,-1.0493,0.7461],[-2.7062,-1.0428,1.7557],[-2.2144,-0.0652,-2.263],[-2.3334,-0.0582,-1.2636],[-2.4704,-0.0493,-0.2697],[-2.6115,-0.0346,0.7313],[-2.7317,-0.0213,1.73],[-2.2312,0.9273,-2.2705],[-2.3441,0.9405,-1.276],[-2.4849,0.9555,-0.2882],[-2.6271,0.9778,0.7176],[-2.7384,0.9954,1.7273],[-2.2403,1.9276,-2.2858],[-2.3499,1.9448,-1.2922],[-2.492,1.9572,-0.3044],[-2.6573,1.9675,0.702],[-2.7465,1.9958,1.7407],[-1.2033,-2.0365,-2.14],[-1.3106,-2.0336,-1.1439],[-1.4392,-2.0308,-0.1384],[-1.5901,-2.0284,0.8528],[-1.6991,-2.0466,1.8414],[-1.2124,-1.0404,-2.1392],[-1.325,-1.0345,-1.1439],[-1.4623,-1.0304,-0.1447],[-1.608,-1.0241,0.8513],[-1.7298,-1.0204,1.8454],[-1.2236,-0.051,-2.1436],[-1.3402,-0.0416,-1.1492],[-1.4902,-0.0276,-0.1469],[-1.6256,-0.0141,0.8417],[-1.7502,-0.0012,1.8348],[-1.2402,0.9399,-2.1556],[-1.3558,0.9547,-1.1635],[-1.4965,0.9752,-0.1678],[-1.6387,0.9943,0.8259],[-1.758,1.0163,1.8204],[-1.2501,1.9382,-2.1748],[-1.3667,1.9564,-1.1811],[-1.502,1.9769,-0.1793],[-1.6546,1.9967,0.8041],[-1.7676,2.0395,1.784],[-0.208,-2.034,-2.0392],[-0.3197,-2.0177,-1.0398],[-0.4539,-2.0088,-0.0382],[-0.5972,-2.0018,0.9639],[-0.7293,-1.9991,1.9589],[-0.2184,-1.0345,-2.0479],[-0.3335,-1.0202,-1.0456],[-0.4738,-1.0062,-0.0458],[-0.6208,-0.9999,0.9538],[-0.7613,-0.9871,1.9524],[-0.2324,-0.0345,-2.0524],[-0.3369,-0.0195,-1.0526],[-0.5074,-0.0032,-0.0399],[-0.6389,0.0083,0.9492],[-0.7728,0.0186,1.9424],[-0.2508,0.9641,-2.0651],[-0.3692,0.9738,-1.0598],[-0.512,0.9988,-0.0601],[-0.6471,1.0111,0.9341],[-0.7847,1.0241,1.9284],[-0.2635,1.9619,-2.0796],[-0.3797,1.9737,-1.0785],[-0.5127,1.9956,-0.0807],[-0.6536,2.0128,0.9173],[-0.79,2.0373,1.9061],[0.7926,-2.0191,-1.9357],[0.6734,-2.0061,-0.9387],[0.5284,-1.9876,0.0688],[0.3803,-1.9689,1.0848],[0.239,-1.9246,2.1006],[0.7765,-1.0216,-1.9526],[0.6569,-1.0115,-0.9544],[0.509,-0.9947,0.0547],[0.362,-0.9744,1.06],[0.2218,-0.9458,2.0602],[0.7581,-0.0177,-1.963],[0.6457,-0.0151,-0.9708],[0.4781,0.0137,0.0487],[0.3484,0.0231,1.0449],[0.2146,0.0359,2.0429],[0.7421,0.9813,-1.9622],[0.6182,0.9913,-0.9659],[0.4774,1.0131,0.0377],[0.3401,1.0251,1.0366],[0.2003,1.0191,2.035],[0.7314,1.9749,-1.9749],[0.6137,1.9894,-0.981],[0.4743,2.0122,0.0227],[0.3285,2.0237,1.0391],[0.1827,1.9997,2.0602],[1.7963,-2.0004,-1.8141],[1.6666,-1.9793,-0.8184],[1.5127,-1.966,0.1788],[1.3508,-1.9469,1.1961],[1.2296,-1.8908,2.2161],[1.7717,-1.0027,-1.8431],[1.6412,-0.9863,-0.8403],[1.4882,-0.9692,0.1646],[1.3438,-0.9523,1.1686],[1.2241,-0.9241,2.1722],[1.7507,-0.0024,-1.856],[1.6171,0.0108,-0.8466],[1.4704,0.0267,0.1544],[1.334,0.0406,1.1544],[1.2113,0.0527,2.1535],[1.7368,0.994,-1.8609],[1.6082,1.0047,-0.8537],[1.4661,1.0248,0.1472],[1.3231,1.04,1.1478],[1.1986,1.0325,2.1453],[1.7354,1.989,-1.8669],[1.6107,1.9996,-0.8699],[1.4624,2.0235,0.1284],[1.2977,2.0387,1.1478],[1.168,2.004,2.1763],[2.7945,-1.9677,-1.6837],[2.666,-1.9398,-0.6866],[2.501,-1.9321,0.3112],[2.3243,-1.9413,1.3008],[2.2517,-1.91,2.2719],[2.7663,-0.974,-1.7076],[2.6283,-0.9554,-0.708],[2.4747,-0.9453,0.2951],[2.3311,-0.9358,1.2805],[2.2284,-0.9166,2.2708],[2.7469,0.0132,-1.7188],[2.6053,0.028,-0.7192],[2.4585,0.0449,0.2811],[2.3233,0.0583,1.2673],[2.2108,0.0705,2.2577],[2.7315,0.9947,-1.7333],[2.6008,1.0102,-0.7305],[2.4494,1.0385,0.2775],[2.3072,1.0616,1.2626],[2.1939,1.0649,2.2416],[2.7376,1.979,-1.7466],[2.611,1.9936,-0.7461],[2.4522,2.0271,0.2556],[2.2669,2.0757,1.2563],[2.1719,2.0727,2.2387],[3.9011,-1.1894,-1.1983],[4.0123,-1.1759,-0.2046],[4.1235,-1.1624,0.7891],[3.9149,-0.1896,-1.2134],[4.0261,-0.1761,-0.2197],[4.1373,-0.1627,0.774],[3.9288,0.8102,-1.2285],[4.0399,0.8237,-0.2348],[4.1511,0.8371,0.7589],[3.9426,1.81,-1.2436],[4.0538,1.8235,-0.2499],[4.1649,1.8369,0.7439],[4.8948,-1.2048,-1.3093],[5.006,-1.1913,-0.3156],[5.1172,-1.1779,0.6782],[4.9086,-0.205,-1.3244],[5.0198,-0.1915,-0.3306],[5.131,-0.1781,0.6631],[4.9225,0.7948,-1.3394],[5.0337,0.8083,-0.3457],[5.1448,0.8217,0.648],[4.9363,1.7946,-1.3545],[5.0475,1.8081,-0.3608],[5.1587,1.8215,0.6329],[5.8885,-1.2202,-1.4202],[5.9997,-1.2067,-0.4265],[6.1109,-1.1933,0.5672],[5.9024,-0.2204,-1.4353],[6.0135,-0.2069,-0.4416],[6.1247,-0.1935,0.5521],[5.9162,0.7794,-1.4504],[6.0274,0.7928,-0.4567],[6.1385,0.8063,0.537],[5.93,1.7792,-1.4655],[6.0412,1.7926,-0.4718],[6.1524,1.8061,0.5219]]],&quot;e&quot;:[[0,1,161,1],[0,5,161,1],[0,25,161,1],[1,2,161,1],[1,6,161,1],[1,26,161,1],[2,3,161,1],[2,7,161,1],[2,27,161,1],[3,4,161,1],[3,8,161,1],[3,28,161,1],[4,9,161,1],[4,29,161,1],[5,6,161,1],[5,10,161,1],[5,30,161,1],[6,7,161,1],[6,11,161,1],[6,31,161,1],[7,8,161,1],[7,12,161,1],[7,32,161,1],[8,9,161,1],[8,13,161,1],[8,33,161,1],[9,14,161,1],[9,34,161,1],[10,11,161,1],[10,15,161,1],[10,35,161,1],[11,12,161,1],[11,16,161,1],[11,36,161,1],[12,13,161,1],[12,17,161,1],[12,37,161,1],[13,14,161,1],[13,18,161,1],[13,38,161,1],[14,19,161,1],[14,39,161,1],[15,16,161,1],[15,20,161,1],[15,40,161,1],[16,17,161,1],[16,21,161,1],[16,41,161,1],[17,18,161,1],[17,22,161,1],[17,42,161,1],[18,19,161,1],[18,23,161,1],[18,43,161,1],[19,24,161,1],[19,44,161,1],[20,21,161,1],[20,45,161,1],[21,22,161,1],[21,46,161,1],[22,23,161,1],[22,47,161,1],[23,24,161,1],[23,48,161,1],[24,49,161,1],[25,26,161,1],[25,30,161,1],[25,50,161,1],[26,27,161,1],[26,31,161,1],[26,51,161,1],[27,28,161,1],[27,32,161,1],[27,52,161,1],[28,29,161,1],[28,33,161,1],[28,53,161,1],[29,34,161,1],[29,54,161,1],[30,31,161,1],[30,35,161,1],[30,55,161,1],[31,32,161,1],[31,36,161,1],[31,56,161,1],[32,33,161,1],[32,37,161,1],[32,57,161,1],[33,34,161,1],[33,38,161,1],[33,58,161,1],[34,39,161,1],[34,59,161,1],[35,36,161,1],[35,40,161,1],[35,60,161,1],[36,37,161,1],[36,41,161,1],[36,61,161,1],[37,38,161,1],[37,42,161,1],[37,62,161,1],[38,39,161,1],[38,43,161,1],[38,63,161,1],[39,44,161,1],[39,64,161,1],[40,41,161,1],[40,45,161,1],[40,65,161,1],[41,42,161,1],[41,46,161,1],[41,66,161,1],[42,43,161,1],[42,47,161,1],[42,67,161,1],[43,44,161,1],[43,48,161,1],[43,68,161,1],[44,49,161,1],[44,69,161,1],[45,46,161,1],[45,70,161,1],[46,47,161,1],[46,71,161,1],[47,48,161,1],[47,72,161,1],[48,49,161,1],[48,73,161,1],[49,74,161,1],[50,51,161,1],[50,55,161,1],[50,75,161,1],[51,52,161,1],[51,56,161,1],[51,76,161,1],[52,53,161,1],[52,57,161,1],[52,77,161,1],[53,54,161,1],[53,58,161,1],[53,78,161,1],[54,59,161,1],[54,79,161,1],[55,56,161,1],[55,60,161,1],[55,80,161,1],[56,57,161,1],[56,61,161,1],[56,81,161,1],[57,58,161,1],[57,82,161,1],[58,59,161,1],[58,63,161,1],[58,83,161,1],[59,64,161,1],[59,84,161,1],[60,61,161,1],[60,65,161,1],[60,85,161,1],[61,86,161,1],[62,63,161,1],[62,67,161,1],[62,87,161,1],[63,64,161,1],[63,68,161,1],[63,88,161,1],[64,69,161,1],[64,89,161,1],[65,66,161,1],[65,70,161,1],[65,90,161,1],[66,67,161,1],[66,71,161,1],[66,91,161,1],[67,68,161,1],[67,72,161,1],[67,92,161,1],[68,69,161,1],[68,73,161,1],[68,93,161,1],[69,74,161,1],[69,94,161,1],[70,71,161,1],[70,95,161,1],[71,72,161,1],[71,96,161,1],[72,73,161,1],[72,97,161,1],[73,74,161,1],[73,98,161,1],[74,99,161,1],[75,76,161,1],[75,80,161,1],[75,100,161,1],[76,77,161,1],[76,81,161,1],[76,101,161,1],[77,78,161,1],[77,82,161,1],[77,102,161,1],[78,79,161,1],[78,83,161,1],[78,103,161,1],[79,84,161,1],[79,104,161,1],[80,81,161,1],[80,85,161,1],[80,105,161,1],[81,82,161,1],[81,86,161,1],[81,106,161,1],[82,83,161,1],[82,107,161,1],[83,84,161,1],[83,88,161,1],[83,108,161,1],[84,89,161,1],[84,109,161,1],[85,86,161,1],[85,90,161,1],[85,110,161,1],[86,111,161,1],[87,88,161,1],[87,92,161,1],[87,112,161,1],[88,89,161,1],[88,93,161,1],[88,113,161,1],[89,94,161,1],[89,114,161,1],[90,91,161,1],[90,95,161,1],[90,115,161,1],[91,92,161,1],[91,96,161,1],[91,116,161,1],[92,93,161,1],[92,97,161,1],[92,117,161,1],[93,94,161,1],[93,98,161,1],[93,118,161,1],[94,99,161,1],[94,119,161,1],[95,96,161,1],[95,120,161,1],[96,97,161,1],[96,121,161,1],[97,98,161,1],[97,122,161,1],[98,99,161,1],[98,123,161,1],[99,124,161,1],[100,101,161,1],[100,105,161,1],[100,125,161,1],[101,102,161,1],[101,106,161,1],[101,126,161,1],[102,103,161,1],[102,107,161,1],[102,127,161,1],[103,104,161,1],[103,108,161,1],[103,128,161,1],[104,109,161,1],[104,129,161,1],[105,106,161,1],[105,110,161,1],[105,130,161,1],[106,107,161,1],[106,111,161,1],[106,131,161,1],[107,108,161,1],[107,112,161,1],[107,132,161,1],[108,109,161,1],[108,113,161,1],[108,133,161,1],[109,114,161,1],[109,134,161,1],[110,111,161,1],[110,115,161,1],[110,135,161,1],[111,112,161,1],[111,116,161,1],[111,136,161,1],[112,113,161,1],[112,117,161,1],[112,137,161,1],[113,114,161,1],[113,118,161,1],[113,138,161,1],[114,119,161,1],[114,139,161,1],[115,116,161,1],[115,120,161,1],[115,140,161,1],[116,117,161,1],[116,121,161,1],[116,141,161,1],[117,118,161,1],[117,122,161,1],[117,142,161,1],[118,119,161,1],[118,123,161,1],[118,143,161,1],[118,144,60,0],[119,124,161,1],[119,144,161,1],[120,121,161,1],[120,145,161,1],[121,122,161,1],[121,146,161,1],[122,123,161,1],[122,147,161,1],[123,124,161,1],[123,148,161,1],[124,149,161,1],[125,126,161,1],[125,130,161,1],[126,127,161,1],[126,131,161,1],[127,128,161,1],[127,132,161,1],[128,129,161,1],[128,133,161,1],[129,134,161,1],[130,131,161,1],[130,135,161,1],[131,132,161,1],[131,136,161,1],[132,133,161,1],[132,137,161,1],[133,134,161,1],[133,138,161,1],[134,139,161,1],[135,136,161,1],[135,140,161,1],[136,137,161,1],[136,141,161,1],[137,138,161,1],[137,142,161,1],[138,139,161,1],[138,143,161,1],[139,144,161,1],[140,141,161,1],[140,145,161,1],[141,142,161,1],[141,146,161,1],[142,143,161,1],[142,147,161,1],[143,144,161,1],[143,148,161,1],[144,149,161,1],[145,146,161,1],[146,147,161,1],[147,148,161,1],[148,149,161,1],[150,151,161,1],[150,153,161,1],[150,162,161,1],[151,152,161,1],[151,154,161,1],[151,163,161,1],[152,155,161,1],[152,164,161,1],[153,154,161,1],[153,156,161,1],[153,165,161,1],[154,155,161,1],[154,157,161,1],[154,166,161,1],[155,158,161,1],[155,167,161,1],[156,157,161,1],[156,159,161,1],[156,168,161,1],[157,158,161,1],[157,160,161,1],[157,169,161,1],[158,161,161,1],[158,170,161,1],[159,160,161,1],[159,171,161,1],[160,161,161,1],[160,172,161,1],[161,173,161,1],[162,163,161,1],[162,165,161,1],[162,174,161,1],[163,164,161,1],[163,166,161,1],[163,175,161,1],[164,167,161,1],[164,176,161,1],[165,166,161,1],[165,168,161,1],[165,177,161,1],[166,167,161,1],[166,169,161,1],[166,178,161,1],[167,170,161,1],[167,179,161,1],[168,169,161,1],[168,171,161,1],[168,180,161,1],[169,170,161,1],[169,172,161,1],[169,181,161,1],[170,173,161,1],[170,182,161,1],[171,172,161,1],[171,183,161,1],[172,173,161,1],[172,184,161,1],[173,185,161,1],[174,175,161,1],[174,177,161,1],[175,176,161,1],[175,178,161,1],[176,179,161,1],[177,178,161,1],[177,180,161,1],[178,179,161,1],[178,181,161,1],[179,182,161,1],[180,181,161,1],[180,183,161,1],[181,182,161,1],[181,184,161,1],[182,185,161,1],[183,184,161,1],[184,185,161,1]]},&quot;oblique&quot;:{&quot;p&quot;:[[[-2.7543,-2.0013,-1.675],[-2.6468,-1.9903,-0.682],[-2.5475,-1.9749,0.3046],[-2.4391,-1.9635,1.2882],[-2.3426,-1.9524,2.2727],[-2.7501,-1.0003,-1.6914],[-2.6464,-0.9879,-0.6958],[-2.5376,-0.9751,0.2923],[-2.4288,-0.9626,1.2742],[-2.3304,-0.9522,2.2617],[-2.7363,-0.0073,-1.7071],[-2.6321,0.0058,-0.7097],[-2.5222,0.0188,0.2785],[-2.4139,0.0312,1.2595],[-2.3159,0.0421,2.2467],[-2.7257,0.9808,-1.724],[-2.6231,0.9952,-0.7251],[-2.5123,1.0072,0.2628],[-2.4048,1.0198,1.2456],[-2.3046,1.0318,2.2354],[-2.724,1.9756,-1.7357],[-2.6175,1.9943,-0.7399],[-2.517,1.998,0.2486],[-2.4095,2.0116,1.2331],[-2.3083,2.021,2.2222],[-1.7571,-2.0076,-1.7842],[-1.6458,-1.9961,-0.7914],[-1.5474,-1.9788,0.1962],[-1.4399,-1.9651,1.1833],[-1.3388,-1.9473,2.1728],[-1.7465,-1.0116,-1.8],[-1.643,-0.9986,-0.805],[-1.5326,-0.9853,0.1819],[-1.4225,-0.9724,1.1672],[-1.328,-0.9588,2.1555],[-1.7322,-0.0206,-1.8129],[-1.6289,-0.007,-0.8189],[-1.5178,0.007,0.1676],[-1.4086,0.0208,1.1529],[-1.3145,0.0338,2.1405],[-1.7233,0.9717,-1.828],[-1.6181,0.9858,-0.8341],[-1.5062,1.0008,0.1519],[-1.3996,1.0154,1.1382],[-1.3037,1.0287,2.1258],[-1.7239,1.9671,-1.8389],[-1.6132,1.9818,-0.8476],[-1.5138,1.9943,0.1384],[-1.4067,2.0079,1.1245],[-1.3036,2.022,2.1095],[-0.7445,-2.0032,-1.8872],[-0.6358,-1.9921,-0.9046],[-0.5312,-1.9787,0.0826],[-0.4234,-1.9646,1.0722],[-0.3164,-1.9514,2.0589],[-0.7344,-1.0164,-1.902],[-0.6303,-1.0044,-0.9172],[-0.5235,-0.9924,0.0685],[-0.4101,-0.9759,1.0554],[-0.3069,-0.9617,2.0408],[-0.7225,-0.0257,-1.915],[-0.6225,-0.0162,-0.9338],[-0.5082,0.0027,0.0563],[-0.3984,0.0151,1.0413],[-0.2968,0.0301,2.0248],[-0.7147,0.9656,-1.9288],[-0.6069,0.9796,-0.9442],[-0.4971,0.9942,0.0403],[-0.3905,1.0093,1.0273],[-0.2865,1.0238,2.0104],[-0.7132,1.9559,-1.9415],[-0.6035,1.9698,-0.9602],[-0.4963,1.9849,0.0253],[-0.3866,1.9988,1.013],[-0.277,2.015,1.9974],[0.2811,-2.0086,-1.9967],[0.3854,-1.9973,-1.0145],[0.495,-1.9858,-0.0287],[0.6041,-1.9727,0.9588],[0.7124,-1.9625,1.9428],[0.2835,-1.0198,-2.0117],[0.3922,-1.0079,-1.0267],[0.5018,-0.997,-0.0417],[0.6086,-0.9815,0.9445],[0.7207,-0.9704,1.9274],[0.2914,-0.0286,-2.0245],[0.4038,-0.0169,-1.0417],[0.5124,0.0018,-0.0514],[0.6174,0.0122,0.9332],[0.7307,0.0238,1.913],[0.3009,0.9617,-2.0394],[0.4091,0.9771,-1.0543],[0.5158,0.9913,-0.0681],[0.6264,1.0047,0.9181],[0.7413,1.0161,1.8997],[0.3099,1.9491,-2.0557],[0.4146,1.9654,-1.0713],[0.5284,1.9789,-0.0851],[0.6405,1.9921,0.9024],[0.7522,2.006,1.8876],[1.2909,-2.0199,-2.1115],[1.396,-2.0086,-1.1193],[1.5149,-1.9941,-0.1344],[1.6272,-1.9806,0.8498],[1.7382,-1.9698,1.8318],[1.2907,-1.0254,-2.1272],[1.4039,-1.0127,-1.1342],[1.5123,-1.0006,-0.1472],[1.6216,-0.988,0.8374],[1.7381,-0.9754,1.8225],[1.2987,-0.0332,-2.1409],[1.4117,-0.0201,-1.1482],[1.5181,-0.0076,-0.1612],[1.6282,0.0056,0.824],[1.7489,0.0196,1.8085],[1.3105,0.9575,-2.1565],[1.4195,0.9717,-1.1632],[1.5266,0.9861,-0.1757],[1.6392,0.9997,0.8092],[1.7619,1.0129,1.7942],[1.3206,1.9532,-2.1712],[1.4239,1.9701,-1.1775],[1.5447,1.9805,-0.1912],[1.6586,1.9929,0.7939],[1.7741,2.0031,1.7803],[2.2902,-2.0312,-2.2255],[2.3986,-2.0225,-1.2307],[2.5182,-1.9986,-0.2453],[2.6308,-1.984,0.7412],[2.7438,-1.9651,1.7327],[2.2924,-1.0353,-2.2427],[2.4063,-1.0223,-1.2452],[2.5159,-1.0069,-0.2585],[2.6263,-0.9922,0.7263],[2.7387,-0.9771,1.718],[2.3023,-0.0457,-2.255],[2.4143,-0.0321,-1.2587],[2.5233,-0.0173,-0.272],[2.6333,-0.0034,0.7109],[2.7488,0.0123,1.6994],[2.3148,0.9479,-2.2676],[2.4247,0.9618,-1.2736],[2.5338,0.9755,-0.2879],[2.6454,0.9891,0.6953],[2.7623,1.0052,1.6839],[2.3195,1.949,-2.2774],[2.4244,1.9646,-1.2859],[2.5443,1.9735,-0.3036],[2.6572,1.988,0.6811],[2.7756,2.0029,1.667],[3.9011,-1.1894,-1.1983],[4.0123,-1.1759,-0.2046],[4.1235,-1.1624,0.7891],[3.9149,-0.1896,-1.2134],[4.0261,-0.1761,-0.2197],[4.1373,-0.1627,0.774],[3.9288,0.8102,-1.2285],[4.0399,0.8237,-0.2348],[4.1511,0.8371,0.7589],[3.9426,1.81,-1.2436],[4.0538,1.8235,-0.2499],[4.1649,1.8369,0.7439],[4.8948,-1.2048,-1.3093],[5.006,-1.1913,-0.3156],[5.1172,-1.1779,0.6782],[4.9086,-0.205,-1.3244],[5.0198,-0.1915,-0.3306],[5.131,-0.1781,0.6631],[4.9225,0.7948,-1.3394],[5.0336,0.8083,-0.3457],[5.1448,0.8217,0.648],[4.9363,1.7946,-1.3545],[5.0475,1.8081,-0.3608],[5.1587,1.8215,0.6329],[5.8885,-1.2202,-1.4202],[5.9997,-1.2067,-0.4265],[6.1109,-1.1933,0.5672],[5.9024,-0.2204,-1.4353],[6.0135,-0.2069,-0.4416],[6.1247,-0.1935,0.5521],[5.9162,0.7794,-1.4504],[6.0274,0.7928,-0.4567],[6.1385,0.8063,0.537],[5.93,1.7792,-1.4655],[6.0412,1.7926,-0.4718],[6.1524,1.8061,0.5219]],[[-2.6856,-2.0199,-1.6975],[-2.5909,-2.0059,-0.703],[-2.4992,-1.9863,0.2869],[-2.4036,-1.9686,1.2752],[-2.3056,-1.95,2.2639],[-2.6879,-1.024,-1.7149],[-2.5904,-1.0071,-0.7157],[-2.4968,-0.9924,0.2721],[-2.3975,-0.9749,1.2632],[-2.2973,-0.9594,2.2541],[-2.6949,-0.0257,-1.7277],[-2.5978,-0.0112,-0.732],[-2.5002,0.0021,0.2574],[-2.3964,0.0164,1.2531],[-2.2899,0.0301,2.2491],[-2.694,0.9777,-1.7381],[-2.5936,0.9879,-0.7433],[-2.4994,1,0.246],[-2.3977,1.0089,1.24],[-2.2907,1.02,2.235],[-2.6783,1.9822,-1.7494],[-2.5824,1.9902,-0.7552],[-2.4914,1.9999,0.2342],[-2.3964,2.0054,1.2266],[-2.2982,2.0135,2.2165],[-1.6898,-2.0192,-1.7898],[-1.5927,-2.0046,-0.7971],[-1.4929,-1.9943,0.1874],[-1.396,-1.978,1.1737],[-1.2948,-1.9634,2.1581],[-1.6928,-1.0224,-1.8051],[-1.5937,-1.0089,-0.8139],[-1.4985,-0.997,0.1745],[-1.3982,-0.9824,1.1628],[-1.2912,-0.9687,2.1514],[-1.7026,-0.0265,-1.8214],[-1.6019,-0.0124,-0.83],[-1.5019,-0.0008,0.1588],[-1.3978,0.0118,1.1507],[-1.2859,0.0247,2.1425],[-1.7002,0.9698,-1.8358],[-1.5979,0.9842,-0.8418],[-1.4997,0.9948,0.1489],[-1.3974,1.0049,1.1368],[-1.2892,1.0173,2.1281],[-1.6929,1.9695,-1.8515],[-1.5924,1.9833,-0.8544],[-1.4931,1.9927,0.1363],[-1.3961,2.0017,1.1244],[-1.2932,2.0107,2.1124],[-0.7005,-2.0237,-1.8903],[-0.5973,-2.0084,-0.8966],[-0.4911,-1.9961,0.0902],[-0.3889,-1.9837,1.0707],[-0.2859,-1.9642,2.055],[-0.7033,-1.0205,-1.9046],[-0.5974,-1.004,-0.9107],[-0.4973,-0.9892,0.0794],[-0.3955,-0.9826,1.0622],[-0.2873,-0.9718,2.051],[-0.7103,-0.0263,-1.9234],[-0.602,-0.0022,-0.9226],[-0.5004,-0.01,0.0516],[-0.3952,0.0078,1.043],[-0.2856,0.0227,2.041],[-0.709,0.9689,-1.9395],[-0.6025,0.9827,-0.9455],[-0.4998,0.9888,0.0426],[-0.396,1.0007,1.0306],[-0.2882,1.0173,2.0261],[-0.7077,1.9679,-1.955],[-0.6045,1.9828,-0.9563],[-0.4994,1.9926,0.0369],[-0.3973,2.0041,1.0206],[-0.2957,2.0132,2.0062],[0.2856,-2.0223,-1.9969],[0.3967,-2.0062,-1.0023],[0.5045,-1.9901,-0.0144],[0.6117,-1.9777,0.9659],[0.7166,-1.9592,1.9502],[0.2864,-1.0217,-2.0086],[0.3927,-1.0038,-1.0161],[0.503,-0.9887,-0.0296],[0.6118,-0.9807,0.9563],[0.712,-0.9666,1.9485],[0.2867,-0.0287,-2.0283],[0.3901,-0.0037,-1.0289],[0.503,-0.0128,-0.056],[0.6079,0.0101,0.9395],[0.7087,0.0268,1.9378],[0.282,0.9685,-2.0441],[0.3872,0.9818,-1.0506],[0.4968,0.9889,-0.0635],[0.6037,1.0026,0.9242],[0.7073,1.0228,1.9199],[0.2796,1.9728,-2.0538],[0.3871,1.9833,-1.0601],[0.4909,1.9968,-0.0687],[0.5978,2.0081,0.9152],[0.7043,2.0175,1.9],[1.2684,-2.0254,-2.1089],[1.384,-2.0101,-1.115],[1.4977,-1.994,-0.1291],[1.6114,-1.9757,0.8578],[1.7188,-1.9554,1.8467],[1.2733,-1.0254,-2.1245],[1.3843,-1.0116,-1.1328],[1.5004,-0.9988,-0.1456],[1.6105,-0.9819,0.8458],[1.7153,-0.9644,1.8379],[1.2746,-0.0287,-2.1409],[1.3846,-0.0153,-1.1502],[1.4965,-0.0028,-0.1603],[1.6042,0.0117,0.8334],[1.7087,0.0282,1.8263],[1.2659,0.9698,-2.1535],[1.3762,0.9833,-1.1596],[1.4884,0.9952,-0.1704],[1.599,1.007,0.8179],[1.7098,1.0216,1.8063],[1.2635,1.9712,-2.1628],[1.3763,1.9833,-1.1702],[1.4839,1.9953,-0.184],[1.5987,2.0039,0.8031],[1.7137,2.015,1.7864],[2.2539,-2.0357,-2.2253],[2.3766,-2.0162,-1.2332],[2.4972,-2.0003,-0.2454],[2.6142,-1.9758,0.745],[2.7253,-1.9571,1.7325],[2.2683,-1.0309,-2.2434],[2.3134,-1.0125,-1.2549],[2.4296,-0.9973,-0.269],[2.5399,-0.978,0.7248],[2.7191,-0.9634,1.7244],[2.2659,-0.0264,-2.2593],[2.3205,-0.0128,-1.2702],[2.4343,0.0003,-0.2829],[2.5435,0.0133,0.7123],[2.7154,0.0256,1.7103],[2.2557,0.9722,-2.2716],[2.322,0.9837,-1.2781],[2.4341,0.995,-0.2927],[2.546,1.0031,0.6957],[2.7185,1.0129,1.6871],[2.2522,1.9691,-2.2822],[2.3248,1.984,-1.2917],[2.4406,1.9906,-0.3042],[2.5571,1.995,0.6784],[2.7268,2.0016,1.6674],[3.2332,-1.0079,-1.1605],[3.3422,-0.9951,-0.1649],[3.4546,-0.9812,0.8308],[3.2355,-0.0057,-1.1766],[3.343,0.008,-0.1812],[3.455,0.0216,0.8144],[3.2363,0.995,-1.1928],[3.3489,1.0086,-0.1974],[3.4622,1.0223,0.7984],[3.2453,1.9959,-1.2081],[3.3564,2.0099,-0.2133],[3.4707,2.0235,0.7822],[4.1517,-1.0204,-1.2791],[4.2647,-1.0075,-0.2836],[4.375,-0.9936,0.7115],[4.1657,-0.0187,-1.2944],[4.279,-0.0051,-0.2987],[4.3893,0.0082,0.6967],[4.1784,0.9809,-1.3091],[4.2914,0.9945,-0.3139],[4.402,1.0079,0.6812],[4.191,1.9812,-1.3236],[4.3034,1.9952,-0.329],[4.4142,2.0084,0.6657],[5.1409,-1.0345,-1.3883],[5.2522,-1.0211,-0.3946],[5.3633,-1.0076,0.5992],[5.1548,-0.0347,-1.4034],[5.266,-0.0212,-0.4096],[5.3772,-0.0078,0.5842],[5.1686,0.9652,-1.4185],[5.2798,0.9786,-0.4247],[5.391,0.9921,0.5691],[5.1824,1.9649,-1.4336],[5.2936,1.9784,-0.4398],[5.4047,1.9919,0.554]],[[-2.6361,-2.0596,-1.726],[-2.5447,-2.0386,-0.7247],[-2.4449,-2.0207,0.2773],[-2.3498,-1.9992,1.2782],[-2.2467,-1.983,2.2784],[-2.6485,-1.0488,-1.7363],[-2.5563,-1.0332,-0.7412],[-2.4553,-1.0156,0.2606],[-2.3538,-1.0006,1.2644],[-2.247,-0.9887,2.2667],[-2.6598,-0.0349,-1.7464],[-2.562,-0.0223,-0.7523],[-2.4641,-0.0099,0.25],[-2.3641,0.0005,1.253],[-2.2587,0.0119,2.2531],[-2.6719,0.9761,-1.7592],[-2.5728,0.9881,-0.7634],[-2.4699,0.9969,0.2381],[-2.3697,1.0056,1.2405],[-2.2704,1.018,2.2383],[-2.6864,1.9817,-1.7745],[-2.5847,1.9924,-0.7741],[-2.4712,2.0035,0.2303],[-2.3722,2.0088,1.2301],[-2.2695,2.0234,2.2269],[-1.6603,-2.0559,-1.8173],[-1.5659,-2.0337,-0.8137],[-1.4638,-2.0125,0.1885],[-1.362,-2.0013,1.1845],[-1.2605,-1.9962,2.1803],[-1.6727,-1.0432,-1.832],[-1.5732,-1.0255,-0.832],[-1.4708,-1.0087,0.1678],[-1.3682,-0.9985,1.1705],[-1.2651,-0.9894,2.1726],[-1.6838,-0.0301,-1.848],[-1.5806,-0.0166,-0.8481],[-1.4813,-0.005,0.1542],[-1.3803,0.0053,1.1577],[-1.2802,0.0175,2.1592],[-1.6953,0.9843,-1.8628],[-1.5933,0.9936,-0.862],[-1.4933,1.0018,0.142],[-1.3899,1.0124,1.1474],[-1.2866,1.0237,2.1487],[-1.7033,1.9974,-1.8716],[-1.604,2.002,-0.8704],[-1.4947,2.0091,0.1345],[-1.389,2.0174,1.1386],[-1.2873,2.0287,2.1416],[-0.7066,-2.0642,-1.9172],[-0.6025,-2.0405,-0.91],[-0.4918,-2.0198,0.091],[-0.384,-2.0069,1.0952],[-0.2793,-2.0039,2.0956],[-0.7181,-1.0518,-1.9371],[-0.6025,-1.0307,-0.9327],[-0.4905,-1.0117,0.0703],[-0.3974,-1.0069,1.0833],[-0.2906,-0.9913,2.0863],[-0.7327,-0.0339,-1.9575],[-0.606,-0.0167,-0.9515],[-0.5202,0.0002,0.0634],[-0.4158,0.0086,1.0753],[-0.3057,0.0191,2.0736],[-0.7478,0.9901,-1.9759],[-0.6355,1.0001,-0.9691],[-0.5344,1.0142,0.0482],[-0.4261,1.0224,1.0624],[-0.3128,1.0297,2.063],[-0.7525,2.0145,-1.9816],[-0.646,2.0158,-0.9727],[-0.5312,2.0209,0.0345],[-0.4229,2.0285,1.047],[-0.3124,2.04,2.0547],[0.2394,-2.0893,-2.0391],[0.3537,-2.0705,-1.0339],[0.4643,-2.0524,-0.012],[0.5829,-2.0275,1.0102],[0.7013,-2.005,2.0159],[0.2268,-1.0732,-2.0725],[0.3428,-1.0578,-1.0679],[0.4394,-1.0457,-0.0314],[0.5529,-1.0202,0.9989],[0.6831,-0.9967,2.0033],[0.1975,-0.038,-2.1049],[0.3088,-0.0344,-1.104],[0.3824,-0.0046,-0.0372],[0.5212,0.0047,0.9897],[0.6631,0.0189,1.9953],[0.1793,0.9978,-2.1228],[0.2875,1.0084,-1.1054],[0.3838,1.025,-0.0558],[0.5117,1.0303,0.9812],[0.6516,1.0364,1.986],[0.1689,2.0279,-2.1294],[0.274,2.0351,-1.1082],[0.3926,2.0389,-0.0679],[0.5191,2.0448,0.9631],[0.6506,2.055,1.9679],[1.2219,-2.0958,-2.1678],[1.3146,-2.102,-1.1646],[1.4172,-2.0908,-0.1252],[1.5495,-2.0464,0.9011],[1.6948,-1.9962,1.9037],[1.1747,-1.0789,-2.231],[1.2245,-1.071,-1.1919],[1.3079,-1.0523,-0.14],[1.4673,-1.0185,0.8951],[1.6608,-0.9878,1.9047],[1.1406,-0.0271,-2.2893],[1.1695,-0.0154,-1.2267],[1.2585,-0.0007,-0.1552],[1.4325,0.0154,0.8827],[1.638,0.0304,1.8991],[1.1307,1.0088,-2.2822],[1.1715,1.0189,-1.2467],[1.2641,1.0321,-0.1727],[1.4266,1.0339,0.8683],[1.6256,1.0421,1.8877],[1.1255,2.0213,-2.2941],[1.159,2.0586,-1.26],[1.2405,2.0762,-0.1795],[1.4106,2.066,0.8727],[1.6265,2.0518,1.8758],[2.2289,-2.0279,-2.2385],[2.3025,-1.9842,-1.2468],[2.4117,-1.9569,-0.2537],[2.5391,-1.9406,0.738],[2.6794,-1.9476,1.7331],[2.1618,-1.0262,-2.2479],[2.104,-1.0088,-1.2627],[2.1492,-0.9949,-0.2825],[2.3302,-0.9776,0.7064],[2.6193,-0.9485,1.7148],[2.1333,-0.0151,-2.2616],[2.0553,-0.0123,-1.2853],[2.113,0.0014,-0.3096],[2.3039,0.0158,0.6806],[2.5936,0.042,1.6843],[2.1296,1.0079,-2.267],[2.0604,1.0187,-1.2969],[2.1111,1.0307,-0.3271],[2.2926,1.0362,0.6632],[2.5836,1.04,1.664],[2.1452,2.0056,-2.2961],[2.0539,2.0667,-1.3141],[2.0928,2.0807,-0.3276],[2.2586,2.0813,0.6706],[2.604,2.0188,1.658],[3.0181,-0.9141,-1.0887],[3.055,-0.8792,-0.0538],[3.2369,-0.856,0.9799],[2.9634,0.1499,-1.1093],[3.0194,0.1585,-0.0765],[3.2066,0.1831,0.9548],[2.9684,1.1899,-1.1298],[3.0173,1.199,-0.0966],[3.1941,1.2213,0.936],[2.9701,2.242,-1.1475],[3.0137,2.2329,-0.1189],[3.1745,2.2526,0.9125],[3.7263,-0.9151,-1.3155],[3.8651,-0.9128,-0.2356],[3.9989,-0.9024,0.8031],[3.7316,0.1341,-1.3238],[3.8657,0.1481,-0.2462],[4.0126,0.1644,0.7976],[3.7345,1.1644,-1.3375],[3.8668,1.1808,-0.263],[4.0097,1.1989,0.7782],[3.7343,2.2062,-1.3525],[3.8717,2.2327,-0.2858],[3.9989,2.2505,0.7459],[4.5745,-0.8933,-1.3913],[4.7076,-0.8801,-0.3763],[4.8235,-0.8719,0.6452],[4.5986,0.124,-1.4051],[4.7292,0.1363,-0.3902],[4.8524,0.1498,0.6288],[4.6066,1.1441,-1.42],[4.7371,1.1603,-0.4057],[4.8594,1.1751,0.613],[4.6022,2.1556,-1.4347],[4.7337,2.1714,-0.4217],[4.8489,2.1894,0.5977]],[[-2.8743,-2.085,-1.6714],[-2.6988,-2.067,-0.6786],[-2.5242,-2.0618,0.3049],[-2.4007,-2.065,1.3022],[-2.2982,-2.0631,2.3095],[-2.8526,-1.0941,-1.6877],[-2.6767,-1.0753,-0.6969],[-2.5261,-1.0619,0.2924],[-2.4264,-1.0567,1.2917],[-2.3357,-1.0452,2.2923],[-2.8725,-0.1034,-1.6976],[-2.6935,-0.0822,-0.71],[-2.5519,-0.0573,0.2796],[-2.4562,-0.0374,1.279],[-2.3662,-0.0222,2.2778],[-2.9248,0.8984,-1.7047],[-2.7436,0.9196,-0.7201],[-2.5923,0.9556,0.2722],[-2.4839,0.9889,1.2733],[-2.3863,1.0061,2.2749],[-2.9836,1.9086,-1.7154],[-2.8039,1.922,-0.7294],[-2.6248,1.9694,0.2571],[-2.4964,2.0091,1.2617],[-2.3945,2.0293,2.274],[-1.8977,-2.1259,-1.8316],[-1.7265,-2.0943,-0.838],[-1.5629,-2.0703,0.1757],[-1.4443,-2.057,1.2013],[-1.345,-2.0441,2.2282],[-1.8844,-1.1122,-1.8539],[-1.706,-1.0807,-0.8539],[-1.5581,-1.0538,0.1608],[-1.4621,-1.0401,1.1829],[-1.3732,-1.0288,2.204],[-1.9104,-0.0939,-1.8679],[-1.7217,-0.0638,-0.8626],[-1.5895,-0.0359,0.1557],[-1.4974,-0.0196,1.1762],[-1.4065,-0.0092,2.1949],[-1.9683,0.9293,-1.8795],[-1.7785,0.9502,-0.8762],[-1.6345,0.9821,0.1396],[-1.5323,1.0069,1.1733],[-1.4337,1.016,2.1934],[-2.0163,1.9516,-1.8853],[-1.8274,1.9587,-0.8922],[-1.666,1.9944,0.1239],[-1.5454,2.0235,1.1624],[-1.449,2.0445,2.1922],[-0.9282,-2.1547,-2.0037],[-0.7717,-2.1195,-0.9918],[-0.6277,-2.0908,0.0499],[-0.514,-2.065,1.1107],[-0.3981,-2.042,2.1459],[-0.9405,-1.1328,-2.0313],[-0.7701,-1.1096,-1.0185],[-0.6262,-1.0831,0.0043],[-0.5364,-1.043,1.0961],[-0.4304,-1.0267,2.1171],[-0.977,-0.0901,-2.0433],[-0.7893,-0.0752,-1.0501],[-0.6644,0.0192,0.0653],[-0.5692,0.0122,1.0932],[-0.469,-0.0002,2.117],[-1.0373,0.9444,-2.06],[-0.8515,0.9722,-1.0528],[-0.6927,1.0329,0.0542],[-0.5947,1.0339,1.0721],[-0.5012,1.0256,2.1359],[-1.0772,1.9697,-2.0817],[-0.8888,1.9843,-1.0577],[-0.7298,2.0157,-0.0098],[-0.62,2.0424,1.0802],[-0.5202,2.0533,2.1368],[0.0574,-2.1462,-2.1585],[0.1724,-2.1351,-1.1639],[0.2923,-2.156,-0.0215],[0.4151,-2.0651,1.0043],[0.5585,-2.0359,2.0225],[0.0113,-1.124,-2.1797],[0.1456,-1.1066,-1.1817],[0.2662,-1.1202,-0.0824],[0.3734,-1.0325,1.0061],[0.5064,-1.0214,2.0047],[-0.0589,-0.0646,-2.2328],[0.0994,-0.0953,-1.2016],[0.2055,-0.0445,-0.0371],[0.3392,-0.0045,1.0081],[0.4653,0.0099,2.0117],[-0.0965,0.9793,-2.2546],[0.0397,0.9999,-1.2198],[0.1916,1.0925,-0.1175],[0.3205,1.0627,1.0215],[0.4372,1.0361,2.02],[-0.1249,1.9694,-2.2784],[0.0182,2.0217,-1.251],[0.1747,2.0894,-0.0772],[0.2902,2.079,1.0108],[0.4238,2.0396,2.0559],[1.0611,-2.095,-2.2509],[1.1298,-2.093,-1.2485],[1.227,-2.0688,-0.1604],[1.3698,-2.0282,0.868],[1.5302,-2.0125,1.8579],[0.9599,-1.0962,-2.3347],[1.0314,-1.1019,-1.2227],[1.1291,-1.0795,-0.1793],[1.2824,-1.0162,0.86],[1.4299,-0.998,1.8664],[0.886,-0.0402,-2.36],[0.9389,0.0087,-1.2692],[1.0733,0.0138,-0.1633],[1.2364,0.0297,0.8604],[1.3936,0.0357,1.8698],[0.8661,0.9864,-2.3526],[0.9214,0.9901,-1.3224],[1.0486,1.0245,-0.189],[1.209,1.0397,0.8473],[1.3826,1.0529,1.8669],[0.8598,1.9887,-2.3762],[0.9215,2.0962,-1.3643],[1.0347,2.2032,-0.1638],[1.1968,2.1273,0.87],[1.3673,2.0513,1.8731],[2.0645,-1.9729,-2.2951],[2.1088,-1.9527,-1.3013],[2.1951,-1.954,-0.2965],[2.346,-1.9236,0.7075],[2.5408,-1.8817,1.677],[1.9317,-0.991,-2.325],[1.9348,-0.9722,-1.3167],[1.9736,-0.9804,-0.2522],[2.1952,-0.9632,0.7482],[2.3572,-0.931,1.7808],[1.8634,-0.0068,-2.35],[1.8618,-0.0001,-1.3333],[1.959,-0.0014,-0.2795],[2.1635,0.0232,0.7186],[2.3456,0.0624,1.7203],[1.8484,0.9936,-2.3623],[1.8563,1.0176,-1.3498],[1.9167,1.0321,-0.3038],[2.125,1.0465,0.6887],[2.3388,1.0597,1.6763],[1.8533,1.9866,-2.38],[1.83,2.0374,-1.3884],[1.8918,2.0576,-0.3353],[2.1149,2.0398,0.68],[2.3223,2.0762,1.6589],[2.7141,-0.7011,-0.7941],[2.7706,-0.4904,0.1235],[2.9536,-0.4468,1.1435],[2.5358,0.5365,-0.8587],[2.7397,0.5071,0.0902],[2.9334,0.5509,1.0694],[2.5199,1.5779,-0.848],[2.7004,1.554,0.0749],[2.8992,1.5756,1.0299],[2.4263,2.6706,-0.8584],[2.6611,2.5904,0.055],[2.8566,2.6183,1.0097],[3.4047,-0.5336,-1.1985],[3.7027,-0.5646,-0.0604],[3.8993,-0.5529,0.869],[3.4073,0.4553,-1.0886],[3.6793,0.4696,-0.1273],[3.9048,0.4962,0.8297],[3.3837,1.4989,-1.1067],[3.6516,1.5234,-0.1476],[3.8632,1.5373,0.801],[3.3898,2.4976,-1.15],[3.6505,2.5383,-0.1802],[3.8451,2.5559,0.7849],[4.3796,-0.6039,-1.3333],[4.6062,-0.5988,-0.3729],[4.8783,-0.6053,0.604],[4.3578,0.4239,-1.3184],[4.5937,0.4332,-0.3697],[4.8556,0.4499,0.5776],[4.3468,1.4424,-1.3438],[4.5872,1.4813,-0.386],[4.8292,1.5033,0.5677],[4.3667,2.4485,-1.4101],[4.6055,2.4939,-0.4209],[4.8258,2.5342,0.5706]]],&quot;e&quot;:[[0,1,161,1],[0,5,161,1],[0,25,161,1],[1,2,161,1],[1,6,161,1],[1,26,161,1],[2,3,161,1],[2,7,161,1],[2,27,161,1],[3,4,161,1],[3,8,161,1],[3,28,161,1],[4,9,161,1],[4,29,161,1],[5,6,161,1],[5,10,161,1],[5,30,161,1],[6,7,161,1],[6,11,161,1],[6,31,161,1],[7,8,161,1],[7,12,161,1],[7,32,161,1],[8,9,161,1],[8,13,161,1],[8,33,161,1],[9,14,161,1],[9,34,161,1],[10,11,161,1],[10,15,161,1],[10,35,161,1],[11,12,161,1],[11,16,161,1],[11,36,161,1],[12,13,161,1],[12,17,161,1],[12,37,161,1],[13,14,161,1],[13,18,161,1],[13,38,161,1],[14,19,161,1],[14,39,161,1],[15,16,161,1],[15,20,161,1],[15,40,161,1],[16,17,161,1],[16,21,161,1],[16,41,161,1],[17,18,161,1],[17,22,161,1],[17,42,161,1],[18,19,161,1],[18,23,161,1],[18,43,161,1],[19,24,161,1],[19,44,161,1],[20,21,161,1],[20,45,161,1],[21,22,161,1],[21,46,161,1],[22,23,161,1],[22,47,161,1],[23,24,161,1],[23,48,161,1],[24,49,161,1],[25,26,161,1],[25,30,161,1],[25,50,161,1],[26,27,161,1],[26,31,161,1],[26,51,161,1],[27,28,161,1],[27,32,161,1],[27,52,161,1],[28,29,161,1],[28,33,161,1],[28,53,161,1],[29,34,161,1],[29,54,161,1],[30,31,161,1],[30,35,161,1],[30,55,161,1],[31,32,161,1],[31,36,161,1],[31,56,161,1],[32,33,161,1],[32,37,161,1],[32,57,161,1],[33,34,161,1],[33,38,161,1],[33,58,161,1],[34,39,161,1],[34,59,161,1],[35,36,161,1],[35,40,161,1],[35,60,161,1],[36,37,161,1],[36,41,161,1],[36,61,161,1],[37,38,161,1],[37,42,161,1],[37,62,161,1],[38,39,161,1],[38,43,161,1],[38,63,161,1],[39,44,161,1],[39,64,161,1],[40,41,161,1],[40,45,161,1],[40,65,161,1],[41,42,161,1],[41,46,161,1],[41,66,161,1],[42,43,161,1],[42,47,161,1],[42,67,161,1],[43,44,161,1],[43,48,161,1],[43,68,161,1],[44,49,161,1],[44,69,161,1],[45,46,161,1],[45,70,161,1],[46,47,161,1],[46,71,161,1],[47,48,161,1],[47,72,161,1],[48,49,161,1],[48,73,161,1],[49,74,161,1],[50,51,161,1],[50,55,161,1],[50,75,161,1],[51,52,161,1],[51,56,161,1],[51,76,161,1],[52,53,161,1],[52,57,161,1],[52,77,161,1],[53,54,161,1],[53,58,161,1],[53,78,161,1],[54,59,161,1],[54,79,161,1],[55,56,161,1],[55,60,161,1],[55,80,161,1],[56,57,161,1],[56,61,161,1],[56,81,161,1],[57,58,142,1],[57,82,161,1],[58,59,161,1],[58,63,158,1],[58,83,161,1],[59,64,161,1],[59,84,161,1],[60,61,161,1],[60,65,161,1],[60,85,161,1],[61,86,161,1],[62,63,161,1],[62,67,161,1],[62,87,161,1],[63,64,161,1],[63,68,161,1],[63,88,161,1],[64,69,161,1],[64,89,161,1],[65,66,161,1],[65,70,161,1],[65,90,161,1],[66,67,133,1],[66,71,161,1],[66,91,161,1],[67,68,161,1],[67,72,161,1],[67,92,161,1],[68,69,145,1],[68,73,161,1],[68,93,161,1],[69,74,161,1],[69,94,161,1],[70,71,161,1],[70,95,161,1],[71,72,161,1],[71,96,161,1],[72,73,161,1],[72,97,161,1],[73,74,161,1],[73,98,161,1],[74,99,161,1],[75,76,161,1],[75,80,161,1],[75,100,161,1],[76,77,132,1],[76,81,161,1],[76,82,151,0],[76,101,161,1],[77,78,161,1],[77,81,139,0],[77,82,161,1],[77,83,133,0],[77,102,161,1],[78,79,161,1],[78,83,161,1],[78,103,161,1],[79,84,161,1],[79,104,161,1],[80,81,161,1],[80,85,161,1],[80,105,161,1],[81,82,123,1],[81,85,121,0],[81,86,161,1],[81,106,161,1],[82,83,125,1],[82,86,121,0],[82,88,118,0],[82,107,161,1],[83,84,161,1],[83,88,161,1],[83,108,161,1],[84,89,161,1],[84,109,161,1],[85,86,161,1],[85,90,161,1],[85,106,145,0],[85,110,161,1],[86,90,135,0],[86,111,161,1],[87,88,160,1],[87,91,120,0],[87,92,140,1],[87,93,144,0],[87,112,161,1],[88,89,161,1],[88,92,130,0],[88,93,153,1],[88,113,161,1],[89,94,161,1],[89,114,161,1],[90,91,161,1],[90,95,161,1],[90,115,161,1],[91,92,114,1],[91,96,161,1],[91,97,119,0],[91,116,161,1],[91,122,142,0],[92,93,119,1],[92,96,126,0],[92,97,161,1],[92,98,127,0],[92,117,161,1],[93,94,161,1],[93,97,120,0],[93,98,161,1],[93,118,161,1],[94,99,161,1],[94,119,161,1],[95,96,161,1],[95,120,161,1],[96,97,120,1],[96,121,161,1],[97,98,161,1],[97,122,161,1],[98,99,161,1],[98,123,161,1],[99,124,161,1],[100,101,161,1],[100,105,161,1],[100,125,161,1],[101,102,145,1],[101,106,161,1],[101,126,161,1],[102,103,161,1],[102,107,161,1],[102,127,161,1],[103,104,161,1],[103,108,161,1],[103,128,161,1],[104,109,161,1],[104,129,161,1],[105,106,118,1],[105,110,161,1],[105,111,136,0],[105,130,161,1],[106,107,161,1],[106,110,102,0],[106,111,119,1],[106,112,115,0],[106,131,161,1],[107,108,161,1],[107,111,114,0],[107,112,118,1],[107,113,112,0],[107,132,161,1],[108,109,161,1],[108,113,161,1],[108,133,161,1],[109,114,161,1],[109,134,161,1],[110,111,105,1],[110,115,161,1],[110,135,161,1],[111,112,106,1],[111,116,161,1],[111,117,111,0],[111,136,161,1],[112,113,112,1],[112,116,114,0],[112,117,161,1],[112,137,161,1],[113,114,161,1],[113,118,161,1],[113,138,161,1],[114,119,161,1],[114,139,161,1],[115,116,161,1],[115,120,161,1],[115,140,161,1],[116,117,105,1],[116,121,127,1],[116,122,109,0],[116,141,161,1],[117,118,161,1],[117,121,110,0],[117,122,114,1],[117,123,114,0],[117,142,161,1],[118,119,118,1],[118,122,108,0],[118,123,125,1],[118,143,161,1],[119,124,161,1],[119,144,161,1],[120,121,161,1],[120,145,161,1],[121,122,108,1],[121,146,161,1],[122,123,161,1],[122,141,148,0],[122,147,161,1],[123,124,161,1],[123,148,161,1],[124,149,161,1],[125,126,161,1],[125,130,161,1],[126,127,161,1],[126,131,161,1],[127,128,161,1],[127,132,161,1],[128,129,161,1],[128,133,161,1],[129,134,161,1],[130,131,161,1],[130,135,161,1],[131,132,161,1],[131,136,161,1],[132,133,161,1],[132,137,161,1],[133,134,161,1],[133,138,161,1],[134,139,161,1],[135,136,161,1],[135,140,161,1],[136,137,161,1],[136,141,161,1],[137,138,161,1],[137,142,161,1],[138,139,161,1],[138,143,161,1],[139,144,161,1],[140,141,161,1],[140,145,161,1],[141,142,161,1],[141,146,161,1],[142,143,161,1],[142,147,161,1],[143,144,161,1],[143,148,161,1],[144,149,161,1],[145,146,161,1],[146,147,161,1],[147,148,161,1],[148,149,161,1],[150,151,161,1],[150,153,132,1],[150,162,161,1],[151,152,161,1],[151,154,161,1],[151,163,161,1],[152,155,161,1],[152,164,161,1],[153,154,161,1],[153,156,136,1],[153,165,161,1],[154,155,161,1],[154,157,161,1],[154,166,161,1],[155,158,161,1],[155,167,161,1],[156,157,161,1],[156,159,161,1],[156,168,161,1],[157,158,161,1],[157,160,161,1],[157,169,161,1],[158,161,161,1],[158,170,161,1],[159,160,161,1],[159,171,161,1],[160,161,161,1],[160,172,161,1],[161,173,161,1],[162,163,121,1],[162,165,161,1],[162,174,161,1],[163,164,161,1],[163,166,161,1],[163,175,161,1],[164,167,161,1],[164,176,161,1],[165,166,161,1],[165,168,161,1],[165,177,161,1],[166,167,161,1],[166,169,161,1],[166,178,161,1],[167,170,161,1],[167,179,161,1],[168,169,161,1],[168,171,161,1],[168,180,161,1],[169,170,161,1],[169,172,161,1],[169,181,161,1],[170,173,161,1],[170,182,161,1],[171,172,161,1],[171,183,161,1],[172,173,161,1],[172,184,161,1],[173,185,161,1],[174,175,161,1],[174,177,161,1],[175,176,161,1],[175,178,161,1],[176,179,161,1],[177,178,161,1],[177,180,161,1],[178,179,161,1],[178,181,161,1],[179,182,161,1],[180,181,161,1],[180,183,161,1],[181,182,161,1],[181,184,161,1],[182,185,161,1],[183,184,161,1],[184,185,161,1]]},&quot;bend&quot;:{&quot;p&quot;:[[[-2.7543,-2.0013,-1.675],[-2.6468,-1.9903,-0.682],[-2.5475,-1.9749,0.3046],[-2.4391,-1.9635,1.2882],[-2.3426,-1.9524,2.2727],[-2.7501,-1.0003,-1.6914],[-2.6464,-0.9879,-0.6958],[-2.5376,-0.9751,0.2923],[-2.4288,-0.9626,1.2742],[-2.3304,-0.9522,2.2617],[-2.7363,-0.0073,-1.7071],[-2.6321,0.0058,-0.7097],[-2.5222,0.0188,0.2785],[-2.4139,0.0312,1.2595],[-2.3159,0.0421,2.2467],[-2.7257,0.9808,-1.724],[-2.6231,0.9952,-0.7251],[-2.5123,1.0072,0.2628],[-2.4048,1.0198,1.2456],[-2.3046,1.0318,2.2354],[-2.724,1.9756,-1.7357],[-2.6175,1.9943,-0.7399],[-2.517,1.998,0.2486],[-2.4095,2.0116,1.2331],[-2.3083,2.021,2.2222],[-1.7571,-2.0076,-1.7842],[-1.6458,-1.9961,-0.7914],[-1.5474,-1.9788,0.1962],[-1.4399,-1.9651,1.1833],[-1.3388,-1.9473,2.1728],[-1.7465,-1.0116,-1.8],[-1.643,-0.9986,-0.805],[-1.5326,-0.9853,0.1819],[-1.4225,-0.9724,1.1672],[-1.328,-0.9588,2.1555],[-1.7322,-0.0206,-1.8129],[-1.6289,-0.007,-0.8189],[-1.5178,0.007,0.1676],[-1.4086,0.0208,1.1529],[-1.3145,0.0338,2.1405],[-1.7233,0.9717,-1.828],[-1.6181,0.9858,-0.8341],[-1.5062,1.0008,0.1519],[-1.3996,1.0154,1.1382],[-1.3037,1.0287,2.1258],[-1.7239,1.9671,-1.8389],[-1.6132,1.9818,-0.8476],[-1.5138,1.9943,0.1384],[-1.4067,2.0079,1.1245],[-1.3036,2.022,2.1095],[-0.7445,-2.0032,-1.8872],[-0.6358,-1.9921,-0.9046],[-0.5312,-1.9787,0.0826],[-0.4234,-1.9646,1.0722],[-0.3164,-1.9514,2.0589],[-0.7344,-1.0164,-1.902],[-0.6303,-1.0044,-0.9172],[-0.5235,-0.9924,0.0685],[-0.4101,-0.9759,1.0554],[-0.3069,-0.9617,2.0408],[-0.7225,-0.0257,-1.915],[-0.6225,-0.0162,-0.9338],[-0.5082,0.0027,0.0563],[-0.3984,0.0151,1.0413],[-0.2968,0.0301,2.0248],[-0.7147,0.9656,-1.9288],[-0.6069,0.9796,-0.9442],[-0.4971,0.9942,0.0403],[-0.3905,1.0093,1.0273],[-0.2865,1.0238,2.0104],[-0.7132,1.9559,-1.9415],[-0.6035,1.9698,-0.9602],[-0.4963,1.9849,0.0253],[-0.3866,1.9988,1.013],[-0.277,2.015,1.9974],[0.2811,-2.0086,-1.9967],[0.3854,-1.9973,-1.0145],[0.495,-1.9858,-0.0287],[0.6041,-1.9727,0.9588],[0.7124,-1.9625,1.9428],[0.2835,-1.0198,-2.0117],[0.3922,-1.0079,-1.0267],[0.5018,-0.997,-0.0417],[0.6086,-0.9815,0.9445],[0.7207,-0.9704,1.9274],[0.2914,-0.0286,-2.0245],[0.4038,-0.0169,-1.0417],[0.5124,0.0018,-0.0514],[0.6174,0.0122,0.9332],[0.7307,0.0238,1.913],[0.3009,0.9617,-2.0394],[0.4091,0.9771,-1.0543],[0.5158,0.9913,-0.0681],[0.6264,1.0047,0.9181],[0.7413,1.0161,1.8997],[0.3099,1.9491,-2.0557],[0.4146,1.9654,-1.0713],[0.5284,1.9789,-0.0851],[0.6405,1.9921,0.9024],[0.7522,2.006,1.8876],[1.2909,-2.0199,-2.1115],[1.396,-2.0086,-1.1193],[1.5149,-1.9941,-0.1344],[1.6272,-1.9806,0.8498],[1.7382,-1.9698,1.8318],[1.2907,-1.0254,-2.1272],[1.4039,-1.0127,-1.1342],[1.5123,-1.0006,-0.1472],[1.6216,-0.988,0.8374],[1.7381,-0.9754,1.8225],[1.2987,-0.0332,-2.1409],[1.4117,-0.0201,-1.1482],[1.5181,-0.0076,-0.1612],[1.6282,0.0056,0.824],[1.7489,0.0196,1.8085],[1.3105,0.9575,-2.1565],[1.4195,0.9717,-1.1632],[1.5266,0.9861,-0.1757],[1.6392,0.9997,0.8092],[1.7619,1.0129,1.7942],[1.3206,1.9532,-2.1712],[1.4239,1.9701,-1.1775],[1.5447,1.9805,-0.1912],[1.6586,1.9929,0.7939],[1.7741,2.0031,1.7803],[2.2902,-2.0312,-2.2255],[2.3986,-2.0225,-1.2307],[2.5182,-1.9986,-0.2453],[2.6308,-1.984,0.7412],[2.7438,-1.9651,1.7327],[2.2924,-1.0353,-2.2427],[2.4063,-1.0223,-1.2452],[2.5159,-1.0069,-0.2585],[2.6263,-0.9922,0.7263],[2.7387,-0.9771,1.718],[2.3023,-0.0457,-2.255],[2.4143,-0.0321,-1.2587],[2.5233,-0.0173,-0.272],[2.6333,-0.0034,0.7109],[2.7488,0.0123,1.6994],[2.3148,0.9479,-2.2676],[2.4247,0.9618,-1.2736],[2.5338,0.9755,-0.2879],[2.6454,0.9891,0.6953],[2.7623,1.0052,1.6839],[2.3195,1.949,-2.2774],[2.4244,1.9646,-1.2859],[2.5443,1.9735,-0.3036],[2.6572,1.988,0.6811],[2.7756,2.0029,1.667],[3.9011,-1.1894,-1.1983],[4.0123,-1.1759,-0.2046],[4.1235,-1.1624,0.7891],[3.9149,-0.1896,-1.2134],[4.0261,-0.1761,-0.2197],[4.1373,-0.1627,0.774],[3.9288,0.8102,-1.2285],[4.0399,0.8237,-0.2348],[4.1511,0.8371,0.7589],[3.9426,1.81,-1.2436],[4.0538,1.8235,-0.2499],[4.1649,1.8369,0.7439],[4.8948,-1.2048,-1.3093],[5.006,-1.1913,-0.3156],[5.1172,-1.1779,0.6782],[4.9086,-0.205,-1.3244],[5.0198,-0.1915,-0.3306],[5.131,-0.1781,0.6631],[4.9225,0.7948,-1.3394],[5.0336,0.8083,-0.3457],[5.1448,0.8217,0.648],[4.9363,1.7946,-1.3545],[5.0475,1.8081,-0.3608],[5.1587,1.8215,0.6329],[5.8885,-1.2202,-1.4202],[5.9997,-1.2067,-0.4265],[6.1109,-1.1933,0.5672],[5.9024,-0.2204,-1.4353],[6.0135,-0.2069,-0.4416],[6.1247,-0.1935,0.5521],[5.9162,0.7794,-1.4504],[6.0274,0.7928,-0.4567],[6.1385,0.8063,0.537],[5.93,1.7792,-1.4655],[6.0412,1.7926,-0.4718],[6.1524,1.8061,0.5219]],[[-2.7707,-1.912,-1.7094],[-2.6853,-1.9109,-0.6948],[-2.5787,-1.8595,0.2972],[-2.4841,-1.8369,1.2874],[-2.365,-1.795,2.2923],[-2.6899,-0.9555,-1.7228],[-2.5959,-0.9415,-0.7157],[-2.5031,-0.9106,0.2708],[-2.4048,-0.8891,1.266],[-2.2972,-0.8529,2.2609],[-2.6938,0.0229,-1.7274],[-2.6133,0.0436,-0.7325],[-2.4997,0.0638,0.2563],[-2.4085,0.0972,1.254],[-2.2862,0.1223,2.2457],[-2.6848,1.0459,-1.7297],[-2.5923,1.0631,-0.7419],[-2.4809,1.081,0.2449],[-2.3965,1.1117,1.2331],[-2.2816,1.1257,2.2196],[-2.5771,2.0815,-1.7396],[-2.4796,2.0849,-0.7627],[-2.4098,2.1313,0.2211],[-2.3189,2.1481,1.2084],[-2.2208,2.157,2.179],[-1.7631,-2.0173,-1.7633],[-1.6704,-1.9975,-0.7878],[-1.5666,-2.0056,0.1925],[-1.4697,-1.9909,1.177],[-1.3615,-1.9975,2.1416],[-1.698,-1.0149,-1.7997],[-1.5935,-1.0158,-0.8129],[-1.5092,-0.9989,0.1748],[-1.4013,-0.9976,1.1624],[-1.2977,-0.9837,2.1483],[-1.704,-0.0099,-1.8198],[-1.5962,-0.0144,-0.8309],[-1.5062,0.0005,0.1596],[-1.3912,-0.0021,1.1512],[-1.2883,0.0163,2.1413],[-1.6948,0.9754,-1.8365],[-1.5853,0.9797,-0.8419],[-1.4842,0.9836,0.1486],[-1.3799,0.989,1.1352],[-1.2874,1.0024,2.1278],[-1.6236,1.9615,-1.8763],[-1.5153,1.9814,-0.861],[-1.4275,1.9718,0.1343],[-1.3321,1.9779,1.1216],[-1.2375,1.9676,2.1274],[-0.7329,-2.1086,-1.8663],[-0.6314,-2.0898,-0.892],[-0.5213,-2.086,0.0903],[-0.4168,-2.0753,1.0671],[-0.3101,-2.0658,2.0425],[-0.7091,-1.1034,-1.8957],[-0.6035,-1.0879,-0.9077],[-0.507,-1.0799,0.08],[-0.4037,-1.0688,1.0578],[-0.2957,-1.0726,2.0437],[-0.711,-0.1013,-1.9224],[-0.5995,-0.0753,-0.9206],[-0.5014,-0.0841,0.0529],[-0.3941,-0.0716,1.0439],[-0.2862,-0.0723,2.043],[-0.7048,0.8846,-1.9467],[-0.5962,0.9009,-0.9481],[-0.4908,0.9043,0.0408],[-0.3855,0.9143,1.036],[-0.2818,0.9161,2.0372],[-0.6805,1.8782,-1.9772],[-0.5744,1.9019,-0.961],[-0.4725,1.904,0.0395],[-0.3727,1.9122,1.028],[-0.2757,1.9105,2.0219],[0.321,-2.1076,-1.9798],[0.4292,-2.0884,-1.005],[0.5321,-2.0803,-0.0203],[0.6367,-2.0691,0.9566],[0.736,-2.0604,1.9326],[0.2942,-1.1045,-2.0005],[0.3987,-1.088,-1.014],[0.5124,-1.079,-0.03],[0.6198,-1.0674,0.9498],[0.7177,-1.0676,1.9388],[0.2892,-0.1028,-2.0257],[0.3898,-0.0751,-1.0254],[0.5094,-0.0892,-0.0596],[0.6081,-0.0705,0.939],[0.7089,-0.0684,1.9389],[0.277,0.8847,-2.049],[0.3818,0.9014,-1.0517],[0.4883,0.905,-0.0639],[0.5947,0.9163,0.9316],[0.7021,0.9218,1.9318],[0.2464,1.884,-2.0696],[0.3544,1.9038,-1.058],[0.463,1.909,-0.0598],[0.5735,1.9164,0.928],[0.6861,1.9148,1.9197],[1.347,-2.0229,-2.0965],[1.4639,-2.0012,-1.1218],[1.5721,-2.0041,-0.1396],[1.6848,-1.9872,0.845],[1.7805,-1.9889,1.8153],[1.2823,-1.0167,-2.1164],[1.3875,-1.0132,-1.1267],[1.5171,-1,-0.1481],[1.6254,-0.9874,0.8416],[1.7216,-0.9798,1.8318],[1.2806,-0.0124,-2.1352],[1.3876,-0.0157,-1.1484],[1.5094,-0.0014,-0.1625],[1.6028,-0.0015,0.8327],[1.7117,0.0198,1.8226],[1.2621,0.9741,-2.1511],[1.3733,0.9839,-1.1554],[1.4791,0.9831,-0.1666],[1.5858,0.9908,0.8182],[1.7086,1.0067,1.8039],[1.1902,1.9637,-2.1719],[1.3004,1.9833,-1.159],[1.4218,1.9747,-0.17],[1.5378,1.9799,0.8136],[1.663,1.972,1.8118],[2.336,-1.9273,-2.2545],[2.4713,-1.9209,-1.2444],[2.5784,-1.873,-0.2516],[2.6961,-1.8434,0.7397],[2.7907,-1.8016,1.7465],[2.2692,-0.9623,-2.2505],[2.3926,-0.9487,-1.2507],[2.512,-0.9176,-0.2656],[2.6234,-0.895,0.7321],[2.7227,-0.8567,1.7319],[2.2657,0.0214,-2.2586],[2.4017,0.0395,-1.2692],[2.5008,0.0616,-0.2779],[2.6065,0.0809,0.718],[2.714,0.1192,1.7086],[2.2493,1.0389,-2.2621],[2.3744,1.0543,-1.2721],[2.4732,1.0738,-0.283],[2.6009,1.1038,0.6939],[2.7076,1.1179,1.6734],[2.1578,2.0687,-2.2498],[2.263,2.0654,-1.2708],[2.4102,2.1197,-0.2951],[2.5318,2.1358,0.6819],[2.6459,2.1452,1.6474],[3.9011,-1.1894,-1.1983],[4.0123,-1.1759,-0.2046],[4.1235,-1.1624,0.7891],[3.9149,-0.1896,-1.2134],[4.0261,-0.1761,-0.2197],[4.1373,-0.1627,0.774],[3.9288,0.8102,-1.2285],[4.0399,0.8237,-0.2348],[4.1511,0.8371,0.7589],[3.9426,1.81,-1.2436],[4.0538,1.8235,-0.2499],[4.1649,1.8369,0.7439],[4.8948,-1.2048,-1.3093],[5.006,-1.1913,-0.3156],[5.1172,-1.1779,0.6782],[4.9086,-0.205,-1.3244],[5.0198,-0.1915,-0.3306],[5.131,-0.1781,0.6631],[4.9225,0.7948,-1.3394],[5.0337,0.8083,-0.3457],[5.1448,0.8217,0.648],[4.9363,1.7946,-1.3545],[5.0475,1.8081,-0.3608],[5.1587,1.8215,0.6329],[5.8885,-1.2202,-1.4202],[5.9997,-1.2067,-0.4265],[6.1109,-1.1933,0.5672],[5.9024,-0.2204,-1.4353],[6.0135,-0.2069,-0.4416],[6.1247,-0.1935,0.5521],[5.9162,0.7794,-1.4504],[6.0274,0.7928,-0.4567],[6.1385,0.8063,0.537],[5.93,1.7792,-1.4655],[6.0412,1.7926,-0.4718],[6.1524,1.8061,0.5219]],[[-2.6741,-2.1171,-1.6894],[-2.5952,-2.081,-0.7227],[-2.5529,-2.0585,0.2855],[-2.4648,-2.0166,1.307],[-2.3609,-1.991,2.3096],[-2.7107,-1.0703,-1.7311],[-2.6358,-1.0476,-0.7413],[-2.53,-1.0378,0.2653],[-2.419,-1.0117,1.2776],[-2.2779,-1.006,2.2982],[-2.6616,-0.0325,-1.743],[-2.542,-0.0296,-0.7481],[-2.4664,-0.0221,0.2532],[-2.3564,-0.028,1.2483],[-2.2624,-0.0205,2.248],[-2.6079,0.9556,-1.7622],[-2.4792,0.9597,-0.7634],[-2.404,0.9794,0.236],[-2.3024,0.9865,1.2244],[-2.2391,1.0016,2.2006],[-2.6385,1.9238,-1.8066],[-2.5133,1.9389,-0.7791],[-2.3369,1.9452,0.2165],[-2.2316,1.9753,1.1994],[-2.1456,2.0128,2.1963],[-1.6692,-2.0458,-1.809],[-1.5958,-2.0278,-0.8036],[-1.5303,-1.973,0.191],[-1.4393,-1.9614,1.1757],[-1.3312,-1.9464,2.1657],[-1.7042,-1.0663,-1.8112],[-1.6237,-1.0196,-0.8213],[-1.5183,-1.0173,0.1683],[-1.4154,-0.9932,1.1643],[-1.287,-0.9836,2.1621],[-1.6738,-0.0744,-1.8447],[-1.5842,-0.0297,-0.842],[-1.4735,-0.0241,0.1556],[-1.3808,-0.0028,1.1513],[-1.2761,0.0125,2.15],[-1.6431,0.955,-1.8804],[-1.5402,0.9891,-0.8692],[-1.4422,1.0016,0.1439],[-1.3484,1.0135,1.148],[-1.2544,1.0204,2.1439],[-1.6688,2.0022,-1.8718],[-1.554,2.0061,-0.886],[-1.4052,2.0486,0.1258],[-1.2891,2.0534,1.1408],[-1.1965,2.0697,2.1448],[-0.6715,-1.9978,-1.8712],[-0.5882,-1.9736,-0.8829],[-0.5005,-1.9664,0.0835],[-0.4042,-1.9644,1.0487],[-0.3095,-2.0017,2.0046],[-0.6958,-1.0109,-1.9007],[-0.5987,-0.9809,-0.9092],[-0.4931,-0.977,0.0693],[-0.3916,-0.9797,1.0543],[-0.2822,-0.993,2.0346],[-0.6976,-0.0181,-1.9396],[-0.5931,0.0118,-0.941],[-0.4945,0.0197,0.0562],[-0.3911,0.019,1.0562],[-0.2867,0.0138,2.051],[-0.7004,1.003,-1.9785],[-0.5942,1.0253,-0.9718],[-0.4907,1.0338,0.0458],[-0.386,1.028,1.0603],[-0.2866,1.0094,2.0752],[-0.7114,2.0297,-2.0134],[-0.5958,2.0446,-0.9945],[-0.4766,2.0506,0.0345],[-0.3614,2.0397,1.0763],[-0.2539,2.0069,2.1243],[0.2946,-1.9983,-1.9712],[0.4176,-1.9748,-0.9883],[0.5346,-1.9709,-0.0257],[0.6439,-1.9654,0.9421],[0.7494,-1.9936,1.9033],[0.2999,-1.0109,-2.0085],[0.4142,-0.9809,-1.0169],[0.5166,-0.9801,-0.0374],[0.6147,-0.9768,0.9492],[0.7162,-0.9885,1.9305],[0.2787,-0.0173,-2.0485],[0.3888,0.0071,-1.0488],[0.483,0.0238,-0.0432],[0.5981,0.0218,0.9499],[0.708,0.0164,1.9448],[0.2599,1.0035,-2.0835],[0.3605,1.0237,-1.0735],[0.471,1.0338,-0.0562],[0.5811,1.0298,0.9565],[0.697,1.0125,1.9702],[0.2554,2.0281,-2.1188],[0.3559,2.0451,-1.0962],[0.4513,2.0488,-0.065],[0.5501,2.041,0.9761],[0.6638,2.0145,2.0202],[1.2877,-2.0375,-2.1164],[1.424,-2.0197,-1.1193],[1.5644,-1.9668,-0.1334],[1.6788,-1.9501,0.8538],[1.7805,-1.9278,1.8508],[1.3061,-1.0602,-2.1287],[1.4346,-1.0148,-1.1459],[1.5352,-1.0079,-0.1505],[1.6341,-0.9904,0.8462],[1.7276,-0.9676,1.8477],[1.2547,-0.068,-2.1598],[1.373,-0.0239,-1.1547],[1.4707,-0.015,-0.1532],[1.5886,0.0071,0.838],[1.6927,0.0249,1.84],[1.2065,0.9629,-2.1812],[1.304,0.9867,-1.1726],[1.4267,1.0129,-0.164],[1.5391,1.0234,0.8408],[1.6499,1.0343,1.8388],[1.2168,2.0082,-2.1756],[1.3147,2.0056,-1.1894],[1.3762,2.0507,-0.1728],[1.4691,2.0633,0.8443],[1.5838,2.0849,1.8413],[2.3032,-2.0892,-2.2089],[2.4255,-2.0576,-1.2478],[2.5833,-2.0376,-0.2501],[2.7034,-2.0011,0.7674],[2.8114,-1.9789,1.7657],[2.3088,-1.0487,-2.2554],[2.4372,-1.0236,-1.2697],[2.5435,-1.0143,-0.263],[2.6451,-0.9879,0.7483],[2.7264,-0.9808,1.771],[2.2419,-0.0138,-2.2594],[2.3294,-0.0065,-1.2615],[2.4619,-0.0003,-0.2646],[2.5702,0.0072,0.731],[2.6746,0.008,1.7307],[2.1727,0.979,-2.265],[2.2509,0.9882,-1.266],[2.3849,1.0026,-0.2748],[2.483,1.0051,0.7199],[2.6206,1.0265,1.6919],[2.1698,1.9517,-2.3139],[2.2905,1.9906,-1.2892],[2.2998,1.9635,-0.2752],[2.3999,1.9962,0.7098],[2.5266,2.0273,1.7007],[3.9011,-1.1894,-1.1983],[4.0123,-1.1759,-0.2046],[4.1235,-1.1624,0.7891],[3.9149,-0.1896,-1.2134],[4.0261,-0.1761,-0.2197],[4.1373,-0.1627,0.774],[3.9288,0.8102,-1.2285],[4.0399,0.8237,-0.2348],[4.1511,0.8371,0.7589],[3.9426,1.81,-1.2436],[4.0538,1.8235,-0.2499],[4.1649,1.8369,0.7439],[4.8948,-1.2048,-1.3093],[5.006,-1.1913,-0.3156],[5.1172,-1.1779,0.6782],[4.9086,-0.205,-1.3244],[5.0198,-0.1915,-0.3306],[5.131,-0.1781,0.6631],[4.9225,0.7948,-1.3394],[5.0337,0.8083,-0.3457],[5.1448,0.8217,0.648],[4.9363,1.7946,-1.3545],[5.0475,1.8081,-0.3608],[5.1587,1.8215,0.6329],[5.8885,-1.2202,-1.4202],[5.9997,-1.2067,-0.4265],[6.1109,-1.1933,0.5672],[5.9024,-0.2204,-1.4353],[6.0135,-0.2069,-0.4416],[6.1247,-0.1935,0.5521],[5.9162,0.7794,-1.4504],[6.0274,0.7928,-0.4567],[6.1385,0.8063,0.537],[5.93,1.7792,-1.4655],[6.0412,1.7926,-0.4718],[6.1524,1.8061,0.5219]],[[-2.5763,-2.0789,-1.7068],[-2.4571,-2.0622,-0.7097],[-2.3025,-2.0446,0.2729],[-2.2089,-2.066,1.2181],[-2.1103,-2.0977,2.1875],[-2.5862,-1.0963,-1.7349],[-2.4723,-1.0666,-0.7223],[-2.3567,-1.0432,0.2686],[-2.2803,-1.0407,1.2391],[-2.2416,-1.0602,2.1912],[-2.683,-0.1207,-1.7407],[-2.5812,-0.0871,-0.7409],[-2.463,-0.0518,0.2577],[-2.3687,-0.0174,1.2612],[-2.2586,-0.0292,2.2551],[-2.7877,0.8838,-1.7382],[-2.6849,0.9067,-0.7502],[-2.5579,0.9469,0.2536],[-2.415,0.9671,1.2779],[-2.256,0.9591,2.3216],[-2.8207,1.8892,-1.7483],[-2.7,1.9025,-0.76],[-2.6435,1.9479,0.2535],[-2.4979,1.9453,1.2963],[-2.3712,1.9314,2.3155],[-1.6043,-2.0507,-1.825],[-1.4798,-2.0238,-0.8221],[-1.3432,-2.015,0.1751],[-1.2439,-2.0052,1.1657],[-1.1696,-2.0234,2.1552],[-1.6154,-1.0459,-1.8423],[-1.4929,-1.0089,-0.8447],[-1.3957,-0.9897,0.1593],[-1.3115,-0.9804,1.1626],[-1.2535,-0.9829,2.1533],[-1.6943,-0.0423,-1.8515],[-1.5844,-0.013,-0.8559],[-1.4807,0.0138,0.1499],[-1.3767,0.0256,1.1532],[-1.269,0.031,2.1548],[-1.7705,0.9469,-1.8492],[-1.6734,0.9736,-0.8595],[-1.5549,1.0009,0.1402],[-1.4333,1.0154,1.1441],[-1.2813,1.0225,2.1521],[-1.7973,1.9424,-1.8501],[-1.6982,1.9589,-0.8743],[-1.6071,1.9548,0.1267],[-1.4884,1.9911,1.1386],[-1.3497,1.9765,2.159],[-0.6504,-2.0649,-1.9511],[-0.5378,-2.0296,-0.9441],[-0.4266,-1.9961,0.0767],[-0.3261,-1.9795,1.1015],[-0.2303,-1.9343,2.1353],[-0.6602,-1.0197,-1.9756],[-0.5527,-1.0004,-0.9682],[-0.4492,-0.9707,0.0537],[-0.3563,-0.9533,1.0708],[-0.2761,-0.9422,2.0832],[-0.6992,0.0115,-1.9686],[-0.5968,0.0216,-0.972],[-0.4947,0.0488,0.0476],[-0.3906,0.0523,1.0444],[-0.2868,0.0501,2.0468],[-0.7403,0.9909,-1.9535],[-0.6369,0.9968,-0.967],[-0.5329,1.0204,0.0235],[-0.4235,1.0396,1.0192],[-0.2994,1.0524,2.0125],[-0.7546,1.9521,-1.9612],[-0.6576,1.9712,-0.9752],[-0.5583,1.9824,0.0066],[-0.4551,2.0142,0.9892],[-0.3414,2.0591,1.9622],[0.3045,-2.0486,-2.051],[0.3946,-2.0169,-1.0402],[0.4861,-1.9796,-0.0183],[0.5883,-1.9643,1.0034],[0.7034,-1.9252,2.0295],[0.28,-1.0034,-2.0712],[0.375,-0.9844,-1.062],[0.4779,-0.9549,-0.0405],[0.5904,-0.9401,0.9721],[0.7143,-0.9304,1.9783],[0.2926,0.0277,-2.066],[0.3906,0.0392,-1.066],[0.4957,0.0575,-0.0589],[0.5935,0.0653,0.9416],[0.6932,0.0627,1.9466],[0.3042,1.0078,-2.0606],[0.4024,1.0167,-1.0722],[0.502,1.0378,-0.0806],[0.5938,1.0544,0.9147],[0.6705,1.0641,1.9139],[0.2856,1.9714,-2.0692],[0.3926,1.9905,-1.0841],[0.4919,1.9991,-0.0998],[0.5893,2.0294,0.8844],[0.6714,2.069,1.8643],[1.2597,-2.0004,-2.1196],[1.3388,-1.9764,-1.1095],[1.4059,-1.9736,-0.1089],[1.5065,-1.9683,0.8763],[1.6318,-1.9895,1.8536],[1.2405,-0.9998,-2.1323],[1.3158,-0.9584,-1.1266],[1.4263,-0.9464,-0.1302],[1.5442,-0.9394,0.8658],[1.6834,-0.9449,1.844],[1.2873,0.0008,-2.1558],[1.3857,0.0341,-1.1588],[1.482,0.0564,-0.1521],[1.5798,0.0676,0.8505],[1.6772,0.0698,1.8482],[1.3318,0.9901,-2.1701],[1.4303,1.0155,-1.1754],[1.5243,1.0404,-0.1732],[1.6084,1.0604,0.8331],[1.6618,1.0606,1.8504],[1.3312,1.9808,-2.1801],[1.4323,1.999,-1.1973],[1.5456,2.0217,-0.1934],[1.6311,2.0353,0.8226],[1.6956,2.0161,1.8539],[2.2337,-2.0067,-2.1958],[2.3192,-1.9898,-1.1977],[2.3677,-1.9696,-0.2068],[2.468,-1.9912,0.7336],[2.5707,-2.0164,1.7049],[2.2138,-1.0267,-2.2238],[2.3041,-0.9953,-1.209],[2.3915,-0.9698,-0.2196],[2.5109,-0.9692,0.7417],[2.6616,-0.9886,1.6809],[2.2813,-0.0527,-2.2483],[2.3858,-0.0142,-1.2486],[2.4722,0.0216,-0.2432],[2.5695,0.0503,0.7567],[2.6684,0.039,1.7479],[2.3468,0.9503,-2.2715],[2.4408,0.9782,-1.2741],[2.5307,1.023,-0.2596],[2.6045,1.0442,0.7716],[2.6494,1.0306,1.8267],[2.3574,1.9499,-2.2756],[2.4416,1.9757,-1.2855],[2.5853,2.0269,-0.2818],[2.65,2.023,0.7766],[2.718,2.0191,1.807],[3.9011,-1.1894,-1.1983],[4.0123,-1.1759,-0.2046],[4.1235,-1.1624,0.7891],[3.9149,-0.1896,-1.2134],[4.0261,-0.1761,-0.2197],[4.1373,-0.1627,0.774],[3.9288,0.8102,-1.2285],[4.0399,0.8237,-0.2348],[4.1511,0.8371,0.7589],[3.9426,1.81,-1.2436],[4.0538,1.8235,-0.2499],[4.1649,1.8369,0.7439],[4.8948,-1.2048,-1.3093],[5.006,-1.1913,-0.3156],[5.1172,-1.1779,0.6782],[4.9086,-0.205,-1.3244],[5.0198,-0.1915,-0.3306],[5.131,-0.1781,0.6631],[4.9225,0.7948,-1.3394],[5.0337,0.8083,-0.3457],[5.1448,0.8217,0.648],[4.9363,1.7946,-1.3545],[5.0475,1.8081,-0.3608],[5.1587,1.8215,0.6329],[5.8885,-1.2202,-1.4202],[5.9997,-1.2067,-0.4265],[6.1109,-1.1933,0.5672],[5.9024,-0.2204,-1.4353],[6.0135,-0.2069,-0.4416],[6.1247,-0.1935,0.5521],[5.9162,0.7794,-1.4504],[6.0274,0.7928,-0.4567],[6.1385,0.8063,0.537],[5.93,1.7792,-1.4655],[6.0412,1.7926,-0.4718],[6.1524,1.8061,0.5219]]],&quot;e&quot;:[[0,1,161,1],[0,5,161,1],[0,25,161,1],[1,2,161,1],[1,6,161,1],[1,26,161,1],[1,31,91,0],[2,3,161,1],[2,7,161,1],[2,27,161,1],[3,4,161,1],[3,8,161,1],[3,28,161,1],[4,9,161,1],[4,29,161,1],[5,6,161,1],[5,10,161,1],[5,30,161,1],[6,7,161,1],[6,11,161,1],[6,31,161,1],[7,8,161,1],[7,12,161,1],[7,32,161,1],[8,9,161,1],[8,13,161,1],[8,33,161,1],[9,14,161,1],[9,34,161,1],[10,11,161,1],[10,15,161,1],[10,35,161,1],[11,12,161,1],[11,16,161,1],[11,31,57,0],[11,36,161,1],[12,13,161,1],[12,17,161,1],[12,37,161,1],[13,14,161,1],[13,18,161,1],[13,33,59,0],[13,38,161,1],[14,19,161,1],[14,39,161,1],[15,16,161,1],[15,20,161,1],[15,40,161,1],[16,17,161,1],[16,21,161,1],[16,36,56,0],[16,41,161,1],[17,18,161,1],[17,22,161,1],[17,42,161,1],[18,19,161,1],[18,23,161,1],[18,38,57,0],[18,43,161,1],[19,24,161,1],[19,44,161,1],[20,21,161,1],[20,45,161,1],[21,22,161,1],[21,41,58,0],[21,46,161,1],[22,23,161,1],[22,42,55,0],[22,47,161,1],[23,24,161,1],[23,43,54,0],[23,48,161,1],[24,49,161,1],[25,26,161,1],[25,30,161,1],[25,50,161,1],[26,27,161,1],[26,31,161,1],[26,51,161,1],[27,28,161,1],[27,32,161,1],[27,52,161,1],[28,29,161,1],[28,33,161,1],[28,53,161,1],[29,34,161,1],[29,54,161,1],[30,31,161,1],[30,35,161,1],[30,55,161,1],[31,32,161,1],[31,36,161,1],[31,56,161,1],[32,33,161,1],[32,37,161,1],[32,57,161,1],[33,34,161,1],[33,38,161,1],[33,58,161,1],[34,39,161,1],[34,59,161,1],[35,36,161,1],[35,40,161,1],[35,60,161,1],[36,37,161,1],[36,41,161,1],[36,61,161,1],[37,38,161,1],[37,42,161,1],[37,62,161,1],[38,39,161,1],[38,43,161,1],[38,63,161,1],[39,44,161,1],[39,64,161,1],[40,41,161,1],[40,45,161,1],[40,65,161,1],[41,42,161,1],[41,46,161,1],[41,66,161,1],[42,43,161,1],[42,47,107,1],[42,67,161,1],[43,44,161,1],[43,48,161,1],[43,68,161,1],[44,49,161,1],[44,69,161,1],[45,46,161,1],[45,70,161,1],[46,47,161,1],[46,71,161,1],[47,48,161,1],[47,72,161,1],[48,49,161,1],[48,73,161,1],[49,74,161,1],[50,51,161,1],[50,55,161,1],[50,75,161,1],[51,52,161,1],[51,56,161,1],[51,76,161,1],[52,53,161,1],[52,57,161,1],[52,77,161,1],[53,54,161,1],[53,58,161,1],[53,78,161,1],[54,59,161,1],[54,79,161,1],[55,56,161,1],[55,60,161,1],[55,80,161,1],[56,57,161,1],[56,61,161,1],[56,81,161,1],[57,58,161,1],[57,82,161,1],[58,59,161,1],[58,63,161,1],[58,83,161,1],[59,64,161,1],[59,84,161,1],[60,61,161,1],[60,65,161,1],[60,85,161,1],[61,86,161,1],[62,63,161,1],[62,67,161,1],[62,87,161,1],[63,64,161,1],[63,68,161,1],[63,88,161,1],[64,69,161,1],[64,89,161,1],[65,66,161,1],[65,70,161,1],[65,90,161,1],[66,67,161,1],[66,71,161,1],[66,91,161,1],[67,68,161,1],[67,72,161,1],[67,92,161,1],[68,69,161,1],[68,73,161,1],[68,93,161,1],[69,74,161,1],[69,94,161,1],[70,71,161,1],[70,95,161,1],[71,72,161,1],[71,96,161,1],[72,73,161,1],[72,97,161,1],[73,74,161,1],[73,98,161,1],[74,99,161,1],[75,76,161,1],[75,80,161,1],[75,100,161,1],[76,77,161,1],[76,81,161,1],[76,101,161,1],[77,78,161,1],[77,82,161,1],[77,102,161,1],[78,79,161,1],[78,83,161,1],[78,103,161,1],[79,84,161,1],[79,104,161,1],[80,81,161,1],[80,85,161,1],[80,105,161,1],[81,82,161,1],[81,86,161,1],[81,106,161,1],[82,83,161,1],[82,107,161,1],[83,84,161,1],[83,88,161,1],[83,108,161,1],[84,89,161,1],[84,109,161,1],[85,86,161,1],[85,90,161,1],[85,110,161,1],[86,111,161,1],[87,88,161,1],[87,92,161,1],[87,112,161,1],[88,89,161,1],[88,93,161,1],[88,113,161,1],[89,94,161,1],[89,114,161,1],[90,91,161,1],[90,95,161,1],[90,115,161,1],[91,92,161,1],[91,96,161,1],[91,116,161,1],[92,93,161,1],[92,97,161,1],[92,117,161,1],[93,94,161,1],[93,98,161,1],[93,118,161,1],[94,99,161,1],[94,119,161,1],[95,96,161,1],[95,120,161,1],[96,97,161,1],[96,121,161,1],[97,98,161,1],[97,122,161,1],[98,99,161,1],[98,123,161,1],[99,124,161,1],[100,101,161,1],[100,105,161,1],[100,125,161,1],[101,102,161,1],[101,106,161,1],[101,126,161,1],[102,103,161,1],[102,107,161,1],[102,127,161,1],[103,104,161,1],[103,108,161,1],[103,128,161,1],[104,109,161,1],[104,129,161,1],[105,106,161,1],[105,110,161,1],[105,130,161,1],[106,107,161,1],[106,111,161,1],[106,126,90,0],[106,131,161,1],[106,136,57,0],[107,108,161,1],[107,112,161,1],[107,132,161,1],[108,109,161,1],[108,113,161,1],[108,133,161,1],[109,114,161,1],[109,134,161,1],[110,111,161,1],[110,115,161,1],[110,135,161,1],[111,112,161,1],[111,116,161,1],[111,136,161,1],[111,141,56,0],[112,113,161,1],[112,117,161,1],[112,137,161,1],[113,114,161,1],[113,118,161,1],[113,138,161,1],[113,143,56,0],[114,119,161,1],[114,139,161,1],[115,116,161,1],[115,120,161,1],[115,140,161,1],[116,117,161,1],[116,121,161,1],[116,141,161,1],[117,118,161,1],[117,122,161,1],[117,142,161,1],[117,147,55,0],[118,119,161,1],[118,123,161,1],[118,143,161,1],[118,148,54,0],[119,124,161,1],[119,144,161,1],[120,121,161,1],[120,145,161,1],[121,122,161,1],[121,146,161,1],[122,123,161,1],[122,147,161,1],[123,124,161,1],[123,148,161,1],[124,149,161,1],[125,126,161,1],[125,130,161,1],[126,127,161,1],[126,131,161,1],[127,128,161,1],[127,132,161,1],[128,129,161,1],[128,133,161,1],[129,134,161,1],[130,131,161,1],[130,135,161,1],[131,132,161,1],[131,136,161,1],[132,133,161,1],[132,137,161,1],[133,134,161,1],[133,138,161,1],[134,139,161,1],[135,136,161,1],[135,140,161,1],[136,137,161,1],[136,141,161,1],[137,138,161,1],[137,142,161,1],[138,139,161,1],[138,143,161,1],[139,144,161,1],[140,141,161,1],[140,145,161,1],[141,142,161,1],[141,146,161,1],[142,143,161,1],[142,147,161,1],[143,144,161,1],[143,148,161,1],[144,149,161,1],[145,146,161,1],[146,147,161,1],[147,148,161,1],[148,149,161,1],[150,151,161,1],[150,153,161,1],[150,162,161,1],[151,152,161,1],[151,154,161,1],[151,163,161,1],[152,155,161,1],[152,164,161,1],[153,154,161,1],[153,156,161,1],[153,165,161,1],[154,155,161,1],[154,157,161,1],[154,166,161,1],[155,158,161,1],[155,167,161,1],[156,157,161,1],[156,159,161,1],[156,168,161,1],[157,158,161,1],[157,160,161,1],[157,169,161,1],[158,161,161,1],[158,170,161,1],[159,160,161,1],[159,171,161,1],[160,161,161,1],[160,172,161,1],[161,173,161,1],[162,163,161,1],[162,165,161,1],[162,174,161,1],[163,164,161,1],[163,166,161,1],[163,175,161,1],[164,167,161,1],[164,176,161,1],[165,166,161,1],[165,168,161,1],[165,177,161,1],[166,167,161,1],[166,169,161,1],[166,178,161,1],[167,170,161,1],[167,179,161,1],[168,169,161,1],[168,171,161,1],[168,180,161,1],[169,170,161,1],[169,172,161,1],[169,181,161,1],[170,173,161,1],[170,182,161,1],[171,172,161,1],[171,183,161,1],[172,173,161,1],[172,184,161,1],[173,185,161,1],[174,175,161,1],[174,177,161,1],[175,176,161,1],[175,178,161,1],[176,179,161,1],[177,178,161,1],[177,180,161,1],[178,179,161,1],[178,181,161,1],[179,182,161,1],[180,181,161,1],[180,183,161,1],[181,182,161,1],[181,184,161,1],[182,185,161,1],[183,184,161,1],[184,185,161,1]]}}&lt;/script&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(()=&gt;{
+const host=document.getElementById(&#x27;physon-44&#x27;),sel=x=&gt;host.querySelector(x),canvas=sel(&#x27;canvas&#x27;),g=canvas.getContext(&#x27;2d&#x27;),data=JSON.parse(sel(&#x27;[data-traces]&#x27;).textContent),times=[44,80,112,160],bar=sel(&#x27;input&#x27;),bs=[...host.querySelectorAll(&#x27;[data-mode]&#x27;)];
+let k=&#x27;oblique&#x27;,i=3;
+function color(name){
+ const tmp=document.createElement(&#x27;span&#x27;);tmp.style.color=&#x27;var(--&#x27;+name+&#x27;, var(--foreground))&#x27;;host.appendChild(tmp);const co=getComputedStyle(tmp).color;tmp.remove();return co;
+}
+function paint(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(window.devicePixelRatio||1,2);if(!w||!h)return;
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);g.scale(d,d);
+ const teal=color(&#x27;viz-series-1&#x27;),orange=color(&#x27;viz-series-2&#x27;),fail=color(&#x27;red&#x27;),t=times[i],scale=Math.min((w-26)/10.9,(h-26)/8.7);
+ const q=data[k].p[i].map(([x,y,z])=&gt;[w*.38+scale*(.87*x-.49*y),h*.53+scale*(.21*x+.41*y-.88*z)]);
+ const tears=data[k].e.filter(([a,b,s])=&gt;a&lt;150&amp;&amp;s&lt;=t);
+ const stroke=(a,b,c,l)=&gt;{g.strokeStyle=c;g.lineWidth=l;g.beginPath();g.moveTo(...q[a]);g.lineTo(...q[b]);g.stroke()};
+ g.globalAlpha=.37;for(const [a,b,s,wire]of data[k].e)if(s&gt;t&amp;&amp;wire)stroke(a,b,a&lt;150?teal:orange,1.1);
+ g.globalAlpha=1;q.forEach(([x,y],j)=&gt;{g.fillStyle=j&lt;150?teal:orange;g.beginPath();g.arc(x,y,Math.max(1.8,scale*.087),0,Math.PI*2);g.fill()});
+ for(const [a,b]of tears)stroke(a,b,fail,2.1);
+ sel(&#x27;[data-t]&#x27;).textContent=t;sel(&#x27;[data-readout]&#x27;).textContent=&#x27;目标块新断 &#x27;+tears.length+&#x27; 条连接&#x27;;
+ bar.value=i;bar.setAttribute(&#x27;aria-valuetext&#x27;,&#x27;第 &#x27;+t+&#x27; 步&#x27;);bs.forEach(b=&gt;b.setAttribute(&#x27;aria-pressed&#x27;,String(b.dataset.mode===k)));
+}
+function update(){paint();if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{action:k,step:times[i]},privateContent:null}).catch(()=&gt;{})}
+function restore(raw){const state=raw?.modelContent;if(state&amp;&amp;Object.hasOwn(data,state.action)&amp;&amp;times.includes(state.step)){k=state.action;i=times.indexOf(state.step)}paint()}
+bs.forEach(b=&gt;b.onclick=()=&gt;{k=b.dataset.mode;update()});bar.oninput=()=&gt;{i=bar.valueAsNumber;update()};sel(&#x27;[data-start]&#x27;).onclick=()=&gt;{i=0;update()};
+window.addEventListener(&#x27;openai:set_globals&#x27;,e=&gt;restore(e.detail?.globals?.widgetState));restore(window.openai?.widgetState);
+new ResizeObserver(paint).observe(canvas);
+})();
+&lt;/script&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  let positioningReady = window.FloatingUIDOM
+    ? Promise.resolve(window.FloatingUIDOM)
+    : null;
+  const loadScript = (src) =&gt; new Promise((resolve, reject) =&gt; {
+    const script = document.createElement(&quot;script&quot;);
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () =&gt; {
+      script.remove();
+      reject(new Error(&quot;Could not load tooltip positioning&quot;));
+    };
+    document.head.appendChild(script);
+  });
+  const loadPositioning = async () =&gt; {
+    const domUrl = &quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;;
+    const preload = document.createElement(&quot;link&quot;);
+    preload.rel = &quot;preload&quot;;
+    preload.as = &quot;script&quot;;
+    preload.href = domUrl;
+    document.head.appendChild(preload);
+    try {
+      if (window.FloatingUICore == null) {
+        await loadScript(&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;);
+      }
+      await loadScript(domUrl);
+      return window.FloatingUIDOM;
+    } finally {
+      preload.remove();
+    }
+  };
+  const getPositioning = () =&gt; positioningReady ??= loadPositioning().catch((error) =&gt; {
+    positioningReady = null;
+    throw error;
+  });
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  let activeTrigger = null;
+  let tooltip = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const closeTooltip = () =&gt; {
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+  };
+  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip();
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    const request = positionRequest;
+    void getPositioning().then((positioning) =&gt; {
+      if (request !== positionRequest || !trigger.isConnected) return;
+      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () =&gt; {
+        updatePosition(trigger, floating, positioning);
+      });
+    }).catch(() =&gt; {
+      if (request === positionRequest) closeTooltip();
+    });
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    openTooltip(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip();
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      openTooltip(trigger);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  // Pinned Plot versions center plain text on dots, even when it covers
+  // the whole mark. Match by position because Plot sorts dots by radius.
+  const placePointLabels = (group) =&gt; {
+    const dots = group.previousElementSibling;
+    if (
+      !dots?.matches(&#x27;g[aria-label=&quot;dot&quot;]&#x27;) ||
+      group.getAttribute(&quot;transform&quot;) !== dots.getAttribute(&quot;transform&quot;) ||
+      getComputedStyle(group).textAnchor !== &quot;middle&quot;
+    ) return;
+
+    const radii = new Map();
+    for (const dot of dots.querySelectorAll(&quot;circle&quot;)) {
+      const center = `translate(${dot.getAttribute(&quot;cx&quot;)},${dot.getAttribute(&quot;cy&quot;)})`;
+      radii.set(center, Math.max(radii.get(center) ?? 0, dot.r.baseVal.value));
+    }
+    // Plot uses 0.32em for a single, vertically centered line. Keep other
+    // alignments and labels that fit, and measure all labels before moving any.
+    const offsets = [];
+    for (const label of group.querySelectorAll(&#x27;text[y=&quot;0.32em&quot;]:not([dy])&#x27;)) {
+      const r = radii.get(label.getAttribute(&quot;transform&quot;));
+      if (!r) continue;
+      const box = label.getBBox();
+      if (!box.width || Math.hypot(box.width, box.height) &lt;= 2 * r) continue;
+      const clearance = r + 3;
+      const y = label.transform.baseVal.getItem(0).matrix.f;
+      const top = y &gt;= clearance + box.height
+        ? -clearance - box.height
+        : clearance;
+      offsets.push([label, top - box.y]);
+    }
+    for (const [label, offset] of offsets) {
+      label.setAttribute(&quot;dy&quot;, offset);
+      label.classList.add(&quot;viz-point-label&quot;);
+    }
+  };
+  const discover = (element) =&gt; {
+    if (element.shadowRoot) listen(element.shadowRoot);
+    if (element.hasAttribute(&quot;data-plot-auto-ink&quot;)) placePointLabels(element);
+    // A guide alone identifies the selected value on a single trend line.
+    if (element.matches(&#x27;g[aria-label=&quot;line&quot;] &gt; path:only-child&#x27;)) {
+      const plot = element.parentElement.parentElement;
+      if (
+        plot?.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;) &amp;&amp;
+        plot.querySelectorAll(&#x27;:scope &gt; g:is([aria-label=&quot;line&quot;], [aria-label=&quot;area&quot;])&#x27;)
+          .length === 1
+      ) plot.classList.add(&quot;viz-scatter-trend&quot;);
+    }
+    if (element.matches(&#x27;.viz-scatter-trend &gt; g &gt; line[data-plot-highlight=&quot;guide&quot;]&#x27;)) {
+      // Paint the guide behind the dots so it doesn&#x27;t bisect them.
+      const group = element.parentElement;
+      const dots = group.parentElement.querySelector(&#x27;:scope &gt; g[aria-label=&quot;dot&quot;]&#x27;);
+      if (dots?.compareDocumentPosition(group) &amp; Node.DOCUMENT_POSITION_FOLLOWING) {
+        dots.before(group);
+      }
+    }
+    if (!positioningReady &amp;&amp; element.hasAttribute(&quot;data-tooltip&quot;)) {
+      // Start loading before the first hover. openTooltip retries on failure.
+      void getPositioning().catch(() =&gt; {});
+    }
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.nodeType === Node.ELEMENT_NODE) discover(node);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) discover(element);
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { type, target, addedNodes } of records) {
+        // A filter can change a metric while its Info button keeps focus.
+        if (type === &quot;attributes&quot; &amp;&amp; target === activeTrigger) {
+          const content = getContent(activeTrigger);
+          if (content) getTooltip().textContent = content;
+          else closeTooltip();
+        }
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip();
+    });
+    observer.observe(root, { childList: true, subtree: true, attributeFilter: [&quot;data-tooltip&quot;] });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip();
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  // Back/forward cache restores this same document with its current listeners.
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (!event.persisted) destroy();
+  });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+    if (event.persisted) return;
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        if (event.persisted) return;
+        document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+        document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+        document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+        window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+        window.removeEventListener(&quot;resize&quot;, sizePicker);
+      });
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  // The frame bootstrap removes this capability before running the fragment.
+  // A navigated frame or an ordinary message cannot authorize clipboard access.
+  const copyCapability = frame.hasAttribute("data-dashboard-copy")
+    ? globalThis.crypto?.randomUUID?.()
+    : undefined;
+  if (copyCapability) {
+    globalThis.addEventListener("message", async (event) => {
+      if (
+        event.source !== frame.contentWindow ||
+        event.origin !== "null" ||
+        event.data?.type !== "dashboard-copy-image" ||
+        event.data.capability !== copyCapability ||
+        event.ports.length !== 1
+      )
+        return;
+      const [reply] = event.ports;
+      const active = () =>
+        document.hasFocus() &&
+        document.activeElement === frame &&
+        globalThis.navigator.userActivation?.isActive;
+      let timeout;
+      let copied = false;
+      try {
+        if (!active()) throw new Error("Copy requires a click");
+        // Give write() the promise during the gesture. Bound the bytes just
+        // like the Page host. The browser decodes and sanitizes image/png.
+        const png = new Promise((resolve, reject) => {
+          timeout = globalThis.setTimeout(
+            () => reject(new Error("Copy expired")),
+            5000,
+          );
+          reply.onmessage = ({ data }) => {
+            if (
+              active() &&
+              data instanceof Blob &&
+              data.type === "image/png" &&
+              data.size > 0 &&
+              data.size <= 16 * 1024 * 1024
+            )
+              resolve(data);
+            else reject(new Error("Image unavailable"));
+          };
+        });
+        // Denied writes may never read the promise.
+        void png.catch(() => {});
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": png }),
+        ]);
+        copied = true;
+      } catch {
+        return;
+      } finally {
+        globalThis.clearTimeout(timeout);
+        reply.postMessage(copied);
+        reply.close();
+      }
+      // The guest supplies the picture. Report the write in trusted host UI.
+      const status = document.createElement("div");
+      status.setAttribute("role", "status");
+      status.style.cssText =
+        "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:12px;background:CanvasText;color:Canvas;font:14px system-ui";
+      document.body.append(status);
+      status.textContent = "Chart image copied";
+      globalThis.setTimeout(() => status.remove(), 2400);
+    });
+  }
+  const initialGlobals = {
+    copyCapability,
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>

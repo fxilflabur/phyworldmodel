@@ -1,0 +1,165 @@
+{
+  "revision": "dd929060b0825179db19abbda90e95e3e8be8d9b",
+  "m2": {
+    "n_cases": 12,
+    "n_ok": 12,
+    "n_pass_075": 12,
+    "pass_rate": 1.0,
+    "iou_mean": 0.9324,
+    "iou_min": 0.906,
+    "iou_median": 0.9226,
+    "chamfer_mean": 0.9887,
+    "scale_err_abs_mean": 0.0404,
+    "track_correct_shape": 12,
+    "n_track_A_matching_shape": 12,
+    "wall_seconds": 60.6
+  },
+  "bridge": {
+    "common_seeds": [
+      1,
+      2,
+      3
+    ],
+    "ood_pr_auc_A": 0.72891,
+    "ood_pr_auc_C": 0.73636,
+    "ood_pr_auc_gain_C_minus_A": 0.00745,
+    "per_seed_gain": [
+      0.01848,
+      0.02341,
+      -0.01954
+    ],
+    "ood_nonelastic_pr_auc_A": 0.72891,
+    "ood_nonelastic_pr_auc_C": 0.73637,
+    "ood_textshuffle_pr_auc_C": 0.73626,
+    "ood_textshuffle_nonelastic_pr_auc_C": 0.73626,
+    "shuffle_gain_retain_ratio": 0.9855,
+    "ood_iou_drop_C_vs_A": 0.02011,
+    "ood_ibs_rel_increase": -0.0538,
+    "pass_primary": false,
+    "pass_semantic_content": false,
+    "pass": false
+  },
+  "m3": {
+    "no_break": {
+      "all": {
+        "iou": 0.25167500000000004,
+        "rmse": 0.23064875,
+        "n": 8
+      },
+      "nonelastic": {
+        "iou": 0.0022333333333333333,
+        "rmse": 0.3052566666666667,
+        "n": 6
+      },
+      "qkv_motion_wins_ties_losses": [
+        4,
+        2,
+        2
+      ]
+    },
+    "qkv": {
+      "all": {
+        "iou": 0.5591875,
+        "rmse": 0.15350625,
+        "n": 8
+      },
+      "nonelastic": {
+        "iou": 0.41225,
+        "rmse": 0.2024,
+        "n": 6
+      }
+    },
+    "mlp": {
+      "all": {
+        "iou": 0.5059375,
+        "rmse": 0.19568249999999998,
+        "n": 8
+      },
+      "nonelastic": {
+        "iou": 0.34125000000000005,
+        "rmse": 0.258635,
+        "n": 6
+      },
+      "qkv_motion_wins_ties_losses": [
+        5,
+        2,
+        1
+      ]
+    }
+  },
+  "validated_planning_costs": 2880,
+  "max_cost_delta": 3.787765763263451e-07,
+  "m4": {
+    "r2va_motion_energy_spearman_vs_physon_ref": 0.8786,
+    "i2va_motion_energy_spearman_vs_physon_ref": 0.9013,
+    "r2va_motion_peak_rel_t": 0.36,
+    "i2va_motion_peak_rel_t": 0.26,
+    "physon_ref_motion_peak_rel_t": 0.22
+  },
+  "inputs": {
+    "archives/physon-ft18-20-20261227/replays/long_state.npz": "7b25190e0c9e18433fcfa967912a3d58d2992c4f4e78bad30b90ff70d9eb4885",
+    "archives/physon-ft18-20-20261227/replays/long_strike_direct.npz": "35e1760ce813133fde4931448d9b5de69df080f48b46ee5d01825f2c4056f8b3",
+    "archives/physon-ft18-20-20261227/replays/long_strike_guarded.npz": "669997a26918f2370f635ef047ea47f0757382ecc3573b36c43f2f28fccae285",
+    "archives/physon-ft18-20-20261227/replays/long_strike_truth.npz": "6197709d66cbf89ce7d458e9b1876604f2c169380aeb14b3c57481edc427e738",
+    "archives/physon-ft18-20-20261227/replays/long_side_direct.npz": "d6b56efbbb2c729f734910acb3ae5bc3bc073ef76b45aa79f60258f31999439a",
+    "archives/physon-ft18-20-20261227/replays/long_side_guarded.npz": "4332bf27cbee9eed1f85d5263806e83ecb4a29405df134dc2665500c5ca34afb",
+    "archives/physon-ft18-20-20261227/replays/long_side_truth.npz": "76e4bd70e2be60c2f96d63ed27862a8c99a2357e1f1f1ad057eb68e1fd99f7cc",
+    "archives/physon-ft18-20-20261227/replays/long_twist_direct.npz": "f067dfbd498a6ca70ad9804e36a053b18241d889ad6a2c4915d8796a806cf86a",
+    "archives/physon-ft18-20-20261227/replays/long_twist_guarded.npz": "9207e06fb75b7a21598f5c3337edfd1a327716ab3f7c1ba3bd4b13fc9cedb74f",
+    "archives/physon-ft18-20-20261227/replays/long_twist_truth.npz": "f8ee780973ce0f1cb82c9d55b56ea45ad51a235391ccc6a0094a9218e40e8234",
+    "archives/physon-ft18-20-20261227/replays/long_cycle_direct.npz": "a30a003a6b0fb04fb606803824e1534b95a8ebbce88148acc48bb6559250fc9e",
+    "archives/physon-ft18-20-20261227/replays/long_cycle_guarded.npz": "da3123aceb47e808799e36591c5f546dcfdd641dcb5d2a78ea345466ed0654ae",
+    "archives/physon-ft18-20-20261227/replays/long_cycle_truth.npz": "2207b2c6d1adef7ff8dd1b028ed06b0fbda710ee7655061938328913842c06de",
+    "archives/physon-ft18-20-20261227/replays/long_notch_direct.npz": "65a1c19a4f1171dc5c94919ec5467410b4413024839bc4af5d15fb15cd7c6362",
+    "archives/physon-ft18-20-20261227/replays/long_notch_guarded.npz": "4098f2ab3a7c602254b155b1d8567f14cbd4bbb9244e2dd196238f778e0290eb",
+    "archives/physon-ft18-20-20261227/replays/long_notch_truth.npz": "9c596ae04e2b0492fae781205736d2d287937e83a7f8c19ec3c24d3d5c4793f8",
+    "archives/physon-ft18-20-20261227/replays/normal_state.npz": "03737e09a1a9f59aadeb41a0fdd39ab60202a1407600669a396f0037082e4a0f",
+    "archives/physon-ft18-20-20261227/replays/normal_strike_direct.npz": "5ca7cdc4c7654c12578fbdd63e24d1d257303d7f38ad5d9160ba6de4495ef997",
+    "archives/physon-ft18-20-20261227/replays/normal_strike_guarded.npz": "672150bddc24f19e939b249bee4b527cf80638fdff01876c40f49fd4ed521633",
+    "archives/physon-ft18-20-20261227/replays/normal_strike_truth.npz": "2572a8530ec2b6439df60909a2991aaea4bab15dcb9bd6a911097c5f4f22146f",
+    "archives/physon-ft18-20-20261227/replays/normal_side_direct.npz": "3d52485b592c2bae06a533d8ff1e1cdb7ee65990a84ec9cdf0c2d2562b525f28",
+    "archives/physon-ft18-20-20261227/replays/normal_side_guarded.npz": "8b9af15d2006b98fbde8ac1b2f4a8bdb404c42ecc3f47a8a83542789a4e68286",
+    "archives/physon-ft18-20-20261227/replays/normal_side_truth.npz": "be7019dfe70396cbdb726de506a74128e02bf890df8608b826bd48596e7af45c",
+    "archives/physon-ft18-20-20261227/replays/normal_twist_direct.npz": "2fa393b731491bdbb5365c016c96a46e9ee8d1eb9aa7415bc8eae7d3e494b2a0",
+    "archives/physon-ft18-20-20261227/replays/normal_twist_guarded.npz": "08ec62ddf6ec9b48b071ba31ffe5bb8887393dda1b861cd91404538d48a5cc25",
+    "archives/physon-ft18-20-20261227/replays/normal_twist_truth.npz": "7d7473222b17ab43a4c08cab532cc8e176e370d6fea94e8a7ae83d1c552b77d5",
+    "archives/physon-ft18-20-20261227/replays/normal_cycle_direct.npz": "4dc52ba33337332adcba605f84d8b4260c559f74dadd72b3ced83d2cf8356807",
+    "archives/physon-ft18-20-20261227/replays/normal_cycle_guarded.npz": "037858a6cbe2fd439fc2428f510ede67eb7fcd0f6826cb52a436fdf47c7a1c26",
+    "archives/physon-ft18-20-20261227/replays/normal_cycle_truth.npz": "8da86e72f3d234ef0ab1f527ea5abc5333112c161dd150b832cd0c4820c6859b",
+    "archives/physon-ft18-20-20261227/replays/normal_notch_direct.npz": "554a6fe8e9b4ffc1aba580241479f0040639fe1261858028ebc29eb1233e7592",
+    "archives/physon-ft18-20-20261227/replays/normal_notch_guarded.npz": "2b5b32ef471e46a96de7206368846ddf99796d7215270fee1b5ef411b23d72f6",
+    "archives/physon-ft18-20-20261227/replays/normal_notch_truth.npz": "011a235e2bb2e4812e06ff05c09d0c0d21b7a1cdeeeb3c9c88cecb0cd327536a",
+    "archives/physon-ft18-20-20261227/replays/motion_kick_truth.npz": "8b139e49186189f5cda04ff4f55df6c6666f29960f1e5bc4ea825c03e687a233",
+    "archives/physon-ft18-20-20261227/replays/motion_kick_online.npz": "fa2f53c6b9ea0b249c21953c026b390454e5ca4614817d4772ea2cf9d5188344",
+    "archives/physon-ft18-20-20261227/replays/motion_kick_off.npz": "b7c0e57035dbe8e12995c072dcfa905a69962e603fa2c5dfcc18a98a2017a86a",
+    "archives/physon-ft18-20-20261227/replays/motion_kick_always.npz": "a537528b121b9464f0f12020017e812a960bc5e12a76db7c126af26bf3b6bceb",
+    "archives/physon-ft18-20-20261227/replays/motion_kick_fixed.npz": "bea79d78bf905067f576bfe56c5ca6b0fc2046360dfc4bc1e200421a2ca92b74",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/kick/camera_008.npz": "fc313ae81b5e79ee0ccc80e0eedaec04882bdf7954ccac5d56f9f90c7c01b115",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/kick/camera_020.npz": "349f9f8891856783015652085e6699fb5c6839b8c493a719d01fb29c1bb4bd12",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/kick/camera_032.npz": "8c88f2c887f4e1c14956d48f0a20785ab67f34031f11de0754c12f4701883a54",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/kick/camera_044.npz": "fb188ec23aa5b57ea8efb55bed52bca800fc59be9b6753d4e80ba96d28dbb2db",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/kick/camera_056.npz": "3b21130cb3264f7823bf213b2709433cae392edd76068f3e96aa288b0d654c05",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/kick/camera_068.npz": "a115dc4940e86cf318447fb192dffd6b3934e08b7b3fb01264ae9ce732ef3f4e",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/kick/camera_080.npz": "75559ee370a58dec82c4c442d1684f7d38bd5593d5c502ab85b0a877ae3e6a1a",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/kick/camera_096.npz": "fbcbf45caae34f8577678cf512e6ee76a81c3fe164ee05a8c8fcf15426931914",
+    "archives/physon-ft18-20-20261227/replays/motion_still_truth.npz": "4498d1813bb710f176836f948b362833e014a478b6406c1bf33d3d044e7b0b96",
+    "archives/physon-ft18-20-20261227/replays/motion_still_online.npz": "0f642916d4794626eaaeacc967034b87a1b11848245f2908620606e8f25dd272",
+    "archives/physon-ft18-20-20261227/replays/motion_still_off.npz": "b7c0e57035dbe8e12995c072dcfa905a69962e603fa2c5dfcc18a98a2017a86a",
+    "archives/physon-ft18-20-20261227/replays/motion_still_always.npz": "30a3d3838fdadbf9e68f6ca15795a00e1f0cd7eda3b2ddf604e96b8470f6aa0c",
+    "archives/physon-ft18-20-20261227/replays/motion_still_fixed.npz": "424f3ad4187e0623836a8abc98680ddec7a7cd5c4473d31e6d8d7b711cc413c8",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/still/camera_008.npz": "fc313ae81b5e79ee0ccc80e0eedaec04882bdf7954ccac5d56f9f90c7c01b115",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/still/camera_020.npz": "349f9f8891856783015652085e6699fb5c6839b8c493a719d01fb29c1bb4bd12",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/still/camera_032.npz": "8c88f2c887f4e1c14956d48f0a20785ab67f34031f11de0754c12f4701883a54",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/still/camera_044.npz": "fb188ec23aa5b57ea8efb55bed52bca800fc59be9b6753d4e80ba96d28dbb2db",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/still/camera_056.npz": "1f4572a7f1b6d0d2330ce9cf3cb54d66075978927047d6febea5080fed1d41c4",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/still/camera_068.npz": "40124b06c64ef50fc65093742d8b14b5535063e5f0245d73e36d2675f9dfac85",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/still/camera_080.npz": "97bffc3691a2d8b7f3351c80d5380af4c4831edd85d54eecc9355ce43189fd1f",
+    "archives/physon-ft18-20-20261227/physon-transfer/sample20/motion/still/camera_096.npz": "2c7ddb1a4c48c8addb5ddae664156d9a5a2e18e208de55d13af73a013d978a82",
+    "archives/physon-observer-20261227/physon-observer/mesh.npz": "cca6b64345e3036e80087a0411aa2260067bb88587a31318ce23d3e646d0f03f",
+    "archives/physon-observer-20261227/physon-observer/sample.npz": "0ce127c685ae0f0694c73acbc9b5111fa83978b8315759959b24fa259d256a68",
+    "archives/physon-observer-20261227/demo/reference.npz": "1a7bc1c0969060358026b9306f9bb285833899d44f3e43fcaad88a8e981a9df6",
+    "archives/physon-observer-20261227/demo/OPEN.npz": "a0407b87815ab07276687b2a6da81476a29e5e788452b1eff358254ce126da18",
+    "archives/physon-observer-20261227/demo/X_HR.npz": "2fae0a72328c22a9c971ca61726ad4eb78997d9fcaa8f0562ef646a48c4b9a52",
+    "archives/physon-observer-20261227/demo/XB_HR.npz": "700755321b1f3b6729e467f2b4476a4fb37c1904103c773c6afc6eb03636f3a3"
+  }
+}
