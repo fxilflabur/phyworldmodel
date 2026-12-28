@@ -12,4 +12,3 @@ export LD_LIBRARY_PATH=/opt/explorations/deps/blender-lib:${LD_LIBRARY_PATH:-}
 umask 077
 mkdir -p "$TMPDIR" "$W/logs" "$W/data" "$W/cache"
 printf '%s  %s\n' bc3fbcbce67d26921773bd188ba0e0fb85cc5d9cf0d2f5a3baecf3b29905d50a "$LEASE" 70581a65698c04dbc22b5383564ea1e92e23fd0be8995ef2c905ca904689ed8c "$CK" 2d670017032cde9f4acbeaa54070e8042cca68fd0e1080f1f01ad9b2cf8b436b "$INIT" | sha256sum -c --quiet -
-

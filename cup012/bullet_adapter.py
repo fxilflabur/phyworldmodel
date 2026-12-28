@@ -3,8 +3,8 @@ import hashlib,json
 from pathlib import Path
 def build(file):
  path=Path('vendor/tools/physon_impact/bl_est_init_roll_worker.py')
- assert hashlib.sha256(path.read_bytes()).hexdigest()==json.loads(Path('vendor/sources.json').read_text())[str(path.relative_to('vendor'))]
- s=path.read_text()
+ assert hashlib.sha256(path.read_bytes()).hexdigest()==json.loads(Path('vendor/sources.json').read_text())[path.relative_to('vendor').as_posix()]
+ s=path.read_text(encoding='utf8')
  def rep(a,b):
   nonlocal s
   assert s.count(a)==1,a
@@ -56,5 +56,33 @@ def build(file):
                 r=springs[j].rigid_body_constraint
                 r.spring_stiffness_x=r.spring_stiffness_y=r.spring_stiffness_z=float(k0_arr[j])
         apply_model_breaks(cmd.get("breaks", []))''')
- Path(file).write_text(s)
-
+ rep('            sc.frame_set(step)','            sc.frame_set(step-shift)')
+ rep('    # step 0 初始化稳定', """    shift=0
+    warm=cfg.get("cold")
+    if warm:
+        h=np.load(warm,allow_pickle=False)
+        shift=int(h["index"])-4
+        touch[0]=h['firstTouch'].tolist()
+        for ob in obj_list:
+            ob.rotation_mode='QUATERNION'
+            ob.rigid_body.kinematic=True
+        apply_model_breaks(np.flatnonzero(h['B'][-1]))
+        damage[:]=h['D'][-1]
+        for j in np.flatnonzero(~broken):
+            r=springs[j].rigid_body_constraint
+            r.spring_stiffness_x=r.spring_stiffness_y=r.spring_stiffness_z=float(k0_arr[j]*(1-.85*damage[j]))
+        sc.frame_set(1)
+        poses=h['P'];rots=h['q']
+        for frame in (2,3,4):
+            u=(frame-2)*.5
+            for i,o in enumerate(obj_list):
+                o.location=Vector(tuple(((1-u)*poses[0,i]+u*poses[1,i])/s_m))
+                o.rotation_quaternion=Quaternion(rots[0,i]).slerp(Quaternion(rots[1,i]),u)
+            imp.location=Vector(tuple(((1-u)*h['imp'][0]+u*h['imp'][1])/s_m))
+            sc.frame_set(frame)
+        send_msg(snapshot(int(h['index'])))
+        for o in obj_list:o.rigid_body.kinematic=False
+    # step 0 初始化稳定""")
+ rep('    advance_only(0)\n    update_damage(0)\n    send_msg(snapshot(0))','    if not warm:\n        advance_only(0)\n        update_damage(0)\n        send_msg(snapshot(0))')
+ rep('    cur_step = 0', '    cur_step = int(h["index"]) if warm else 0')
+ Path(file).write_text(s,encoding='utf8')

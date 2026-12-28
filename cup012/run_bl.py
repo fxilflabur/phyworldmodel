@@ -29,13 +29,17 @@ def invoke(label,jobs):
  t0=tic()
  out=P('data')/label;out.mkdir(exist_ok=False)
  build(out/'worker.py')
- base=dict(np.load('data/se/e2e_init_input.npz',allow_pickle=False))
+ cold=jobs[0].get('cold')
+ h=dict(np.load(cold,allow_pickle=False)) if cold else None
+ base=dict(np.load('data/se/e2e_init_input.npz',allow_pickle=False)) if not cold else {k:v for k,v in h.items() if k not in ('P','q','B','D','imp','velocity','first','firstTouch','rest','index')}
  x=base['P0_m'];dx=float(base['s_m']);L,_=make_lattice('mug')
- if jobs[0].get('ground'):
+ if cold:
+  ids=np.sort(np.unique(L,axis=0,return_index=True)[1]);L=L[ids]
+ if not cold and jobs[0].get('ground'):
   x=x.copy();x[:,2]+=.475*dx-x[:,2].min();base['P0_m']=x
  origin=(x-L*dx).mean(0);assert np.max(abs(x-(L*dx+origin)))<1e-5
  n=jobs[0].get('steps',110);assert all(j.get('steps',110)==n and j.get('unique',False)==jobs[0].get('unique',False) for j in jobs)
- if jobs[0].get('unique'):
+ if not cold and jobs[0].get('unique'):
   ids=np.sort(np.unique(L,axis=0,return_index=True)[1]);L=L[ids];x=x[ids]
   i,j=np.where(np.triu(np.sum((L[:,None]-L[None,:])**2,axis=-1)<=3,1))
   base.update(P0_m=x,src=i,dst=j,b_crit=np.full(len(i),.16,np.float32),b_stiff=np.ones(len(i),np.float32))
@@ -51,7 +55,7 @@ def invoke(label,jobs):
   for j in jobs:
    fn=out/j['id'];fn.mkdir()
    inp=dict(base,steps_total=n,k_bond0=j.get('stiff',12000.))
-   cfg=dict(init_npz=str((fn/'initial.npz').resolve()),mass=j.get('mass',1),double='second' in j,branch=j.get('branch',0))
+   cfg=dict(cold=str(P(cold).resolve()) if cold else None,init_npz=str((fn/'initial.npz').resolve()),mass=j.get('mass',1),double='second' in j,branch=j.get('branch',0))
    if 'first' in j:
     cfg['first']=controls(meta,x,j['first'])
     cfg['first']['center'][2]+=dx*j.get('dz',0)
@@ -68,11 +72,16 @@ def invoke(label,jobs):
    stack.callback(close,proc);workers.append(proc)
   states=[[recv_msg(w.stdout)] for w in workers];events=[[] for w in workers]
   batch=len(jobs); gpu_ms=[];wait=[];ft=[]; select=[];tic0=tic()
-  for step in range(0,n,2):
+  phase=int(h['index']) if cold else 0
+  assert all(seq[0]['step']==phase for seq in states)
+  for step in range(phase,n,2):
    pre=tic();features=[]
    for r,(seq,j) in enumerate(zip(states,jobs)):
     def impact(v):return v['imp2'] if j.get('second') and v['step']>=j['branch'] else v['imp']
     yy=seq[-2:]
+    if cold and step==phase:
+     prev={k:h[k][0] for k in ['P','B','D','imp']}
+     prev['step']=step-2;yy=[prev,seq[-1]]
     sd=dict(common,P=np.stack([v['P'] for v in yy]),B=np.stack([v['B']for v in yy]),D=np.stack([v['D']for v in yy]),imp=np.stack([impact(v) for v in yy]))
     if j.get('wipe') and step==j['branch']:sd['D'][-1,~sd['B'][-1]]=0
     features.append(extract_frame(sd,len(yy)-1,horiz=8)[:3])
@@ -98,6 +107,7 @@ def invoke(label,jobs):
    for w,seq in zip(workers,states):seq.append(recv_msg(w.stdout))
    wait.append(tic()-ts0)
   total=tic()-tic0
+  assert all(seq[-1]['step']==n for seq in states)
   for w in workers:assert recv_msg(w.stdout)['bye'];assert w.wait(timeout=15)==0
   for j,seq,ev in zip(jobs,states,events):
    p=out/j['id'];q={k:np.asarray([v[k] for v in seq]) for k in ['P','B','D','q','imp','imp2']}
@@ -110,4 +120,3 @@ def invoke(label,jobs):
  (out/'run.json').write_text(json.dumps(dict(meta=meta,metrics=metrics,outputs=records)))
  print('finished',batch,metrics['total'],flush=True)
 if __name__=='__main__':invoke(sys.argv[1],json.loads(P(sys.argv[2]).read_text()))
-

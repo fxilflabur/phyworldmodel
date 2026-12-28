@@ -1,5 +1,13 @@
 # phyworldmodel
 
+## Physon Cup 0 / 1 / 2 · 受损的杯子还能从中间继续推演吗？
+
+[交互演示（下载 HTML）](cup012/Cup-Lab.html) · [56 秒对比视频](cup012/Cup-comparison.mp4) · [实验与验收](cup012/README.md) · [S1 存档](cup012/results/Cup-S1.zip) · [复核方法](cup012/REPRODUCE.md)
+
+同一个杯体分别撞杯沿、杯腹和杯把。再从共同的第 64 步改换动作，比较连续运行、清除旧伤、从头重放与直接恢复。Blender Bullet 完整重放 5/5，直接恢复 0/5。独立显式 GPU 求解器从受损状态直接续算 5/5，与自身连续计算一致。所有画面来自受控物理实验。
+
+![连续撞击](cup012/results/open.png)
+
 ## Physon FT18–20 · 未知扰动、状态复用和逐构型支撑
 
 **首轮 7/8，独立复核 6/6。** 三个方向均保留全 Transformer 学习主干。首轮另见部分键时的双达标增幅低于目标，原判定完整保留。复核在全新构型上达到了相同门槛。

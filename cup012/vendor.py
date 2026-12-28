@@ -12,4 +12,3 @@ def prepare(repo,dest):
   sources[source]=hashlib.sha256(data).hexdigest()
  (dest/'sources.json').write_text(json.dumps(sources,indent=2))
 if __name__=='__main__':prepare(sys.argv[1],sys.argv[2])
-
