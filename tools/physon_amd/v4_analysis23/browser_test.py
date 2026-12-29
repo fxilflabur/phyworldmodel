@@ -30,7 +30,8 @@ def run(path,out,full):
         widths=[1440,1100,840,768,560,390,320] if full else [1440,390]
         for w in widths:
             page.set_viewport_size(dict(width=w,height=1000))
-            for t in ("glass","world","events","breaks"):
+            tabs=("glass","material","world","events","breaks") if page.locator("#matTab").is_visible() else ("glass","world","events","breaks")
+            for t in tabs:
                 page.locator("button[data-task="+t+"]").click()
                 page.evaluate("() => window.scrollTo(0,0)")
                 assert page.evaluate("() => lab.status().task")==t
@@ -52,16 +53,20 @@ def run(path,out,full):
                     if data[2]<400 or data[0]<110 or not data[3]:
                         fails.append([w,t,"drawing",data])
                 page.locator("#keys button").last.click()
-                assert page.evaluate("()=>lab.status().frame")==(600 if t=="glass" else 160)
+                assert page.evaluate("()=>lab.status().frame")==(600 if t in ("glass","material") else 160)
                 counts=[page.locator(".pane .current").nth(j).inner_text().splitlines()[0] for j in range(count)]
                 if t=="glass":
                     assert counts==["296","109"],counts
                 captures.append([w,t,counts])
                 if w==1440:
                     page.locator("#prev").click()
-                    assert page.evaluate("()=>lab.status().frame")==(599 if t=="glass" else 156)
+                    assert page.evaluate("()=>lab.status().frame")==(599 if t in ("glass","material") else 156)
                     page.locator("#next").click()
-                    if t!="glass":
+                    if t=="material":
+                        assert counts==["109","336","347"],counts
+                        page.locator("#spec").select_option("1")
+                        assert page.locator(".current").nth(2).inner_text().startswith("284")
+                    if t not in ("glass","material"):
                         page.locator("#error").click()
                         assert page.locator("#bandLegend").is_visible()
                         page.locator("#error").click()
@@ -84,11 +89,11 @@ def run(path,out,full):
                     page.wait_for_function("() => lab.status().frame>0",timeout=3500)
                     page.locator("#play").click()
                     assert not page.evaluate("() => lab.status().playing")
-                    for item in ("spec","pair"):
+                    for item in (("spec",) if t=="material" else ("spec","pair")):
                         for j in range(page.locator("#"+item+" option").count()):
                             page.locator("#"+item).select_option(str(j))
                             page.locator("#keys button").last.click()
-                            assert page.evaluate("()=>lab.status().frame")==(600 if t=="glass" else 160)
+                            assert page.evaluate("()=>lab.status().frame")==(600 if t in ("glass","material") else 160)
                     if t=="glass":
                         for j in range(6):
                             page.locator("#unload").select_option(index=j)
@@ -98,6 +103,7 @@ def run(path,out,full):
                         assert page.locator("#picts img").count()==2
         if full:
             assert page.locator("#summary table tbody tr").count()==4
+            assert page.locator("#details table tbody tr").count()==13 and len(tabs)==5
         checks=dict(url=path.name,widths=widths,failures=fails,views=captures,offline=True,full=full)
         (out/"checks.json").write_text(json.dumps(checks,ensure_ascii=False,indent=2),encoding="utf8")
         browser.close()

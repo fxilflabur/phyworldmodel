@@ -97,6 +97,29 @@ def pack_glass(folder):
     return dict(mesh=linkmesh(z),steps=list(range(601)),examples=groups)
 
 
+def material_demo(folder):
+    z=dict(np.load(folder/"matched_positions.npz",allow_pickle=False))
+    labels=read(folder/"positions.json")
+    assert sha(folder/"matched_positions.npz")==labels["sha"]
+    assert labels["counts"]==[109,296,336,290,347,284]
+    assert labels["outside"]==[0,52,0,50,0,50]
+    groups=[]
+    for k in (0,1):
+        arms={}
+        for name,j in zip(("oldmat","expanded","analytic"),(k,k+2,k+4)):
+            a=z["first"][j]
+            prior=z["prior"][j]
+            first=np.where(~prior,0,np.where(a>0,np.rint(a-160),601)).astype(int)
+            region=z["b"]<245
+            assert ((first>0)&(first<=600)&region).sum()==labels["counts"][j]
+            onset=int(np.argmax(z["log"][:,j,13]>0))+1
+            assert onset==154
+            arms[name]=dict(x=xyz(z["x"][:,j]),first=first.tolist(),summary=dict(
+                old=int((~prior&region).sum()),new=labels["counts"][j],new_outer=labels["outside"][j],onset=onset))
+        groups.append(dict(series=arms,height=5.5))
+    return dict(mesh=linkmesh(z),steps=list(range(601)),examples=groups)
+
+
 def pack_energy(folder):
     d=dict(np.load(folder/"glass1.npz",allow_pickle=False))
     paths={}
@@ -121,8 +144,11 @@ def build(archive,preview=False):
     data=dict(scale=SCALE,glass=pack_glass(glass),energy=pack_energy(glass),audit=audit,panels={},proof=meta)
     for task in ("world","events","breaks"):
         data[task]=pack_learning(examples,task)
+    if (glass/"matched_positions.npz").exists():
+        data["material"]=material_demo(glass)
     if not preview:
-        for task in ("world","events","breaks","geometry","ensemble"):
+        assert "material" in data
+        for task in ("world","events","breaks","geometry","ensemble","recovery","coverage","robust","integration","order"):
             data["panels"][task]=read(RESULT/"summaries"/f"{task}.json")
         data["topology"]=read(RESULT/"topology_audit.json")
     template=(HERE/"lab23.html").read_text(encoding="utf8")

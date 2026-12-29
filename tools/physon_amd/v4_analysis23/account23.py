@@ -9,9 +9,11 @@ FAILED={
  "pilot22c":"Empty controls had no jump rows, but a packed null intervention had two zero rows.",
  "bench_events":"Host time indices were not legal during CUDA Graph capture. Replaced by the same on-device cadence.",
  "r_smoke":"The training-domain guard refused a cut requested in a pilot namespace. The interface test was moved to the example namespace.",
- "s_smoke":"A staging-path typo referred to the earlier package and no sensor script was started."
+ "s_smoke":"A staging-path typo referred to the earlier package and no sensor script was started.",
+ "b_visual":"The standalone renderer imported the material operator before parent initialization. Recovered through the separate bootstrap.",
+ "integration23":"Aggregate status for b_visual. The independent pilot and formal transfer scorer continued and completed successfully."
 }
-FORMAL=("test_events","test_world","test_breaks","test_geometry","test_ensemble","r_score","s_score","c_score","b_score")
+FORMAL=("test_events","test_world","test_breaks","test_geometry","test_ensemble","r_score","s_score","c_score","b_score","order_check")
 
 
 def sha(path):
@@ -107,8 +109,8 @@ def collect(base,out):
             row["peak"]=max(q[1] for q in observations)
             row["util_avg"]=mean(q[2] for q in observations)
             row["device_window"]=observations[-1][0]
-        if dr.name in ("check_runtime","check_seeds"):
-            row["checks"]=[x for x in t("run.log").splitlines() if x.startswith(("PASS ","SEED ","resume-coordinate-max "))]
+        if dr.name in ("check_runtime","check_seeds","check_integrated"):
+            row["checks"]=[x for x in t("run.log").splitlines() if x.startswith(("PASS ","SEED ","resume-coordinate-max ","EXCHANGE_VERIFIED "))]
         ledger.append(row)
     ledger.sort(key=lambda r:(r["start"],r["job"]))
     pool=[q for q in ledger if "device" in q]
@@ -118,7 +120,7 @@ def collect(base,out):
         if "lease" in r:
             owner=idx[r["lease"]]
             assert "device" in owner and owner["start"]<=r["start"]<=r["end"]<=owner["end"]
-    for name in FORMAL:
+    for name in (*FORMAL,"b_eager","b_eager_full","b_recovered","check_integrated"):
         assert idx[name]["rc"]==0
     assert {q["job"] for q in ledger if q["rc"]}==set(FAILED)
     print("RUNS",len(ledger),len(pool),len(FAILED))
@@ -180,7 +182,9 @@ if __name__=="__main__":
     if mode=="storage":
         storage(base,base/"temp/storage.json")
     elif mode=="final":
-        collect(base,base/"temp/ledger.json")
-        history(base,base/"temp/versions.zip")
+        product=base/"temp/complete"
+        product.mkdir()
+        collect(base,product/"ledger.json")
+        history(base,product/"versions.zip")
     else:
         raise SystemExit("Choose storage or final")

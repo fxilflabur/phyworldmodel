@@ -61,10 +61,7 @@ def confirm_shards():
         else:
             assert z["lock"]==EXPECTED.get(topic,EXPECTED["base"])
         planned={(k,j) for k,n in expected.items() for j in range(0,n,32)}
-        if topic not in EXTRA:
-            actual=[(r["panel"],r["start"]) for r in z["items"]]
-        else:
-            actual=[(r["panel"],r["start"]) for r in z["items"]]
+        actual=[(r["panel"],r["start"]) for r in z["items"]]
         assert len(actual)==len(planned) and set(actual)==planned
         for r in z["items"]:
             assert len(r["sha"])==64 and int(r["sha"],16)>0
@@ -82,7 +79,10 @@ def confirm_shards():
                     assert all(q["exact"]==12 and q["topology_unchanged"] for q in r["info"])
         counts[topic]=sum(expected.values())
         total+=len(actual)
-    print("PASS",total,"score shards",counts,flush=True)
+    order=read(RESULT/"proof/order.json")
+    assert order["lock"]==sha(RESULT/"order_lock.json") and [r["start"] for r in order["rows"]]==[4096,4128]
+    counts["order"]=64
+    print("PASS",total+2,"score shards",counts,flush=True)
 
 
 def account():
@@ -103,6 +103,8 @@ def account():
     assert sum(q["rc"]!=0 for q in jobs.values())==s["fault_jobs"]
     assert sum(r["rc"]!=0 for r in leases)==s["fault_leases"]
     assert sum(line.startswith("PASS") for k in ("check_runtime","check_seeds") for line in jobs[k]["checks"])==65
+    assert sum(line.startswith("PASS") for line in jobs["check_integrated"]["checks"])==32
+    assert sum(line.startswith("EXCHANGE_VERIFIED") for line in jobs["check_integrated"]["checks"])==8
     for name in ("test_world","test_events","test_breaks","test_geometry","test_ensemble","r_score","s_score","c_score","b_score"):
         q=jobs[name]
         source=EXPECTED["base"] if name.startswith("test_") else EXPECTED[{"r":"recovery","s":"robust","c":"coverage","b":"integration"}[name[0]]]
@@ -110,7 +112,8 @@ def account():
             assert source in q["args"]
         panel=read(RESULT/({"r":"recovery_lock.json","s":"robust_lock.json","c":"coverage_lock.json","b":"integration_lock.json"}[name[0]] if not name.startswith("test_") else "lock.json"))
         assert q["start"][:19]>=panel["created"][:19]
-    print("PASS",len(leases),"serial GPU leases,",s["fault_jobs"],"development failures, 65 portable routes",flush=True)
+    assert jobs["order_check"]["rc"]==0 and sha(RESULT/"order_lock.json") in jobs["order_check"]["args"]
+    print("PASS",len(leases),"serial GPU leases,",s["fault_jobs"],"nonzero returns, 97 portable runs, 8 label-exchange checks",flush=True)
 
 
 def files(root):
@@ -136,6 +139,16 @@ def archive(folder,video=True):
         assert index["portable23.py"]==sha(HERE/"portable23.py")
         for f,value in index.items():
             assert h(z.read(parent+f))==value
+    extended=folder/"physon-ft21-23-integrated.zip"
+    assert sha(extended)=="a06a091eee188d0a2f4868df9ef6afbedfd9df2eaa3f1d7fa32d9c9b44f73707"
+    with zipfile.ZipFile(extended) as z:
+        updated=json.loads(z.read(parent+"inventory.json"))
+        assert {parent+f for f in updated}|{parent+"inventory.json"}==set(z.namelist())
+        assert set(updated)-set(index)=={"transfer23.py","inputs/material_order.npz"}
+        assert all(updated[k]==v for k,v in index.items())
+        assert updated["transfer23.py"]==sha(HERE/"transfer23.py")
+        for name,value in updated.items():
+            assert h(z.read(parent+name))==value
     with zipfile.ZipFile(folder/"versions.zip") as z:
         meta=json.loads(z.read("checks.json"))
         assert set(meta)|{"checks.json"}==set(z.namelist())
@@ -145,6 +158,10 @@ def archive(folder,video=True):
             assert f["sha"]==meta["bundles/"+f["file"]]
         for name,value in read(RESULT/"storage.json")["manifests"].items():
             assert meta["private/"+name]==value["sha"]
+    qa=read(folder/"qa/checks.json")
+    assert qa["full"] and qa["offline"] and not qa["failures"] and len(qa["views"])==35
+    from check_render import inspect as inspect_positions
+    assert inspect_positions(folder/"unload")==read(RESULT/"proof/render_check.json")
     for name,args in [("audit_rest.py",[folder/"unload",folder/"unload/source.npz"]),
                       ("topology_audit.py",[folder/"unload"]),("build_lab.py",[folder,folder/"FT21-23-lab.html"])]:
         subprocess.run([sys.executable,"-B","-X","utf8",str(HERE/name),*[str(f) for f in args],"--check"],check=True,stdout=subprocess.DEVNULL)
@@ -175,6 +192,8 @@ def main():
         confirmations.evaluate(t,True)
     coverage_stats.evaluate(True)
     bridge_stats.evaluate(True)
+    import order_stats
+    order_stats.evaluate(True)
     if a.archive:
         archive(a.archive.resolve(),not a.no_video)
     print("PASS FT21-23 primary, disjoint confirmations, coverage, integration and original failures")
