@@ -373,6 +373,11 @@ def main():
         z=computed["panels"][name]
         x=z["scores"][z["evaluated"]]
         print(name,z["evaluated"],"F1",x["f1"],"position",x["position"],"dynamic",x["dynamic"])
+    if (HERE/"risk"/"auditS.py").is_file():
+        import sys
+        sys.path.insert(0,str(HERE/"risk"))
+        import auditS
+        auditS.main()
 
 
 if __name__=="__main__":
