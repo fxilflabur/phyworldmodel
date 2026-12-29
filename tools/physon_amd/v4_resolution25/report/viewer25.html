@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FT25 · 受损状态的跨分辨率迁移</title>
+<style>
+:root{color-scheme:dark;--bg:#10171f;--line:#2c3b49;--text:#ebf1fa;--dim:#9eb2c6;--mint:#78ead1;--gold:#f8c57d}
+*{box-sizing:border-box}body{margin:0;background:#0a1016;color:var(--text);font:14px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1800px;margin:auto;padding:25px 30px 26px}header,.tools,.play,.hold,.picker,.flags{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.hold{justify-content:space-between}
+h1{font-size:clamp(23px,2.1vw,34px);line-height:1.2;margin:4px 0 10px;letter-spacing:.012em}h2{font-size:17px;margin:0;font-weight:550}p{margin:0;color:var(--dim)}
+.kicker{font:600 12px/1.4 Consolas,monospace;letter-spacing:.14em;color:var(--mint);margin-bottom:7px}.stamp{padding:6px 11px;border:1px solid #375366;border-radius:6px;color:#bbd5ec}
+.tools{margin-top:20px;gap:16px}.grow{flex-grow:1}button,select{background:#17232f;color:var(--text);border:1px solid #37495b;min-height:34px;padding:5px 10px;border-radius:7px;font:inherit}button:hover,select:hover{background:#273b4b}button,select,input{cursor:pointer}button.active{background:var(--mint);color:#102b2b;border-color:var(--mint);font-weight:650}
+select{max-width:100%}.group{display:flex;gap:4px;flex-wrap:wrap}.picker{gap:7px}label{color:var(--dim);font-size:13px;display:inline-flex;align-items:center;gap:6px}input[type=checkbox],input[type=range]{accent-color:var(--mint)}
+#about{margin:12px 0;font-size:13px}.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.view,.rail,.note{border-radius:12px;border:1px solid var(--line);background:var(--bg);overflow:hidden}
+.view .hold{padding:13px 15px;border-bottom:1px solid var(--line);min-height:60px;gap:6px}.tag{font:12px Consolas,monospace;color:#87a0b7}.name{max-width:80%;font-size:14px}.view:nth-child(2){border-top:2px solid var(--gold)}.view:nth-child(3){border-top:2px solid var(--mint)}.view:nth-child(1){border-top:2px solid #8fadcf}
+canvas{display:block;width:100%}.space{height:clamp(290px,24.8vw,485px);cursor:grab;touch-action:none;background:radial-gradient(ellipse at 52% 48%,#162534,#0d151e 75%)}.space:active{cursor:grabbing}
+.stats{display:grid;grid-template-columns:1.2fr 1.3fr 1fr;padding:11px 15px;border-top:1px solid var(--line);gap:8px}.stats span{font-size:12px;color:var(--dim)}.stats b{display:block;font:600 clamp(16px,1.3vw,23px)/1.5 Consolas,monospace}
+#v2 b{color:var(--mint)}#v1 b{color:var(--gold)}.legend{display:flex;flex-wrap:wrap;gap:16px;margin:11px 3px 13px;color:#acc1d4;font-size:12px}
+.dot{height:8px;width:8px;display:inline-block;border-radius:50%;margin-right:5px}.rail{padding:14px 18px 12px}.play{gap:9px}.play time{min-width:95px;color:#fff;font:600 18px Consolas,monospace}
+#when{min-width:126px;color:#9fc8dd}.flags{gap:14px}.flags label{font-size:12px}.compact{min-width:44px}#timeline{height:115px;margin-top:8px;cursor:crosshair;touch-action:none}
+#seek{display:block;width:100%;margin:7px 0 10px}#zoom{width:100px}.axis{display:flex;justify-content:space-between;color:#8ca4b9;font:12px Consolas,monospace}
+.note{padding:14px 18px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.note b{display:block;margin-bottom:4px;font-size:14px}.note p{font-size:13px}.em{color:var(--mint)}.ref{color:#b9d4ee}
+@media(max-width:950px){main{padding:14px}.views{grid-template-columns:1fr 1fr}.view:first-child{grid-column:1/-1}.space{height:310px}.stats{padding:9px}.note{grid-template-columns:1fr}}
+@media(max-width:650px){.views{grid-template-columns:1fr}.tools{gap:10px}.stamp{font-size:11px}.rail{padding:12px}.play{gap:6px}.flags{gap:7px}.note{gap:10px}}
+</style>
+<main>
+<header>
+<div><div class="kicker">PHYSON / FT25 &nbsp; · &nbsp; 3D STATE TRANSFER</div>
+<h1>受损物体换成细网格，下一次加载会怎样？</h1>
+<p>同一个粗网格前缀，在第 80 步细分表面连接。左侧参考从第 0 步就使用细网格。</p></div>
+<span class="stamp">独立展示集 · 非盲测 · 合成物理</span>
+</header>
+<div class="tools">
+<div class="picker"><label for="shape">试件尺寸</label><select id="shape"><option value="base">基础　6 × 5 × 5</option><option value="long">加长　8 × 5 × 5</option></select></div>
+<div class="picker"><label for="sample">有载改善</label><select id="sample"><option value="0">中位个例</option><option value="1">最小个例</option><option value="2">最大个例</option></select></div>
+<div class="group"><button id="loaded" class="active">两次加载</button><button id="free">自由演化</button></div>
+<div class="grow"></div><div class="group"><button id="damage" class="active">断裂位置</button><button id="err">位置误差</button><button id="vector">误差向量 ×8</button></div>
+</div>
+<p id="about"></p>
+<div id="views" class="views"></div>
+<div id="legend" class="legend"></div>
+<section class="rail">
+<div class="play">
+<button id="prev" aria-label="前一帧">−4</button><button id="play" class="active compact">播放</button><button id="next" aria-label="后一帧">+4</button>
+<time id="clock"></time><span id="when"></span><span class="grow"></span>
+<div class="flags"><label><input id="projectile" type="checkbox" checked>撞击物</label><label><input id="mid" type="checkbox" checked>中点</label>
+<label><input id="slice" type="checkbox">半剖面</label><label><input id="links" type="checkbox" checked>连接</label>
+<label>缩放<input type="range" min="0.7" max="2" step="0.05" value="1" id="zoom"></label><button id="reset">复位视角</button></div>
+</div>
+<canvas id="timeline" aria-label="两种预测的原始目标位置误差随时间变化"></canvas>
+<input type="range" id="seek" min="0" max="20" step="1" value="20" aria-label="仿真时刻">
+<div class="axis"><span>80　切换</span><span>100</span><span>120</span><span>140</span><span>160　终点</span></div>
+</section>
+<section class="note"><div><b>当前比较</b><p id="summary"></p></div>
+<div><b>读图说明</b><p>拖动任一画面同步旋转，滚轮缩放。误差和断裂只在原始目标物元与父键上统计。断裂标记显示当前两端连线的中点。向量模式仅延长误差线，不移动实际物元。轨迹每 4 步取样，未补帧。</p></div></section>
+</main>
+<script>
+"use strict";
+const all=__SCENES__;
+const $=x=>document.getElementById(x);
+const names={A:"A　原始细分",B:"B　守恒插值",C:"C　短时重演",D:"D　时序迁移",E:"E　全程细网格预测",F:"F　仅速度修正",G:"G　仅末帧",H:"H　完整重演后投影",I:"I　附加弹性校正"};
+const notes={A:"中点平均与角动量补偿，动能有变化",B:"在插值上保持质心、动量和动能",C:"从第 64 步重演到第 80 步，再恢复旧伤并投影",D:"读取十个历史时刻，修正坐标和速度，再做守恒投影",E:"用同一反演后验从第 0 步就细分，保有另一份损伤史",F:"仅修正速度，保留插值位置",G:"十个令牌重复末时刻，不重新训练",H:"把 E 的目标运动投影回原有粗状态，保留旧伤",I:"额外尝试保持弹性与接触储能代理"};
+function unpack(s,T){const raw=atob(s), b=new Uint8Array(raw.length);for(let i=0;i<b.length;i++)b[i]=raw.charCodeAt(i);return new T(b.buffer)}
+let scene,sample,action="loaded",mode="damage",frame=20,yaw=-.50,pitch=.37,playing=false,last=0,tracks=[];
+const options=Object.entries(names).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join("");
+for(let j=0;j<3;j++){
+ const tile=document.createElement("section");tile.className="view";tile.id="v"+j;
+ const heading=j?'<select class="name" aria-label="比较分支 '+j+'" id="method'+j+'">'+options+'</select>':'<h2>全程细网格参考</h2>';
+ tile.innerHTML='<div class="hold">'+heading+'<span class="tag">'+["REFERENCE","COMPARE","COMPARE"][j]+'</span></div><canvas class="space" id="space'+j+'"></canvas><div class="stats" id="stats'+j+'"></div>';
+ $("views").appendChild(tile);
+}
+$("method1").value="C";$("method2").value="D";
+function select(){
+ scene=all[$("shape").value];sample=scene.samples[+$("sample").value];
+ if(!scene.grid){
+ const a=unpack(scene.a,Uint16Array),b=unpack(scene.b,Uint16Array),parent=unpack(scene.parent,Uint16Array),rest=unpack(scene.rest,Float32Array);
+ const top=Math.max(...parent)+1,ends=Array.from({length:top},()=>[Infinity,0]);
+ for(let i=0;i<a.length;i++){const row=ends[parent[i]];for(let id of [a[i],b[i]])if(id<scene.old){row[0]=Math.min(id,row[0]);row[1]=Math.max(id,row[1]);}}
+ scene.grid={a,b,parent,rest,ends};
+ }
+ tracks=["reference",$("method1").value,$("method2").value].map(key=>{
+  const d=sample.methods[key][action];
+  if(!d.positions){
+   d.positions=unpack(d.x,Float32Array);d.onset=unpack(d.first,Uint8Array);
+   d.collapsed=new Uint8Array(scene.grid.ends.length).fill(161);
+   scene.grid.parent.forEach((p,i)=>{d.collapsed[p]=Math.min(d.collapsed[p],d.onset[i])});
+  }
+  return {key,d};
+ });
+ $("about").textContent="试件 "+String(sample.id+1).padStart(2,"0")+" / 16　·　目标 "+scene.old+" → "+scene.new+" 个物元　·　展示批中 "+scene.eligible+" 个有预估和参考旧伤的试件按 D 相对 C 的有载位置改善排序　·　当前个例 "+(sample.gain*100).toFixed(1)+"%";
+ const legends=mode==="damage"?[["#98c9e8","原始目标"],["#6694a7","新增中点"],["#f4c080","撞击物"],["#ffac41","切换前已断"],["#ff536d","切换后新增断裂"]]:[["#5cdcc8","<0.005 格"],["#abdb9b","0.005–0.015"],["#f4c46b","0.015–0.04"],["#f38c54","0.04–0.08"],["#fa5071","≥0.08 格"]];
+ $("legend").innerHTML=legends.map(x=>'<span><i class="dot" style="background:'+x[0]+'"></i>'+x[1]+'</span>').join("")+'<span class="grow"></span><span>拖动旋转　·　滚轮缩放</span>';
+ const avg=t=>t.d.error.slice(1).reduce((a,b)=>a+b,0)/20;
+ let e1=avg(tracks[1]),e2=avg(tracks[2]);
+ $("summary").textContent="第 84–160 步，"+tracks[1].key+" 平均误差 "+e1.toFixed(5)+" 格，"+tracks[2].key+" 为 "+e2.toFixed(5)+" 格，后者"+(e2>e1?"增加 ":"降低 ")+Math.abs(100*(1-e2/e1)).toFixed(1)+"%。"+tracks[2].key+" "+notes[tracks[2].key]+"。";
+ draw();
+}
+function setup(c){
+ const ratio=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;
+ if(c.width!==Math.round(w*ratio)||c.height!==Math.round(h*ratio)){c.width=w*ratio;c.height=h*ratio}
+ const ctx=c.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);return {ctx,w,h}
+}
+const errcolor=e=>e<.005?"#5cdcc8":e<.015?"#abdb9b":e<.04?"#f4c46b":e<.08?"#f38c54":"#fa5071";
+function render(tile){
+ const {ctx:c,w,h}=setup($("space"+tile)), {key,d}=tracks[tile],n=scene.n,grid=scene.grid;
+ const strike=$("projectile").checked,mid=$("mid").checked,slice=$("slice").checked;
+ const scale=Math.min(w/(scene.old===150?(strike?10.9:8.5):(strike?12.6:10.0)),h/8.4)*Number($("zoom").value);
+ const offset=strike?.98:0,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const project=(x,y,z)=>{x-=offset;const u=cy*x+sy*z,r=-sy*x+cy*z;return [w*.50+scale*u,h*.49-scale*(cp*y+sp*r),-sp*y+cp*r]};
+ const positions=d.positions,ref=tracks[0].d.positions,base=3*n*frame,points=[],sort=[];
+ for(let i=0;i<n;i++){
+  const at=base+3*i,X=positions[at],Y=positions[at+1],Z=positions[at+2],p=project(X,Y,Z);
+  const shown=(i<scene.old||(i<scene.new?mid:strike))&&(!slice||Z<.2);
+  p.push(shown,Math.hypot(X-ref[at],Y-ref[at+1],Z-ref[at+2]));points.push(p);
+  if(shown)sort.push(i);
+ }
+ const line=(a,b,color,width=1)=>{c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()};
+ const circle=(a,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(a[0],a[1],r,0,Math.PI*2);c.fill()};
+ const tick=80+4*frame,box=scene.old===150?3:4;
+ for(let i=-3;i<=3;i++)line(project(-box-.5,-2.88,i),project(box+2.6,-2.88,i),"#29435488",.7);
+ for(let i=-box;i<=box+2;i++)line(project(i,-2.88,-3),project(i,-2.88,3),"#29435488",.7);
+ if($("links").checked){
+  c.beginPath();
+  for(let k=0;k<grid.a.length;k++){
+   const a=points[grid.a[k]],b=points[grid.b[k]];
+   if(d.onset[k]<=tick||grid.rest[k]>1.01||!a[3]||!b[3])continue;
+   c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);
+  }
+  if(!mid)grid.ends.forEach(([a,b],k)=>{if(a===Infinity||d.collapsed[k]<=tick||grid.rest[k]>.51||!points[a][3]||!points[b][3])return;c.moveTo(points[a][0],points[a][1]);c.lineTo(points[b][0],points[b][1])});
+  c.strokeStyle=mode==="damage"?"#719bb47a":"#719bb441";c.lineWidth=.9;c.stroke();
+ }
+ sort.sort((i,j)=>points[i][2]-points[j][2]);
+ for(let i of sort){
+  const p=points[i],added=i>=scene.old&&i<scene.new,right=i>=scene.new;
+  const r=Math.min(5.8,Math.max(1.25,scale*(added?.038:right?.092:.078)));
+  c.globalAlpha=Math.min(1,Math.max(.35,.82+.067*p[2]));
+  const color=right?"#fac584":added?"#6694a7":mode!=="damage"&&tile!==0?errcolor(p[4]):"#9bcde6";
+  circle(p,r+.6,"#08141c");circle(p,r,color);if(!added)circle([p[0]-.3*r,p[1]-.35*r],r*.33,"#ffffff70");
+ }
+ c.globalAlpha=1;
+ if(mode==="vector"&&tile!==0)for(let i=0;i<scene.old;i++){
+  const p=points[i],at=base+3*i;if(!p[3])continue;
+  const a=project(ref[at],ref[at+1],ref[at+2]),x=8*(p[0]-a[0]),y=8*(p[1]-a[1]);
+  if(Math.hypot(x,y)<1.6)continue;
+  const end=[a[0]+x,a[1]+y];line(a,end,errcolor(p[4]),1.2);circle(end,1.5,errcolor(p[4]));
+ }
+ let old=0,fresh=0;
+ grid.ends.forEach(([a,b],k)=>{
+   const onset=d.collapsed[k];
+   if(a===Infinity||!onset||onset>tick)return;
+   if(onset<=80)old++;else fresh++;
+   if(mode!=="damage"||!points[a][3]||!points[b][3])return;
+   const x=(points[a][0]+points[b][0])*.5,y=(points[a][1]+points[b][1])*.5;
+   const color=onset<=80?"#ffac41":"#ff536d";
+   circle([x,y],4.2,"#0d141eca");line([x-2.6,y-2.6],[x+2.6,y+2.6],color,1.9);line([x-2.6,y+2.6],[x+2.6,y-2.6],color,1.9);
+ });
+ const zero=project(0,0,0);
+ [[1,0,0,"X","#f18a80"],[0,1,0,"Y","#84d4b2"],[0,0,1,"Z","#80b8e7"]].forEach(([x,y,z,name,col])=>{
+  const a=project(x,y,z),u=32+(a[0]-zero[0])*21/scale,v=h-32+(a[1]-zero[1])*21/scale;
+  line([32,h-32],[u,v],col,1.4);c.fillStyle=col;c.font="10px Consolas";c.fillText(name,u+1,v+2);
+ });
+ const s=tile?d.error[frame].toFixed(5):"参考";
+ $("stats"+tile).innerHTML='<span>当前误差 / 格<b>'+s+'</b></span><span>旧断 / 新断<b>'+old+" / "+fresh+'</b></span><span>显示物元<b>'+sort.length+'</b></span>';
+}
+function timeline(){
+ const {ctx:c,w,h}=setup($("timeline")), a=tracks[1].d.error,b=tracks[2].d.error;
+ const max=Math.max(...a,...b,.00001)*1.14;
+ let x=i=>i*w/20,y=q=>h-7-q/max*(h-27);
+ c.font="12px Consolas, Microsoft YaHei";
+ for(let i=0;i<=20;i+=2){c.fillStyle="#304051";c.fillRect(x(i),20,1,h-28)}
+ c.fillStyle="#93b3ca";c.fillText("位置误差 / 格",0,13);
+ for(let [j,q,col] of [[1,a,"#f8c57d"],[2,b,"#78ead1"]]){
+  c.strokeStyle=col;c.lineWidth=2;c.beginPath();q.forEach((v,i)=>{if(i)c.lineTo(x(i),y(v));else c.moveTo(x(i),y(v))});c.stroke();
+  c.fillStyle=col;c.beginPath();c.arc(x(frame),y(q[frame]),3.5,0,Math.PI*2);c.fill();
+  c.fillText(tracks[j].key+" "+q[frame].toFixed(5),w-(3-j)*88,13);
+ }
+ c.fillStyle="#a0b7cf";if(action==="loaded"){c.fillText("112 复合加载",x(8)-26,14);c.fillRect(x(8),20,1.5,h-25)}
+ c.fillStyle="#eef4fd9a";c.fillRect(Math.min(w-2,x(frame)),18,1.7,h-21);
+}
+function draw(){
+ $("clock").textContent=(80+frame*4)+" / 160";
+ $("when").textContent=frame===0?"切换瞬间":action==="free"?"不再施加外载":frame<8?"扭转载荷后":"复合加载后";
+ $("seek").value=frame;
+ for(let j=0;j<3;j++)render(j);
+ timeline();
+}
+function playingSet(q){playing=q;$("play").textContent=q?"暂停":"播放"}
+function move(t){playingSet(false);frame=Math.max(0,Math.min(20,t));draw()}
+$("seek").oninput=e=>move(+e.target.value);
+$("prev").onclick=()=>move(frame-1);$("next").onclick=()=>move(frame+1);
+$("play").onclick=()=>{if(!playing&&frame===20)frame=0;playingSet(!playing);last=performance.now();draw()};
+function tick(t){if(playing&&t-last>240){frame++;last=t;if(frame>=20)playingSet(false);draw()}requestAnimationFrame(tick)}
+for(const id of ["shape","sample","method1","method2"])$(id).onchange=select;
+for(const id of ["zoom","projectile","slice","links","mid"])$(id).oninput=draw;
+for(const id of ["loaded","free"])$(id).onclick=()=>{action=id;for(const b of ["loaded","free"])$(b).classList.toggle("active",b===id);select()};
+for(const id of ["damage","err","vector"])$(id).onclick=()=>{mode=id;for(const b of ["damage","err","vector"])$(b).classList.toggle("active",b===id);select()};
+$("reset").onclick=()=>{yaw=-.50;pitch=.37;$("zoom").value=1;draw()};
+$("timeline").onpointerdown=e=>move(Math.round(e.offsetX/$("timeline").clientWidth*20));
+document.querySelectorAll(".space").forEach(el=>{
+ let start=null;
+ el.onpointerdown=e=>{start=[e.clientX,e.clientY,yaw,pitch];el.setPointerCapture(e.pointerId);el.style.cursor="grabbing"};
+ el.onpointermove=e=>{if(!start)return;yaw=start[2]-(e.clientX-start[0])*.008;pitch=Math.max(-1.45,Math.min(1.45,start[3]+(e.clientY-start[1])*.008));draw()};
+ el.onpointerup=el.onpointercancel=()=>{start=null;el.style.cursor="grab"};
+ el.addEventListener("wheel",e=>{e.preventDefault();$("zoom").value=Number($("zoom").value)-Math.sign(e.deltaY)*.05;draw()},{passive:false});
+});
+window.onresize=()=>draw();select();requestAnimationFrame(tick);
+</script>
+</html>

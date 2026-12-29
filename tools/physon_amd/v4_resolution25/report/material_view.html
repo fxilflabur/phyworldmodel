@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FT24 × FT25M · 同体更换材料编号</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{background:#0b111a;color:#eef6fe;font:14px/1.6 "Microsoft YaHei",sans-serif;margin:0}main{max-width:1650px;margin:auto;padding:28px}
+h1{font-size:clamp(23px,2.3vw,34px);margin:4px 0 8px}p{margin:0;color:#a8bbce}.top{color:#79e6cc;font:600 13px Consolas;letter-spacing:1px}
+.controls,.flags,header,.meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.meta{justify-content:space-between}.controls{margin:20px 0 14px}.grow{flex-grow:1}button,select{background:#162431;color:#ebf6ff;padding:7px 12px;border-radius:6px;border:1px solid #354454;font:inherit;cursor:pointer}
+button{color:#07352f;background:#7ee7d2;font-weight:600}label{display:flex;gap:7px;align-items:center;color:#b9cadd}input{accent-color:#7ee7d2;cursor:pointer}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.box,section{border-radius:12px;background:#111d29;border:1px solid #293d50;overflow:hidden}.box{border-top:2px solid #97a6bd}.box:nth-child(2){border-top-color:#80e9cf}.box:nth-child(3){border-top-color:#ddb1f8}.box header{padding:16px 16px 13px;border-bottom:1px solid #293d50}h2{font-size:17px;line-height:1.4;font-weight:600;margin:0}
+canvas{width:100%;height:clamp(280px,26vw,500px);display:block;background:radial-gradient(ellipse at center,#1a2c3e,#0d141c 78%);cursor:grab;touch-action:none}
+.meta{padding:13px 16px;background:#101b26;color:#9eb4c8}.meta b{color:#ecf4ff;display:block;font:600 clamp(17px,1.5vw,23px) Consolas;margin-top:5px}
+section{padding:16px 20px;margin-top:14px}.chips{display:flex;gap:6px;flex-wrap:wrap;padding:11px 12px}.chip{background:#0b1520;border:1px solid #314455;padding:3px 8px;border-radius:5px;display:inline-flex;align-items:center;font:12px Consolas,monospace;gap:6px}
+.dot{display:inline-block;border-radius:100%;height:10px;width:10px}.badge{border:1px solid #356253;background:#122b27;color:#80e9cf;padding:6px 12px;border-radius:8px}.bar{display:flex;gap:15px;align-items:center}
+#time{display:block;width:100%;margin:16px 0 4px}.scale{position:relative;display:flex;justify-content:space-between;color:#a8bbce;font-size:12px}.note{margin-top:10px}.details{display:grid;grid-template-columns:1fr 1fr;gap:24px}.accent{color:#80e9cf}
+@media(max-width:950px){main{padding:14px}.panels,.details{grid-template-columns:1fr}canvas{height:290px}.controls{gap:9px}}
+</style>
+<main>
+<div class="top">PHYSON &nbsp; / &nbsp; FT24 × FT25M</div>
+<header><h1>更换材料编号，物体会走出同一条轨迹吗？</h1><div class="badge">真实模型输出 · 非盲展示</div></header>
+<p>用同一份 FT24 反演状态，分别做守恒插值和时序迁移。最右侧把材料表、表面标签和内部混合比例同步反序，再计算一次。</p>
+<div class="controls">
+<label>试件<select id="mode"><option value="trio">三材料　6 × 5 × 5</option><option value="quad">四材料　6 × 5 × 5</option><option value="long">四材料　8 × 5 × 5</option></select></label>
+<label>家族与内核<select id="item"><option value="0">家族 1 · 内核 A</option><option value="1">家族 1 · 内核 B</option><option value="2">家族 2 · 内核 A</option><option value="3">家族 2 · 内核 B</option></select></label>
+<div class="grow"></div><label><input type="checkbox" id="cut">内部剖面</label><label><input type="checkbox" id="mid" checked>显示中点</label><label><input type="checkbox" id="hit" checked>撞击物</label><label><input type="checkbox" id="broken" checked>断裂</label>
+</div>
+<div class="panels" id="panels"></div>
+<p class="note">色签依次为当前材料编号、硬度和韧性。颜色按两项合成物性映射，与编号无关。内部点按后验混合，中点按端点平均着色。红叉表示已断目标连接。</p>
+<section><div class="bar"><button id="play">播放</button><b id="clock"></b><span class="grow"></span><span class="accent" id="delta"></span></div>
+<input id="time" type="range" min="0" max="20" step="1" value="20" aria-label="物理时刻">
+<div class="scale"><span>80　切换与扭转</span><span style="position:absolute;left:40%;transform:translateX(-50%)">112　复合加载</span><span>160　终点</span></div>
+</section>
+<section class="details"><div><b>表示是否影响运动</b><p id="description"></p></div><div><b>如何理解差值</b><p>拖动画面同步旋转。中间与右侧分别在同一 CPU 上重新运行，检查相同编号物元。左侧和中间的差值只衡量两种预测之间的距离。每 4 步展示一帧。</p></div></section>
+</main>
+<script>
+"use strict";
+const data=__DATA__,get=id=>document.getElementById(id),arms=["B","M","R"];
+const unpack=(s,T)=>{let x=atob(s),v=new Uint8Array(x.length);for(let j=0;j<x.length;j++)v[j]=x.charCodeAt(j);return new T(v.buffer)};
+const color=(h,t)=>"rgb("+Math.round(66+177*h)+","+Math.round(120+98*t)+","+Math.round(227-134*h+12*t)+")";
+let scene,sample,frame=20,yaw=-.5,pitch=.38,running=false,last=0;
+for(let [i,key] of arms.entries()){
+ let tile=document.createElement("div");tile.className="box";
+ tile.innerHTML='<header><h2>'+["B　守恒插值","M　物性矩与集合注意力","M　材料行反序后重算"][i]+'</h2></header><div class="chips" id="tags'+key+'"></div><canvas id="plot'+key+'"></canvas><div class="meta" id="value'+key+'"></div>';
+ get("panels").appendChild(tile);
+}
+function select(){
+ scene=data[get("mode").value];sample=scene.samples[+get("item").value];
+ if(!scene.grid){const a=unpack(scene.a,Uint16Array),b=unpack(scene.b,Uint16Array),p=unpack(scene.parent,Uint16Array),l=unpack(scene.rest,Float32Array);
+  let ends=Array.from({length:Math.max(...p)+1},()=>[Infinity,0]);
+  p.forEach((q,i)=>{for(let v of [a[i],b[i]])if(v<scene.old){ends[q][0]=Math.min(v,ends[q][0]);ends[q][1]=Math.max(v,ends[q][1])}});
+  scene.grid={a,b,p,l,ends};
+ }
+ sample.prop=unpack(sample.properties,Float32Array);
+ for(let k of arms){
+  let d=sample[k];d.xyz=unpack(d.x,Float32Array);d.when=unpack(d.first,Uint8Array);
+  d.dead=new Uint8Array(scene.grid.ends.length).fill(161);scene.grid.p.forEach((q,i)=>d.dead[q]=Math.min(d.dead[q],d.when[i]));
+  const rows=k==="R"?sample.order.map(i=>sample.table[i]):sample.table;
+  get("tags"+k).innerHTML=rows.map(([h,t],i)=>'<span class="chip"><i class="dot" style="background:'+color(h,t)+'"></i>'+i+' · '+h.toFixed(2)+' / '+t.toFixed(2)+'</span>').join("");
+ }
+ get("description").textContent=scene.old+" 个目标物元细分为 "+scene.after+" 个。物性表顺序从 "+sample.order.map((_,i)=>i).join("、")+" 变为 "+sample.order.join("、")+"。模型用已估计成分和九帧额外运动历史，不读取未来参考轨迹。";
+ draw();
+}
+function render(key){
+ const canvas=get("plot"+key),c=canvas.getContext("2d"),w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(devicePixelRatio,2);
+ canvas.width=w*r;canvas.height=h*r;c.scale(r,r);
+ const d=sample[key],base=frame*3*scene.n,points=[],ids=[],grid=scene.grid,t=80+4*frame;
+ const showHit=get("hit").checked,mid=get("mid").checked,slice=get("cut").checked;
+ const s=Math.min(w/((scene.old===150?8.8:10.4)+(showHit?2.25:0)),h/8.25),sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+ let delta=0,peak=0;
+ for(let j=0;j<scene.n;j++){
+  let u=base+3*j,x=d.xyz[u]-(showHit?1:0),y=d.xyz[u+1],z=d.xyz[u+2],a=x*cy+z*sy,b=-x*sy+z*cy;
+  const visible=(j<scene.old||(j<scene.after?mid:showHit))&&(!slice||z<.2);
+  points.push([w/2+s*a,h/2-s*(y*cp+b*sp),b*cp-y*sp,visible]);
+  if(visible)ids.push(j);
+  if(j<scene.old){let e=Math.hypot(...[0,1,2].map(i=>d.xyz[u+i]-sample.M.xyz[u+i]));delta+=e;peak=Math.max(peak,e)}
+ }
+ c.beginPath();grid.a.forEach((id,i)=>{const a=points[id],b=points[grid.b[i]];if(!a[3]||!b[3]||d.when[i]<=t||grid.l[i]>1.01)return;c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1])});
+ c.strokeStyle="#7898ac70";c.lineWidth=.9;c.stroke();
+ ids.sort((a,b)=>points[a][2]-points[b][2]);ids.forEach(i=>{
+  let [x,y,z]=points[i];c.globalAlpha=Math.max(.42,Math.min(1,.83+z*.075));
+  let radius=Math.max(1.2,s*(i>=scene.old&&i<scene.after?.039:.084));
+  c.fillStyle=color(sample.prop[2*i],sample.prop[2*i+1]);c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fill();
+  c.strokeStyle="#08151e";c.lineWidth=.5;c.stroke();
+ });
+ c.globalAlpha=1;let old=0,added=0;
+ grid.ends.forEach(([i,j],e)=>{let time=d.dead[e];if(!isFinite(i)||!time||time>t)return;
+  time<=80?old++:added++;const a=points[i],b=points[j];
+  if(!get("broken").checked||!a[3]||!b[3])return;
+  let x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
+  c.beginPath();c.moveTo(x-2.5,y-2.5);c.lineTo(x+2.5,y+2.5);c.moveTo(x-2.5,y+2.5);c.lineTo(x+2.5,y-2.5);c.strokeStyle="#ff536e";c.lineWidth=1.9;c.stroke()
+ });
+ get("value"+key).innerHTML='<span>旧断 / 新断<b>'+old+" / "+added+'</b></span><span>相对 M 平均距离 / 格<b>'+(key==="M"?"基准":(delta/scene.old).toFixed(6))+'</b></span>';
+ if(key==="R")get("delta").textContent="换编号后的最大距离　"+peak.toFixed(8)+" 格";
+}
+function draw(){get("clock").textContent="步骤 "+(80+frame*4);get("time").value=frame;for(const k of arms)render(k)}
+function play(q){running=q;get("play").textContent=q?"暂停":"播放"}
+get("mode").onchange=get("item").onchange=select;
+for(const k of ["mid","cut","hit","broken"])get(k).onchange=draw;
+get("time").oninput=e=>{play(false);frame=+e.target.value;draw()};
+get("play").onclick=()=>{if(frame===20)frame=0;play(!running);last=performance.now();draw()};
+function animate(t){if(running&&t-last>240){frame++;if(frame>=20)play(false);draw();last=t}requestAnimationFrame(animate)}
+for(let el of document.querySelectorAll("canvas")){
+ let start;
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,yaw,pitch]};
+ el.onpointermove=e=>{if(!start)return;yaw=start[2]-(e.clientX-start[0])*.008;pitch=Math.max(-1.45,Math.min(1.45,start[3]+(e.clientY-start[1])*.008));draw()};
+ el.onpointerup=el.onpointercancel=()=>{start=null};
+}
+window.onresize=draw;select();requestAnimationFrame(animate);
+</script>
+</html>
