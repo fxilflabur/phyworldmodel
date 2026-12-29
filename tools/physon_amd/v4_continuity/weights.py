@@ -6,6 +6,8 @@ from common import ROOT,read,sha
 def trained(track,seed,hashes=None,device="cuda"):
     if track=="events":
         from events21 import EventStream as Model
+    elif track=="repeat":
+        from stream21 import Repeat as Model
     elif track=="breaks":
         from timing23 import TimeHead as Model
     else:

@@ -7,7 +7,8 @@ from common import runtime,ROOT,RECEIPT,SEEDS,cat,read,write,sha,timed,sync,LOG
 from trainer_step import Step
 
 CONFIG={"events":("motion",24,.0014,(32,64,128)),
-        "breaks":("hazard",14,.0014,(256,512,1024))}
+        "breaks":("hazard",14,.0014,(256,512,1024)),
+        "repeat":("repeat",16,.0011,(32,64,128))}
 
 
 def dataset(folder,split,partition="all"):
@@ -39,6 +40,9 @@ def load_data(track):
 
 
 def spec(track):
+    if track=="repeat":
+        from stream21 import Repeat,objective
+        return Repeat,objective
     if track=="events":
         from events21 import EventStream,objective
         return EventStream,objective

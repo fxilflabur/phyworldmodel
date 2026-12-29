@@ -2,7 +2,7 @@
 import torch
 import numpy as np
 from common import solid,estimate
-from scenes import key,prepare,oracle,image_seed
+from scenes import key,prepare,oracle,image_seed,SPLIT
 from generators import flexure
 from matter16 import lab,specimen
 from volume13 import DATES
@@ -28,6 +28,9 @@ def impact(m,p,identity,start,panel):
         gen=np.random.default_rng([*identity,i,71])
         t1=int(gen.integers(5,32))
         t2=int(gen.integers(49,79))
+        if SPLIT[identity[1]]=="fit2":  # Broaden the training schedule independently of the test.
+            t1=int(gen.integers(3,42))
+            t2=int(gen.integers(t1+26,91))
         if panel=="late":
             t2=int(gen.integers(81,96))
         if panel=="occluded":
