@@ -48,17 +48,22 @@ def metrics(m,y,t):
     return q
 
 
-def start_scene(app,split,panel,start,n):
+def acquire(app,panel,split,start,n):
     m,rig,cut,p,d,survey=prepare(app,split,"breaks",panel,start,n)
-    old,est=estimate(app,m,rig,p,survey)
     key="notch" if panel in ("long","joint") else "strike"
     g,pr,dref=mount(m,cut,p,oracle(d),key)
     truth=action(g,pr,dref,None,key)
+    return m,rig,p,survey,g,pr,key,truth
+
+
+def start_scene(app,split,panel,start,n,shared=None):
+    m,rig,p,survey,g,pr,key,truth=acquire(app,panel,split,start,n) if shared is None else shared
+    old,est=estimate(app,m,rig,p,survey)
     return g,pr,old,est,key,truth
 
 
-def experiment(app,model,option,panel,split,start,n,keep_example=False):
-    m,p,old,est,key,truth=start_scene(app,split,panel,start,n)
+def experiment(app,model,option,panel,split,start,n,keep_example=False,shared=None):
+    m,p,old,est,key,truth=start_scene(app,split,panel,start,n,shared)
     net=solid(app)
     aux=app.primary.model("V")
     params=app.policy["volume"][1]

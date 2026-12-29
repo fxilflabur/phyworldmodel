@@ -50,13 +50,18 @@ def effect(m,loaded,no,truth,drift):
                 end_response=(pred[:,-1]-ref[:,-1]).norm(dim=-1).mean(1))
 
 
-def experiment(app,panel,split,start,n,keep_example=False):
+def acquire(app,panel,split,start,n):
     m,rig,_,p,d,survey=prepare(app,split,"world",panel,start,n)
-    _,est=estimate(app,m,rig,p,survey)
-    net=solid(app)
     ref=sequential(m,p,oracle(d),None)
     truth=suffix(m,ref,drive(m,p))
     drift=suffix(m,sequential(m,p,oracle(d),None),{})
+    return m,rig,p,d,survey,ref,truth,drift
+
+
+def experiment(app,panel,split,start,n,keep_example=False,shared=None):
+    m,rig,p,d,survey,ref,truth,drift=acquire(app,panel,split,start,n) if shared is None else shared
+    _,est=estimate(app,m,rig,p,survey)
+    net=solid(app)
     w=sequential(m,p,est,net)
     snapshot=clone_state(w)
     data=encode(m,p,est,snapshot,app)

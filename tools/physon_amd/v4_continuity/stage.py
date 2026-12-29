@@ -17,7 +17,8 @@ def stage(out):
     prev=(HERE.parent/"v3_p2/training.py").read_text(encoding="utf8")
     step=next(ast.get_source_segment(prev,f) for f in ast.parse(prev).body if isinstance(f,ast.ClassDef) and f.name=="Step")
     files["trainer_step.py"]=("import torch, numpy as np\n\n"+step+"\n").encode()
-    files["protocol.md"]=(HERE.parents[2]/"docs/FT21-23-protocol.md").read_bytes()
+    for label in ("protocol","design","sampling"):
+        files[label+".md"]=(HERE.parents[2]/f"docs/FT21-23-{label}.md").read_bytes().replace(b"\r\n",b"\n")
     hashes={k:hashlib.sha256(v).hexdigest() for k,v in sorted(files.items())}
     files["sources.json"]=(json.dumps(hashes,indent=2,sort_keys=True)+"\n").encode()
     tag=hashlib.sha256(files["sources.json"]).hexdigest()[:16]

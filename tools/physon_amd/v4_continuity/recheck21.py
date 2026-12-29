@@ -61,13 +61,13 @@ def calibrate(d,models):
 
 
 @torch.no_grad()
-def experiment(app,net,v1,config,policy,panel,split,start,n,keep_example=False):
+def experiment(app,net,v1,config,policy,panel,split,start,n,keep_example=False,shared=None):
     from motion_data import recorded,repeats
     from stream21 import previous_stream,latest,Live,emit,rule_scores,probability,candidates
     from scoring21 import matches
     from events21 import predictor,alarms,available
     from assess21 import motion
-    m,rig,p,survey,times,truth,images=recorded(app,split,panel,start,n)
+    m,rig,p,survey,times,truth,images=recorded(app,split,panel,start,n) if shared is None else shared
     _,z=estimate(app,m,rig,p,survey)
     p,z=repeats(p,4),repeats(z,4)
     old=previous_stream(app,m,rig,p,z)
