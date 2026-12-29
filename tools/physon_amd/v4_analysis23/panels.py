@@ -42,6 +42,10 @@ def lock():
 
 def valid(track,panel,d,n):
     assert all(v.shape==(8,n,2) and np.isfinite(v).all() for v in d.values())
+    if track in ("robust","recovery"):
+        from confirmations import validate
+        validate(track,panel,d,n)
+        return
     if track=="events":
         for a in ("explicit","learned"):
             assert np.array_equal(d[a+"_any_none"],d["first_any_none"])
@@ -160,7 +164,11 @@ def fetch(track,panel):
         arr=np.loadtxt(f,dtype=np.float64,delimiter=",")
     assert names[:3]==["seed","family","twin"] and len(set(names))==len(names)
     n=len(arr)//16
-    assert n==(EXTRA[track] if track in EXTRA else lock()["panels"][track])[panel]
+    if track in ("robust","recovery"):
+        from confirmations import EXPECTED
+        assert n==EXPECTED[track][panel]
+    else:
+        assert n==(EXTRA[track] if track in EXTRA else lock()["panels"][track])[panel]
     ix=np.arange(len(arr))
     assert (arr[:,0]==101+ix//(2*n)).all() and (arr[:,1]==(ix//2)%n).all() and (arr[:,2]==ix%2).all()
     d={k:x.reshape(8,n,2) for k,x in zip(names[3:],arr[:,3:].T,strict=True)}

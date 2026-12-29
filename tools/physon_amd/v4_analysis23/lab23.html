@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Physon · 物理状态与断裂 | FT21–23</title>
+<style>
+:root{--paper:#f5f5f1;--ink:#142630;--quiet:#50656c;--line:#d5ddda;--stage:#0d1d27;--muted:#abc2cd;--blue:#8debdc;--warm:#ffc28a;--green:#006b5a;--loss:#a33f27;--white:#fff;--edge:#37505b;--graph:#427479;--sans:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{padding:0;margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);font-variant-numeric:tabular-nums}button,input,select{font:inherit}button,select,a{touch-action:manipulation}button,select{cursor:pointer;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:#fff;min-height:37px;padding:6px 13px}button:hover,select:hover{border-color:#69928d}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #eb8949;outline-offset:3px}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}button[aria-pressed=true],button.selected{background:var(--ink);border-color:var(--ink);color:white}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);font-weight:670;letter-spacing:-.035em;line-height:1.25}h2{font-size:25px;letter-spacing:-.025em;line-height:1.35}h3{font-size:17px;font-weight:600}.page{width:min(1376px,calc(100% - 96px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 16px}.brand,.jump,.row,.tabs,.choices,.controls,.legend,.headline,.bar,.lens{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:20px;letter-spacing:.04em;font-weight:700;line-height:1}.brand svg{width:31px;height:31px}.code{font:13px var(--mono);color:var(--quiet);letter-spacing:.07em}.brand .code{border-left:1px solid #a7b9b7;padding:2px 0 2px 14px;font-size:14px}.jump a{font-size:14px}.jump{gap:22px}.tabs{border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:clamp(12px,3vw,45px)}.tabs button{padding:13px 0;border:none;border-radius:0;background:none;position:relative;font-weight:500;color:var(--quiet);font-size:15px}.tabs button:after{content:"";position:absolute;bottom:-1px;left:0;height:3px;right:0;background:transparent}.tabs button[aria-pressed=true]{color:var(--green);font-weight:650}.tabs button[aria-pressed=true]:after{background:var(--green)}.tabs .idx{font:13px var(--mono);margin-right:8px;opacity:.8}.headline{align-items:flex-end;justify-content:space-between;margin:25px 0 18px;gap:15px}.headline p{margin-top:8px;color:var(--quiet);font-size:14px;max-width:850px}.choices{gap:7px;max-width:100%;font-size:14px}.choices label{font-size:13px;color:var(--quiet);display:flex;align-items:center;gap:7px}.choices select{max-width:100%}.stage{background:var(--stage);border-radius:16px;overflow:hidden;color:var(--white);box-shadow:0 8px 23px #1429370a}.stageTop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;background:#142b38;border-bottom:1px solid #2b424d}.legend{font-size:12px;gap:15px;color:#d5e2e9}.legend span:before{display:inline-block;content:"";width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}.legend .gap:before{background:transparent;border:1.5px dashed var(--c);border-radius:2px}.legend .mark:before{background:none;width:12px;height:3px;vertical-align:middle;transform:rotate(-40deg);border-left:6px solid var(--c);border-right:6px solid var(--c);box-sizing:content-box}.lens{gap:8px}.stage button{color:#e4eff2;background:#183441;border:1px solid var(--edge);font-size:13px;min-height:32px;padding:4px 11px}.stage button:hover{background:#2a4b57}.stage button[aria-pressed=true]{background:#c1f6ea;color:#103731;border-color:var(--blue)}.lens small{font-size:12px;color:var(--muted);margin-right:5px}.views{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));background:radial-gradient(ellipse at 50% 45%,#1e3543 0,#0d1d27 78%)}.pane{min-width:0;position:relative}.pane+.pane{border-left:1px solid #36505e}.pane canvas{width:100%;height:clamp(290px,27vw,395px);cursor:grab;display:block;touch-action:none}.pane canvas:active{cursor:grabbing}.pane .caption{position:absolute;left:18px;right:18px;top:13px;pointer-events:none;display:flex;align-items:flex-start;justify-content:space-between;gap:4px}.pane .name{color:#ecf7fc;font-size:16px;font-weight:600}.pane .name:before{content:"";display:inline-block;width:9px;height:9px;background:var(--tint);border-radius:2px;margin-right:8px}.pane .detail{font-size:12px;color:#b1c9d5;margin-top:1px}.current{text-align:right;font:500 29px/1 var(--mono);color:var(--tint)}.current small{color:#c1d3dc;display:block;font:12px/1.6 var(--sans);margin-top:3px}.pane .foot{position:absolute;left:17px;bottom:10px;right:17px;pointer-events:none;display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;font-size:12px;color:#c3d8e3}.pane .foot span{background:#102530e8;padding:2px 6px;border-radius:5px}.transport{padding:12px 20px 16px;background:#112734;border-top:1px solid #29414d}.controls{justify-content:space-between;gap:7px}.controls .row{gap:7px}.controls .play{background:var(--blue);color:#103f38;font-weight:600;border-color:var(--blue);min-width:78px}.controls .play:hover{background:#aff9eb}.status{display:inline-flex;align-items:baseline;gap:7px;font-family:var(--mono);padding:0 6px}.status strong{font-size:23px;font-weight:500;line-height:1;color:#f6fbff}.status span{font-size:13px;color:#b3ccd8}.bar{margin:8px 0 13px;gap:12px}.bar input{flex:1;width:100%;height:17px;margin:0;min-width:50px;accent-color:var(--blue);cursor:ew-resize}.signal{height:54px;position:relative;cursor:crosshair;margin:1px 7px 0}.signal canvas{display:block;width:100%;height:54px}.signalHead{display:flex;align-items:baseline;gap:15px;justify-content:space-between;font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:4px}.stage .signalHead span:last-child{color:#deebef}.story{display:flex;align-items:start;gap:18px;padding:18px 0 24px;border-bottom:1px solid var(--line)}.story strong{white-space:nowrap;font-size:13px;line-height:1.9;color:var(--green);font-weight:600}.story p{font-size:15px;line-height:1.8}.section{padding:31px 0;border-bottom:1px solid var(--line)}.section>p,.section .desc{color:var(--quiet);font-size:14px;margin-top:9px;max-width:1020px}.table-wrap{overflow:auto;margin-top:18px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th{font-weight:500;font-size:13px;color:var(--quiet)}th,td{border-bottom:1px solid #dce2df;padding:11px 13px;white-space:nowrap;text-align:right}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{text-align:left}tr:last-child td{border:0}.good{color:var(--green)}.miss{color:var(--loss)}.result{font-weight:600}.grid{display:grid;grid-template-columns:1fr 1fr;gap:27px;margin-top:19px}.small{font-size:13px;color:var(--quiet);line-height:1.7}#cams{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:22px;margin-top:14px}#cams[hidden],.section[hidden],#bandLegend[hidden],.choices [hidden]{display:none}.picts{display:flex;gap:7px}.sensor{width:112px;height:112px;position:relative;background:#101c23;overflow:hidden;border-radius:7px}.sensor img{width:100%;height:100%;object-fit:contain}.sensor b{position:absolute;top:4px;left:7px;font:12px var(--mono);color:#c5dce2}.sensor i{position:absolute;inset:0;display:grid;place-items:center;color:#b3c2cb;font-size:12px;font-style:normal}.discuss{margin:14px 0;color:var(--quiet);font-size:14px}#energyChart{height:245px;width:100%;display:block;margin:12px 0 5px}#energyControl{display:grid;gap:9px;margin-left:28px;margin-right:7px}#energyControl input{margin:0;width:100%;accent-color:var(--green)}.views[data-count="4"] .pane:nth-child(n+3){border-top:1px solid var(--edge)}.views[data-count="4"] .pane:nth-child(3){border-left:0}.views[data-count="4"] .pane canvas{height:285px}.small em{font-style:normal;color:var(--green)}.annot{font-size:13px;color:var(--quiet)}.annot b{font-weight:600;color:var(--ink)}.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:20px 0 0}.boxes p{font-size:14px;color:var(--quiet);margin-top:7px}.boxes article+article{border-left:1px solid var(--line);padding-left:23px}.headline.slim{margin:0 0 10px}.divider{margin-top:9px}.right{justify-content:flex-end}footer{font-size:12px;color:var(--quiet);padding:26px 0 36px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.mono{font-family:var(--mono)}.film header,.film .tabs,.film .choices,.film .lens,.film .controls,.film .bar,.film .section,.film footer,.film #cams{display:none}.film .page{width:calc(100% - 100px)}.film .headline{padding-top:26px;margin-top:0}.film .headline h1{font-size:36px}.film .headline p{font-size:18px}.film .pane canvas{height:462px}.film .story p{font-size:18px}.film .pane .name{font-size:21px}.film .pane .detail,.film .pane .foot,.film .current small{font-size:16px}.film .signalHead,.film .legend{font-size:16px}.film .story{border:0}.film .current{font-size:34px}.film .stageTop:after{content:attr(data-frame);font:18px var(--mono);color:#cfebe9}
+@media(max-width:1100px){.page{width:calc(100% - 44px)}.headline{align-items:flex-start;gap:12px}.pane .name{font-size:14px}.current{font-size:24px}.pane .caption{left:12px;right:12px}.pane .foot{left:9px;right:9px}.lens small{display:none}.choices{row-gap:8px}.controls button{padding-left:9px;padding-right:9px}.pane canvas{height:300px}.tabs{gap:20px}.legend{gap:12px}}
+@media(max-width:800px){.page{width:calc(100% - 26px)}.headline{margin:17px 0 13px}.headline p{font-size:13px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.tabs button{font-size:14px;text-align:left;padding:8px 0}.brand{font-size:16px}.brand .code{font-size:12px}.jump a{font-size:13px}.jump a:first-child{display:none}.legend{gap:10px}.stageTop{padding:10px 12px;gap:8px}.stage button{min-height:38px}.stage .controls{display:block}.controls .row+.row{margin-top:10px}.pane .caption{top:10px}.views[data-count="3"]{grid-template-columns:1fr 1fr}.views[data-count="3"] .pane:first-child{grid-column:span 2;border-bottom:1px solid var(--edge)}.views[data-count="3"] .pane canvas{height:250px}.views[data-count="3"] .pane:nth-child(2){border-left:0}.transport{padding:10px 12px 13px}.grid,.boxes{grid-template-columns:1fr;gap:15px}.boxes article+article{border:0;padding:0}.story{gap:5px;display:block}.story p{font-size:14px}.section{padding:24px 0}#cams{grid-template-columns:1fr;gap:9px}.sensor{width:min(112px,28vw);height:min(112px,28vw)}}
+@media(max-width:560px){header{padding:12px 0}.jump a{font-size:12px}.brand{gap:8px}.brand .code{padding-left:8px}.headline h1{font-size:25px}.choices label{width:100%;justify-content:space-between}.choices select{width:calc(100% - 52px)}.stage{border-radius:11px}.views,.views[data-count="3"]{grid-template-columns:1fr}.views[data-count="3"] .pane:first-child{grid-column:auto}.pane+.pane{border:0;border-top:1px solid var(--edge)}.pane canvas,.views[data-count="3"] .pane canvas{height:245px}.pane .caption{top:9px}.pane .foot{bottom:6px}.stageTop .legend{font-size:11px}.story strong{font-size:13px}.signalHead{flex-wrap:wrap;gap:2px}.lens{gap:5px}.controls .row{gap:4px}.controls .status{gap:3px;padding:0 2px}.controls .status strong{font-size:19px}.stage button{font-size:12px;padding:4px 8px;min-height:40px}.stage button.play{min-width:60px}.section h2{font-size:21px}.code{font-size:12px}.page{width:calc(100% - 22px)}.tabs .idx{margin-right:4px;font-size:12px}.tabs{gap:0 9px}.tabs button{font-size:13px}#energyControl{gap:8px;flex-wrap:wrap}#energyControl input{min-width:130px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="page">
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><g stroke="#007663" stroke-width="1.65"><path d="M16 2 29 9.4 29 22.5 16 30 3 22.5 3 9.4zM3 9.4 16 17 29 9.4M16 17V30M3 22.5 16 15 29 22.5M16 15V2"/></g><circle fill="#007663" cx="16" cy="16" r="3.6"/></svg><span>PHYSON</span><span class="code">FT21–23</span></div><nav class="jump"><a href="#relaxation" id="goE">卸载与能量</a><a href="#findings">正式验收 ↘</a></nav></header>
+<nav class="tabs" id="tabs" aria-label="实验"><button data-task="glass" aria-pressed="true"><span class="idx">01</span>静置后再撞击</button><button data-task="world" aria-pressed="false"><span class="idx">02</span>保存与恢复</button><button data-task="events" aria-pressed="false"><span class="idx">03</span>连续扰动</button><button data-task="breaks" aria-pressed="false"><span class="idx">04</span>新增断裂</button></nav>
+<div class="headline"><div><h1 id="title"></h1><p id="lead"></p></div><div class="choices"><label id="specWrap">条件 <select id="spec" aria-label="选择试件或高度"></select></label><label id="pairWrap">对照 <select id="pair" aria-label="选择比较分支"></select></label></div></div>
+<section class="stage" aria-label="三维物元回放">
+<div class="stageTop" id="top"><div class="legend"><span style="--c:#c4e7f6">外层</span><span style="--c:#53c9d6">内部</span><span style="--c:#ffbc76">撞击体</span><span class="gap" style="--c:#c79afa">既有缺口</span><span class="mark" style="--c:#ff7466">新增断键</span></div><div class="lens"><small>拖动旋转 · 同步视角</small><button id="cut" aria-pressed="false">查看内部</button><button id="bond" aria-pressed="true">显示断键</button><button id="error" aria-pressed="false" hidden>位置偏差</button><button id="home">重置视角</button></div></div>
+<div class="legend" id="bandLegend" hidden style="padding:8px 17px;font-size:12px">目标点位置误差（格）<span style="--c:#8fdbed">低于 0.002</span><span style="--c:#52e1c2">0.002–0.005</span><span style="--c:#f8df77">0.005–0.015</span><span style="--c:#ff984e">0.015–0.03</span><span style="--c:#fb5385">至少 0.03</span></div><div id="views" class="views"></div>
+<div class="transport">
+<div class="signalHead"><span id="measure">新增断键数</span><span id="eventNote"></span></div>
+<div class="signal"><canvas id="signal" aria-label="轨迹对照曲线"></canvas></div>
+<div class="bar"><input type="range" min="0" max="600" value="0" id="scrub" step="1" aria-label="当前采样时刻"></div>
+<div class="controls"><div class="row"><button id="play" class="play" aria-label="播放或暂停">▶ 播放</button><button id="prev" aria-label="上一帧">−1</button><button id="next" aria-label="下一帧">+1</button><span class="status"><strong id="frame"></strong><span id="end"></span></span><button id="rate" aria-label="播放速度">1×</button></div><div class="row" id="keys"></div></div>
+</div></section>
+<aside id="cams" hidden><div class="picts" id="picts"></div><div><h3 id="camDate"></h3><p class="small" id="camNote"></p></div></aside>
+<div class="story"><strong id="callout"></strong><p id="verdict"></p></div>
+<section class="section" id="relaxation">
+<div class="headline slim"><div><h2>卸载后的振动从哪里来</h2><p>从首次撞击第 160 步接续。曲线只统计板体，石块的动能另计。横轴按卸载后经过的步数取对数。</p></div><div class="choices"><label>卸载 <select id="unload"><option value="release">直接移开石块</option><option value="free">停止重力，自由回弹</option><option value="gravity">保留石块与重力</option><option value="ramp">80 步缓慢提起</option><option value="fixed_k">移开，刚度固定</option><option value="double_viscosity">移开，阻尼翻倍</option></select></label></div></div>
+<canvas id="energyChart" aria-label="动能、弹性储能与两者之和"></canvas><div id="energyControl"><input aria-label="卸载后物理时刻" id="energyAt" type="range"><span class="annot" id="energyValue"></span></div>
+<div class="boxes"><article><h3>第 160 步仍有储能</h3><p>第一次分镜结束时，板体动能约 2.72，弹性储能约 38.42。直接卸载后，储能转为运动，动能在第 203 步达到 24.71。</p></article><article><h3>断裂停止后仍有振动</h3><p>直接卸载的原步长分支最后一条键在第 866 步断裂。第 10,000 步仍没有静置。第 100,000 步通过检测，再运行 1,000 步确认。</p></article><article><h3>断键总数掩盖了位置差异</h3><p>时间步取原值、一半和四分之一，至第 10,000 步分别断了 203、205、203 条。首尾两组有 16 条键的状态不同。</p></article></div>
+</section>
+<section class="section" id="findings"><h2>正式验收</h2><p id="methods"></p><div id="summary"></div></section>
+<section class="section"><h2>怎样阅读这份回放</h2><div class="boxes"><article><h3>三维坐标来自模型运行</h3><p>同一帧的分支共用机位与尺度，碎片飞出时同步拉远。位置偏差按量化前的实际距离分色。图中只绘制部分完好结构线，缺口标记用短线表示。计数采用全部目标键。回放坐标量化至 1/4096 格，计分在量化前进行。</p></article><article><h3>学习和物理各自负责什么</h3><p>注意力网络估计内部材料、连接概率、观测误差与断裂风险。显式算子更新受力、接触、速度、位置及不可逆断键。旧伤保存在物理状态中。</p></article><article><h3>结论限于合成实验</h3><p>栈道是一个已有仿真案例。其他回放来自独立展示样本，包含收益大的情况和退化情况。它们不参加正式统计。长度、能量、强度没有按真实玻璃标定。</p></article></div></section>
+<footer><span>Physon · 2026.12.29 · 物理状态实验室</span><span class="mono">FT10 / FT18R / FT19R / FT20-V / FT21–23</span></footer>
+</main>
+<script id="raw" type="application/json">@ACTUAL_DATA@</script>
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const D=JSON.parse($("raw").textContent);
+$("raw").remove();
+const ink=["#8debdc","#ffc28a","#afa8ff"],bodies={aged:"保留旧伤",intact:"完好板",repair:"原位接回断键",damage_only:"只移植断键",truth:"独立物理参考",keep:"保留损伤",heal:"恢复旧断键",history:"清除短期历史",rebond:"零应变重接",shuffle:"打乱旧伤位置",stream:"FT21 更新",old:"FT18R 更新",dry:"无观测修正",timing:"FT23 时间修正",joint:"FT19R + FT20-V",original:"FT19 + FT20-V",direct:"FT19R 直接推演"};
+const defs={
+ glass:{title:"同样的落石，两种损伤历史",lead:"板体静置后再投放石块。左右共用同一落点、材料和初速，只改变保留的损伤状态。",spec:["不再施加撞击","原高度 4.4536","较高位置 5.5"],pair:["旧伤板与完好板","移植旧伤与完好板","旧伤板与原位修补","四组交叉核验"],k:2,c:0,start:363,yaw:-.53,tilt:.43,pace:49},
+ world:{title:"保存第 80 步，再施加两次载荷",lead:"一次正撞之后，继续扭转和复合加载。三条分支保留原有运动，比较内部断键的处理方式。",spec:["中位样例","收益最大","退化最大"],pair:["恢复旧断键","零应变重接","打乱旧伤位置","只清除短期历史"],k:0,c:0,start:36,yaw:.34,tilt:.39,pace:5},
+ events:{title:"从余振中识别第二次扰动",lead:"三台相机交错曝光。两次扰动的时刻都不提供给预测器，第 96 步停测，之后只靠已有状态继续推演。",spec:["样例 A · 两次","样例 B · 两次","样例 C · 两次","样例 A · 无扰动","样例 A · 仅早期","样例 A · 仅晚期"],pair:["与 FT18R 比较","与无修正比较"],k:0,c:0,start:17,yaw:.34,tilt:.39,pace:4},
+ breaks:{title:"断的位置对了，时间也对吗",lead:"加长试件先切除部分外壳。第 96 步后同时预测断键位置与首断时刻，容许前后相差 4 个子步。",spec:["中位样例","命中增加最多","命中减少最多"],pair:["相同后验与软保护","不做软保护","旧版初始后验"],k:0,c:0,start:40,yaw:.34,tilt:.39,pace:4}
+};
+const S={task:"glass",k:2,c:0,t:363,speed:1,cut:false,bond:true,yaw:-.53,tilt:.43,playing:false};
+let panes=[],selected,src,mesh,steps,series,drawMark=0,currentPointer=null;
+const compact=n=>Number(n).toFixed(4),percent=x=>(x*100).toFixed(2)+"%",pp=x=>(x*100).toFixed(2)+" 个百分点";
+function decode(row){
+ if(row.coords)return row.coords;
+ const bin=atob(row.x);
+ const u=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ row.coords=new Int16Array(u.buffer);
+ if(row.coords.length!==steps.length*mesh.inner.length*3)throw new Error("shape");
+ return row.coords;
+}
+function choose(){
+ if(S.task==="glass")return [["aged","intact"],["damage_only","intact"],["aged","repair"],["aged","damage_only","intact","repair"]][S.c];
+ if(S.task==="world")return ["truth","keep",["heal","rebond","shuffle","history"][S.c]];
+ if(S.task==="events")return ["truth",S.c?"dry":"old","stream"];
+ return ["truth",["joint","direct","original"][S.c],"timing"];
+}
+function options(el,rows,v){
+ el.replaceChildren(...rows.map((s,i)=>new Option(s,i)));el.value=String(v);
+}
+function getIndex(){
+ return S.task==="events"?[2,6,10,0,1,3][S.k]:S.k;
+}
+function setTask(name,k,c){
+ pause();
+ const opt=defs[name];
+ S.task=name;S.k=k??opt.k;S.c=c??opt.c;S.t=opt.start;S.cut=false;S.bond=true;S.error=false;$("error").hidden=name==="glass";S.yaw=opt.yaw;S.tilt=opt.tilt;
+ $("title").textContent=opt.title;$("lead").textContent=opt.lead;
+ for(const b of $("tabs").children)b.setAttribute("aria-pressed",String(name===b.dataset.task));
+ options($("spec"),opt.spec,S.k);options($("pair"),opt.pair,S.c);
+ $("cams").hidden=name!=="events";$("relaxation").hidden=name!=="glass";$("goE").hidden=name!=="glass";
+ rebuild();
+}
+function stateAt(name,t){
+ const row=series[name];let f=row.first;
+ const useOld=S.task==="world"&&t<80&&name!=="truth";
+ if(useOld)f=series.keep.first;
+ return f;
+}
+function counts(name,t){
+ const f=stateAt(name,t);let initial=0,old=0,newly=0,outer=0,all=0;
+ const bound=mesh.bound,anchor=S.task==="world"?80:S.task==="breaks"?96:0;
+ for(let i=0;i<f.length;i++){
+  if(mesh.b[i]>=bound)continue;
+  if(!f[i])initial++;
+  else if(f[i]<=t){all++;if(f[i]<=anchor)old++;else{newly++;if(!mesh.inner[mesh.a[i]]&&!mesh.inner[mesh.b[i]])outer++}}
+ }
+ return {initial,old,newly,outer,all};
+}
+function controlKeys(){
+ let pairs;
+ if(S.task==="glass"){
+  const onset=series.aged.summary.onset;
+  pairs=onset?[[0,"静置"],[onset,"首次接触"],[Math.min(600,onset+100),"受力后"],[420,"第 420 步"],[600,"终点"]]:[[0,"静置"],[300,"中点"],[600,"终点"]];
+ }else if(S.task==="world")pairs=[[0,"初始"],[80,"恢复与扭转"],[112,"复合加载"],[160,"终点"]];
+ else if(S.task==="events"){
+  pairs=[[0,"初始"]];
+  const ticks=selected.events.times.filter(x=>x<161);
+  for(let i=0;i<ticks.length;i++)pairs.push([Math.ceil(ticks[i]/4)*4,"扰动 "+(i+1)]);
+  pairs.push([96,"停测"],[160,"终点"]);
+ }else pairs=[[0,"切口"],[96,"计分开始"],[128,"第 128 步"],[160,"终点"]];
+ $("keys").replaceChildren(...pairs.map(([t,label])=>{let b=document.createElement("button");b.textContent=label;b.onclick=()=>setFrame(steps.indexOf(t),true);b.dataset.tick=t;return b}));
+}
+function makeCanvas(cv){
+ let rect=cv.getBoundingClientRect(),w=Math.round(rect.width),h=Math.round(rect.height),ratio=Math.min(2,window.devicePixelRatio||1);
+ if(!w||!h)return null;
+ if(cv.width!==Math.round(w*ratio)||cv.height!==Math.round(h*ratio)){cv.width=Math.round(w*ratio);cv.height=Math.round(h*ratio)}
+ let ctx=cv.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);return [ctx,w,h];
+}
+function rebuild(){
+ pause();
+ src=D[S.task];steps=src.steps;mesh=src.mesh;selected=src.examples[getIndex()];series=selected.series;
+ let names=choose();
+ const views=$("views");
+ views.dataset.count=names.length;
+ views.style.setProperty("--n",String(names.length===4?2:names.length));
+ views.replaceChildren();panes=names.map((name,i)=>{
+  const el=document.createElement("div");el.className="pane";el.style.setProperty("--tint",ink[i]||"#e3b6df");
+  el.innerHTML='<canvas role="img" aria-label="'+bodies[name]+'三维物元位置"></canvas><div class="caption"><div><div class="name">'+bodies[name]+'</div><div class="detail"></div></div><div class="current"></div></div><div class="foot"></div>';
+  views.appendChild(el);
+  const canvas=el.querySelector("canvas");
+  canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);currentPointer={x:e.clientX,y:e.clientY,yaw:S.yaw,tilt:S.tilt}});
+  canvas.addEventListener("pointermove",e=>{if(!currentPointer||!canvas.hasPointerCapture(e.pointerId))return;S.yaw=currentPointer.yaw+(e.clientX-currentPointer.x)*.012;S.tilt=Math.max(-1.25,Math.min(1.38,currentPointer.tilt+(e.clientY-currentPointer.y)*.011));paint()});
+  for(const event of ["lostpointercapture","pointercancel","pointerup"])canvas.addEventListener(event,()=>currentPointer=null);
+  const history=steps.map(t=>counts(name,t));
+  const curve=history.map((h,j)=>S.task==="glass"||S.task==="breaks"?h.newly:series[name].error[j]);
+  return {name,bands:series[name].bands?atob(series[name].bands):null,coords:decode(series[name]),canvas,detail:el.querySelector(".detail"),count:el.querySelector(".current"),foot:el.querySelector(".foot"),history,curve,color:ink[i]||"#e3b6df"};
+ });
+ $("scrub").max=steps.length-1;
+ $("measure").textContent=S.task==="glass"?"本次加载后新增断键":S.task==="breaks"?"第 96 步后新增断键":"相对参考轨迹的平均位置误差（格）";
+ controlKeys();explain();setFrame(Math.min(S.t,steps.length-1));
+}
+const spriteCache={};
+function ball(key,c1,c2,c3){
+ if(!spriteCache[key]){
+  const cv=document.createElement("canvas");cv.width=cv.height=64;
+  const ctx=cv.getContext("2d");
+  const grad=ctx.createRadialGradient(21,18,1,30,30,33);
+  grad.addColorStop(0,c1);grad.addColorStop(.54,c2);grad.addColorStop(1,c3);
+  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(32,32,30.5,0,Math.PI*2);ctx.fill();
+  spriteCache[key]=cv;
+ }
+ return spriteCache[key];
+}
+const sprites=[ball("sky","#f2fdff","#b0d4e3","#567c91"),ball("inner","#b0ffff","#31c3d1","#087988"),ball("rock","#fff0c3","#ffae63","#a95a36"),ball("hot","#ffe6d0","#ff7663","#c73833")];
+const errorTints=[sprites[0],ball("e1","#ccfff3","#52e1c2","#128b7c"),ball("e2","#fffcd8","#f8df77","#b08727"),ball("e3","#fff0d1","#ff984e","#be5930"),ball("e4","#ffe2ed","#fb5385","#b0295a")];
+function camera(){
+ const glass=S.task==="glass",cw=Math.min(...panes.map(p=>p.canvas.clientWidth)),ch=Math.min(...panes.map(p=>p.canvas.clientHeight));
+ const cy=Math.cos(S.yaw),sy=Math.sin(S.yaw),ct=Math.cos(S.tilt),st=Math.sin(S.tilt);
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+ const n=mesh.inner.length;
+ for(const p of panes){
+  for(let j=0;j<(glass&&S.k===0?mesh.bound:n);j++){
+   const i=(S.t*n+j)*3;
+   const x=p.coords[i]/D.scale-(glass?0:1.05),y=p.coords[i+1]/D.scale,z=p.coords[i+2]/D.scale-(glass?1.06:0);
+   const u=x*cy-y*sy,q=-(y*cy+x*sy)*st-z*ct;
+   left=Math.min(left,u);right=Math.max(right,u);top=Math.min(top,q);bottom=Math.max(bottom,q)
+  }
+ }
+ const scale=Math.min((cw-30)/(glass?10.7:13.3),(ch-66)/(glass?10.1:10.),(cw-34)/(right-left+.55),(ch-82)/(bottom-top+.63));
+ const ox=Math.min(cw*.5-15-(right+.25)*scale,Math.max(-cw*.5+15-(left-.25)*scale,0));
+ const oy=Math.min(ch*.5-29-(bottom+.25)*scale,Math.max(-ch*.5+51-(top-.25)*scale,14));
+ return {scale,ox,oy}
+}
+function drawWorld(pane,cam){
+ const canv=makeCanvas(pane.canvas);if(!canv)return;
+ const [ctx,W,H]=canv,t=steps[S.t],glass=S.task==="glass",a=mesh.a,b=mesh.b,inside=mesh.inner,bound=mesh.bound,N=inside.length;
+ const wide=W>430,small=W<330;
+ const s=cam.scale;
+ const cy=Math.cos(S.yaw),sy=Math.sin(S.yaw),ct=Math.cos(S.tilt),st=Math.sin(S.tilt);
+ function project(x,y,z){
+  x-=glass?0:1.05;z-=glass?1.06:0;
+  const u=x*cy-y*sy,q=y*cy+x*sy,r=q*ct-z*st;
+  return [W*.5+cam.ox+s*u,H*.5+cam.oy+s*(-q*st-z*ct),r];
+ }
+ const lines=(i,j)=>{ctx.moveTo(i[0],i[1]);ctx.lineTo(j[0],j[1])};
+ ctx.lineWidth=.65;ctx.strokeStyle="#345062";ctx.globalAlpha=.54;ctx.beginPath();
+ const plane=glass?-2.9:-3.25;
+ for(let i=-5;i<=5;i++){lines(project(-5,i,plane),project(7,i,plane));lines(project(i+1,-5,plane),project(i+1,5,plane))}
+ ctx.stroke();ctx.globalAlpha=1;
+ if(glass){
+  ctx.strokeStyle="#7392a2";ctx.lineWidth=2;ctx.beginPath();
+  const points=[[-3.25,-3.25],[-3.25,3.25],[3.25,3.25],[3.25,-3.25]].map(u=>project(u[0],u[1],-2.34));
+  points.forEach((v,i)=>lines(v,points[(i+1)%4]));ctx.stroke()
+ }
+ const pts=[],base=S.t*N*3,f=stateAt(pane.name,t);
+ for(let j=0;j<N;j++){
+  const u=base+j*3;
+  const x=pane.coords[u]/D.scale,y=pane.coords[u+1]/D.scale,z=pane.coords[u+2]/D.scale;
+  const v=project(x,y,z);
+  v.push(j,x,y,z);pts.push(v);
+ }
+ const oldBefore=S.task==="world"?80:S.task==="breaks"?96:0;
+ const cuts=[],hot=new Set();
+ ctx.beginPath();ctx.strokeStyle="#97bdc9";ctx.lineWidth=Math.max(.52,s*.025);
+ ctx.globalAlpha=S.cut?.08:.25;
+ for(let j=0;j<a.length;j++){
+  let u=a[j],v=b[j];if(u>=bound&&glass&&S.k===0)continue;
+  if(f[j]<=t){
+   if(S.bond&&u<bound){const old=f[j]===0||f[j]<=oldBefore&&t>=oldBefore;cuts.push([u,v,old,f[j]]);if(!old&&t-f[j]<(glass?16:8)){hot.add(u);hot.add(v)}}
+   continue
+  }
+  let p=pts[u],q=pts[v];let d=(p[4]-q[4])**2+(p[5]-q[5])**2+(p[6]-q[6])**2;
+  if(d<1.32&&(!S.cut||inside[u]||inside[v]||u>=bound))lines(p,q)
+ }
+ ctx.stroke();ctx.globalAlpha=1;
+ const order=[...pts].sort((x,y)=>y[2]-x[2]);
+ for(const p of order){
+  let j=p[3],rock=j>=bound;
+  if(rock&&glass&&S.k===0)continue;
+  let inner=inside[j],fresh=hot.has(j);
+  let kind=fresh?3:rock?2:inner?1:0;
+  let r=s*(rock?.244:inner?.164:.174)*(1+Math.max(-.12,Math.min(.14,-p[2]*.022)));
+  if(!inner&&!rock&&S.cut&&!fresh){ctx.globalAlpha=.14;r*=.68}
+  else ctx.globalAlpha=rock||fresh?.99:inner?(S.cut?1:.77):.85;
+  const tile=(S.error&&!rock&&pane.bands&&pane.name!=="truth")?errorTints[pane.bands.charCodeAt(S.t*bound+j)]:sprites[kind];
+  ctx.drawImage(tile,p[0]-r,p[1]-r,r*2,r*2);
+ }
+ ctx.globalAlpha=1;
+ for(const old of [true,false]){
+  ctx.lineWidth=Math.max(old?1:1.5,s*(old?.053:.078));ctx.strokeStyle=old?"#c89cf7":"#ff745f";ctx.lineCap="round";ctx.globalAlpha=old?.79:.94;ctx.beginPath();
+  for(const [u,v,prior,when] of cuts){
+   if(prior!==old)continue;
+   const p=pts[u],q=pts[v],dx=q[0]-p[0],dy=q[1]-p[1],length=Math.sqrt(dx*dx+dy*dy)||1;
+   const inner=inside[u]&&inside[v];
+   if(S.cut&&!inner&&!inside[u]&&!inside[v])continue;
+   const edge=Math.min(.35,s*.31/length);
+   ctx.moveTo(p[0]+dx*edge*.45,p[1]+dy*edge*.45);ctx.lineTo(p[0]+dx*edge,p[1]+dy*edge);
+   ctx.moveTo(q[0]-dx*edge*.45,q[1]-dy*edge*.45);ctx.lineTo(q[0]-dx*edge,q[1]-dy*edge)
+  }
+  ctx.stroke()
+ }
+ ctx.globalAlpha=1;
+ let h=pane.history[S.t],text,detail,foot;
+ if(glass){text=h.newly+'<small>本次新增断键</small>';detail=h.initial+' 条既有断键';
+  foot='<span>外层新增 '+h.outer+'</span><span>累计 '+(h.initial+h.newly)+'</span>'}
+ else if(S.task==="world"){
+  detail=t<80?"第 80 步前共用预测前缀":(pane.name==="truth"?"参考旧伤 ": "保留旧伤 ")+h.old+" 条";
+  if(pane.name==="truth"&&t<80)detail="首次撞击参考";
+  text=h.newly+'<small>续推新增断键</small>';
+  foot='<span>初始缺键 '+h.initial+'</span><span>'+(pane.name==="truth"?"累计断裂 "+h.all:"当前误差 "+series[pane.name].error[S.t].toFixed(5)+" 格")+'</span>';
+ }else if(S.task==="events"){
+  detail=pane.name==="truth"?"隐藏扰动仅用于评分":pane.name==="dry"?"不写入图像校正":t<=96?"接收当前及过去的曝光":"无新增观测";
+  text=pane.name==="truth"?h.all+'<small>累计断裂</small>':series[pane.name].error[S.t].toFixed(4)+'<small>位置误差（格）</small>';
+  foot='<span>内部缺键 '+h.initial+'</span><span>新增断键 '+h.all+'</span>';
+ }else{
+  let c=selected.counts[pane.name];detail="初始缺键 "+h.initial+" 条";
+  text=h.newly+'<small>第 96 步后断裂</small>';
+  foot='<span>此前断裂 '+h.old+'</span><span>'+(c&&t===160?"时间命中 "+c.tp+" / "+c.truth:t<=96?"计分前":"第 97–160 步")+'</span>'
+ }
+ pane.count.innerHTML=text;pane.detail.textContent=detail;pane.foot.innerHTML=foot;
+ pane.canvas.setAttribute("aria-label",bodies[pane.name]+"，第 "+t+" 步，"+detail+"，"+pane.count.textContent);
+}
+
+function plotSeries(){
+ const vals=makeCanvas($("signal"));if(!vals)return;
+ const [ctx,w,h]=vals;
+ const max=Math.max(1e-7,...panes.map(p=>Math.max(...p.curve)));
+ const pos=t=>w*(t-steps[0])/(steps.at(-1)-steps[0]);
+ ctx.strokeStyle="#35515f";ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();
+ for(const t of [0,.5,1]){const y=4+(h-9)*t;ctx.moveTo(0,y);ctx.lineTo(w,y)}
+ ctx.stroke();ctx.setLineDash([]);
+ const marks=S.task==="glass"?[series.aged.summary.onset].filter(x=>x):S.task==="world"?[80,112]:S.task==="events"?[...selected.events.times.filter(x=>x<160),96]:[96];
+ for(const t of marks){ctx.fillStyle="#839daa90";ctx.fillRect(pos(t),1,1,h-2)}
+ for(let k=0;k<panes.length;k++){
+  const p=panes[k];
+  if((S.task==="events"||S.task==="world")&&p.name==="truth")continue;
+  ctx.beginPath();ctx.strokeStyle=p.color;ctx.lineWidth=1.65;ctx.lineJoin="round";
+  p.curve.forEach((u,i)=>{const x=pos(steps[i]),y=h-5-(h-9)*u/max;if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y)});
+  ctx.stroke()
+ }
+ const x=pos(steps[S.t]);ctx.fillStyle="#f6fafb";ctx.fillRect(x-1,0,2,h);
+ for(const p of panes){
+  ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(x,h-5-(h-9)*p.curve[S.t]/max,3.1,0,2*Math.PI);ctx.fill()
+ }
+}
+function eventUI(t){
+ const e=selected.events,dates=[8,20,32,44,56,68,80,96],last=dates.findLastIndex(k=>k<=t);
+ const list=values=>dates.filter((u,i)=>values[i]&&i<=last).join("、")||"无";
+ if($("picts").dataset.pos!==getIndex()+"-"+last){
+  $("picts").dataset.pos=getIndex()+"-"+last;
+  $("picts").innerHTML=[0,1,2].map(i=>{
+   const pic=last>=0&&selected.rgb[last][i];
+   return '<div class="sensor">'+(pic?'<img alt="相机 '+(i+1)+' 的真实采样" src="data:image/png;base64,'+pic+'">':'<i>无曝光</i>')+'<b>0'+(i+1)+'</b></div>';
+  }).join("")
+ }
+ $("camDate").textContent=last<0?"尚未收到曝光":(t>96?"停测，最后一组采样":"最近一次采样")+" · 第 "+dates[last]+" 步";
+ $("camNote").textContent="首次报警 "+list(e.first_trigger)+"　第二次报警 "+list(e.second)+"　显式规则重报 "+list(e.explicit)+"。小图为传入的 RGB，预测还使用同步深度。";
+ const hit=e.times.filter(a=>a<=t&&a<161);
+ return "参考扰动时刻 "+(hit.join("、")||"尚未发生")+"　"+(t>96?"已停测":"观测中")
+}
+function paint(){
+ const cam=camera();for(const p of panes)drawWorld(p,cam);
+ plotSeries()
+}
+function setFrame(i,stop=false){
+ if(stop)pause();
+ S.t=Math.max(0,Math.min(steps.length-1,Math.round(i)));
+ const t=steps[S.t];$("frame").textContent=String(t).padStart(3,"0");$("end").textContent="/ "+steps.at(-1)+" 步";
+ $("top").dataset.frame="PHYSON   /   t = "+String(t).padStart(3,"0")+"   /   "+steps.at(-1);
+ $("scrub").value=String(S.t);$("scrub").setAttribute("aria-valuetext","第 "+t+" 步");
+ $("error").setAttribute("aria-pressed",String(!!S.error));$("bandLegend").hidden=!S.error;$("bond").setAttribute("aria-pressed",String(S.bond));$("cut").setAttribute("aria-pressed",String(S.cut));
+ for(const b of $("keys").children)b.setAttribute("aria-pressed",String(Number(b.dataset.tick)===t));
+ let label;
+ if(S.task==="glass"){const onset=series.aged.summary.onset;label=!onset?"静置对照 · 无新载荷":t<onset?"石块下落 · 尚未接触":"第 "+onset+" 步首次接触 · 已过 "+(t-onset)+" 步"}
+ else if(S.task==="world")label=t<80?"原始运动前缀":t<112?"第 80 步恢复 · 施加端面扭转":"第 112 步施加复合加载";
+ else if(S.task==="events")label=eventUI(t);
+ else label=t<=96?"灰线为计分起点":"时间容差 ±4 步 · 初始缺键不计入新增";
+ $("eventNote").textContent=label;
+ paint()
+}
+function explain(){
+ let label="",note="";
+ if(S.task==="glass"){
+  const a=series.aged.summary,b=series.intact.summary;
+  label=S.k?"同高再加载 · 600 步":"无载对照";
+  if(!S.k)note="四个分支均没有发生新断裂。受损板保留 203 条旧断键，完好板保留全部连接。";
+  else note="旧伤板新增 "+a.new+" 条断键，其中外层 "+a.new_outer+" 条。完好板新增 "+b.new+" 条，其中外层 "+b.new_outer+" 条。只移植断键，也会逐键重现旧伤板的新断裂及其时刻。将静置板的断键接回，结果则与完好板一致。"
+ }else if(S.task==="world"){
+  const k=panes.at(-1).name,u=series.keep.mae,v=series[k].mae,ratio=1-u/v;
+  label="展示试件 "+selected.id+" · 第 84–160 步";
+  const old=panes[1].history[20].old,actual=panes[0].history[20].old;
+  note="恢复时预测旧断键 "+old+" 条，参考为 "+actual+" 条。保留旧伤后的平均位置误差为 "+u.toFixed(6)+" 格，"+bodies[k]+"为 "+v.toFixed(6)+" 格。"+(Math.abs(ratio)<.0001?"两种处理的差异小于 0.01%。":"保留旧伤使误差"+(ratio>0?"降低 ":"增加 ")+percent(Math.abs(ratio))+"。");
+ }else if(S.task==="events"){
+  const e=selected.events,seq=[8,20,32,44,56,68,80,96];
+  label="展示轨迹 "+selected.id;
+  note="实际扰动时刻为 "+(e.times.filter(t=>t<161).join("、")||"无")+"，首次报警为 "+(seq.filter((t,i)=>e.first_trigger[i]).join("、")||"无")+"，第二次报警为 "+(seq.filter((t,i)=>e.second[i]).join("、")||"无")+"。两次报警中间必须至少间隔一个完整曝光时隙。"
+ }else{
+  const a=selected.counts[panes[1].name],b=selected.counts.timing;
+  label="展示试件 "+selected.id+" · 首断时间";
+  note="参考目标键中有 "+a.truth+" 条在第 96 步后首次断裂。"+bodies[panes[1].name]+" 命中 "+a.tp+" 条，FT23 命中 "+b.tp+" 条。只匹配位置、忽略时刻时，两者分别命中 "+a.same+" 和 "+b.same+" 条。图中新增总数还可能包含对旧缺陷的迟报。"
+ }
+ $("callout").textContent=label;$("verdict").textContent=note;
+ if(S.task==="glass")requestAnimationFrame(drawEnergy);
+}
+function pause(){S.playing=false;$("play").textContent="▶ 播放";cancelAnimationFrame(drawMark)}
+function play(){
+ if(S.playing){pause();return}
+ if(S.t>=steps.length-1)setFrame(0);
+ S.playing=true;$("play").textContent="Ⅱ 暂停";
+ let then=performance.now(),phase=S.t;
+ const next=now=>{
+  if(!S.playing)return;
+  phase+=Math.min(120,now-then)*S.speed*defs[S.task].pace/1000;then=now;
+  if(Math.floor(phase)!==S.t)setFrame(Math.floor(phase));
+  if(phase>=steps.length-1){pause();return}
+  drawMark=requestAnimationFrame(next)
+ };
+ drawMark=requestAnimationFrame(next)
+}
+function resetCamera(){S.tilt=defs[S.task].tilt;S.yaw=defs[S.task].yaw;paint()}
+$("play").onclick=play;
+$("prev").onclick=()=>setFrame(S.t-1,true);$("next").onclick=()=>setFrame(S.t+1,true);
+$("rate").onclick=()=>{S.speed=S.speed===1?2:S.speed===2?.5:1;$("rate").textContent=S.speed+"×"};
+$("scrub").oninput=e=>setFrame(+e.currentTarget.value,true);
+$("signal").onclick=e=>{let r=$("signal").getBoundingClientRect();setFrame((e.clientX-r.x)/r.width*(steps.length-1),true)};
+$("cut").onclick=()=>{S.cut=!S.cut;setFrame(S.t)};
+$("bond").onclick=()=>{S.bond=!S.bond;setFrame(S.t)};
+$("error").onclick=()=>{S.error=!S.error;S.bond=!S.error;setFrame(S.t)};
+$("home").onclick=resetCamera;
+$("spec").onchange=()=>{S.k=+$("spec").value;rebuild()};
+$("pair").onchange=()=>{S.c=+$("pair").value;rebuild()};
+$("tabs").onclick=e=>{let b=e.target.closest("button");if(b)setTask(b.dataset.task)};
+document.addEventListener("keydown",e=>{
+ if(e.target.closest("input,button,select,a"))return;
+ if(e.code==="Space"){e.preventDefault();play()}
+ if(e.key==="ArrowRight"){e.preventDefault();setFrame(S.t+1,true)}
+ if(e.key==="ArrowLeft"){e.preventDefault();setFrame(S.t-1,true)}
+});
+function drawEnergy(){
+ if(S.task!=="glass")return;
+ const v=makeCanvas($("energyChart"));if(!v)return;
+ const [c,w,h]=v;
+ const key=$("unload").value,rows=D.energy[key],slider=$("energyAt");
+ const target=Math.round(159+2*Math.pow(9841/2,+slider.value/10000));
+ let j=rows.findIndex(q=>q[0]>=target);if(j<0)j=rows.length-1;
+ const r=rows[j],small=w<500;
+ const X=t=>35+(w-51)*(Math.log(t-159)-Math.log(2))/(Math.log(9841)-Math.log(2));
+ const yMax=Math.max(45,Math.ceil(Math.max(...rows.map(t=>t[1]+t[2]))/5)*5);
+ const Y=e=>h-30-(h-65)*e/yMax;
+ c.lineWidth=1;c.font='12px "Microsoft YaHei",sans-serif';c.textAlign="right";
+ for(let u=0;u<=3;u++){
+  const y=Y(u*yMax/3);c.fillStyle="#53666c";c.fillText((u*yMax/3).toFixed(0),28,y+4);
+  c.strokeStyle="#d0dada";c.beginPath();c.moveTo(35,y);c.lineTo(w-14,y);c.stroke()
+ }
+ c.textAlign="center";
+ for(const t of small?[161,200,500,2000,10000]:[161,170,200,300,500,1000,2000,5000,10000]){
+  c.fillStyle="#53666c";c.fillText(t,Math.min(w-21,X(t)),h-8)
+ }
+ const curves=[["合计","#005d55",q=>q[1]+q[2]],["弹性储能","#4d689b",q=>q[2]],["动能","#bd5129",q=>q[1]]];
+ c.textAlign="left";
+ curves.forEach(([name,color,fn],k)=>{
+  c.beginPath();c.lineWidth=2;c.strokeStyle=color;
+  rows.forEach((q,i)=>{let x=X(q[0]),y=Y(fn(q));if(i)c.lineTo(x,y);else c.moveTo(x,y)});c.stroke();
+  c.fillStyle=color;c.fillText(name+" "+fn(r).toFixed(2),(small?5:35)+k*Math.min(155,(w-4)/3),18);
+  c.beginPath();c.arc(X(r[0]),Y(fn(r)),4,0,Math.PI*2);c.fill()
+ });
+ c.fillStyle="#14263088";c.fillRect(X(r[0]),30,1,h-58);
+ $("energyValue").textContent="第 "+r[0]+" 步　断键 "+r[3]+" 条　最大速率 "+r[4].toFixed(4);
+}
+$("unload").onchange=drawEnergy;$("energyAt").oninput=drawEnergy;$("energyAt").max=10000;$("energyAt").value=Math.round(Math.log(141/2)/Math.log(9841/2)*10000);
+$("energyChart").onclick=e=>{const rect=$("energyChart").getBoundingClientRect();let f=Math.max(0,Math.min(1,(e.clientX-rect.left-35)/(rect.width-51)));let t=159+2*Math.pow(9841/2,f);
+ $("energyAt").value=Math.round(f*10000);drawEnergy()};
+
+function summary(){
+ const data=D.panels;
+ if(!data.world){
+  $("methods").textContent="正式计分进行中。上方展示样例不参与验收。";
+  return
+ }
+ const q=data.events.base,b=data.world.base,c=data.world.long,f=data.breaks.long;
+ const row=(label,metric,unit,source,k,guard)=>{
+  let v=source.paired[k];
+  let num=x=>(100*x).toFixed(2)+unit;
+  return '<tr><td>'+label+'</td><td>'+metric+'</td><td>'+num(v.value)+'</td><td>['+num(v.lo)+', '+num(v.hi)+']</td><td>'+v.favorable_seeds+' / 8</td><td class="result '+(source.gate?"good":"miss")+'">'+(source.gate?"通过":"未通过")+'</td></tr>'
+ };
+ const result=[q,b,c,f].filter(x=>x.gate).length;
+ $("methods").textContent="主要比较 "+result+" / 4 项通过。共 1,760 个独立家族，两个外观相同的试件按家族配对。每个指标使用 8 个模型种子。区间由家族和种子两个维度配对重采样 50,000 次得到。";
+ const head='<div class="table-wrap"><table><thead><tr><th>预设比较</th><th>衡量的改善</th><th>差值</th><th>97.5% 区间</th><th>改善种子</th><th>判定</th></tr></thead><tbody>';
+ const table=head+row("FT21 · 连续扰动","第二次检出率提高"," pp",q,"second")+row("FT22 · 基础","位置误差降低","%",b,"heal")+row("FT22 · 加长","位置误差降低","%",c,"heal")+row("FT23 · 加长切口","时空 F1 提高"," pp",f,"timed")+'</tbody></table></div>';
+ const facts='<div class="boxes"><article><h3>FT21 · 两次报警分开匹配</h3><p>第二次检出率从 '+percent(q.mean.explicit_second_both)+' 变为 '+percent(q.mean.learned_second_both)+'。无扰动误报率 '+percent(q.mean.learned_any_none)+'。两次扰动都检出的比例为 '+percent(q.mean.learned_both_both)+'。</p></article><article><h3>FT22 · 旧伤与后续响应</h3><p>基础组 '+b.win.heal.win+' / 256 个家族的位置误差降低。扣除自由演化后，基础和加长组的载荷响应误差分别降低 '+percent(b.paired.heal_response.value)+' 和 '+percent(c.paired.heal_response.value)+'。此项仅作诊断。</p></article><article><h3>FT23 · 位置与时刻</h3><p>允许时间误差 ±4 步，微平均 F1 从 '+compact(f.paired.joint_timed.value)+' 变为 '+compact(f.paired.timing_timed.value)+'。动态漏断传力相对变化 '+percent(-f.paired.dynamic.value)+'。共有 '+f.tail.over+' / '+f.tail.total+' 个试件的支撑损失增加超过 5%。</p></article></div>';
+ $("summary").innerHTML=table+'<p class="small">pp 表示百分点。FT21 要提高至少 10 个百分点且无扰动误报不超过 5%。FT22 两项均要求位置误差降低至少 10%。FT23 要提高至少 1 个百分点，支撑损失增幅与位置误差增幅分别不超过 5% 和 3%。所有主要改善还需区间下限为正、至少 6 个种子改善。</p>'+facts;
+}
+function resize(){
+ paint();drawEnergy()
+}
+window.addEventListener("resize",resize);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+window.lab={setTask,setFrame,paint,select:(t,k,c,i)=>{setTask(t,k,c);setFrame(i)},status:()=>({task:S.task,frame:steps[S.t],branches:panes.map(p=>p.name),playing:S.playing}),film:()=>{document.body.classList.add("film");resize()}};
+setTask("glass");summary();requestAnimationFrame(resize);
+</script>
+</body>
+</html>
