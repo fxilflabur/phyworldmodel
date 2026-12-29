@@ -24,7 +24,9 @@ python -B -X utf8 tools/physon_amd/v4_release20/verify_all20.py
 
 ## 三、离线模型
 
-将 `physon-ft21-23-runtime.zip` 解压到空目录，进入其中的 `physon-continuity` 目录。压缩包 SHA-256 为 `c5d4ecfd26fa5f30b6cebad3d9a1b582077c971495a7ab638dbe900d89957bd8`。有 818 项带摘要文件，296 份权重，其中 240 份来自原运行包、56 份为本轮新增。56 份包括 8 份首版失败事件模型和 8 份窄范围材料对照，不能把它们全当作可部署改进。
+建议使用 `physon-ft21-23-integrated.zip`，SHA-256 为 `a06a091eee188d0a2f4868df9ef6afbedfd9df2eaa3f1d7fa32d9c9b44f73707`。它保留基础包的 818 项文件，另含集成推演入口和只带公共探测图像的材料改组样本，共 820 项。详见[材料编号与状态恢复](FT10C-integration.md)。八种子新增 32 项推演和 8 项材料编号往返检查均通过。
+
+也可将基础包 `physon-ft21-23-runtime.zip` 解压到空目录，进入其中的 `physon-continuity` 目录。压缩包 SHA-256 为 `c5d4ecfd26fa5f30b6cebad3d9a1b582077c971495a7ab638dbe900d89957bd8`。有 818 项带摘要文件，296 份权重，其中 240 份来自原运行包、56 份为本轮新增。56 份包括 8 份首版失败事件模型和 8 份窄范围材料对照，不能把它们全当作可部署改进。
 
 默认 CPU 可直接推理。以下命令的输出路径要求尚不存在，复跑时使用新文件名。
 
@@ -58,4 +60,4 @@ python -I -B portable23.py --task materials --out material-tables.npz
 - [首轮版本](../tools/physon_amd/v4_continuity/study.py) · [运动复核](../tools/physon_amd/v4_recovery23/study_r.py) · [相机复核](../tools/physon_amd/v4_robust21/study_s.py) · [材料覆盖](../tools/physon_amd/v4_coverage23/coverage_c.py) · [隐状态接入](../tools/physon_amd/v4_integration23/bridge.py)
 - [计分清单](../results/amd_v04_continuity/lock.json) · [云端缓存和权重摘要](../results/amd_v04_continuity/storage.json) · [GPU 回执](../results/amd_v04_continuity/ledger.json) · [统一校验程序](../tools/physon_amd/v4_analysis23/verify23.py)
 - GPU 实验使用项目虚拟环境、全局设备锁和单设备绑定。在本机不要直接运行云端锁脚本。云端实验目录为 `/mnt/sfs_turbo/explorations/projects/physon-ft21-23-20261229`。16 份配对材料权重来自在线生成的描述符。其他训练及校准缓存中登记了 256 个分片，重读 7,637,302,720 字节并核对哈希。保留在云端，未复制到 Git 或离线运行包。
-- 原始运行包、复核输入和冻结脚本独立保存。旧版文件没有原地改写。早期开发过程中出现了短历史对照的空字段、合批的浮点差异、零干预日志长度、CUDA 图中使用主机时间索引、测试几何命名空间和脚本目录问题。失败记录均保留。统计导入时也修正了 `outside` 字段名与路径导入，不涉及修改预测值或选择样本。
+- 原始运行包、复核输入和冻结脚本独立保存。旧版文件没有原地改写。开发过程中出现了短历史对照的空字段、合批的浮点差异、零干预日志长度、CUDA 图中使用主机时间索引、测试几何命名空间、脚本目录和展示模块加载顺序问题。失败记录均保留。统计导入时也修正了 `outside` 字段名与路径导入，不涉及修改预测值或选择样本。
