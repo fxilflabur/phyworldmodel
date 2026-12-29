@@ -11,7 +11,7 @@ sys.path.insert(0,str(HERE.parent/"v4_analysis23"))
 import statistics23 as bootstrap
 from statistics23 import Paired,improvement,roundjson,f1
 bootstrap.SEED=6242601
-PINS={"primary":"a4d55d952b934c441c70199a75089fb73b2ec11f8416b41b317651d880bfe317"}
+PINS={"primary":"a4d55d952b934c441c70199a75089fb73b2ec11f8416b41b317651d880bfe317","revision":"73f249758e5bec722b921ed8ecc205717c17fe9596c80d10348daa8f4fd807fb"}
 
 
 def sha(path):
