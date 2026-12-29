@@ -42,6 +42,10 @@ def lock():
 
 def valid(track,panel,d,n):
     assert all(v.shape==(8,n,2) and np.isfinite(v).all() for v in d.values())
+    if track=="integration":
+        from bridge_stats import validate_bridge
+        validate_bridge(panel,d,n)
+        return
     if track=="coverage":
         from coverage_stats import validate_coverage
         validate_coverage(panel,d,n)
@@ -168,7 +172,9 @@ def fetch(track,panel):
         arr=np.loadtxt(f,dtype=np.float64,delimiter=",")
     assert names[:3]==["seed","family","twin"] and len(set(names))==len(names)
     n=len(arr)//16
-    if track=="coverage":
+    if track=="integration":
+        assert n==64 and panel in ("cross","base")
+    elif track=="coverage":
         assert n==128 and panel in ("cross","base")
     elif track in ("robust","recovery"):
         from confirmations import EXPECTED
