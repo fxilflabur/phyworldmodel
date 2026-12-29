@@ -1,0 +1,876 @@
+{
+  "contract01": {
+    "exposed": {
+      "tie": {
+        "metrics": {
+          "physical": {
+            "cut_change": 0,
+            "delta_impulse": 0.0,
+            "discrepancy": 0.0,
+            "last": 0.0,
+            "mean_impulse": 84.06659941260705,
+            "sensitivity": 0,
+            "struck": 64,
+            "vs_ref": 0.027706880122423172,
+            "worst_residual": 5.07995423504326e-07
+          },
+          "zero_index": {
+            "cut_change": 63,
+            "delta_impulse": 2.670398910184076,
+            "discrepancy": 0.4682796001434326,
+            "last": 0.004961083177477121,
+            "mean_impulse": 84.02090836214451,
+            "sensitivity": 64,
+            "struck": 64,
+            "vs_ref": 0.02787119895219803,
+            "worst_residual": 5.207236313253816e-07
+          }
+        },
+        "mode": "tie",
+        "n": 64,
+        "removed": 25,
+        "seed": 101
+      },
+      "trio": {
+        "metrics": {
+          "physical": {
+            "cut_change": 0,
+            "delta_impulse": 0.0,
+            "discrepancy": 0.0,
+            "last": 0.0,
+            "mean_impulse": 84.20631221778618,
+            "sensitivity": 0,
+            "struck": 64,
+            "vs_ref": 0.030102893710136414,
+            "worst_residual": 3.0227249681047397e-07
+          },
+          "zero_index": {
+            "cut_change": 56,
+            "delta_impulse": 1.0403673574630545,
+            "discrepancy": 0.33457863330841064,
+            "last": 0.0037617685738950968,
+            "mean_impulse": 84.24747841613055,
+            "sensitivity": 56,
+            "struck": 64,
+            "vs_ref": 0.030161451548337936,
+            "worst_residual": 3.357478703946981e-07
+          }
+        },
+        "mode": "trio",
+        "n": 64,
+        "removed": 25,
+        "seed": 101
+      }
+    },
+    "tests": {
+      "base": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "base",
+        "n": 32,
+        "permutations": 2,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 5.364418029785156e-07,
+            "mass": 1.9371509552001953e-07
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.09163320064544678,
+            "hard": 3,
+            "mass": 0.018586426973342896
+          },
+          "sorted": {
+            "gap": 0.0,
+            "mass": 2.9802322387695312e-08
+          }
+        }
+      },
+      "cross": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "cross",
+        "n": 32,
+        "permutations": 2,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 6.556510925292969e-07,
+            "mass": 2.384185791015625e-07
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.08570113778114319,
+            "hard": 2,
+            "mass": 0.014177143573760986
+          },
+          "sorted": {
+            "gap": 0.0,
+            "mass": 2.9802322387695312e-08
+          }
+        }
+      },
+      "five": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "five",
+        "n": 96,
+        "permutations": 24,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 0.0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.2759024202823639,
+            "hard": 21,
+            "mass": 0.16223081946372986
+          }
+        }
+      },
+      "long": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "long",
+        "n": 96,
+        "permutations": 24,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 0.0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.1539061963558197,
+            "hard": 31,
+            "mass": 0.1717006266117096
+          }
+        }
+      },
+      "none": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "none",
+        "n": 48,
+        "permutations": 6,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 0.0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          }
+        }
+      },
+      "one": {
+        "invalid": 3,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "one",
+        "n": 8,
+        "permutations": 1,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 4.76837158203125e-07,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          }
+        }
+      },
+      "quad": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "quad",
+        "n": 96,
+        "permutations": 24,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 4.172325134277344e-07,
+            "mass": 1.1920928955078125e-07
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.22674578428268433,
+            "hard": 56,
+            "mass": 0.13860878348350525
+          }
+        }
+      },
+      "tie": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "tie",
+        "n": 32,
+        "permutations": 2,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 3.725290298461914e-07,
+            "mass": 2.980232238769531e-07
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.11033910512924194,
+            "hard": 2,
+            "mass": 0.12716051936149597
+          },
+          "sorted": {
+            "gap": 0.4126453399658203,
+            "mass": 0.8927570581436157
+          }
+        }
+      },
+      "trio": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "trio",
+        "n": 48,
+        "permutations": 6,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 0.0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.15910768508911133,
+            "hard": 22,
+            "mass": 0.08716720342636108
+          }
+        }
+      },
+      "twins": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "twins",
+        "n": 16,
+        "permutations": 2,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 5.364418029785156e-07,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.07594344019889832,
+            "hard": 3,
+            "mass": 0.040497779846191406
+          },
+          "sorted": {
+            "gap": 0.4368414282798767,
+            "mass": 0.8547443747520447
+          }
+        }
+      }
+    }
+  },
+  "r24_contract": {
+    "exposed": {
+      "tie": {
+        "metrics": {
+          "physical": {
+            "cut_change": 0,
+            "delta_impulse": 0.0,
+            "discrepancy": 0.0,
+            "last": 0.0,
+            "mean_impulse": 84.44973864252498,
+            "sensitivity": 0,
+            "struck": 64,
+            "vs_ref": 0.024117963388562202,
+            "worst_residual": 4.951627374794043e-07
+          },
+          "zero_index": {
+            "cut_change": 60,
+            "delta_impulse": 1.3444371039467171,
+            "discrepancy": 0.27189409732818604,
+            "last": 0.0037015327252447605,
+            "mean_impulse": 84.46028445721689,
+            "sensitivity": 64,
+            "struck": 64,
+            "vs_ref": 0.024073226377367973,
+            "worst_residual": 5.161617195881263e-07
+          }
+        },
+        "mode": "tie",
+        "n": 64,
+        "removed": 25,
+        "seed": 101
+      },
+      "trio": {
+        "metrics": {
+          "physical": {
+            "cut_change": 0,
+            "delta_impulse": 0.0,
+            "discrepancy": 0.0,
+            "last": 0.0,
+            "mean_impulse": 84.44055963441679,
+            "sensitivity": 0,
+            "struck": 64,
+            "vs_ref": 0.024990716949105263,
+            "worst_residual": 3.189370545442216e-07
+          },
+          "zero_index": {
+            "cut_change": 54,
+            "delta_impulse": 1.290691414805508,
+            "discrepancy": 0.24008965492248535,
+            "last": 0.00474156579002738,
+            "mean_impulse": 84.43975612692674,
+            "sensitivity": 56,
+            "struck": 64,
+            "vs_ref": 0.025256048887968063,
+            "worst_residual": 3.246601067985466e-07
+          }
+        },
+        "mode": "trio",
+        "n": 64,
+        "removed": 25,
+        "seed": 101
+      }
+    },
+    "tests": {
+      "base": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "base",
+        "n": 32,
+        "permutations": 2,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 5.364418029785156e-07,
+            "mass": 1.9371509552001953e-07
+          },
+          "refined": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.09163320064544678,
+            "hard": 3,
+            "mass": 0.018586426973342896
+          },
+          "sorted": {
+            "gap": 0.0,
+            "mass": 2.9802322387695312e-08
+          }
+        }
+      },
+      "cross": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "cross",
+        "n": 32,
+        "permutations": 2,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 6.556510925292969e-07,
+            "mass": 2.384185791015625e-07
+          },
+          "refined": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.08570113778114319,
+            "hard": 2,
+            "mass": 0.014177143573760986
+          },
+          "sorted": {
+            "gap": 0.0,
+            "mass": 2.9802322387695312e-08
+          }
+        }
+      },
+      "five": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "five",
+        "n": 96,
+        "permutations": 24,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 0.0,
+            "mass": 0.0
+          },
+          "refined": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.2759024202823639,
+            "hard": 21,
+            "mass": 0.16223081946372986
+          }
+        }
+      },
+      "long": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "long",
+        "n": 96,
+        "permutations": 24,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 0.0,
+            "mass": 0.0
+          },
+          "refined": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.1539061963558197,
+            "hard": 31,
+            "mass": 0.1717006266117096
+          }
+        }
+      },
+      "none": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "none",
+        "n": 48,
+        "permutations": 6,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 0.0,
+            "mass": 0.0
+          },
+          "refined": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          }
+        }
+      },
+      "one": {
+        "invalid": 3,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "one",
+        "n": 8,
+        "permutations": 1,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 4.76837158203125e-07,
+            "mass": 0.0
+          },
+          "refined": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          }
+        }
+      },
+      "quad": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "quad",
+        "n": 96,
+        "permutations": 24,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 4.172325134277344e-07,
+            "mass": 1.1920928955078125e-07
+          },
+          "refined": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.22674578428268433,
+            "hard": 56,
+            "mass": 0.13860878348350525
+          }
+        }
+      },
+      "tie": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "tie",
+        "n": 32,
+        "permutations": 2,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 3.725290298461914e-07,
+            "mass": 2.980232238769531e-07
+          },
+          "refined": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.11033910512924194,
+            "hard": 2,
+            "mass": 0.12716051936149597
+          },
+          "sorted": {
+            "gap": 0.4126453399658203,
+            "mass": 0.8927570581436157
+          }
+        }
+      },
+      "trio": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "trio",
+        "n": 48,
+        "permutations": 6,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 0.0,
+            "mass": 0.0
+          },
+          "refined": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.15910768508911133,
+            "hard": 22,
+            "mass": 0.08716720342636108
+          }
+        }
+      },
+      "twins": {
+        "invalid": 4,
+        "maximum": {
+          "first": 0.0,
+          "force": 0.0,
+          "impulse": 0.0,
+          "observation": 0.0,
+          "resume": 0.0,
+          "resume_first": 0.0,
+          "speed": 0.0,
+          "x": 0.0
+        },
+        "mode": "twins",
+        "n": 16,
+        "permutations": 2,
+        "seed": 101,
+        "variations": {
+          "padding": {
+            "gap": 5.364418029785156e-07,
+            "mass": 0.0
+          },
+          "refined": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "set": {
+            "gap": 0.0,
+            "hard": 0,
+            "mass": 0.0
+          },
+          "slot": {
+            "gap": 0.07594344019889832,
+            "hard": 3,
+            "mass": 0.040497779846191406
+          },
+          "sorted": {
+            "gap": 0.4368414282798767,
+            "mass": 0.8547443747520447
+          }
+        }
+      }
+    }
+  }
+}

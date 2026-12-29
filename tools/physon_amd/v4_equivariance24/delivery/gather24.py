@@ -3,7 +3,6 @@ from pathlib import Path
 import hashlib
 import json
 from zipfile import ZipFile, ZIP_DEFLATED
-from io import BytesIO
 import tarfile
 
 
@@ -33,10 +32,13 @@ def main():
                 confirm(fp.parent/part/row["file"],row["sha"])
         for name,val in lock["weights"].items():
             confirm(Path("private",name),val)
-    for tag in ("main24b","r24_score","aliases","alias_trio_c","illustrations"):
+    for tag in ("main24b","r24_score","aliases","alias_trio_c","illustrations","bridge_final","precision_final"):
         for receipt in Path("records",tag).glob("ok-*.json"):
             row=read(receipt)["result"]
-            if "stage" in row:
+            if tag in ("bridge_final","precision_final"):
+                sub="transfer" if tag=="bridge_final" else "precision"
+                confirm(Path("products",sub,row["file"]),row["sha"])
+            elif "stage" in row:
                 confirm(Path("products",row["stage"],row["name"]),row["sha"])
             elif tag=="illustrations":
                 if "file" in row:
@@ -55,11 +57,15 @@ def main():
                 confirm(Path("source",p.stem[2:],name),val)
         keep.append(p)
     for folder,pattern in (("data","*.json"),("records","**/*"),("private","*.json"),("products","*.txt"),
-                           ("products","catalog/*.npz"),("products","confirmation/*.npz"),("products","repeat/*.npz")):
+                           ("products","catalog/*.npz"),("products","confirmation/*.npz"),("products","repeat/*.npz"),
+                           ("products","transfer/*.npz"),("products","precision/*.npz"),("products","*.json")):
         keep.extend(p for p in Path(folder).glob(pattern) if p.is_file())
     for p in Path("products/samples").glob("*.npz"):
         confirm(p,sha(p.read_bytes()))
-    target=Path("products/FT24-private-evidence.zip")
+    assert all(read(Path("records",t,"done.json"))["ok"] for t in ("precision_final","bridge_final","main24b","r24_score"))
+    assert all(Path("products",t).is_file() for t in ("gpu_to_cpu.json","roundtrip.json","sum-check.json","stable-roundtrip.json"))
+    assert len(list(Path("products").glob("stable_*.txt")))==16
+    target=Path("products/FT24-evidence.zip")
     tally={}
     with ZipFile(target,"x",compression=ZIP_DEFLATED,compresslevel=6) as z:
         for p in sorted(keep):

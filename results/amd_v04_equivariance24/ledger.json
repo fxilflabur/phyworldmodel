@@ -1,0 +1,1571 @@
+{
+  "devices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "leases": 51,
+  "peak_concurrency": 6,
+  "queues": {
+    "alias_trio": {
+      "complete": 0,
+      "devices": {
+        "6": {
+          "checks": 1,
+          "device": 6,
+          "probe": 1798526500.6192858,
+          "released": 1798526500.7636344,
+          "status": "busy"
+        }
+      },
+      "elapsed": 0.17379212379455566,
+      "gpu_seconds": 0,
+      "planned": 1,
+      "success": false,
+      "version": "149f764539c9f24c"
+    },
+    "alias_trio_b": {
+      "complete": 0,
+      "devices": {
+        "2": {
+          "checks": 1,
+          "device": 2,
+          "probe": 1798526554.416443,
+          "released": 1798526554.9779286,
+          "status": "busy"
+        }
+      },
+      "elapsed": 0.5940089225769043,
+      "gpu_seconds": 0,
+      "planned": 1,
+      "success": false,
+      "version": "149f764539c9f24c"
+    },
+    "alias_trio_c": {
+      "complete": 1,
+      "devices": {
+        "1": {
+          "allocated_peak": 2280.4609375,
+          "checks": 3,
+          "device": 1,
+          "end": 1798526681.4278388,
+          "mean_power": 217.501,
+          "mean_util": 51.792,
+          "probe": 1798526613.853028,
+          "rc": 0,
+          "released": 1798526683.9444056,
+          "samples": 77,
+          "start": 1798526627.7722223,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 3563.0,
+          "work_seconds": 49.36418943386525
+        }
+      },
+      "elapsed": 70.12201189994812,
+      "gpu_seconds": 53.65561652183533,
+      "planned": 1,
+      "success": true,
+      "version": "149f764539c9f24c"
+    },
+    "aliases": {
+      "complete": 4,
+      "devices": {
+        "1": {
+          "allocated_peak": 2364.6630859375,
+          "checks": 3,
+          "device": 1,
+          "end": 1798526824.2896407,
+          "mean_power": 225.748,
+          "mean_util": 46.264,
+          "probe": 1798526692.0845377,
+          "rc": 0,
+          "released": 1798526825.0039244,
+          "samples": 178,
+          "start": 1798526699.9721837,
+          "status": "success",
+          "tasks": 2,
+          "used_peak": 3731.0,
+          "work_seconds": 120.14062185306102
+        },
+        "6": {
+          "allocated_peak": 2278.541015625,
+          "checks": 3,
+          "device": 6,
+          "end": 1798526798.1168323,
+          "mean_power": 258.364,
+          "mean_util": 54.113,
+          "probe": 1798526692.0827165,
+          "rc": 0,
+          "released": 1798526798.1803179,
+          "samples": 141,
+          "start": 1798526700.0233958,
+          "status": "success",
+          "tasks": 2,
+          "used_peak": 3523.0,
+          "work_seconds": 94.00777431903407
+        },
+        "7": {
+          "checks": 1,
+          "device": 7,
+          "probe": 1798526692.087403,
+          "released": 1798526694.4290426,
+          "status": "busy"
+        }
+      },
+      "elapsed": 132.95307230949402,
+      "gpu_seconds": 222.41089344024658,
+      "planned": 4,
+      "success": true,
+      "version": "149f764539c9f24c"
+    },
+    "bench_train": {
+      "complete": 1,
+      "devices": {
+        "1": {
+          "allocated_peak": 2046.43212890625,
+          "checks": 3,
+          "device": 1,
+          "end": 1798524455.322452,
+          "mean_power": 97.056,
+          "mean_util": 14.667,
+          "probe": 1798524443.399386,
+          "rc": 0,
+          "released": 1798524455.836489,
+          "samples": 15,
+          "start": 1798524445.1617408,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 3387.0,
+          "work_seconds": 6.094089311081916
+        }
+      },
+      "elapsed": 12.466693878173828,
+      "gpu_seconds": 10.160711288452148,
+      "planned": 1,
+      "success": true,
+      "version": "8e5a6bfa95f61472"
+    },
+    "bridge_final": {
+      "complete": 10,
+      "devices": {
+        "3": {
+          "allocated_peak": 4985.892578125,
+          "checks": 3,
+          "device": 3,
+          "end": 1798527762.1539168,
+          "mean_power": 333.969,
+          "mean_util": 77.028,
+          "probe": 1798527677.0166848,
+          "rc": 0,
+          "released": 1798527762.8181784,
+          "samples": 108,
+          "start": 1798527685.8087358,
+          "status": "success",
+          "tasks": 2,
+          "used_peak": 6535.0,
+          "work_seconds": 71.18654330610298
+        },
+        "4": {
+          "allocated_peak": 4744.56884765625,
+          "checks": 3,
+          "device": 4,
+          "end": 1798527763.4788778,
+          "mean_power": 331.527,
+          "mean_util": 70.682,
+          "probe": 1798527677.011236,
+          "rc": 0,
+          "released": 1798527764.1932425,
+          "samples": 110,
+          "start": 1798527685.8296506,
+          "status": "success",
+          "tasks": 2,
+          "used_peak": 6105.0,
+          "work_seconds": 72.44727618410252
+        },
+        "5": {
+          "checks": 3,
+          "device": 5,
+          "probe": 1798527677.013104,
+          "released": 1798527685.7910986,
+          "status": "busy"
+        },
+        "6": {
+          "allocated_peak": 4985.892578125,
+          "checks": 3,
+          "device": 6,
+          "end": 1798527789.53192,
+          "mean_power": 365.94,
+          "mean_util": 78.776,
+          "probe": 1798527677.0149326,
+          "rc": 0,
+          "released": 1798527791.9505224,
+          "samples": 147,
+          "start": 1798527685.8129656,
+          "status": "success",
+          "tasks": 3,
+          "used_peak": 6539.0,
+          "work_seconds": 98.5112961679697
+        },
+        "7": {
+          "allocated_peak": 4744.29150390625,
+          "checks": 3,
+          "device": 7,
+          "end": 1798527785.3266912,
+          "mean_power": 315.585,
+          "mean_util": 73.135,
+          "probe": 1798527677.0093791,
+          "rc": 0,
+          "released": 1798527785.9409351,
+          "samples": 141,
+          "start": 1798527686.066484,
+          "status": "success",
+          "tasks": 3,
+          "used_peak": 6103.0,
+          "work_seconds": 94.20641753287055
+        }
+      },
+      "elapsed": 114.99078321456909,
+      "gpu_seconds": 356.97356963157654,
+      "planned": 10,
+      "success": true,
+      "version": "bde68b53d7d6810d"
+    },
+    "bridge_pilot": {
+      "complete": 1,
+      "devices": {
+        "4": {
+          "allocated_peak": 4976.97265625,
+          "checks": 3,
+          "device": 4,
+          "end": 1798527630.5391157,
+          "mean_power": 212.65,
+          "mean_util": 47.212,
+          "probe": 1798527577.4418766,
+          "rc": 0,
+          "released": 1798527630.702727,
+          "samples": 52,
+          "start": 1798527594.121835,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 6951.0,
+          "work_seconds": 32.36988781904802
+        }
+      },
+      "elapsed": 53.29159235954285,
+      "gpu_seconds": 36.41728067398071,
+      "planned": 1,
+      "success": true,
+      "version": "bde68b53d7d6810d"
+    },
+    "calibration": {
+      "complete": 2,
+      "devices": {
+        "1": {
+          "allocated_peak": 341.07958984375,
+          "checks": 3,
+          "device": 1,
+          "end": 1798524895.6046412,
+          "mean_power": 66.286,
+          "mean_util": 4.1,
+          "probe": 1798524887.118632,
+          "rc": 0,
+          "released": 1798524895.8684545,
+          "samples": 10,
+          "start": 1798524888.7247627,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 1109.0,
+          "work_seconds": 2.82755546993576
+        },
+        "2": {
+          "allocated_peak": 341.07958984375,
+          "checks": 3,
+          "device": 2,
+          "end": 1798524895.756115,
+          "mean_power": 74.335,
+          "mean_util": 6.4,
+          "probe": 1798524887.1157289,
+          "rc": 0,
+          "released": 1798524895.8696427,
+          "samples": 10,
+          "start": 1798524888.7223363,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 1109.0,
+          "work_seconds": 2.866307799005881
+        }
+      },
+      "elapsed": 8.779419183731079,
+      "gpu_seconds": 13.913657188415527,
+      "planned": 2,
+      "success": true,
+      "version": "699ae26de882ccab"
+    },
+    "contract01": {
+      "complete": 12,
+      "devices": {
+        "1": {
+          "allocated_peak": 3337.43896484375,
+          "checks": 3,
+          "device": 1,
+          "end": 1798525091.8713791,
+          "mean_power": 161.379,
+          "mean_util": 32.759,
+          "probe": 1798525069.4012992,
+          "rc": 0,
+          "released": 1798525092.2852833,
+          "samples": 29,
+          "start": 1798525071.7803524,
+          "status": "success",
+          "tasks": 6,
+          "used_peak": 5501.0,
+          "work_seconds": 15.3249278110452
+        },
+        "2": {
+          "allocated_peak": 3448.48486328125,
+          "checks": 3,
+          "device": 2,
+          "end": 1798525093.5163126,
+          "mean_power": 154.808,
+          "mean_util": 28.419,
+          "probe": 1798525069.4032044,
+          "rc": 0,
+          "released": 1798525093.7299373,
+          "samples": 31,
+          "start": 1798525071.7901049,
+          "status": "success",
+          "tasks": 6,
+          "used_peak": 5817.0,
+          "work_seconds": 16.853871802799404
+        }
+      },
+      "elapsed": 24.37410855293274,
+      "gpu_seconds": 41.8172345161438,
+      "planned": 12,
+      "success": true,
+      "version": "5e0c75d9b67ae1bf"
+    },
+    "data_rate": {
+      "complete": 1,
+      "devices": {
+        "1": {
+          "allocated_peak": 13065.8212890625,
+          "checks": 3,
+          "device": 1,
+          "end": 1798524271.6628575,
+          "mean_power": 274.16,
+          "mean_util": 56.154,
+          "probe": 1798524252.1367662,
+          "rc": 0,
+          "released": 1798524272.176905,
+          "samples": 26,
+          "start": 1798524253.790733,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 20043.0,
+          "work_seconds": 13.77979443804361
+        }
+      },
+      "elapsed": 20.07049560546875,
+      "gpu_seconds": 17.872124433517456,
+      "planned": 1,
+      "success": true,
+      "version": "231f011eb89a3448"
+    },
+    "fit_set": {
+      "complete": 16,
+      "devices": {
+        "1": {
+          "allocated_peak": 3122.8193359375,
+          "checks": 3,
+          "device": 1,
+          "end": 1798524793.232435,
+          "mean_power": 364.131,
+          "mean_util": 94.029,
+          "probe": 1798524473.9155061,
+          "rc": 0,
+          "released": 1798524793.7965236,
+          "samples": 453,
+          "start": 1798524476.3022904,
+          "status": "success",
+          "tasks": 5,
+          "used_peak": 7233.0,
+          "work_seconds": 311.67658693692647
+        },
+        "2": {
+          "allocated_peak": 3186.8193359375,
+          "checks": 3,
+          "device": 2,
+          "end": 1798524854.6849008,
+          "mean_power": 378.542,
+          "mean_util": 94.956,
+          "probe": 1798524473.9174502,
+          "rc": 0,
+          "released": 1798524854.7984283,
+          "samples": 540,
+          "start": 1798524476.4125361,
+          "status": "success",
+          "tasks": 6,
+          "used_peak": 6765.0,
+          "work_seconds": 372.7017032552976
+        },
+        "3": {
+          "allocated_peak": 3122.8193359375,
+          "checks": 3,
+          "device": 3,
+          "end": 1798524792.9951987,
+          "mean_power": 367.512,
+          "mean_util": 95.015,
+          "probe": 1798524473.919399,
+          "rc": 0,
+          "released": 1798524793.8095949,
+          "samples": 453,
+          "start": 1798524476.2938354,
+          "status": "success",
+          "tasks": 5,
+          "used_peak": 5497.0,
+          "work_seconds": 311.3605004188139
+        }
+      },
+      "elapsed": 380.9378299713135,
+      "gpu_seconds": 1011.9038724899292,
+      "planned": 16,
+      "success": true,
+      "version": "8e5a6bfa95f61472"
+    },
+    "illustrations": {
+      "complete": 8,
+      "devices": {
+        "7": {
+          "allocated_peak": 1743.3818359375,
+          "checks": 3,
+          "device": 7,
+          "end": 1798526793.3442085,
+          "mean_power": 109.68,
+          "mean_util": 19.787,
+          "probe": 1798526749.0442624,
+          "rc": 0,
+          "released": 1798526793.5078063,
+          "samples": 61,
+          "start": 1798526750.6736712,
+          "status": "success",
+          "tasks": 8,
+          "used_peak": 3407.0,
+          "work_seconds": 37.72351885191165
+        }
+      },
+      "elapsed": 44.48902988433838,
+      "gpu_seconds": 42.67053723335266,
+      "planned": 8,
+      "success": true,
+      "version": "654648f332cdce2f"
+    },
+    "learn_data": {
+      "complete": 120,
+      "devices": {
+        "1": {
+          "allocated_peak": 8899.7099609375,
+          "checks": 3,
+          "device": 1,
+          "end": 1798524389.9058619,
+          "mean_power": 338.231,
+          "mean_util": 80.798,
+          "probe": 1798524304.166207,
+          "rc": 0,
+          "released": 1798524390.4699848,
+          "samples": 119,
+          "start": 1798524306.9963372,
+          "status": "success",
+          "tasks": 40,
+          "used_peak": 12397.0,
+          "work_seconds": 75.40400980808772
+        },
+        "2": {
+          "allocated_peak": 8899.75,
+          "checks": 3,
+          "device": 2,
+          "end": 1798524391.7487361,
+          "mean_power": 348.814,
+          "mean_util": 86.587,
+          "probe": 1798524304.1689618,
+          "rc": 0,
+          "released": 1798524391.9123368,
+          "samples": 121,
+          "start": 1798524307.01699,
+          "status": "success",
+          "tasks": 40,
+          "used_peak": 12345.0,
+          "work_seconds": 77.24977969494648
+        },
+        "3": {
+          "allocated_peak": 8899.115234375,
+          "checks": 3,
+          "device": 3,
+          "end": 1798524391.4016943,
+          "mean_power": 335.938,
+          "mean_util": 75.058,
+          "probe": 1798524304.1711738,
+          "rc": 0,
+          "released": 1798524391.9658022,
+          "samples": 121,
+          "start": 1798524307.0667708,
+          "status": "success",
+          "tasks": 40,
+          "used_peak": 12343.0,
+          "work_seconds": 76.18949822708964
+        }
+      },
+      "elapsed": 87.99852395057678,
+      "gpu_seconds": 251.97619438171387,
+      "planned": 120,
+      "success": true,
+      "version": "231f011eb89a3448"
+    },
+    "main24": {
+      "complete": 0,
+      "devices": {
+        "1": {
+          "checks": 1,
+          "device": 1,
+          "probe": 1798525194.0551562,
+          "released": 1798525194.245436,
+          "status": "busy"
+        },
+        "2": {
+          "checks": 1,
+          "device": 2,
+          "probe": 1798525194.0569577,
+          "released": 1798525194.2663949,
+          "status": "busy"
+        },
+        "6": {
+          "checks": 1,
+          "device": 6,
+          "probe": 1798525194.0596194,
+          "released": 1798525194.2545524,
+          "status": "busy"
+        },
+        "7": {
+          "checks": 1,
+          "device": 7,
+          "probe": 1798525194.06145,
+          "released": 1798525194.2549014,
+          "status": "busy"
+        }
+      },
+      "elapsed": 0.2979543209075928,
+      "gpu_seconds": 0,
+      "planned": 50,
+      "success": false,
+      "version": "0c3d97929a31a2a1"
+    },
+    "main24b": {
+      "complete": 50,
+      "devices": {
+        "1": {
+          "allocated_peak": 2393.17529296875,
+          "checks": 3,
+          "device": 1,
+          "end": 1798525869.2504685,
+          "mean_power": 217.781,
+          "mean_util": 49.692,
+          "probe": 1798525248.2619424,
+          "rc": 0,
+          "released": 1798525869.6143525,
+          "samples": 882,
+          "start": 1798525251.8564777,
+          "status": "success",
+          "tasks": 12,
+          "used_peak": 5181.0,
+          "work_seconds": 610.4699569437653
+        },
+        "2": {
+          "allocated_peak": 2393.17529296875,
+          "checks": 3,
+          "device": 2,
+          "end": 1798525907.124473,
+          "mean_power": 230.777,
+          "mean_util": 51.624,
+          "probe": 1798525248.2641935,
+          "rc": 0,
+          "released": 1798525907.9388483,
+          "samples": 937,
+          "start": 1798525251.5666223,
+          "status": "success",
+          "tasks": 13,
+          "used_peak": 5181.0,
+          "work_seconds": 648.5871888929978
+        },
+        "6": {
+          "allocated_peak": 2339.57177734375,
+          "checks": 3,
+          "device": 6,
+          "end": 1798525884.2213385,
+          "mean_power": 244.618,
+          "mean_util": 52.799,
+          "probe": 1798525248.2660868,
+          "rc": 0,
+          "released": 1798525884.8855305,
+          "samples": 904,
+          "start": 1798525251.728986,
+          "status": "success",
+          "tasks": 13,
+          "used_peak": 3797.0,
+          "work_seconds": 625.5044025222305
+        },
+        "7": {
+          "allocated_peak": 2339.57177734375,
+          "checks": 3,
+          "device": 7,
+          "end": 1798525871.940003,
+          "mean_power": 212.795,
+          "mean_util": 50.763,
+          "probe": 1798525248.2680132,
+          "rc": 0,
+          "released": 1798525872.0535383,
+          "samples": 886,
+          "start": 1798525251.5336297,
+          "status": "success",
+          "tasks": 12,
+          "used_peak": 3797.0,
+          "work_seconds": 614.011610946618
+        }
+      },
+      "elapsed": 659.774002790451,
+      "gpu_seconds": 2525.850567340851,
+      "planned": 50,
+      "success": true,
+      "version": "0c3d97929a31a2a1"
+    },
+    "order_pilot": {
+      "complete": 1,
+      "devices": {
+        "4": {
+          "allocated_peak": 4578.0751953125,
+          "checks": 3,
+          "device": 4,
+          "end": 1798527978.8561842,
+          "mean_power": 235.972,
+          "mean_util": 49.8,
+          "probe": 1798527945.9405277,
+          "rc": 0,
+          "released": 1798527981.4729486,
+          "samples": 20,
+          "start": 1798527965.1512485,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 6415.0,
+          "work_seconds": 9.790940661914647
+        }
+      },
+      "elapsed": 35.568742513656616,
+      "gpu_seconds": 13.704935789108276,
+      "planned": 1,
+      "success": true,
+      "version": "540b00daeb247851"
+    },
+    "order_trace": {
+      "complete": 32,
+      "devices": {
+        "1": {
+          "allocated_peak": 4578.33837890625,
+          "checks": 3,
+          "device": 1,
+          "end": 1798528112.7790914,
+          "mean_power": 335.048,
+          "mean_util": 76.027,
+          "probe": 1798528023.3726275,
+          "rc": 0,
+          "released": 1798528113.5935552,
+          "samples": 112,
+          "start": 1798528032.5918598,
+          "status": "success",
+          "tasks": 10,
+          "used_peak": 6435.0,
+          "work_seconds": 73.82576125417836
+        },
+        "2": {
+          "checks": 1,
+          "device": 2,
+          "probe": 1798528023.3745434,
+          "released": 1798528025.6281803,
+          "status": "busy"
+        },
+        "3": {
+          "allocated_peak": 4575.78515625,
+          "checks": 3,
+          "device": 3,
+          "end": 1798528117.9057853,
+          "mean_power": 332.491,
+          "mean_util": 79.017,
+          "probe": 1798528023.3773186,
+          "rc": 0,
+          "released": 1798528120.772776,
+          "samples": 119,
+          "start": 1798528032.587973,
+          "status": "success",
+          "tasks": 11,
+          "used_peak": 6389.0,
+          "work_seconds": 78.88677400816232
+        },
+        "4": {
+          "allocated_peak": 4578.33837890625,
+          "checks": 3,
+          "device": 4,
+          "end": 1798528116.971012,
+          "mean_power": 351.612,
+          "mean_util": 78.308,
+          "probe": 1798528023.379403,
+          "rc": 0,
+          "released": 1798528117.0845776,
+          "samples": 117,
+          "start": 1798528033.9303217,
+          "status": "success",
+          "tasks": 11,
+          "used_peak": 6435.0,
+          "work_seconds": 77.62066442822106
+        }
+      },
+      "elapsed": 97.4853868484497,
+      "gpu_seconds": 248.545734167099,
+      "planned": 32,
+      "success": true,
+      "version": "540b00daeb247851"
+    },
+    "pilot01": {
+      "complete": 1,
+      "devices": {
+        "1": {
+          "allocated_peak": 576.8193359375,
+          "checks": 3,
+          "device": 1,
+          "end": 1798524201.5726557,
+          "mean_power": 178.922,
+          "mean_util": 44.08,
+          "probe": 1798524165.142069,
+          "rc": 0,
+          "released": 1798524205.6912637,
+          "samples": 50,
+          "start": 1798524166.77938,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 6663.0,
+          "work_seconds": 30.707177287898958
+        }
+      },
+      "elapsed": 40.5827476978302,
+      "gpu_seconds": 34.793275594711304,
+      "planned": 1,
+      "success": true,
+      "version": "69088e583c6d6146"
+    },
+    "precision_final": {
+      "complete": 21,
+      "devices": {
+        "0": {
+          "checks": 2,
+          "device": 0,
+          "probe": 1798528351.0296416,
+          "released": 1798528356.0359342,
+          "status": "busy"
+        },
+        "3": {
+          "allocated_peak": 4970.994140625,
+          "checks": 3,
+          "device": 3,
+          "end": 1798528524.811099,
+          "mean_power": 346.778,
+          "mean_util": 80.229,
+          "probe": 1798528351.016885,
+          "rc": 0,
+          "released": 1798528525.425298,
+          "samples": 231,
+          "start": 1798528362.3121223,
+          "status": "success",
+          "tasks": 5,
+          "used_peak": 6533.0,
+          "work_seconds": 156.73647863254882
+        },
+        "4": {
+          "checks": 1,
+          "device": 4,
+          "probe": 1798528351.0189087,
+          "released": 1798528354.5460534,
+          "status": "busy"
+        },
+        "5": {
+          "allocated_peak": 4970.994140625,
+          "checks": 3,
+          "device": 5,
+          "end": 1798528517.9123943,
+          "mean_power": 374.191,
+          "mean_util": 82.145,
+          "probe": 1798528351.026212,
+          "rc": 0,
+          "released": 1798528518.4265687,
+          "samples": 221,
+          "start": 1798528362.3213568,
+          "status": "success",
+          "tasks": 5,
+          "used_peak": 6533.0,
+          "work_seconds": 149.85154321300797
+        },
+        "6": {
+          "allocated_peak": 4970.994140625,
+          "checks": 3,
+          "device": 6,
+          "end": 1798528545.6256616,
+          "mean_power": 385.991,
+          "mean_util": 82.25,
+          "probe": 1798528351.024068,
+          "rc": 0,
+          "released": 1798528548.1423004,
+          "samples": 260,
+          "start": 1798528362.565129,
+          "status": "success",
+          "tasks": 6,
+          "used_peak": 6533.0,
+          "work_seconds": 177.67262036190368
+        },
+        "7": {
+          "allocated_peak": 4970.994140625,
+          "checks": 3,
+          "device": 7,
+          "end": 1798528518.092345,
+          "mean_power": 346.062,
+          "mean_util": 80.462,
+          "probe": 1798528351.021019,
+          "rc": 0,
+          "released": 1798528518.4562452,
+          "samples": 221,
+          "start": 1798528362.3237453,
+          "status": "success",
+          "tasks": 5,
+          "used_peak": 6533.0,
+          "work_seconds": 150.08685790584423
+        }
+      },
+      "elapsed": 197.19743752479553,
+      "gpu_seconds": 656.9191465377808,
+      "planned": 21,
+      "success": true,
+      "version": "17836c0b3ce4b40a"
+    },
+    "precision_speed": {
+      "complete": 0,
+      "devices": {
+        "2": {
+          "checks": 1,
+          "device": 2,
+          "probe": 1798528246.834474,
+          "released": 1798528253.4755666,
+          "status": "busy"
+        }
+      },
+      "elapsed": 6.672118902206421,
+      "gpu_seconds": 0,
+      "planned": 1,
+      "success": false,
+      "version": "17836c0b3ce4b40a"
+    },
+    "precision_speed2": {
+      "complete": 1,
+      "devices": {
+        "6": {
+          "allocated_peak": 4960.654296875,
+          "checks": 3,
+          "device": 6,
+          "end": 1798528316.1337419,
+          "mean_power": 239.802,
+          "mean_util": 52.5,
+          "probe": 1798528284.012974,
+          "rc": 0,
+          "released": 1798528318.6002622,
+          "samples": 40,
+          "start": 1798528288.100661,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 7235.0,
+          "work_seconds": 24.095248526893556
+        }
+      },
+      "elapsed": 34.620895862579346,
+      "gpu_seconds": 28.03308081626892,
+      "planned": 1,
+      "success": true,
+      "version": "17836c0b3ce4b40a"
+    },
+    "preflight": {
+      "complete": 8,
+      "devices": {
+        "1": {
+          "allocated_peak": 2311.43798828125,
+          "checks": 3,
+          "device": 1,
+          "end": 1798524883.9622705,
+          "mean_power": 196.952,
+          "mean_util": 43.637,
+          "probe": 1798524818.9608645,
+          "rc": 0,
+          "released": 1798524884.5263562,
+          "samples": 91,
+          "start": 1798524820.6587424,
+          "status": "success",
+          "tasks": 8,
+          "used_peak": 3773.0,
+          "work_seconds": 58.465758837526664
+        },
+        "3": {
+          "checks": 1,
+          "device": 3,
+          "probe": 1798524818.9570696,
+          "released": 1798524819.1831992,
+          "status": "busy"
+        }
+      },
+      "elapsed": 65.60930490493774,
+      "gpu_seconds": 63.30352807044983,
+      "planned": 8,
+      "success": true,
+      "version": "699ae26de882ccab"
+    },
+    "r24_cal": {
+      "complete": 2,
+      "devices": {
+        "1": {
+          "allocated_peak": 992.5693359375,
+          "checks": 3,
+          "device": 1,
+          "end": 1798526119.562599,
+          "mean_power": 69.049,
+          "mean_util": 5.889,
+          "probe": 1798526111.6982555,
+          "rc": 0,
+          "released": 1798526119.7762363,
+          "samples": 9,
+          "start": 1798526113.3317454,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 1801.0,
+          "work_seconds": 1.8773792500142008
+        },
+        "2": {
+          "allocated_peak": 992.5693359375,
+          "checks": 3,
+          "device": 2,
+          "end": 1798526119.157036,
+          "mean_power": 87.152,
+          "mean_util": 6.0,
+          "probe": 1798526111.6961548,
+          "rc": 0,
+          "released": 1798526119.77127,
+          "samples": 9,
+          "start": 1798526113.3287842,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 1801.0,
+          "work_seconds": 1.791613376000896
+        }
+      },
+      "elapsed": 8.11027717590332,
+      "gpu_seconds": 12.059105396270752,
+      "planned": 2,
+      "success": true,
+      "version": "864b184ca3992f76"
+    },
+    "r24_contract": {
+      "complete": 12,
+      "devices": {
+        "1": {
+          "allocated_peak": 3337.474609375,
+          "checks": 3,
+          "device": 1,
+          "end": 1798526183.5719662,
+          "mean_power": 132.978,
+          "mean_util": 24.143,
+          "probe": 1798526166.2847238,
+          "rc": 0,
+          "released": 1798526184.0359554,
+          "samples": 21,
+          "start": 1798526169.1721218,
+          "status": "success",
+          "tasks": 4,
+          "used_peak": 5503.0,
+          "work_seconds": 9.547164052026346
+        },
+        "2": {
+          "allocated_peak": 3449.40966796875,
+          "checks": 3,
+          "device": 2,
+          "end": 1798526186.058147,
+          "mean_power": 162.191,
+          "mean_util": 36.52,
+          "probe": 1798526166.286556,
+          "rc": 0,
+          "released": 1798526186.7724142,
+          "samples": 25,
+          "start": 1798526169.0489962,
+          "status": "success",
+          "tasks": 4,
+          "used_peak": 5821.0,
+          "work_seconds": 12.044137210119516
+        },
+        "4": {
+          "allocated_peak": 3338.17529296875,
+          "checks": 3,
+          "device": 4,
+          "end": 1798526185.9901457,
+          "mean_power": 147.654,
+          "mean_util": 28.458,
+          "probe": 1798526166.2890708,
+          "rc": 0,
+          "released": 1798526186.1537938,
+          "samples": 24,
+          "start": 1798526169.1905878,
+          "status": "success",
+          "tasks": 4,
+          "used_peak": 5453.0,
+          "work_seconds": 11.804371969075873
+        }
+      },
+      "elapsed": 20.530652284622192,
+      "gpu_seconds": 48.208553075790405,
+      "planned": 12,
+      "success": true,
+      "version": "864b184ca3992f76"
+    },
+    "r24_data": {
+      "complete": 108,
+      "devices": {
+        "4": {
+          "allocated_peak": 8908.7919921875,
+          "checks": 3,
+          "device": 4,
+          "end": 1798525731.2285743,
+          "mean_power": 357.185,
+          "mean_util": 77.775,
+          "probe": 1798525605.6521723,
+          "rc": 0,
+          "released": 1798525731.9929183,
+          "samples": 178,
+          "start": 1798525607.2401524,
+          "status": "success",
+          "tasks": 54,
+          "used_peak": 12357.0,
+          "work_seconds": 114.21773200738244
+        },
+        "5": {
+          "allocated_peak": 8908.7919921875,
+          "checks": 3,
+          "device": 5,
+          "end": 1798525730.6153479,
+          "mean_power": 365.032,
+          "mean_util": 80.079,
+          "probe": 1798525605.6543121,
+          "rc": 0,
+          "released": 1798525731.329643,
+          "samples": 177,
+          "start": 1798525607.24616,
+          "status": "success",
+          "tasks": 54,
+          "used_peak": 12357.0,
+          "work_seconds": 113.98568231076933
+        }
+      },
+      "elapsed": 126.52602744102478,
+      "gpu_seconds": 247.35760974884033,
+      "planned": 108,
+      "success": true,
+      "version": "60af8d881d7fe0d4"
+    },
+    "r24_fit_a": {
+      "complete": 8,
+      "devices": {
+        "0": {
+          "checks": 1,
+          "device": 0,
+          "probe": 1798525801.6513739,
+          "released": 1798525801.8888478,
+          "status": "busy"
+        },
+        "4": {
+          "allocated_peak": 3679.96484375,
+          "checks": 3,
+          "device": 4,
+          "end": 1798526096.4796207,
+          "mean_power": 384.869,
+          "mean_util": 94.045,
+          "probe": 1798525801.6535134,
+          "rc": 0,
+          "released": 1798526096.8935091,
+          "samples": 419,
+          "start": 1798525803.3978827,
+          "status": "success",
+          "tasks": 8,
+          "used_peak": 6943.0,
+          "work_seconds": 287.99082950269803
+        }
+      },
+      "elapsed": 295.2832622528076,
+      "gpu_seconds": 293.0817379951477,
+      "planned": 8,
+      "success": true,
+      "version": "60af8d881d7fe0d4"
+    },
+    "r24_fit_b": {
+      "complete": 8,
+      "devices": {
+        "1": {
+          "allocated_peak": 3423.96484375,
+          "checks": 3,
+          "device": 1,
+          "end": 1798526098.8526661,
+          "mean_power": 353.264,
+          "mean_util": 90.46,
+          "probe": 1798525946.4914713,
+          "rc": 0,
+          "released": 1798526099.416765,
+          "samples": 215,
+          "start": 1798525948.7474132,
+          "status": "success",
+          "tasks": 4,
+          "used_peak": 5343.0,
+          "work_seconds": 145.1513990298845
+        },
+        "2": {
+          "allocated_peak": 3423.96484375,
+          "checks": 3,
+          "device": 2,
+          "end": 1798526100.1344223,
+          "mean_power": 363.614,
+          "mean_util": 88.106,
+          "probe": 1798525946.4933863,
+          "rc": 0,
+          "released": 1798526100.8487096,
+          "samples": 217,
+          "start": 1798525948.7528906,
+          "status": "success",
+          "tasks": 4,
+          "used_peak": 5343.0,
+          "work_seconds": 146.5443713918794
+        }
+      },
+      "elapsed": 154.3945128917694,
+      "gpu_seconds": 301.486784696579,
+      "planned": 8,
+      "success": true,
+      "version": "60af8d881d7fe0d4"
+    },
+    "r24_pilot": {
+      "complete": 1,
+      "devices": {
+        "5": {
+          "allocated_peak": 8737.9228515625,
+          "checks": 3,
+          "device": 5,
+          "end": 1798525584.9778795,
+          "mean_power": 212.96,
+          "mean_util": 43.417,
+          "probe": 1798525567.0527482,
+          "rc": 0,
+          "released": 1798525585.64207,
+          "samples": 24,
+          "start": 1798525568.691041,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 12421.0,
+          "work_seconds": 12.152791413012892
+        }
+      },
+      "elapsed": 18.61579442024231,
+      "gpu_seconds": 16.28683853149414,
+      "planned": 1,
+      "success": true,
+      "version": "f9c49968522a3432"
+    },
+    "r24_score": {
+      "complete": 23,
+      "devices": {
+        "1": {
+          "allocated_peak": 2343.380859375,
+          "checks": 3,
+          "device": 1,
+          "end": 1798526546.0104856,
+          "mean_power": 217.887,
+          "mean_util": 49.403,
+          "probe": 1798526213.7893276,
+          "rc": 0,
+          "released": 1798526548.3267174,
+          "samples": 461,
+          "start": 1798526222.6598463,
+          "status": "success",
+          "tasks": 8,
+          "used_peak": 3807.0,
+          "work_seconds": 317.4605060799513
+        },
+        "2": {
+          "allocated_peak": 2343.380859375,
+          "checks": 3,
+          "device": 2,
+          "end": 1798526538.6748185,
+          "mean_power": 214.302,
+          "mean_util": 44.629,
+          "probe": 1798526213.791216,
+          "rc": 0,
+          "released": 1798526539.0887914,
+          "samples": 450,
+          "start": 1798526222.6539643,
+          "status": "success",
+          "tasks": 7,
+          "used_peak": 3807.0,
+          "work_seconds": 310.37436735164374
+        },
+        "4": {
+          "allocated_peak": 2343.380859375,
+          "checks": 3,
+          "device": 4,
+          "end": 1798526544.2721407,
+          "mean_power": 227.107,
+          "mean_util": 49.917,
+          "probe": 1798526213.7938476,
+          "rc": 0,
+          "released": 1798526544.6860514,
+          "samples": 458,
+          "start": 1798526222.6582675,
+          "status": "success",
+          "tasks": 8,
+          "used_peak": 3807.0,
+          "work_seconds": 315.6497159874998
+        }
+      },
+      "elapsed": 334.59896659851074,
+      "gpu_seconds": 960.9853668212891,
+      "planned": 23,
+      "success": true,
+      "version": "864b184ca3992f76"
+    },
+    "r24_speed": {
+      "complete": 1,
+      "devices": {
+        "4": {
+          "allocated_peak": 2168.93017578125,
+          "checks": 3,
+          "device": 4,
+          "end": 1798525768.2860186,
+          "mean_power": 95.763,
+          "mean_util": 26.917,
+          "probe": 1798525758.367099,
+          "rc": 0,
+          "released": 1798525768.4495687,
+          "samples": 12,
+          "start": 1798525759.918663,
+          "status": "success",
+          "tasks": 1,
+          "used_peak": 3067.0,
+          "work_seconds": 4.680760446935892
+        }
+      },
+      "elapsed": 10.113763332366943,
+      "gpu_seconds": 8.367355585098267,
+      "planned": 1,
+      "success": true,
+      "version": "60af8d881d7fe0d4"
+    }
+  },
+  "sampled_peak_mib": 20043.0,
+  "samples": 10733,
+  "seconds": 7518.755311965942,
+  "versions": {
+    "0c3d97929a31a2a1": {
+      "file": "source/e-0c3d97929a31a2a1.tgz",
+      "files": {
+        "FT24-design.md": "2d7a0bb2a7f25aa8933f976da567b9aff99614bfa376d884ff79083b38e382d0",
+        "FT24-protocol.md": "115db8c597477d9bea4e453b983029185f91e5ee5df50018ca845dc2cf33b6b5",
+        "checkpoint24.py": "ed421c4121904b8dfa415e335c20138e7caa5743a1189c648129ea6623390ca1",
+        "collect24.py": "4073ab7374ba3abacb0e4ebf6b26d7a80e925bb7b3c5ebb0eb0d255f593ba5d2",
+        "compare24.py": "707d5d6ba37cdbb5b262412085ff7e64aba90237c6529f4f920f972bcb00a435",
+        "contract24.py": "c9966c3f7038b271c3bbe883b4b61d5e2f805bb31d9e10ead13dc790fe769454",
+        "diagnose24.py": "aee87750884dc3dc78a39816dd7733d461476ca1338f7463ccb1e6443ee87fdb",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "families24.py": "8fdb8fb3c6ffc62db041b0fca33feaac1e184df8eeb537e7e96d61f60a966039",
+        "freeze24.py": "a60b7da5a73df535ddefeaa88a92a48efb3da433f14c8f1dfcf33691b1e1f3db",
+        "metrics24.py": "a00f55314b77aca85aaf9752901bac8f6325604727b0e016f3d45ad3ff5f3e2a",
+        "network24.py": "e0a100406d97072ad70145ef7324bbad9233bdd95e5ca25d0d6b74bc4f784142",
+        "order_audit24.py": "c41af03e4b020f586d274a579679e4f332c63658ae01fd32c229b9b98953e319",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "signals24.py": "6d3978718096a8ed441623041e3c9a89bc3e58541ed274c04ba2229270418d2b",
+        "study24.py": "6ac99e872ba5f24acf744d3ef46da5359c07f5ca6b6a8164e3ac09d1d5df2b3a",
+        "tasks24.py": "b290a47a9e919daa34555da5f9ff971c2fd502334085b1c953af0e42abdc0005",
+        "train24.py": "adc3ba6251be475bc128fbf8af3be9ef4e37e0c4f8491a48477929da7e195951",
+        "worker24.py": "0223c46d8ed174175be48a74a98324ef863ce3188361c12fd2c22c4e51ea4a19",
+        "world24.py": "1d198d17cb8d01efe6d0f66252ce63a2e33fa6bb5b057e4dafff57008da6eae9"
+      },
+      "sha": "cdf01b23be2392b133444ca6a90f601e46fbe1d6a389349e73807e09f3d0f966",
+      "source": "0c3d97929a31a2a1b10b4f099e828ef16b62af385362eef65defcfe2c1ca6daf"
+    },
+    "149f764539c9f24c": {
+      "file": "source/e-149f764539c9f24c.tgz",
+      "files": {
+        "FT24-catalog.md": "4d53868c129a087dcbfa7655a08d25af2c2ebdf111e110f8737fb4ee81358bb6",
+        "catalog.py": "c7825344edf3751627b01af79db692f006809467f64cd297dc7bc008c760c9e7",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "ft24.py": "8d06f4c499ff130668dbdd65184f3a06e96a8956d89401b12b787e72616e33dc",
+        "names24.py": "a723d2a72fe57a91dff395a9e7f6dca746047864c6a9390c67c6d45cb66e0e26",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "tasks24.py": "b513d65fbca9a988f5b402ccc918dcfc57383ec91968043835e77a93c4c0cea4",
+        "worker24.py": "0223c46d8ed174175be48a74a98324ef863ce3188361c12fd2c22c4e51ea4a19"
+      },
+      "sha": "4c93a67c33cb590fcabee1640eb7101bff62e40c71cd98035f84121019fe1a03",
+      "source": "149f764539c9f24c32ea5fcbbab1c059317d8ec918bee91f3b64b70e121aa95e"
+    },
+    "17836c0b3ce4b40a": {
+      "file": "source/e-17836c0b3ce4b40a.tgz",
+      "files": {
+        "FT24-precision.md": "d9c27178e755a632dd6e58e3cdd2a24ebeeeb5d63931e0baccdfffd3b140e7f5",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "joint24.py": "a9893197858426acaa6edb72303be5b64acd7594ce66a22a3926aecddf023263",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "sums24.py": "43f4bf0578b35f7931b63afa9758b44333e34b7587664ebf95e95ef8f8695054",
+        "tasks24.py": "72c22c4c334079fc57b90457772cfd228ebfd90983712865299c5fb93866d425",
+        "worker24.py": "0223c46d8ed174175be48a74a98324ef863ce3188361c12fd2c22c4e51ea4a19"
+      },
+      "sha": "9aa1b9613aa60143d6530be5c22517f372ec68df5d95b16bc431fc2eeaf6f156",
+      "source": "17836c0b3ce4b40ada404d779c550b953cda16af39c33910de3e40d63e67b391"
+    },
+    "231f011eb89a3448": {
+      "file": "source/e-231f011eb89a3448.tgz",
+      "files": {
+        "FT24-protocol.md": "115db8c597477d9bea4e453b983029185f91e5ee5df50018ca845dc2cf33b6b5",
+        "collect24.py": "4073ab7374ba3abacb0e4ebf6b26d7a80e925bb7b3c5ebb0eb0d255f593ba5d2",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "families24.py": "8fdb8fb3c6ffc62db041b0fca33feaac1e184df8eeb537e7e96d61f60a966039",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "signals24.py": "6d3978718096a8ed441623041e3c9a89bc3e58541ed274c04ba2229270418d2b",
+        "tasks24.py": "b290a47a9e919daa34555da5f9ff971c2fd502334085b1c953af0e42abdc0005",
+        "worker24.py": "4176980dd8f7041405cead4acf5a4f9c48b5a9c0a34907033e998eae6be81828",
+        "world24.py": "a5b9743556ace6cb8d4c5f15a2a9709c13e1e9da1f722b032d212cd27bff6f29"
+      },
+      "sha": "e7fe792a9c889b9a2606af95c62896229a44cc0a0c97498f125a5355e4b4805d",
+      "source": "231f011eb89a34480ba06797f87327d42273e0142f77dbe732a5157a01cdab39"
+    },
+    "540b00daeb247851": {
+      "file": "source/e-540b00daeb247851.tgz",
+      "files": {
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "joint24.py": "a9893197858426acaa6edb72303be5b64acd7594ce66a22a3926aecddf023263",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "tasks24.py": "858a4fb279c6299ee1ee68e11981bbf5867a7959d54b2649cb5209a96ebf32aa",
+        "worker24.py": "0223c46d8ed174175be48a74a98324ef863ce3188361c12fd2c22c4e51ea4a19"
+      },
+      "sha": "2abce916a22cc9a856fabefc3e84af7079f6b0ed0989d325c5c84ced4152f9b3",
+      "source": "540b00daeb2478517278e53b1bf1ecbb0c075c02e3d20f402ad774d25bb5b968"
+    },
+    "5e0c75d9b67ae1bf": {
+      "file": "source/e-5e0c75d9b67ae1bf.tgz",
+      "files": {
+        "FT24-design.md": "2d7a0bb2a7f25aa8933f976da567b9aff99614bfa376d884ff79083b38e382d0",
+        "FT24-protocol.md": "115db8c597477d9bea4e453b983029185f91e5ee5df50018ca845dc2cf33b6b5",
+        "checkpoint24.py": "ed421c4121904b8dfa415e335c20138e7caa5743a1189c648129ea6623390ca1",
+        "collect24.py": "4073ab7374ba3abacb0e4ebf6b26d7a80e925bb7b3c5ebb0eb0d255f593ba5d2",
+        "compare24.py": "707d5d6ba37cdbb5b262412085ff7e64aba90237c6529f4f920f972bcb00a435",
+        "contract24.py": "c9966c3f7038b271c3bbe883b4b61d5e2f805bb31d9e10ead13dc790fe769454",
+        "diagnose24.py": "aee87750884dc3dc78a39816dd7733d461476ca1338f7463ccb1e6443ee87fdb",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "families24.py": "8fdb8fb3c6ffc62db041b0fca33feaac1e184df8eeb537e7e96d61f60a966039",
+        "metrics24.py": "a00f55314b77aca85aaf9752901bac8f6325604727b0e016f3d45ad3ff5f3e2a",
+        "network24.py": "e0a100406d97072ad70145ef7324bbad9233bdd95e5ca25d0d6b74bc4f784142",
+        "order_audit24.py": "c41af03e4b020f586d274a579679e4f332c63658ae01fd32c229b9b98953e319",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "signals24.py": "6d3978718096a8ed441623041e3c9a89bc3e58541ed274c04ba2229270418d2b",
+        "study24.py": "4e15c3d6536a2339da9c6c763f83951af5d5486a6530424d00e30160c7634d7c",
+        "tasks24.py": "b290a47a9e919daa34555da5f9ff971c2fd502334085b1c953af0e42abdc0005",
+        "train24.py": "adc3ba6251be475bc128fbf8af3be9ef4e37e0c4f8491a48477929da7e195951",
+        "worker24.py": "4176980dd8f7041405cead4acf5a4f9c48b5a9c0a34907033e998eae6be81828",
+        "world24.py": "1d198d17cb8d01efe6d0f66252ce63a2e33fa6bb5b057e4dafff57008da6eae9"
+      },
+      "sha": "836545995bf140615a65153705134bdb9b0b91d0d22653d6587fce009dfc8ecd",
+      "source": "5e0c75d9b67ae1bfbacc1c486817bb44a47a02ef01c5411ae55dbd91fc82ff0f"
+    },
+    "60af8d881d7fe0d4": {
+      "file": "source/e-60af8d881d7fe0d4.tgz",
+      "files": {
+        "FT24-confirmation.md": "dc4577ee2204bd437cf38230b660d2c4a4102c38b36f552fc6c09f4496a9969f",
+        "cache_r24.py": "e908499ac09ed81b25538585e4abcd62bcbfd4d1cf69bdaba07eed2afa3b0ec8",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "learn_r24.py": "5b5da8c79a124cf32ef1220331b14a838662a53549bc807cbc66cf66fb759324",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "tasks24.py": "2ad0d1ccc2cacb2aa168a71940b7a18cb091b8a911d9164ec856928c2c5a44cd",
+        "update24.py": "cb8518e07f72e2f697ef788d75794d41e07a6dcfc0e92ad014e262adfa9ac5d0",
+        "worker24.py": "0223c46d8ed174175be48a74a98324ef863ce3188361c12fd2c22c4e51ea4a19"
+      },
+      "sha": "034a1f8bee6ee184d4b6348d93c1401d18db56745edec00a4b64104dc93cf694",
+      "source": "60af8d881d7fe0d429f94bb3dc9832efef7e7ebc32bb51d44c664e74b33f2cdc"
+    },
+    "654648f332cdce2f": {
+      "file": "source/e-654648f332cdce2f.tgz",
+      "files": {
+        "FT24-catalog.md": "4d53868c129a087dcbfa7655a08d25af2c2ebdf111e110f8737fb4ee81358bb6",
+        "catalog.py": "c7825344edf3751627b01af79db692f006809467f64cd297dc7bc008c760c9e7",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "ft24.py": "8d06f4c499ff130668dbdd65184f3a06e96a8956d89401b12b787e72616e33dc",
+        "names24.py": "a723d2a72fe57a91dff395a9e7f6dca746047864c6a9390c67c6d45cb66e0e26",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "showcase.py": "764e98c1d2a33c5496a8648fbddb2c0461fff8dc3dc89345275a7acc449f2415",
+        "tasks24.py": "b513d65fbca9a988f5b402ccc918dcfc57383ec91968043835e77a93c4c0cea4",
+        "worker24.py": "0223c46d8ed174175be48a74a98324ef863ce3188361c12fd2c22c4e51ea4a19"
+      },
+      "sha": "0eb548e521c8a797e7ea45200e9406b1f68ae117aa8400d486297c48afabab6c",
+      "source": "654648f332cdce2f2fc5c680c6ef9b6defbadaff5f5969c43a7474e57fb0b23f"
+    },
+    "69088e583c6d6146": {
+      "file": "source/e-69088e583c6d6146.tgz",
+      "files": {
+        "FT24-protocol.md": "115db8c597477d9bea4e453b983029185f91e5ee5df50018ca845dc2cf33b6b5",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "families24.py": "8fdb8fb3c6ffc62db041b0fca33feaac1e184df8eeb537e7e96d61f60a966039",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "signals24.py": "6d3978718096a8ed441623041e3c9a89bc3e58541ed274c04ba2229270418d2b",
+        "tasks24.py": "b290a47a9e919daa34555da5f9ff971c2fd502334085b1c953af0e42abdc0005",
+        "worker24.py": "4176980dd8f7041405cead4acf5a4f9c48b5a9c0a34907033e998eae6be81828",
+        "world24.py": "a5b9743556ace6cb8d4c5f15a2a9709c13e1e9da1f722b032d212cd27bff6f29"
+      },
+      "sha": "8eda1da78bbaa3e72b3da4024d063d61064351ec57b7acedf2a97a58edd35a5b",
+      "source": "69088e583c6d6146d243fda8d48b921e633105b745be10ac6551e338b50ad92f"
+    },
+    "699ae26de882ccab": {
+      "file": "source/e-699ae26de882ccab.tgz",
+      "files": {
+        "FT24-protocol.md": "115db8c597477d9bea4e453b983029185f91e5ee5df50018ca845dc2cf33b6b5",
+        "checkpoint24.py": "ed421c4121904b8dfa415e335c20138e7caa5743a1189c648129ea6623390ca1",
+        "collect24.py": "4073ab7374ba3abacb0e4ebf6b26d7a80e925bb7b3c5ebb0eb0d255f593ba5d2",
+        "compare24.py": "707d5d6ba37cdbb5b262412085ff7e64aba90237c6529f4f920f972bcb00a435",
+        "diagnose24.py": "aee87750884dc3dc78a39816dd7733d461476ca1338f7463ccb1e6443ee87fdb",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "families24.py": "8fdb8fb3c6ffc62db041b0fca33feaac1e184df8eeb537e7e96d61f60a966039",
+        "metrics24.py": "a00f55314b77aca85aaf9752901bac8f6325604727b0e016f3d45ad3ff5f3e2a",
+        "network24.py": "e0a100406d97072ad70145ef7324bbad9233bdd95e5ca25d0d6b74bc4f784142",
+        "order_audit24.py": "c41af03e4b020f586d274a579679e4f332c63658ae01fd32c229b9b98953e319",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "signals24.py": "6d3978718096a8ed441623041e3c9a89bc3e58541ed274c04ba2229270418d2b",
+        "study24.py": "4e15c3d6536a2339da9c6c763f83951af5d5486a6530424d00e30160c7634d7c",
+        "tasks24.py": "b290a47a9e919daa34555da5f9ff971c2fd502334085b1c953af0e42abdc0005",
+        "train24.py": "adc3ba6251be475bc128fbf8af3be9ef4e37e0c4f8491a48477929da7e195951",
+        "worker24.py": "4176980dd8f7041405cead4acf5a4f9c48b5a9c0a34907033e998eae6be81828",
+        "world24.py": "b9bf7d82dfec3942f52b4704c654c078fa5e39bf925a768167f9794f43932f57"
+      },
+      "sha": "a7466c6430b3cd59c8e1820ffa86276159da015f2344575648b58cc31a2c1b56",
+      "source": "699ae26de882ccab7a03b5b8393c58d11e2a38bf1e0a8e93ee2838d4d63249af"
+    },
+    "864b184ca3992f76": {
+      "file": "source/e-864b184ca3992f76.tgz",
+      "files": {
+        "FT24-confirmation.md": "dc4577ee2204bd437cf38230b660d2c4a4102c38b36f552fc6c09f4496a9969f",
+        "cache_r24.py": "e908499ac09ed81b25538585e4abcd62bcbfd4d1cf69bdaba07eed2afa3b0ec8",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "learn_r24.py": "5b5da8c79a124cf32ef1220331b14a838662a53549bc807cbc66cf66fb759324",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "seal2.py": "12c515a67bb0af68a8ff8c6a2e06ef8ec1f6b7bd69987099a3b79dd4d37e5004",
+        "tasks24.py": "2ad0d1ccc2cacb2aa168a71940b7a18cb091b8a911d9164ec856928c2c5a44cd",
+        "test_r24.py": "0fbb38e74a639e80b55eb919e18cfe2233235fdca999005f0d8a4b18d33933ff",
+        "update24.py": "cb8518e07f72e2f697ef788d75794d41e07a6dcfc0e92ad014e262adfa9ac5d0",
+        "worker24.py": "0223c46d8ed174175be48a74a98324ef863ce3188361c12fd2c22c4e51ea4a19"
+      },
+      "sha": "e1e0f477d6c2af53adf75d131f51f2b39d815a7973390cfe23d796f576c194a4",
+      "source": "864b184ca3992f764fe5127806e68257951bfbc18acb610ff64a4df0eaf3bb6c"
+    },
+    "8e5a6bfa95f61472": {
+      "file": "source/e-8e5a6bfa95f61472.tgz",
+      "files": {
+        "FT24-protocol.md": "115db8c597477d9bea4e453b983029185f91e5ee5df50018ca845dc2cf33b6b5",
+        "collect24.py": "4073ab7374ba3abacb0e4ebf6b26d7a80e925bb7b3c5ebb0eb0d255f593ba5d2",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "families24.py": "8fdb8fb3c6ffc62db041b0fca33feaac1e184df8eeb537e7e96d61f60a966039",
+        "network24.py": "e0a100406d97072ad70145ef7324bbad9233bdd95e5ca25d0d6b74bc4f784142",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "signals24.py": "6d3978718096a8ed441623041e3c9a89bc3e58541ed274c04ba2229270418d2b",
+        "tasks24.py": "b290a47a9e919daa34555da5f9ff971c2fd502334085b1c953af0e42abdc0005",
+        "train24.py": "adc3ba6251be475bc128fbf8af3be9ef4e37e0c4f8491a48477929da7e195951",
+        "worker24.py": "4176980dd8f7041405cead4acf5a4f9c48b5a9c0a34907033e998eae6be81828",
+        "world24.py": "a5b9743556ace6cb8d4c5f15a2a9709c13e1e9da1f722b032d212cd27bff6f29"
+      },
+      "sha": "fe21d6a12b3b114c8ab1dff0f9b517f401b995abb554711773f9fb38d38adeff",
+      "source": "8e5a6bfa95f614729dd5f543b0e1a1bdca399c9196feaf4ffa3090026c03a884"
+    },
+    "a88a3f5e31bc13a6": {
+      "file": "source/e-a88a3f5e31bc13a6.tgz",
+      "files": {
+        "FT24-protocol.md": "115db8c597477d9bea4e453b983029185f91e5ee5df50018ca845dc2cf33b6b5",
+        "checkpoint24.py": "ed421c4121904b8dfa415e335c20138e7caa5743a1189c648129ea6623390ca1",
+        "collect24.py": "4073ab7374ba3abacb0e4ebf6b26d7a80e925bb7b3c5ebb0eb0d255f593ba5d2",
+        "compare24.py": "707d5d6ba37cdbb5b262412085ff7e64aba90237c6529f4f920f972bcb00a435",
+        "diagnose24.py": "aee87750884dc3dc78a39816dd7733d461476ca1338f7463ccb1e6443ee87fdb",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "families24.py": "8fdb8fb3c6ffc62db041b0fca33feaac1e184df8eeb537e7e96d61f60a966039",
+        "metrics24.py": "a00f55314b77aca85aaf9752901bac8f6325604727b0e016f3d45ad3ff5f3e2a",
+        "network24.py": "e0a100406d97072ad70145ef7324bbad9233bdd95e5ca25d0d6b74bc4f784142",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "signals24.py": "6d3978718096a8ed441623041e3c9a89bc3e58541ed274c04ba2229270418d2b",
+        "tasks24.py": "b290a47a9e919daa34555da5f9ff971c2fd502334085b1c953af0e42abdc0005",
+        "train24.py": "adc3ba6251be475bc128fbf8af3be9ef4e37e0c4f8491a48477929da7e195951",
+        "worker24.py": "4176980dd8f7041405cead4acf5a4f9c48b5a9c0a34907033e998eae6be81828",
+        "world24.py": "a5b9743556ace6cb8d4c5f15a2a9709c13e1e9da1f722b032d212cd27bff6f29"
+      },
+      "sha": "502059b19a7a4b9649494970a28b3e40d8513a495e3ba62be751397e219f131d",
+      "source": "a88a3f5e31bc13a694190c4a660b50a605c19324ef6e0216e1fd678df621750c"
+    },
+    "bde68b53d7d6810d": {
+      "file": "source/e-bde68b53d7d6810d.tgz",
+      "files": {
+        "FT24-transfer.md": "1aea3f15e0bf9834b096ad4a6f87e6dc0139a1f98dc0e655f1c8110c52236884",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "tasks24.py": "a9893197858426acaa6edb72303be5b64acd7594ce66a22a3926aecddf023263",
+        "worker24.py": "0223c46d8ed174175be48a74a98324ef863ce3188361c12fd2c22c4e51ea4a19"
+      },
+      "sha": "99312c7f7e2a47dd7bbc479286211c3d3e4ce0d411a81ac06e4d2ab528f22e2f",
+      "source": "bde68b53d7d6810d7df2b9ead0d11a51cba1c678c53eaa239688b6753ce3ccc5"
+    },
+    "ccbce127f25dfded": {
+      "file": "source/e-ccbce127f25dfded.tgz",
+      "files": {
+        "FT24-protocol.md": "115db8c597477d9bea4e453b983029185f91e5ee5df50018ca845dc2cf33b6b5",
+        "checkpoint24.py": "ed421c4121904b8dfa415e335c20138e7caa5743a1189c648129ea6623390ca1",
+        "collect24.py": "4073ab7374ba3abacb0e4ebf6b26d7a80e925bb7b3c5ebb0eb0d255f593ba5d2",
+        "compare24.py": "707d5d6ba37cdbb5b262412085ff7e64aba90237c6529f4f920f972bcb00a435",
+        "diagnose24.py": "aee87750884dc3dc78a39816dd7733d461476ca1338f7463ccb1e6443ee87fdb",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "families24.py": "8fdb8fb3c6ffc62db041b0fca33feaac1e184df8eeb537e7e96d61f60a966039",
+        "metrics24.py": "a00f55314b77aca85aaf9752901bac8f6325604727b0e016f3d45ad3ff5f3e2a",
+        "network24.py": "e0a100406d97072ad70145ef7324bbad9233bdd95e5ca25d0d6b74bc4f784142",
+        "order_audit24.py": "c41af03e4b020f586d274a579679e4f332c63658ae01fd32c229b9b98953e319",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "signals24.py": "6d3978718096a8ed441623041e3c9a89bc3e58541ed274c04ba2229270418d2b",
+        "tasks24.py": "b290a47a9e919daa34555da5f9ff971c2fd502334085b1c953af0e42abdc0005",
+        "train24.py": "adc3ba6251be475bc128fbf8af3be9ef4e37e0c4f8491a48477929da7e195951",
+        "worker24.py": "4176980dd8f7041405cead4acf5a4f9c48b5a9c0a34907033e998eae6be81828",
+        "world24.py": "b9bf7d82dfec3942f52b4704c654c078fa5e39bf925a768167f9794f43932f57"
+      },
+      "sha": "9ade021fecc192eda6021e2730bc55211f9b3afebdece993c79f7082e3573413",
+      "source": "ccbce127f25dfded21d3038ed811fba004e3d04eac1f6e9dcffc6ef678b83553"
+    },
+    "f9c49968522a3432": {
+      "file": "source/e-f9c49968522a3432.tgz",
+      "files": {
+        "FT24-confirmation.md": "dc4577ee2204bd437cf38230b660d2c4a4102c38b36f552fc6c09f4496a9969f",
+        "cache_r24.py": "e908499ac09ed81b25538585e4abcd62bcbfd4d1cf69bdaba07eed2afa3b0ec8",
+        "env24.py": "3b66d6b583141e13e549ba6b2ae5bb62e33ace8b03b0b16c02abc4bd807572d8",
+        "pool24.py": "362f26b429e60da7fdb7ecf497749ed41d350909a07bba8d0ff35f5bbfb5f218",
+        "tasks24.py": "2ad0d1ccc2cacb2aa168a71940b7a18cb091b8a911d9164ec856928c2c5a44cd",
+        "update24.py": "cb8518e07f72e2f697ef788d75794d41e07a6dcfc0e92ad014e262adfa9ac5d0",
+        "worker24.py": "0223c46d8ed174175be48a74a98324ef863ce3188361c12fd2c22c4e51ea4a19"
+      },
+      "sha": "77d47d12d69d3bef0523e245f9cbf2650b049bd9b7dc9d63a2c6a141d84ba71d",
+      "source": "f9c49968522a3432efe30765b6612c06541689fce44541ce96d2c5df224582ab"
+    }
+  }
+}

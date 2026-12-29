@@ -204,7 +204,7 @@ def derive_base(z):
         for stage,value in a.bundle(key)["programs"].items():
             assert ledger["queues"][stage]["version"]==value
     out=dict(ledger=ledger,training=work,contract=actions,acquisition=jobs["data_rate"][0],
-             cpu={k:cpu(z,k) for k in ("cpu","aligned","release") if f"products/{k}_101_set.txt" in inventory})
+             cpu={k:cpu(z,k) for k in ("cpu","aligned","release","stable") if f"products/{k}_101_set.txt" in inventory})
     return out,jobs
 
 

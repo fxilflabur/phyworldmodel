@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
-BASE=Path(os.environ.get("KIT24",HERE)).resolve()
+BASE=HERE
 PINS={"primary":"a4d55d952b934c441c70199a75089fb73b2ec11f8416b41b317651d880bfe317",
       "revision":"73f249758e5bec722b921ed8ecc205717c17fe9596c80d10348daa8f4fd807fb"}
 
@@ -36,7 +36,7 @@ def boot():
 
 
 class Engine:
-    def __init__(self,seed=101,device="cpu",method="refined",aligned=True):
+    def __init__(self,seed=101,device="cpu",method="refined",aligned=True,stable=True):
         boot()
         import torch
         from env24 import runtime,read
@@ -50,6 +50,7 @@ class Engine:
             raise ValueError("Unsupported model")
         self.method=method
         self.aligned=aligned
+        self.stable=stable
         self.initial=load_model(seed,"slot" if method=="slot" else "set",device,self.prior)
         if method in ("refined","control"):
             self.refiner=materialize(seed,"residual" if method=="refined" else "original",device,self.settings)
@@ -74,7 +75,8 @@ class Engine:
         from signals24 import basis
         from update24 import reconsider
         from names24 import unique_vocab,report_mass
-        with self.torch.no_grad():
+        from sums24 import two_part
+        with self.torch.no_grad(),two_part(self.stable):
             q,order=unique_vocab(m,p,active)
             net=self.app.physics
             signal=observe(m,rig,q,net,images)
@@ -245,6 +247,7 @@ def main():
     p.add_argument("--seed",type=int,default=101)
     p.add_argument("--check",action="store_true")
     p.add_argument("--original-layout",action="store_true",help="Use the unpadded research layout on CPU")
+    p.add_argument("--original-sum",action="store_true",help="Use the first FT24R reduction in the sealed study")
     p.add_argument("--test",action="store_true")
     a=p.parse_args()
     if (a.history is None)!=(a.ft25 is None) or (a.history and (a.task!="save" or a.test or a.check)):
@@ -254,10 +257,10 @@ def main():
     if a.check:
         print("OK",len(check()))
         return
-    net=Engine(a.seed,"cpu",a.method,not a.original_layout)
+    net=Engine(a.seed,"cpu",a.method,not a.original_layout,not a.original_sum)
     if a.test:
         if a.method not in ("set","refined"):
-            p.error("The slot control is not permutation equivariant")
+            p.error("--test covers set and refined only")
         net.test(("trio","long","tie","aliases","five","blank") if a.seed==101 else ("trio","long"))
         return
     if not a.out or a.out.exists():
