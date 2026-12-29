@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Physon · FT21–26 研究档案</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:; media-src 'self' file:">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;background:#f6f7f3;color:#14383b}main,nav{width:min(1300px,93%);margin:auto}nav{display:flex;align-items:center;gap:20px;padding:15px 0;border-bottom:1px solid #cbd8d6}nav strong{font-size:21px}nav small{font:13px Consolas,monospace;color:#5c716f;margin-left:auto}a{color:#04675f;font-weight:600;text-underline-offset:.23em;text-decoration-thickness:1px}a:hover{color:#aa551e}.intro{display:grid;grid-template-columns:1fr 1.28fr;gap:36px;align-items:center;margin:34px 0 27px}.kicker{font:600 13px Consolas,monospace;letter-spacing:.12em;color:#0b746a}h1{margin:12px 0 18px;letter-spacing:-1px;font-size:clamp(30px,3.55vw,48px);line-height:1.25}h2{font-size:22px;margin:28px 0 12px}h3{font-size:18px;margin:8px 0}p{margin:8px 0 13px;color:#465f62}.jump{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-top:21px}.jump a{border:1px solid #becfc9;text-decoration:none;background:white;padding:9px 15px;border-radius:8px}.jump a:first-child{background:#086d61;color:white;border-color:#086d61}.jump a:hover{border-color:#38877e}.movie{border-radius:14px;overflow:hidden;background:#0e2530;color:#b4cdd2}.movie video{width:100%;display:block;aspect-ratio:16/9;background:#0d212a}.movie footer{display:flex;justify-content:space-between;padding:10px 15px;font-size:12px;gap:12px}.movie a{color:#9be6cc;white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card,.panel{background:#fff;border:1px solid #d1dcd8;border-radius:13px;overflow:hidden}.card .crop{aspect-ratio:1.62;overflow:hidden;background:#132c38;display:block}.card img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}.card:first-child img{object-position:50% 40%}.text{padding:17px}.text p{font-size:13px;min-height:64px}.text a{font-size:14px}.panel{margin:15px 0 30px;padding:17px 22px}.row{display:grid;grid-template-columns:20% 1fr 27%;padding:13px 0;gap:16px}.row+.row{border-top:1px solid #dde5e1}.row b{font-size:15px}.row div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.row a{font-size:13px}.end{font-size:13px;color:#617573;border-top:1px solid #d1dcd8;padding:18px 0 28px}.quiet{font-size:13px;color:#657979}section>p{max-width:720px}
+@media(max-width:960px){.intro{grid-template-columns:1fr;gap:18px;margin-top:22px}.cards{grid-template-columns:1fr 1fr}h1 br{display:none}.row{grid-template-columns:1fr 2fr}.row div{grid-column:2}.text p{min-height:0}}
+@media(max-width:560px){nav{gap:9px;flex-wrap:wrap}nav small{font-size:11px}nav strong{font-size:18px}.intro{gap:20px}.cards{grid-template-columns:1fr}.card .crop{aspect-ratio:1.85}.row{display:block}.row div{margin-top:8px}.row b{display:block;margin-bottom:3px}.panel{padding:4px 16px}h2{font-size:19px}.movie footer{font-size:11px}.jump a{font-size:14px;padding:8px 12px}}
+</style></head>
+<body>
+<nav><strong>◈ Physon</strong><span>物理世界模型实验</span><small>FT21–26　/　2026.12.29</small></nav>
+<main>
+<section class="intro"><div><div class="kicker">FT24R　/　MATERIAL SETS</div><h1>改动材料的编号，<br>让预测保持一致</h1>
+<p>同一个物体改一套编号，旧模型可能推断出不同的内核。FT24R 从同一批表面图像重算物理残差。接入细分并采用两段式求和后，10,752 组独立复核中的换编号差异均为零。</p>
+<div class="jump"><a href="ft24/FT24-lab.html">打开 FT24 实验室 ↗</a><a href="source/docs/FT24-26-results.md">总报告</a><a href="README.md">复核说明</a></div></div>
+<div class="movie"><video preload="metadata" poster="film-qa/s1-120.jpg" controls playsinline src="FT24-26-research.mp4" aria-label="三条研究路线的七段实际推演"></video><footer><span>72 秒无声演示 · 真实推演记录 · 7 个片段</span><a href="FT24-26-research.mp4">单独播放 ↗</a></footer></div></section>
+<h2>四个可以操作的三维实验</h2>
+<div class="cards">
+<article class="card"><a class="crop" href="ft24/FT24-lab.html"><img src="ft24/FT24-long.png" alt="四种材料的加长物体"></a><div class="text"><div class="kicker">01　/　FT24</div><h3>只改变材料行序</h3><p>在二到四材料中选择排列。点选内核，比较同一物元的材料份额和首断时刻。</p><a href="ft24/FT24-lab.html">重排材料表 ↗</a></div></article>
+<article class="card"><a class="crop" href="ft25/FT25-lab.html"><img src="ft25/FT25-preview.png" alt="三种细分方案"></a><div class="text"><div class="kicker">02　/　FT25</div><h3>物体受损后再细分</h3><p>在第 80 步切换分辨率。与全程细网格对照，分别查看自由演化和两次加载。</p><a href="ft25/FT25-lab.html">查看运动和误差 ↗</a></div></article>
+<article class="card"><a class="crop" href="ft25/FT25M-bridge.html"><img src="ft25/FT25M-preview.png" alt="多材料迁移"></a><div class="text"><div class="kicker">03　/　FT25M</div><h3>接续多材料状态</h3><p>读取首版 FT24 的估计和过去九帧。比较守恒插值、学习迁移和换编号重算。</p><a href="ft25/FT25M-bridge.html">对比三条轨迹 ↗</a></div></article>
+<article class="card"><a class="crop" href="ft26/FT26-lab.html"><img src="ft26/FT26-preview.png" alt="断裂时间与支撑"></a><div class="text"><div class="kicker">04　/　FT26</div><h3>断裂预测的代价</h3><p>在四个候选历史间切换。查看选对和选错的案例，检查真实传力与支撑折损。</p><a href="ft26/FT26-lab.html">检查断裂和支撑 ↗</a></div></article>
+</div>
+<h2>结论与可复算材料</h2>
+<section class="panel">
+<div class="row"><b>FT24　统一反演</b><span>校正后旧二元替换通过。接入细分后，三材料位置收益 1.38%，低于 2% 门槛。四材料加长改善 4.15%。</span><div><a href="source/docs/FT24-results.md">主报告</a><a href="source/docs/FT24-transfer-results.md">联测</a><a href="ft24/FT24-stable.zip">运行包</a></div></div>
+<div class="row"><b>FT25　网格迁移</b><span>相对短重演误差下降约一半，仍为全程细网格预测的 2.48 和 2.99 倍。</span><div><a href="source/docs/FT25-results.md">报告</a><a href="source/docs/FT25M-results.md">多材料</a><a href="ft25/FT25-offline.zip">运行包</a></div></div>
+<div class="row"><b>FT26　断裂时刻</b><span>未见加长切口的时空 F1 从 0.71707 升至 0.77827。概率校准改善，支撑风险仍需独立判断。</span><div><a href="source/docs/FT26-results.md">报告</a><a href="source/docs/FT26S-results.md">逐键风险</a><a href="ft26/FT26-offline.zip">运行包</a><a href="ft26/FT26S-extension.zip">扩展</a></div></div>
+<div class="row"><b>上一轮　FT21–23</b><span>回看表面事件检测、持续物理状态、静置再加载以及硬度排序对照。</span><div><a href="previous/FT21-23-lab.html">实验室</a><a href="previous/FT21-23-research.mp4">短片</a><a href="source/docs/FT21-23-results.md">研究结论</a></div></div>
+</section>
+<footer class="end">本地离线档案。合成几何与物性，三轴探测需标定。画面中的样例与正式评价分离。学习模块采用 Transformer，物理积分、接触与不可逆断裂显式计算。</footer>
+</main></body></html>

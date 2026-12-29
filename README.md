@@ -1,5 +1,27 @@
 # phyworldmodel
 
+## Physon FT24–26 · 多材料反演、受损细分与断裂风险
+
+**[两轮总验收](docs/FT24-26-results.md)** · [FT24R 核心结果](docs/FT24-results.md) · [细网格联测与修正](docs/FT24-transfer-results.md) · [前一轮 FT21–23](docs/FT21-23-results.md)
+
+同一试件的材料只换编号，预测的力、运动和断裂应该相同。FT24 使用无行号的材料集合 Transformer，FT24R 复用原始图像做第二次物理残差校正。采用两段式材料求和后，新增 10,752 组试件与种子组合在两种后续动作下都未测到重编号差异。
+
+![同一试件交换材料编号的独立演示](docs/assets/ft24-order.png)
+
+| 方向 | 主要证据 | 仍有限制 |
+|---|---|---|
+| [FT24 与 FT24R](docs/FT24-results.md) | 三材料和未见四材料加长组，相对同缺键均匀组成位置误差低 40.69%、49.38%。校正后，普通与改组二元相对旧排序低 5.93%、5.82% | 首轮普通二元替换失败。重命名一致不能证明估计一定准确 |
+| [FT25](docs/FT25-results.md) 与 [FT25M](docs/FT25M-results.md) | 相对重演末 16 步，基础与加长位置误差低 49.77%、48.63%。[多材料联测](docs/FT24-transfer-results.md)保留独立的反演对照 | 仍为全程细网格预测误差的 2.48、2.99 倍 |
+| [FT26 与 FT26R](docs/FT26-results.md) · [FT26S](docs/FT26S-results.md) | 未见加长切口的新断裂时空 F1 从 0.71707 到 0.77827，动态错传降低 22.48% | 概率校准与真实施力需分开。相对强固定分支的优势仍不确定 |
+
+学习模块均为 Transformer。几何、接触、积分、守恒投影和断裂提交保留为显式算子。全部结果来自已知几何和标定探测的合成试件。公开资料可直接复算，模型权重和原始数据单独保存。
+
+~~~sh
+python -B -X utf8 tools/physon_amd/v4_joint26/verify_all.py
+~~~
+
+[FT24 运行](docs/FT24-runtime.md) · [FT25 运行](docs/FT25-runtime.md) · [FT26 运行](docs/FT26-runtime.md) · [首轮与校正计分表](results/amd_v04_equivariance24/tables/) · [精度复核](results/amd_v04_equivariance24/precision/)
+
 ## Physon FT21–23 · 连续物理状态、事件检测与断裂时间
 
 **先看 [研究结论与使用建议](docs/FT21-23-results.md)。** 从第 80 步保存的预测状态继续加载，恢复与连续运行逐值一致。原 FT10 栈道从卸载到第 100,000 步才首次通过静置窗口，继续 1,000 步确认。静止位姿几乎一致的两块板，旧断键图不同，再次加载时响应也不同。持久记忆由物理状态承载。
@@ -174,9 +196,7 @@ WM04 Wave 1.5 物理世界模型训练实验的代码快照。
 
 ## 来源与范围
 
-代码原封复制自 GPU 服务器 `121.36.230.20`：
-
-`/opt/explorations/runs/wm04-w15-20261224-a`
+早期代码来自 GPU 实验快照 `wm04-w15-20261224-a`。
 
 复制内容为 `src/`、`docs/`、`cases/` 及三份结果快照。服务器原目录未修改。模型权重、仿真缓存、逐条轨迹和大规模语料不随仓库分发。
 
