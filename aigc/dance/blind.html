@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>匿名看舞 · 六条五秒短片</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e171f;color:#eaf0f5;font:16px/1.65 system-ui,'Microsoft YaHei',sans-serif}
+main{max-width:1080px; margin:auto; padding:28px 30px 50px} header,.row,footer{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+strong,small,a{color:#88e4ce}small{letter-spacing:.1em;font-weight:700}h1{font-size:clamp(24px,3vw,35px);margin:6px 0 12px}p{color:#a9bcc9;margin:6px 0 12px}.card{background:#152533;border:1px solid #2a4051;padding:22px;border-radius:12px}
+#layout{display:grid;grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr);gap:30px}
+video{width:100%;height:auto;max-height:73vh;display:block;aspect-ratio:3/4;background:#050c10;border-radius:9px;object-fit:contain}
+button{cursor:pointer;border:1px solid #3d5567;border-radius:7px;padding:8px 14px;background:#1c3140;color:#eef4f8;font:inherit}
+button:disabled{opacity:.44;cursor:default}button:hover:enabled{border-color:#79ddc7}button.active,.main{background:#84e4cc;color:#052a25;font-weight:660}
+#walk{margin-top:10px}.dim{margin:13px 0}.dim .row{justify-content:flex-start;gap:5px;margin-top:5px}.dim button{padding:4px 13px} .dim span{font-size:15px}
+#label{font-size:20px} #timer{font:15px ui-monospace,monospace;margin:0;color:#b3c6d6}
+footer{margin-top:24px;border-top:1px solid #2a3a49;padding-top:17px} [hidden]{display:none!important}
+@media(max-width:760px){main{padding:16px 13px}#layout{grid-template-columns:1fr;gap:17px}video{max-height:60vh}.card{padding:14px}button{font-size:14px;padding:8px 9px}.dim button{padding:5px 10px}}
+</style></head><body><main>
+<header><div><small>看舞　 /　 匿名短片</small><h1>这个人跳得自然吗？</h1></div><div><strong id="cur"></strong><p id="timer">0.00 s</p></div></header>
+<div id="layout"><div><video id="clip" preload="metadata" playsinline muted disablepictureinpicture></video>
+<div class="row" id="walk"><button id="prev">上一个</button><button id="play" class="main">原速播放</button><button id="next">下一个</button></div></div>
+<div class="card"><div class="row"><strong id="label">先完整看一次</strong><span id="count"></span></div>
+<p>先看前后动作能否连接，再看脚是否踏实、身体有没有换重心、裙子有没有自己的余势。</p>
+<p>六条独立无声短片。每条五秒。请先按常速看完，跳过的片段可以回来看。</p>
+<div id="form" hidden><p>1 明显出戏，3 仍需要修剪，4 可信，5 可直接使用。被长裙遮住、无法判断时可以选“看不清”。</p><div id="votes"></div>
+<div class="row"><button id="submit" class="main" disabled>记录并继续</button><span id="ok"></span></div></div>
+</div></div>
+<footer><span>打分只存在本机。浏览器不会上传记录。</span><button id="save" disabled>导出我的记录</button><a href="index.html">结束盲看，查看三组对照</a></footer></main>
+<script>
+const order=["L748", "L253", "L120", "L500", "L303", "L536"],key='dance_film_20261229_rev1',el=id=>document.getElementById(id),v=el('clip'),fields=['脚步接地与换重心','身体协调','连贯舞句与收势','衣料响应','外观及机位稳定','明显滑步、跳切、穿插或形体异常'];
+let st={entries:{},id:crypto.randomUUID?crypto.randomUUID():String(Date.now())};try{let data=JSON.parse(localStorage.getItem(key));if(data&&data.id&&data.entries)st=data}catch(e){}
+let index=Math.max(0,order.findIndex(id=>!st.entries[id])),seen=false,answers={},allow=()=>el('submit').disabled=!(seen&&fields.every((_,i)=>i in answers));
+function reset(){
+  v.pause();seen=false;answers={};let id=order[index];el('form').hidden=true;el('votes').replaceChildren();el('ok').textContent='';
+  el('cur').textContent='第 '+(index+1)+' / 6 条　·　'+id;el('label').textContent=st.entries[id]?'已记录，可重看':'先完整看一次';
+  let n=Object.keys(st.entries).length;el('count').textContent=n+' / 6 已评';el('save').disabled=n===0;
+  el('prev').disabled=index===0;el('next').disabled=index>=5;el('play').textContent='原速播放';
+  v.src='clips/'+id+'.mp4';v.playbackRate=1;v.load();el('timer').textContent='0.00 s';
+  fields.forEach((name,i)=>{const group=document.createElement('div'),t=document.createElement('span'),opts=document.createElement('div');group.className='dim';t.textContent=name;opts.className='row';group.append(t,opts);el('votes').append(group);
+    for(const l of (i===5?['无','有','不确定']:['1','2','3','4','5','看不清'])){let b=document.createElement('button');b.textContent=l;b.onclick=()=>{for(let node of opts.children)node.classList.toggle('active',node===b);answers[i]=l;allow()};opts.append(b)}});allow();
+}
+v.ontimeupdate=()=>el('timer').textContent=v.currentTime.toFixed(2)+' s';
+v.onended=()=>{seen=true;el('form').hidden=false;el('label').textContent='观看后打分';el('play').textContent='再看一次';allow()};
+el('play').onclick=async()=>{if(v.paused){if(v.ended)v.currentTime=0;v.playbackRate=1;try{await v.play();el('play').textContent='暂停'}catch(e){el('label').textContent='未能播放，请再试一次'}}else{v.pause();el('play').textContent='继续播放'}};
+el('next').onclick=()=>{index++;reset()};el('prev').onclick=()=>{index--;reset()};
+el('submit').onclick=()=>{if(el('submit').disabled)return;st.entries[order[index]]=answers;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){el('ok').textContent='请导出保存'}let r=order.findIndex(k=>!st.entries[k]);if(r>=0){index=r;reset()}else{el('label').textContent='六条已评完';el('count').textContent='6 / 6 已评';el('submit').disabled=true;el('save').disabled=false;el('ok').textContent='可导出记录'}};
+el('save').onclick=()=>{const b=new Blob([JSON.stringify({version:1,order,fields,...st},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='dance-votes-'+st.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+reset();
+</script></body></html>

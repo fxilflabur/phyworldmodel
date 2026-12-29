@@ -8,6 +8,15 @@
 
 [网页版文章](https://fxilflabur.github.io/phyworldmodel/)　·　[打开九条长裙三维回放](https://fxilflabur.github.io/phyworldmodel/SE-B5.html)　·　[23.8 秒重点视频](https://fxilflabur.github.io/phyworldmodel/media/SE-B5.mp4)　·　[逐项验收](tables/checklist5.csv)
 
+
+## 后续实验　用成片检查蓝裙和舞步
+
+同一位虚构舞者，60 条五组终片、6 条只改运动参考的复核片，再加 6 条放开手脚的原创舞步。原有 B5 物理评估与权重保持冻结。新文章分别报告画面可信度、动作编辑和失败片段。
+
+[看 10 秒三组原创舞步](https://fxilflabur.github.io/phyworldmodel/aigc/dance/dances.mp4)　·　[原创舞步播放器](https://fxilflabur.github.io/phyworldmodel/aigc/dance/)　·　[先盲看六条](https://fxilflabur.github.io/phyworldmodel/aigc/dance/blind.html)　·　[五组同步播放](https://fxilflabur.github.io/phyworldmodel/aigc/)　·　[成片实验完整报告](aigc/README.md)
+
+[![三种运动引导与同一个原创舞步](aigc/dance/step-291217-84.jpg)](https://fxilflabur.github.io/phyworldmodel/aigc/dance/)
+
 ---
 
 ## 0. 一句话现状

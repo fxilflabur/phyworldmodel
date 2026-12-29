@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>舞步与裙摆 · 匿名看片</title>
+<style>
+:root{color-scheme:dark;--ink:#edf1f3;--dim:#a4b3be;--bg:#0c1115;--line:#2b3841;--mint:#96e6ce;--accent:#e9b27a}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;margin:auto;max-width:1200px;padding:16px 26px 44px}h1,h2,h3,p{margin:0}header,.row,.nav,.score{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.nav,.score{justify-content:space-between}header{margin-bottom:17px;border-bottom:1px solid var(--line);padding:6px 0 14px}h1{font-size:21px}h2{font-size:20px;}small,.note{color:var(--dim);font-size:13px}.note{margin:9px 0}button,a,select{color:var(--ink);font:inherit;background:#18232b;border:1px solid #364750;text-decoration:none;padding:8px 15px;border-radius:7px;cursor:pointer;min-height:39px}button:hover,a:hover{background:#273841}button.primary,button[aria-pressed=true]{background:var(--mint);color:#092117;font-weight:600;border-color:var(--mint)}button:disabled{opacity:.42;cursor:not-allowed}a{font-size:13px}strong{color:var(--mint)}
+main{display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(320px,1fr);gap:30px;align-items:center}.stage{background:#050709;display:flex;align-items:center;justify-content:center;border-radius:9px;position:relative;overflow:hidden;min-height:260px;gap:3px}video{display:block;min-width:0;width:100%;height:auto;max-height:72vh;object-fit:contain}.stage.double video{width:calc(50% - 2px)}.double .labels{display:flex;justify-content:space-around;position:absolute;top:1%;width:100%;font-weight:bold;text-shadow:0 1px 8px #000}.bar{height:3px;background:#263741;margin:0 0 15px}.bar div{height:100%;background:var(--mint)}.score{margin-top:9px;font-size:14px}.score button{min-height:32px;padding:2px 10px}.score .row{gap:5px}.lead{font-size:17px;margin:10px 0}.block{border:1px solid var(--line);background:#131e25;padding:16px 20px;border-radius:11px}#err{color:#ffb078;white-space:pre-wrap;font-size:14px}.nav{margin-top:14px}.choice{margin:11px 0}.choice button{font-size:14px}.marks{display:flex;gap:6px;flex-wrap:wrap}.marks label{font-size:13px;display:flex;gap:4px;align-items:center}input{accent-color:var(--mint)}[hidden]{display:none!important}#doneBox{margin:35px auto;max-width:750px}footer{margin-top:26px;border-top:1px solid var(--line);padding-top:15px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:795px){body{padding:12px}main{display:flex;flex-direction:column;gap:18px;align-items:stretch}video{max-height:55vh}.stage.double video{max-height:42vh}header{margin:0 0 12px}.block{padding:13px}.score{font-size:13px}.score button{padding:4px 9px}button{padding:7px 10px}.nav{gap:6px}h1{font-size:18px}.stage{min-height:147px}}
+</style></head><body><header><h1>舞步与裙摆　<span style="color:var(--dim);font-weight:400">匿名看片</span></h1><div class="row"><small id="count"></small><button id="save">导出我的记录</button></div></header>
+<div class="bar"><div id="meter"></div></div>
+<main id="review"><div><div class="stage" id="stage"><video muted playsinline preload="auto" id="a"></video><video muted playsinline preload="none" id="b" hidden></video></div><div class="nav"><button id="back">上一条</button><button id="play" class="primary">原速播放</button><button id="skip">略过此条</button></div><div id="err"></div></div>
+<div class="block"><small id="phase"></small><h2 id="question"></h2>
+<p class="note" id="help"></p><div id="controls" hidden><div class="row choice" id="vote"></div>
+<div id="criteria"><p class="note">1 明显出戏　·　3 需要修补　·　5 可直接剪进成片</p><div id="scores"></div>
+<p class="note">如果看到了严重问题，请勾选。</p>
+<div id="flags" class="marks"></div></div>
+<div class="nav"><button id="submit" class="primary">保存并继续</button><small id="ack"></small></div></div>
+</div></main>
+<section id="doneBox" class="block" hidden><h2>放映结束</h2><p class="lead" id="counts"></p><p>请导出记录，由评审组织者汇总。没有提交到网络。</p><button id="again">回到第一条</button></section>
+<footer><small>评分只保存在本机。请先看片再读实验说明，中途可导出或继续。</small><a id="reveal" href="index.html">结束盲看，查看结果</a></footer>
+<script>
+const layout={"first":["F770","F513","F143","F422","F485","F690","F937","F763","F139","F954","F377","F640","F187","F748","F676","F502","F537","F695","F313","F740","F854","F250","F327","F709","F920","F830","F160","F624","F842","F975","F971","F384","F557","F600","F207","F864","F981","F659","F388","F853","F196","F323","F760","F560","F442","F574","F978","F386","F767","F862","F371","F985","F677","F501","F172","F382","F678","F578","F381","F533"],"pairs":[["F862","F971"],["F574","F640"],["F748","F250"],["F172","F763"],["F160","F624"],["F377","F384"],["F485","F557"],["F382","F767"],["F386","F937"],["F574","F513"],["F323","F382"],["F250","F388"],["F677","F485"],["F842","F382"],["F600","F422"],["F695","F954"],["F422","F371"],["F695","F560"],["F533","F160"],["F386","F975"],["F422","F978"],["F854","F920"],["F386","F187"],["F853","F862"],["F313","F250"],["F659","F160"],["F695","F196"],["F690","F574"],["F502","F160"],["F676","F386"],["F250","F537"],["F760","F485"],["F920","F770"],["F864","F763"],["F678","F377"],["F862","F740"],["F830","F920"],["F377","F139"],["F763","F709"],["F143","F862"],["F442","F763"],["F695","F207"],["F578","F920"],["F381","F382"],["F574","F985"],["F422","F327"],["F981","F485"],["F377","F501"]],"fabrics":[["F677","F442"],["F250","F422"],["F864","F557"],["F978","F388"],["F313","F327"],["F172","F981"],["F371","F537"],["F763","F485"],["F709","F760"],["F600","F748"]],"change":[["F981","F172"],["F830","F853"],["F557","F864"],["F677","F442"],["F842","F676"],["F323","F187"],["F382","F386"],["F640","F139"],["F854","F740"],["F770","F971"],["F160","F695"],["F533","F207"],["F485","F763"],["F578","F143"],["F920","F862"],["F659","F954"],["F748","F600"],["F502","F560"],["F985","F501"],["F381","F975"],["F574","F377"],["F313","F327"],["F250","F422"],["F537","F371"],["F690","F384"],["F767","F937"],["F760","F709"],["F388","F978"],["F513","F678"],["F624","F196"]],"ver":"R1-030a147fe1"},get=id=>document.getElementById(id),A=get('a'),B=get('b');
+const key='cloth_perception_'+layout.ver;let memo={};try{memo=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+const rid=memo.rid||Array.from(crypto.getRandomValues(new Uint32Array(3))).join('-');
+const rows=memo.rows||{};let pos=memo.pos||0,selection={},duo=false,task=null,seen=false,go=false;
+const items=[...layout.first.map(k=>['first',k]),...layout.pairs.map(r=>['pairs',...r]),...layout.fabrics.map(r=>['fabrics',...r]),...layout.change.map(r=>['change',...r])];
+const labels=['运动自然','惯性与停住后的余摆','局部形变和褶皱','腿部接触与遮挡','时间连续性'];
+const flags=['严重穿插','衣物断开','瞬移或爆炸','动作突然反向','人物或服装变样','突然切镜','其他严重问题'];
+function persist(){try{localStorage.setItem(key,JSON.stringify({rid,pos,rows}))}catch{get('ack').textContent='无法保存到浏览器，请手动导出'}}
+function halt(){go=false;A.pause();B.pause();get('play').textContent='原速播放'}
+function controls(parent,values,field){const group=document.createElement('div');group.className='row';
+ for(const [k,v] of values){let btn=document.createElement('button');btn.textContent=v;btn.setAttribute('aria-pressed',String(selection[field]===k));btn.onclick=()=>{selection[field]=k;[...group.children].forEach(v=>v.setAttribute('aria-pressed',String(v===btn)));allow()};group.append(btn)}parent.append(group)}
+function allow(){get('submit').disabled=!(seen&&selection.vote&&((task[0]==='first'&&labels.every((_,i)=>selection['s'+i]))||(task[0]==='fabrics'&&selection.mat)||task[0]==='pairs'||(task[0]==='change'&&selection.keep)))}
+function render(){
+ halt();seen=false;get('err').textContent='';get('controls').hidden=true;get('ack').textContent='';
+ get('count').textContent=String(Math.min(pos+1,items.length))+' / '+items.length;get('meter').style.width=(100*pos/items.length)+'%';
+ const done=pos>=items.length;get('doneBox').hidden=!done;get('review').hidden=done;
+ if(done){get('counts').textContent='已记录 '+Object.keys(rows).length+' 条。跳过和未完成不会被计为通过。';return}
+ task=items[pos];duo=task.length===3;get('back').disabled=pos===0;
+ get('stage').classList.toggle('double',duo);B.hidden=!duo;
+ A.src='clips/'+task[1]+'.mp4';if(duo){B.src='clips/'+task[2]+'.mp4';B.preload='auto'}else{B.removeAttribute('src');B.load()}
+ selection={...rows[pos]?.answers};get('criteria').hidden=duo;get('vote').replaceChildren();get('scores').replaceChildren();get('flags').replaceChildren();
+ if(task[0]==='first'){
+  get('phase').textContent='第一轮　单片';get('question').textContent='这段舞步看起来像真实拍摄，可以直接使用吗？';
+  get('help').textContent='先按正常速度看完，不用猜测制作方法。播放结束后再判断。';
+  controls(get('vote'),[['yes','可信可用'],['no','仍需修改'],['unsure','看不清']],'vote');
+  labels.forEach((text,i)=>{let d=document.createElement('div');d.className='score';d.textContent=text;controls(d,[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],['NA','？']],'s'+i);get('scores').append(d)});
+  flags.forEach((t,i)=>{let box=document.createElement('label'),e=document.createElement('input');e.type='checkbox';e.checked=!!selection['b'+i];e.onchange=()=>selection['b'+i]=e.checked;box.append(e,t);get('flags').append(box)})
+ }else if(task[0]==='pairs'){
+  get('phase').textContent='第二轮　成对偏好';get('question').textContent='哪一条的裙摆更可信？';get('help').textContent='同一动作的两个版本。看动作、布料惯性和接触，可判平局。';
+  controls(get('vote'),[['left','左侧'],['right','右侧'],['tie','相当'],['unsure','不可判']],'vote')
+ }else if(task[0]==='fabrics'){
+  get('phase').textContent='第三轮　材质';get('question').textContent='哪一条更像轻薄雪纺？';get('help').textContent='另一条目标是厚牛仔。请只据摆动、重量感与褶皱判断，并评价区分是否可信。';
+  controls(get('vote'),[['left','左侧'],['right','右侧'],['unsure','分不出']],'vote');controls(get('vote'),[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],'mat')
+ }else{
+  get('phase').textContent='第四轮　编辑一致性';get('question').textContent='人物、服装款式、布景和机位保住了吗？';get('help').textContent='一组内只要求改变材质或动作时间。除这些目标外，检查同一人物与衣着是否保持。看不见脸时只核服装与身体连续性。';
+  controls(get('vote'),[['yes','保住了'],['no','出现替换'],['unsure','不可辨']],'vote');controls(get('vote'),[['yes','背景稳定'],['no','背景变了'],['unsure','背景不可判']],'keep')
+ }
+ allow()
+}
+function next(){pos++;persist();render()}
+get('submit').onclick=()=>{if(get('submit').disabled)return;rows[pos]={task,answers:selection};next()};
+get('skip').onclick=()=>{if(!rows[pos])rows[pos]={task,skipped:true};next()};
+get('back').onclick=()=>{pos=Math.max(0,pos-1);persist();render()};get('again').onclick=()=>{pos=0;render()};
+function finished(){if(A.ended&&(!duo||B.ended)){halt();seen=true;get('controls').hidden=false;get('play').textContent='重新播放';allow()}}
+A.onended=finished;B.onended=finished;
+for(const vid of [A,B])vid.onerror=()=>{if(vid.hasAttribute('src'))get('err').textContent='视频尚未载入，请重试或换用现代浏览器。'};
+get('play').onclick=async()=>{if(go){halt();return}const v=duo?[A,B]:[A];try{go=true;get('play').textContent='暂停';get('err').textContent='';
+ if(seen||A.ended||B.ended&&duo)v.forEach(q=>q.currentTime=0);
+ await Promise.all(v.map(q=>q.readyState>=3?Promise.resolve():new Promise((yes,no)=>{q.addEventListener('canplay',yes,{once:true});q.addEventListener('error',no,{once:true});q.load()})));
+ if(!go)return;await Promise.all(v.map(q=>{q.playbackRate=1;return q.play()}))
+ }catch{get('err').textContent='播放未能启动，请重新播放。';halt()}};
+function sync(){if(go&&duo&&A.readyState>=2&&B.readyState>=2&&Math.abs(A.currentTime-B.currentTime)>.10&&!A.ended&&!B.ended){if(A.currentTime>B.currentTime)A.currentTime=B.currentTime;else B.currentTime=A.currentTime}requestAnimationFrame(sync)}
+get('save').onclick=()=>{const data=JSON.stringify({version:layout.ver,rid,rows},null,2);const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='cloth-votes-'+rid+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+render();requestAnimationFrame(sync)
+</script></body></html>

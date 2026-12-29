@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>一条蓝裙，五条生成路线 · Physon 织物影像实验</title>
+<meta name="description" content="同一人物、镜头和种子，比较 SE、T、V5、Blender 与无轨迹直接生成的 60 条实拍风格视频。">
+<style>
+:root{color-scheme:dark;--bg:#0a101a;--ink:#f3f6fb;--muted:#a1b0c5;--line:#2a3749;--panel:#121c29;--mint:#8de4ce;--sand:#f2bb84;--lav:#b8c4f3}
+*{box-sizing:border-box}body{font:15px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;margin:auto;color:var(--ink);background:linear-gradient(155deg,#132236 0,#0b131f 480px,var(--bg) 940px);max-width:1750px;padding:18px clamp(14px,2.4vw,46px) 60px}
+h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(23px,2.6vw,39px);letter-spacing:.01em;line-height:1.35}h2{font-size:21px}h3{font-size:16px}
+.strap{font:600 12px/2.6 ui-monospace,Consolas,monospace;letter-spacing:.18em;color:var(--mint)}.muted,small,.caption{color:var(--muted)}small,.caption{font-size:13px}
+button,a,select{font:inherit;color:inherit;cursor:pointer}button,select,.act{border:1px solid #43536c;padding:7px 13px;min-height:40px;background:#192538;border-radius:7px;text-decoration:none;text-align:center}button:hover,select:hover,.act:hover{background:#293b53}button[aria-pressed=true],.strong,#play{color:#062a23;background:var(--mint);border-color:var(--mint);font-weight:650}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #e5b887;outline-offset:3px}a{color:var(--mint);text-underline-offset:4px}
+.flex,.split,nav,.tools,.band,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.split,nav,.tools,.band,footer{justify-content:space-between}header{margin-bottom:17px}header p{margin-top:6px;font-size:14px}nav{margin:16px 0 18px;padding-top:17px;border-top:1px solid var(--line)}.picker{padding:4px;border-radius:10px;background:#101925;border:1px solid var(--line);display:flex;gap:4px;flex-wrap:wrap}.picker button{border:0;background:transparent;padding:6px 12px;min-height:33px}.picker button[aria-pressed=true]{background:#314661;color:white}#stage{position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.band{background:#19273a;padding:12px 16px}.band .muted{font-size:14px}.time{font:600 16px Consolas,monospace;letter-spacing:.035em;font-variant-numeric:tabular-nums}
+#players{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line)}.cell{background:#101925;text-align:center;min-width:0}
+.cell h3{color:var(--tone);font-size:clamp(14px,1.18vw,19px);padding:12px 3px 0;line-height:1.45}.cell small{display:block;line-height:1.55;min-height:29px;font-size:12px}.frame{position:relative;margin:0;background:#060b11;aspect-ratio:3/4}.frame video{width:100%;height:100%;object-fit:contain;display:block}.source{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 10px;font-size:13px}.source a{color:#bccde4;text-decoration:none}.source a:hover{text-decoration:underline}.source b{font:500 12px Consolas,monospace;color:#90a6bd}.tools{padding:11px 16px}#bar{display:block;width:100%;margin:2px 0 0;accent-color:var(--mint);cursor:ew-resize}.track{position:relative;padding:10px 18px 0}.ticks{display:flex;justify-content:space-between;color:var(--muted);font:12px/1.6 Consolas,monospace;margin:0 5px}.actions{margin:3px 0 9px}.filelink{font-size:14px;text-decoration:none}#hint{min-height:22px;margin:12px 1px 16px}#note{font-size:14px;color:var(--sand)}.tab{padding:0 5px;white-space:nowrap}.paper{margin-top:24px;border:1px solid var(--line);background:var(--panel);border-radius:11px;overflow:hidden}.copy{padding:18px 20px}.paper .band{gap:12px}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{font-variant-numeric:tabular-nums;text-align:right;border-top:1px solid var(--line);padding:10px 15px}th{color:#b4c2d4;font-weight:500}td:first-child,th:first-child{text-align:left}
+.compare tr:nth-child(3){background:#183338}.findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 21px}.finding{background:#101c2b;border:1px solid var(--line);min-width:0;padding:15px 18px;border-radius:10px}.finding h3{color:#b1bfd0;font-size:14px;font-weight:500}.finding b{display:block;color:var(--ink);font-size:26px;margin:5px 0}.finding p{font-size:14px;color:#bacae1}
+p+p{margin-top:9px}.copy p,.prose{color:#c6d1de;font-size:14px}details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600;color:var(--mint);padding-bottom:10px}.bad{color:#ffb9a0}.ok{color:#86e3bf}.low{color:#efc388}footer{margin-top:30px;border-top:1px solid var(--line);padding-top:15px}.links{margin:6px 0 9px}#play{min-width:83px}
+@media(max-width:1000px){body{padding:14px 13px 40px}.cell small{font-size:11px}.source{padding:7px}.source b{display:none}.source a{margin:auto}.findings{grid-template-columns:1fr}.band,.tools,.copy{padding:12px}header .row{margin-top:8px}}
+@media(max-width:740px){body{font-size:14px}.strap{font-size:11px}h2{font-size:18px}header p{font-size:13px}.split,.tools,.band,nav,.flex{gap:7px}button,select,.act{max-width:100%;padding:6px 9px;font-size:13px}.picker button{padding:5px 7px}.picker{gap:2px}.track{padding:7px 12px 0}.band{align-items:start}.time{font-size:14px}
+#players{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:var(--line) #111924;scrollbar-width:thin}.cell{flex:0 0 calc(50% - 1px);scroll-snap-align:start}.cell h3{font-size:14px}#hint:before{content:"横向滑动切换画面。";color:var(--mint)}.source{padding:6px}.tools .flex{max-width:100%}.band .muted{font-size:12px}}
+</style></head>
+<body>
+<header><div class="strap">PHYSON　/　CLOTH ON FILM　　　01</div><div class="split"><h1>一条蓝裙，五条生成路线</h1><div class="flex"><a class="act strong" href="dance/index.html">看原创舞步三组对照</a><a class="act" href="blind.html">五组匿名片</a><a class="act" href="report.html">实验报告</a></div></div>
+<p class="muted">60 条终片　·　30 组配对编辑　·　6 条只换控制的复核　·　没有后期插帧、重定时或音效</p></header>
+<nav><div class="flex"><div class="picker" id="scenes"><button data-id="A">材质对照</button><button data-id="B">全身转身</button><button data-id="C">裙摆近景</button></div><div class="picker"><button id="original">原指令</button><button id="edited">修改后</button><button id="diagnostic">检查控制作用</button></div></div>
+<div class="flex"><select aria-label="配对随机种子" id="seed"><option value="291217">种子 1　291217</option><option value="291293">种子 2　291293</option></select><a id="file" class="filelink" href="five-291217.mp4">打开同屏视频 ↗</a></div></nav>
+<div id="stage"><div class="band"><div><h2 id="task">同一创作指令</h2><div id="goal" class="muted"></div></div><div class="time" id="time"></div></div>
+<div id="players"></div><div class="track"><input id="bar" type="range" min="0" max="119" value="60" step="1" aria-label="播放位置"><div class="ticks"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span><span>5 s</span></div></div>
+<div class="tools"><div class="flex"><button id="play">播放</button><button id="begin">从头播放</button><button id="prev">上一帧</button><button id="next">下一帧</button><select aria-label="速度" id="rate"><option value="1">原速</option><option value=".5">½ 速</option><option value=".25">¼ 速</option></select><button id="turn">起转</button><button id="end">停驱</button></div>
+<div class="flex"><span id="note"></span><a class="filelink" id="seeklink" href="index.html" target="_blank" rel="noopener">这一帧的链接 ↗</a><button id="full">全屏</button></div></div></div>
+<p class="caption" id="hint"></p>
+<div class="findings"><div class="finding"><h3>原动作延后 18 帧</h3><b>3/4  对  0/4</b><p>V5 与直接生成的时机命中。须同时满足主体运动、裙摆轮廓、相关与幅度。</p></div><div class="finding"><h3>只换 V5 运动，不改文字</h3><b>4/4</b><p>时机命中只计算更换运动引导、保留原文字的复核片。</p></div><div class="finding"><h3>同色雪纺与牛仔布</h3><b>0/2</b><p>V5 材质修改命中。参考上提差为 5.60% 画高，换色不算命中。</p></div></div>
+<section class="paper"><div class="band"><h2>这次编辑生效了吗？</h2><small>逐对测量成片　·　与上面同一场景和种子</small></div>
+<div class="scroll"><table><thead id="pairhead"></thead><tbody id="pairrows"></tbody></table></div><div class="copy"><p id="readings"></p><p>“仅换控制”指 V5 使用修改后的灰度轨迹，文字仍为原指令。位置、颜色和运动无法可靠测量的样本单列。客观时机和幅度通过，不能证明身份、接触和整片可信度已经通过。</p></div></section>
+<section class="paper"><div class="band"><h2>完整样本汇总</h2><small>所有方法各 12 条　·　缺证和失败均保留</small></div><div class="scroll compare"><table><thead><tr><th>终片路线</th><th>有效片</th><th>时机命中</th><th>材质命中</th><th>非目标保持</th><th>抽帧观感 / 100</th><th>已见转向异常下限</th><th>单片采样秒数</th><th>验收</th></tr></thead><tbody><tr><td>SE 冻结适配</td><td>12/12</td><td>2/4</td><td>0/2</td><td>6/6</td><td>73.25</td><td>≥ 1/12</td><td>331</td><td>未通过</td></tr><tr><td>T 物理对照</td><td>12/12</td><td>4/4</td><td>0/2</td><td>3/6</td><td>58.33</td><td>≥ 3/12</td><td>323</td><td>未通过</td></tr><tr><td>V5 主候选</td><td>12/12</td><td>3/4</td><td>0/2</td><td>3/6</td><td>65.00</td><td>≥ 3/12</td><td>320</td><td>未通过</td></tr><tr><td>Blender 引导</td><td>12/12</td><td>4/4</td><td>2/2</td><td>4/6</td><td>55.25</td><td>未确认</td><td>327</td><td>缺证</td></tr><tr><td>直接生成</td><td>12/12</td><td>0/4</td><td>1/2</td><td>5/6</td><td>79.83</td><td>≥ 2/12</td><td>301</td><td>未通过</td></tr></tbody></table></div>
+<div class="copy"><p>已见转向异常来自连续画面复核。复核重点是全身转身，未确认的样本不能据此判定安全。<a href="images/shoulder.jpg">头肩变化</a>　·　<a href="images/feet.jpg">同期脚步</a>　·　<a href="guide-vs-film.mp4">查看灰度引导与终片</a></p><p>模型辅助观察来自等间隔抽帧，普通观众实看结果另计。没有收到足够的独立真人票，不能给出观众偏好通过结论。</p><p class="links"><a href="dance/dances.mp4">10 秒原创舞步</a>　·　<a href="all-five.mp4">五组对照合集</a>　·　<a href="all-edits.mp4">仅换轨迹复核</a>　·　<a href="blind.html">匿名原速播放器</a>　·　<a href="tables/commands.csv">编辑记录 CSV</a></p></div></section>
+<details><summary>输入边界与限制</summary><div class="prose"><p>四个有引导组使用原始世界坐标和同一个人体显示代理，按相同机位绘制灰度控制视频。SE 指原始冻结车辆权重的长裙适配，Blender 指物理解引导的生成片。直接生成组接收同一静态开场外观和文字，不接收任何运动轨迹。所有终片都是自托管 H3 生成的无声数字影像，人物为虚构的成年舞者。</p><p>三个镜头族、两组随机种子只支持这批结果。下摆轮廓可能受遮挡和视角影响，颜色检测不是人物身份识别。盲看记录保存在设备本地，不会发送到服务器。</p></div></details>
+<footer><span class="caption">PHYSON　/　应用验证 01　·　576 × 768　·　24 fps</span><div class="flex"><a href="https://fxilflabur.github.io/phyworldmodel/">前期织物研究</a><a href="https://fxilflabur.github.io/phyworldmodel/SE-B5.html">原始三维对照</a></div></footer>
+<script>const data={"ids":{"B0-V5-291217":"F160","A1-Direct-291217":"F709","A0-Blender-291217":"F981","A1-V5-291217":"F763","A0-Direct-291217":"F760","A1-T-291217":"F442","A1-Blender-291217":"F172","A0-SE-291217":"F557","A1-SE-291217":"F864","A0-V5-291217":"F485","A0-T-291217":"F677","B1-V5-291217":"F695","B1-SE-291217":"F207","B0-Direct-291217":"F502","B1-T-291217":"F196","B0-SE-291217":"F533","B1-Direct-291217":"F560","B0-Blender-291217":"F659","B1-Blender-291217":"F954","B0-T-291217":"F624","C1-Direct-291217":"F853","C0-Blender-291217":"F578","C1-Blender-291217":"F143","C1-T-291217":"F740","C1-SE-291217":"F971","C0-T-291217":"F854","C0-SE-291217":"F770","C1-V5-291217":"F862","C0-Direct-291217":"F830","C0-V5-291217":"F920","A0-V5-291293":"F250","A0-Blender-291293":"F748","A1-Direct-291293":"F327","A1-V5-291293":"F422","A0-T-291293":"F388","A0-SE-291293":"F537","A1-T-291293":"F978","A1-Blender-291293":"F600","A0-Direct-291293":"F313","A1-SE-291293":"F371","B0-T-291293":"F690","B1-SE-291293":"F501","B1-T-291293":"F384","B0-Blender-291293":"F640","B0-SE-291293":"F985","B1-V5-291293":"F377","B0-Direct-291293":"F513","B0-V5-291293":"F574","B1-Blender-291293":"F139","B1-Direct-291293":"F678","C1-Blender-291293":"F187","C0-SE-291293":"F381","C0-V5-291293":"F382","C0-T-291293":"F767","C1-T-291293":"F937","C0-Direct-291293":"F842","C0-Blender-291293":"F323","C1-SE-291293":"F975","C1-V5-291293":"F386","C1-Direct-291293":"F676","AX-V5-291217":"F289","BX-V5-291217":"F960","CX-V5-291217":"F889","AX-V5-291293":"F637","BX-V5-291293":"F633","CX-V5-291293":"F575"},"commands":[{"arm":"SE","scenario":"A","seed":291217,"fd":null,"hd":null,"hue":4.0,"bg":0.006266396497687502,"amplitude":-0.2732558139534877,"ratio":-0.2732558139534877,"contrast":-0.01529947916666663,"hit":false},{"arm":"SE","scenario":"B","seed":291217,"fd":18,"hd":18,"hue":2.0,"bg":0.006759115114224643,"amplitude":1.0613360849273816,"ratio":1.0613360849273816,"contrast":18,"hit":true},{"arm":"SE","scenario":"C","seed":291217,"fd":20,"hd":-1,"hue":0.0,"bg":0.016109546107878143,"amplitude":1.003961555867794,"ratio":1.003961555867794,"contrast":20,"hit":false},{"arm":"T","scenario":"A","seed":291217,"fd":null,"hd":null,"hue":4.0,"bg":0.00735595277808666,"amplitude":-0.4127906976744179,"ratio":-0.4127906976744179,"contrast":-0.02311197916666663,"hit":false},{"arm":"T","scenario":"B","seed":291217,"fd":17,"hd":18,"hue":0.0,"bg":0.006930956587634004,"amplitude":1.0384047723100498,"ratio":1.0384047723100498,"contrast":17,"hit":true},{"arm":"T","scenario":"C","seed":291217,"fd":17,"hd":17,"hue":5.0,"bg":0.014851854940674022,"amplitude":1.0087852526165872,"ratio":1.0087852526165872,"contrast":17,"hit":true},{"arm":"V5","scenario":"A","seed":291217,"fd":null,"hd":null,"hue":4.0,"bg":0.006530465053065965,"amplitude":-0.5872093023255807,"ratio":-0.5872093023255807,"contrast":-0.03287760416666663,"hit":false},{"arm":"V5","scenario":"B","seed":291217,"fd":18,"hd":18,"hue":0.0,"bg":0.0060399600924175584,"amplitude":1.045384992851893,"ratio":1.045384992851893,"contrast":18,"hit":true},{"arm":"V5","scenario":"C","seed":291217,"fd":17,"hd":17,"hue":3.0,"bg":0.015149488696970071,"amplitude":0.8751425724257182,"ratio":0.8751425724257182,"contrast":17,"hit":true},{"arm":"Blender","scenario":"A","seed":291217,"fd":null,"hd":null,"hue":2.0,"bg":0.006927790544909415,"amplitude":1.3895348837209294,"ratio":1.3895348837209294,"contrast":0.07779947916666663,"hit":true},{"arm":"Blender","scenario":"B","seed":291217,"fd":18,"hd":19,"hue":0.0,"bg":0.007701334577099061,"amplitude":0.9362495938441961,"ratio":0.9362495938441961,"contrast":18,"hit":true},{"arm":"Blender","scenario":"C","seed":291217,"fd":17,"hd":18,"hue":0.0,"bg":0.01745097009608296,"amplitude":1.1713881488118556,"ratio":1.1713881488118556,"contrast":17,"hit":true},{"arm":"Direct","scenario":"A","seed":291217,"fd":null,"hd":null,"hue":1.0,"bg":0.0059358410450926855,"amplitude":0.11627906976744316,"ratio":0.11627906976744316,"contrast":0.006510416666666741,"hit":false},{"arm":"Direct","scenario":"B","seed":291217,"fd":-6,"hd":2,"hue":0.0,"bg":0.007882056414248119,"amplitude":0.4603091309591264,"ratio":0.4603091309591264,"contrast":-6,"hit":false},{"arm":"Direct","scenario":"C","seed":291217,"fd":30,"hd":30,"hue":2.0,"bg":0.007274047510203409,"amplitude":0.9673255065180748,"ratio":0.9673255065180748,"contrast":30,"hit":false},{"arm":"OnlyControl","scenario":"A","seed":291217,"fd":null,"hd":null,"hue":2.0,"bg":0.005349196494392758,"amplitude":-0.19186046511627905,"ratio":-0.19186046511627905,"contrast":-0.0107421875,"hit":false},{"arm":"OnlyControl","scenario":"B","seed":291217,"fd":18,"hd":17,"hue":0.0,"bg":0.005804360181375637,"amplitude":1.0560231298830067,"ratio":1.0560231298830067,"contrast":18,"hit":true},{"arm":"OnlyControl","scenario":"C","seed":291217,"fd":17,"hd":17,"hue":3.0,"bg":0.014893605520342983,"amplitude":0.8537946947839301,"ratio":0.8537946947839301,"contrast":17,"hit":true},{"arm":"SE","scenario":"A","seed":291293,"fd":null,"hd":null,"hue":4.0,"bg":0.00596724407049104,"amplitude":-0.06395348837209235,"ratio":-0.06395348837209235,"contrast":-0.0035807291666666297,"hit":false},{"arm":"SE","scenario":"B","seed":291293,"fd":18,"hd":17,"hue":0.0,"bg":0.0075074852457261,"amplitude":0.9670056094464279,"ratio":0.9670056094464279,"contrast":18,"hit":true},{"arm":"SE","scenario":"C","seed":291293,"fd":3,"hd":20,"hue":2.0,"bg":0.01451617719131341,"amplitude":1.061840109406252,"ratio":1.061840109406252,"contrast":3,"hit":false},{"arm":"T","scenario":"A","seed":291293,"fd":null,"hd":null,"hue":2.0,"bg":0.006821946905206107,"amplitude":0.37790697674418533,"ratio":0.37790697674418533,"contrast":0.02115885416666663,"hit":false},{"arm":"T","scenario":"B","seed":291293,"fd":21,"hd":17,"hue":4.0,"bg":0.00821763120286972,"amplitude":0.699166494621014,"ratio":0.699166494621014,"contrast":21,"hit":true},{"arm":"T","scenario":"C","seed":291293,"fd":17,"hd":18,"hue":4.0,"bg":0.013060029199665585,"amplitude":1.0037436292729354,"ratio":1.0037436292729354,"contrast":17,"hit":true},{"arm":"V5","scenario":"A","seed":291293,"fd":null,"hd":null,"hue":4.0,"bg":0.00675842012923632,"amplitude":0.2790697674418604,"ratio":0.2790697674418604,"contrast":0.015625,"hit":false},{"arm":"V5","scenario":"B","seed":291293,"fd":9,"hd":18,"hue":2.0,"bg":0.007430522093315377,"amplitude":0.803426555652232,"ratio":0.803426555652232,"contrast":9,"hit":false},{"arm":"V5","scenario":"C","seed":291293,"fd":17,"hd":17,"hue":4.0,"bg":0.014437154824122465,"amplitude":1.0529107205079986,"ratio":1.0529107205079986,"contrast":17,"hit":true},{"arm":"Blender","scenario":"A","seed":291293,"fd":null,"hd":null,"hue":2.0,"bg":0.007109258847416303,"amplitude":1.0755813953488402,"ratio":1.0755813953488402,"contrast":0.06022135416666685,"hit":true},{"arm":"Blender","scenario":"B","seed":291293,"fd":18,"hd":18,"hue":2.0,"bg":0.006963003117651177,"amplitude":0.7914338031478899,"ratio":0.7914338031478899,"contrast":18,"hit":true},{"arm":"Blender","scenario":"C","seed":291293,"fd":17,"hd":17,"hue":0.0,"bg":0.014153472247962406,"amplitude":1.0154553625806484,"ratio":1.0154553625806484,"contrast":17,"hit":true},{"arm":"Direct","scenario":"A","seed":291293,"fd":null,"hd":null,"hue":4.0,"bg":0.006619732013788502,"amplitude":0.6104651162790696,"ratio":0.6104651162790696,"contrast":0.0341796875,"hit":true},{"arm":"Direct","scenario":"B","seed":291293,"fd":19,"hd":30,"hue":2.0,"bg":0.005896921885746527,"amplitude":0.8927009181719981,"ratio":0.8927009181719981,"contrast":19,"hit":false},{"arm":"Direct","scenario":"C","seed":291293,"fd":-1,"hd":2,"hue":2.0,"bg":0.023184699210497053,"amplitude":0.905821453226034,"ratio":0.905821453226034,"contrast":-1,"hit":false},{"arm":"OnlyControl","scenario":"A","seed":291293,"fd":null,"hd":null,"hue":2.0,"bg":0.005183970248464856,"amplitude":0.1802325581395355,"ratio":0.1802325581395355,"contrast":0.01009114583333337,"hit":false},{"arm":"OnlyControl","scenario":"B","seed":291293,"fd":21,"hd":18,"hue":2.0,"bg":0.0059778490266091736,"amplitude":0.8451325461068477,"ratio":0.8451325461068477,"contrast":21,"hit":true},{"arm":"OnlyControl","scenario":"C","seed":291293,"fd":17,"hd":17,"hue":4.0,"bg":0.01357599120303446,"amplitude":1.0471017239028941,"ratio":1.0471017239028941,"contrast":17,"hit":true}],"ref":0.05598958333333334};
+const el=k=>document.getElementById(k),text=(k,s)=>{el(k).textContent=s};
+const colors=['#f0b986','#a9bef3','#78e4cb','#dfb9ff','#f3d798'], arms=['SE','T','V5','Blender','Direct'],labels=['SE · 权重适配','T · 物理对照','V5 · 主候选','Blender · 参考引导','直接生成'];
+const desc=['原权重，12 步回灌','现有结构动力学','本轮状态与约束','由仿真产生控制','没有运动引导'];
+const fmt=(v,n=2)=>v==null?'—':Number(v).toFixed(n);
+let scene='B',edit=0,seed=291217,seq=0,vid=[],playing=false,frame=0,mark=0,ready=false;
+function release(){for(const v of vid){v.pause();v.removeAttribute('src');v.load()}vid=[]}
+function pause(){playing=false;for(let v of vid)v.pause();text('play','播放')}
+function showtime(){el('seeklink').href='index.html?clip='+scene+edit+'-'+seed+'-'+frame;el('bar').value=frame;text('time',String(frame+1).padStart(3,'0')+' / 120　'+fmt(frame/24)+' s')}
+function seek(t){if(!ready)return;pause();frame=Math.min(119,Math.max(0,Math.round(t)));for(let v of vid)v.currentTime=(frame+.02)/24;showtime()}
+const shot=k=>scene+k;
+const parts=()=>edit==2?[[shot(0),'V5'],[shot(1),'V5'],[shot('X'),'V5'],[shot(0),'Direct'],[shot(1),'Direct']]:arms.map(a=>[shot(edit),a]);
+function goal(){
+ const changed=edit===1,extra=edit===2,delta=changed?.75:0;
+ const from=scene==='A'?1.6:(scene==='B'?1.62:1.47)+delta;
+ const until=3.95+(scene==='A'?0:delta);
+ text('task',scene==='A'?(extra?'同色换材质':(changed?'厚牛仔布':'轻薄雪纺')):(scene==='B'?'全身转身':'裙摆近景')+(extra?' · 时机消融':changed?' · 延迟 0.75 秒':' · 原速'));
+ text('goal',scene==='A'?'相同舞步，约 1.60 秒起转，观察下摆抬升、拖曳与回落。':extra?'右移 18 帧，只改动作起始时间。':('指令起转 '+fmt(from)+' 秒　·　停驱 '+fmt(until)+' 秒'));
+ el('turn').onclick=()=>seek(from*24);el('end').onclick=()=>seek(until*24);
+ text('hint',extra?'前三列均用 V5。中间一列只换轨迹，沿用原文字，可直接比较轨迹与文字各自的作用。':'五列使用同一提示词、首帧外观和初始随机噪声。除了直接生成组，其他四组都提供相应运动引导。起转和停驱按钮跳转到指令时刻。');
+ text('original',scene==='A'?'轻薄雪纺':'原指令');text('edited',scene==='A'?'厚牛仔布':'推迟 0.75 秒');
+ el('file').href=(extra?'edit-':'five-')+seed+'.mp4'
+}
+function row(target,list,head=false){
+ let tr=document.createElement('tr'); for(const value of list){let c=document.createElement(head?'th':'td');c.textContent=value;
+ if(['命中','未命中','缺证'].includes(value))c.className=value==='命中'?'ok':value==='未命中'?'bad':'low';
+ tr.append(c)}target.append(tr)
+}
+function measurements(){
+ const a=el('pairhead'),b=el('pairrows');a.replaceChildren();b.replaceChildren();
+ const material=scene==='A';
+ row(a,material?['方法','下摆抬升差 / 画高','参考比值','主色差','背景差','材质变化']:['方法','动作时延','裙摆时延','运动幅度比','主色差','背景差','时机判定'],true);
+ for(let [i,g] of [...arms,'OnlyControl'].entries()){
+  let r=data.commands.find(q=>q.arm===g&&q.scenario===scene&&q.seed===seed);if(!r)continue;
+  const n=labels[i]||'仅换控制';
+  let fields=material?[r.contrast==null?'—':fmt(100*r.contrast,2)+'%',fmt(r.ratio)]:[r.fd==null?'—':r.fd+' 帧',r.hd==null?'—':r.hd+' 帧',fmt(r.amplitude)];
+  row(b,[n,...fields,r.hue==null?'—':fmt(r.hue,1)+'°',fmt(r.bg,3),r.hit==null?'缺证':r.hit?'命中':'未命中'])
+ }
+ text('readings',material?'轻料减重料，按画面高度归一。参照为 '+fmt(data.ref*100,2)+'%，目标同向、至少 1% 且相对参考在 0.4–2.5 倍。':'目标延迟 18 帧。主体光流需落在 12–24 帧，裙摆轮廓同向且相差不超过 6 帧，还需通过峰值相关、零位增益和幅度检查。')
+}
+function player(id,a,i){
+ const tile=document.createElement('article');tile.className='cell';tile.style.setProperty('--tone',colors[i]);
+ const title=document.createElement('h3'),cap=document.createElement('small');
+ title.textContent=edit===2?['V5 · 原指令','V5 · 修改后','V5 · 仅换轨迹','直接 · 原指令','直接 · 修改后'][i]:labels[i];
+ cap.textContent=edit===2?['原描述，原运动','新描述，新运动','原描述，新运动','原描述，无引导','新描述，无引导'][i]:desc[i];
+ const box=document.createElement('div');box.className='frame';const v=document.createElement('video');
+ const target='clips/'+id+'.mp4';v.muted=true;v.playsInline=true;v.preload='auto';v.src=target;v.setAttribute('aria-label',title.textContent);v.poster='posters/'+id+'.jpg';v.onclick=()=>toggle();
+ box.append(v);const action=document.createElement('div');action.className='source';const label=document.createElement('b');label.textContent=id;
+ const link=document.createElement('a');link.textContent='单独看 ↗';link.href=target;link.target='_blank';link.rel='noopener';action.append(label,link);tile.append(title,cap,box,action);el('players').append(tile);return v
+}
+async function select(s,e,n,initial=null){
+ const rev=++seq;pause();release();ready=false;
+ scene=s;edit=e;seed=n;el('seed').value=String(n);frame=0;showtime();
+ document.querySelectorAll('[data-id]').forEach(q=>q.setAttribute('aria-pressed',String(q.dataset.id===s)));
+ ['original','edited','diagnostic'].forEach((k,i)=>el(k).setAttribute('aria-pressed',String(i===e)));
+ goal();measurements();el('players').replaceChildren();el('players').scrollLeft=0;
+ text('note','正在载入 5 条终片…');el('play').disabled=true;
+ vid=parts().map(([cmd,arm],i)=>player(data.ids[cmd+'-'+arm+'-'+seed],arm,i));
+ try{
+    await Promise.all(vid.map(v=>new Promise((yes,no)=>{if(v.readyState>=1)yes();else{v.addEventListener('loadedmetadata',yes,{once:true});v.addEventListener('error',no,{once:true});v.load()}})));
+    if(rev!==seq)return;ready=true;el('play').disabled=false;seek(initial===null?(edit===2&&s!=='A'?53:60):initial);
+    text('note','五列同步　·　点击画面播放或暂停')
+ }catch(e){if(seq===rev)text('note','有文件载入失败，可改用同屏视频。')}
+}
+async function toggle(){
+ if(!ready)return;if(playing){pause();return}
+ if(frame>=119)seek(0);let own=seq;
+ try{
+    for(const a of vid){a.playbackRate=Number(el('rate').value);a.muted=true}
+    let ps=vid.map(v=>v.play());playing=true;mark=performance.now();text('play','暂停');
+    await Promise.all(ps);if(own!==seq||!playing)return;
+    let t=Math.min(...vid.map(v=>v.currentTime));for(const a of vid)if(Math.abs(a.currentTime-t)>.075)a.currentTime=t;
+ }catch(err){if(own===seq){pause();text('note','无法同步播放时，请打开同屏视频。')}}
+}
+function loop(now){
+ if(ready&&playing){
+    let master=Math.min(...vid.map(v=>v.currentTime));frame=Math.min(Math.floor(24*master+.0001),119);showtime();
+    if(vid.every(v=>v.ended)||master>=4.99){pause();frame=119;showtime()}
+    else if(now-mark>350){for(const v of vid){if(!v.ended&&v.readyState>=2&&v.currentTime-master>.092)v.currentTime=master}mark=now}
+ }requestAnimationFrame(loop)
+}
+document.querySelectorAll('[data-id]').forEach(q=>q.onclick=()=>select(q.dataset.id,edit,seed));
+['original','edited','diagnostic'].forEach((k,i)=>el(k).onclick=()=>select(scene,i,seed));
+el('seed').onchange=()=>select(scene,edit,+el('seed').value);el('play').onclick=toggle;el('begin').onclick=()=>{if(ready){seek(0);toggle()}};
+el('bar').oninput=()=>seek(+el('bar').value);el('prev').onclick=()=>seek(frame-1);el('next').onclick=()=>seek(frame+1);
+el('rate').onchange=()=>vid.forEach(v=>v.playbackRate=Number(el('rate').value));
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():el('stage').requestFullscreen().catch(()=>text('note','该浏览器不支持嵌入全屏。'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+const point=/^([ABC])([012])-(291217|291293)-(\d{1,3})$/.exec(new URLSearchParams(location.search).get('clip')||'');
+if(point&&+point[4]<120)select(point[1],+point[2],+point[3],+point[4]);else select('B',0,291217);requestAnimationFrame(loop)
+
+</script></body></html>
