@@ -18,7 +18,7 @@ def inspect(folder):
     assert (d["new"]==(d["first"]>0).sum(3)).all()
     assert (d["exterior"]<=d["new"]).all()
     assert (d["new"]>=0).all() and (d["onset"]>0).all()
-    assert np.array_equal(d["prior"],np.unique(d["prior"],axis=0)) or len(np.unique(d["prior"],axis=0))==22
+    assert len(np.unique(d["prior"],axis=0))==22
     raw=np.load(folder/"source.npz")
     a,b,core=raw["a"],raw["b"],raw["core"]
     region=b<245

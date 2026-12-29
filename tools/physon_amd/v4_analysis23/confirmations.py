@@ -3,8 +3,9 @@ import os
 for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS"):
     os.environ[k]="1"
 import argparse
+from pathlib import Path
 import numpy as np
-from panels import read,sha,RESULT,put,VARIANTS,LOCK,path,write_csv
+from panels import read,sha,RESULT,put,VARIANTS,LOCK,write_csv
 from statistics23 import Paired,improvement,f1,roundjson
 
 EXPECTED={"robust":dict(base=64,noise=128,glitch=128,random=64,occluded=64,ood=64),
