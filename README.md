@@ -6,6 +6,8 @@
 > **SE 对照版本**　[67a3127](https://gitee.com/hubinix/phyworldmodel/commit/67a3127cb3b3adf941ecceed6866e4c4ec0dbb08)，原权重 `physon_pure_v2/u_main.pt` 的 363,708 个参数保持不变  
 > **实验范围**　复核已有阶段 B，新增冻结推理与单因素对照，未训练新网络、未启动阶段 C
 
+**2026-12-30　太空电梯坠落**　[交互报告](https://fxilflabur.github.io/phyworldmodel/elevator/)　·　[六页 PDF](elevator/pdf/Physon-Elevator-S2.pdf)　·　[逐镜数据](elevator/README.md)
+
 [网页版文章](https://fxilflabur.github.io/phyworldmodel/)　·　[打开九条长裙三维回放](https://fxilflabur.github.io/phyworldmodel/SE-B5.html)　·　[23.8 秒重点视频](https://fxilflabur.github.io/phyworldmodel/media/SE-B5.mp4)　·　[逐项验收](tables/checklist5.csv)
 
 
